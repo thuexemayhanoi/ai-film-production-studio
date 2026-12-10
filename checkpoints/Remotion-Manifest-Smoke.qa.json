@@ -1,0 +1,50 @@
+{
+  "mode": "Remotion Player seekTo (every frame) via local Chromium pipes + FFmpeg h264; no listen socket",
+  "status": "pass",
+  "remotion_version": "4.0.549",
+  "node_version": "v24.22.3",
+  "browser": "Chromium 153.0.8010.0",
+  "api_cost_vnd": 0,
+  "manifest_sha256": "080eab8c2548c61c2c5c27a1e85f053801a171c6e9f927e7bca94cb79bec9871",
+  "shot_ids": [
+    "S01",
+    "S02",
+    "S03"
+  ],
+  "duration_in_frames": 720,
+  "frame_qc": {
+    "checked_frame_count": 720,
+    "unique_sampled_frame_hashes": 4,
+    "browser_page_errors": 0
+  },
+  "network_qc": {
+    "local_bundle_requests_fulfilled_by_cdp": 2,
+    "external_requests_blocked": 0
+  },
+  "audio": "intentionally silent; manifest timing/title/caption smoke only",
+  "timings_seconds": {
+    "bundle": 10.97,
+    "capture": 59.99,
+    "encode_and_probe": 2.93
+  },
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "nb_frames": "720",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "30.000000"
+    }
+  },
+  "output_sha256": "3fb2c5322f54fbdc92f1466db3333613c72ba472c1bb7a4bf37302d0992bf765"
+}

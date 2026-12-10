@@ -1,0 +1,10 @@
+.env*
+!.env.example
+*.pem
+*.key
+node_modules/
+.runtime/
+runtime/
+renders/
+*.cache
+__pycache__/

@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "shots.json": "d3921516717a3910f3d2a2623f9e7a10d718349f28a57faf8d877dadc9a0b57f",
+    "render_2d.py": "f253491fe86a617b6b9db53efc62a4d6e338aa6cf2373cf97c54b1ff4a2c0939",
+    "make_pilot_audio.py": "3de8e22e1e2f41aa7fe6054bc36145a22a1299bbbdf67a88dec905aec01a5501",
+    "pilot-audio.m4a": "5ef5a8a22f81820832a341ad336fddd1d59af6cde327eb8b195f3654ea7f6982",
+    "dialogue.srt": "8b99bb9be672099b9cc26ce1877874f4db9c71f70cf6222ea75ab64f4c6b5561"
+  },
+  "output": "THE-LISTENING-WINDOW-8-MIN.mp4",
+  "output_sha256": "e1341cc2c8497f526cec588722735a7aaf7ac2865a56ecfea817d61206b5e1c2",
+  "schema": "studio-pilot-cache-v1"
+}

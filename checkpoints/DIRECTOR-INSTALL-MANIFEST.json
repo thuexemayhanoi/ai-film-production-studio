@@ -1,0 +1,277 @@
+{
+  "upstream": "https://github.com/wuwangzhang1216/DirectorSKILL",
+  "pin": "c65ae0d14457053efb1e354c7e7f7e120d97fad1",
+  "version": "2.1.0",
+  "files": [
+    {
+      "name": "LICENSE",
+      "upstream_sha256": "df731ea2e1ffd3b8890ad246da3df96ceba3301c16fb4970c16811df4c728b56",
+      "local_sha256": "df731ea2e1ffd3b8890ad246da3df96ceba3301c16fb4970c16811df4c728b56",
+      "patched": false
+    },
+    {
+      "name": "SKILL.md",
+      "upstream_sha256": "543be6ece626beaa7dbc36b8225dcdc0b763d8044563189e842b306bb5cfd792",
+      "local_sha256": "1205bfc6ad8577ce964391be4e04238e2d5672e2454aef2c961d003b7eff0ea1",
+      "patched": true
+    },
+    {
+      "name": "assets/beat-sheet-template.md",
+      "upstream_sha256": "e53e846e9f43cdc80cf261bde4978001628d6383a6d4bd702762f88131e04bda",
+      "local_sha256": "e53e846e9f43cdc80cf261bde4978001628d6383a6d4bd702762f88131e04bda",
+      "patched": false
+    },
+    {
+      "name": "assets/director-book-template.md",
+      "upstream_sha256": "d6f0901207a822220fe87a7ca2feeea0ddeaf142a168a03704456e69b0ad68b0",
+      "local_sha256": "d6f0901207a822220fe87a7ca2feeea0ddeaf142a168a03704456e69b0ad68b0",
+      "patched": false
+    },
+    {
+      "name": "assets/edit-timeline-template.md",
+      "upstream_sha256": "b6a6ad673094a419ada6afb9d8e613b4d2c8538cface5cb17031bc7b408fc5ee",
+      "local_sha256": "b6a6ad673094a419ada6afb9d8e613b4d2c8538cface5cb17031bc7b408fc5ee",
+      "patched": false
+    },
+    {
+      "name": "assets/keyframe-prompt-template.md",
+      "upstream_sha256": "9d9f4463e87551c29268e6179890291ce90bbd1adb6cc2c48e62116df90fa527",
+      "local_sha256": "9d9f4463e87551c29268e6179890291ce90bbd1adb6cc2c48e62116df90fa527",
+      "patched": false
+    },
+    {
+      "name": "assets/qc-checklist.md",
+      "upstream_sha256": "ca10d9bd57a253d555b18a5ca4f1e29e7ff944434adb1e74b45fa4dffe2f4a11",
+      "local_sha256": "ca10d9bd57a253d555b18a5ca4f1e29e7ff944434adb1e74b45fa4dffe2f4a11",
+      "patched": false
+    },
+    {
+      "name": "assets/shot-plan-template.md",
+      "upstream_sha256": "74aad412013e13ff0b3ff05880f55f74aadf009a080188a7adc91b4b3ff87688",
+      "local_sha256": "74aad412013e13ff0b3ff05880f55f74aadf009a080188a7adc91b4b3ff87688",
+      "patched": false
+    },
+    {
+      "name": "assets/sound-plan-template.md",
+      "upstream_sha256": "f8a4064cc2817aaba3e49027e6c93552693b773ffce2ab4058223f8745cc42d6",
+      "local_sha256": "f8a4064cc2817aaba3e49027e6c93552693b773ffce2ab4058223f8745cc42d6",
+      "patched": false
+    },
+    {
+      "name": "assets/video-prompt-template.md",
+      "upstream_sha256": "0f70494e620e9ad72355799421ff53b02b8e347eb1fb10a80a008bba9bb4473b",
+      "local_sha256": "0f70494e620e9ad72355799421ff53b02b8e347eb1fb10a80a008bba9bb4473b",
+      "patched": false
+    },
+    {
+      "name": "references/ai-video-tool-adapters.md",
+      "upstream_sha256": "4fec32bd0dbe95a87af84f6319c428af1f58f0e266e42f907e2dfc51edbe7334",
+      "local_sha256": "4fec32bd0dbe95a87af84f6319c428af1f58f0e266e42f907e2dfc51edbe7334",
+      "patched": false
+    },
+    {
+      "name": "references/blocking-and-staging.md",
+      "upstream_sha256": "16203dd654d61459df6eabb7754d5b450a17774ad18484f27a1c05e73d392402",
+      "local_sha256": "16203dd654d61459df6eabb7754d5b450a17774ad18484f27a1c05e73d392402",
+      "patched": false
+    },
+    {
+      "name": "references/cinematic-language.md",
+      "upstream_sha256": "2e899733fdefb12d316faeeaed1a5dc466dea55ef3818b28e7cec13d7a501933",
+      "local_sha256": "2e899733fdefb12d316faeeaed1a5dc466dea55ef3818b28e7cec13d7a501933",
+      "patched": false
+    },
+    {
+      "name": "references/continuity-bible.md",
+      "upstream_sha256": "92aad85488aee0fcad6d432ce29f66286d66245bb2a17499a325afb356c74826",
+      "local_sha256": "92aad85488aee0fcad6d432ce29f66286d66245bb2a17499a325afb356c74826",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/01_spielberg.md",
+      "upstream_sha256": "c1d8db44ae145e3a5bc1791967afb2d02a9f838ae5691dbbe47d006b754d7783",
+      "local_sha256": "c1d8db44ae145e3a5bc1791967afb2d02a9f838ae5691dbbe47d006b754d7783",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/02_hitchcock.md",
+      "upstream_sha256": "fcd7952d7c1970ed9b477d1d8ac3c03b3c3c956d4fc057dfb2a061a8a180b4a8",
+      "local_sha256": "fcd7952d7c1970ed9b477d1d8ac3c03b3c3c956d4fc057dfb2a061a8a180b4a8",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/03_kubrick.md",
+      "upstream_sha256": "fb63f95a6e0467cac92c7a876bf5d371d844ac60bee160280cbf94f895f32117",
+      "local_sha256": "fb63f95a6e0467cac92c7a876bf5d371d844ac60bee160280cbf94f895f32117",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/04_kurosawa.md",
+      "upstream_sha256": "492e644362f4942616f28ae51c330a82c0116094a20a0bcf7c54378009a8e2ac",
+      "local_sha256": "492e644362f4942616f28ae51c330a82c0116094a20a0bcf7c54378009a8e2ac",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/05_scorsese.md",
+      "upstream_sha256": "cf1449787769cd918b6b8438a66a61979211005039ffba24c48ec4ab1969c942",
+      "local_sha256": "cf1449787769cd918b6b8438a66a61979211005039ffba24c48ec4ab1969c942",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/06_fellini.md",
+      "upstream_sha256": "6f6fe403c2da97e8bda4c6c2429f5f9418e9f04da74d91f201df6b5b3fd74211",
+      "local_sha256": "6f6fe403c2da97e8bda4c6c2429f5f9418e9f04da74d91f201df6b5b3fd74211",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/07_bergman.md",
+      "upstream_sha256": "e277116732258c3557eba5c040ade8b71646fa5c23b704355017f4688bb6fd00",
+      "local_sha256": "e277116732258c3557eba5c040ade8b71646fa5c23b704355017f4688bb6fd00",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/08_tarkovsky.md",
+      "upstream_sha256": "fe7e26e409ae727a859f07374d8a5f910e6a8a737695b0a6605db8f24bd6d77d",
+      "local_sha256": "fe7e26e409ae727a859f07374d8a5f910e6a8a737695b0a6605db8f24bd6d77d",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/09_wong_kar_wai.md",
+      "upstream_sha256": "c60e33b3d99cc1e52dc02d57e40f61fb008c5647ac2eab30a51c45544711c57b",
+      "local_sha256": "c60e33b3d99cc1e52dc02d57e40f61fb008c5647ac2eab30a51c45544711c57b",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/10_nolan.md",
+      "upstream_sha256": "ef506940f2447567427c819725351f6bafc91e51c935c3bbdc6cacdf94f5a6dd",
+      "local_sha256": "ef506940f2447567427c819725351f6bafc91e51c935c3bbdc6cacdf94f5a6dd",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/11_villeneuve.md",
+      "upstream_sha256": "8f825927d68091767cd901e293484bfe50646b778c1cac8a8f77cccca198ca9c",
+      "local_sha256": "8f825927d68091767cd901e293484bfe50646b778c1cac8a8f77cccca198ca9c",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/12_fincher.md",
+      "upstream_sha256": "4cf9cce055dd14088ba7cd01446b389ac62e327a7aea7dac2d345939526061b5",
+      "local_sha256": "4cf9cce055dd14088ba7cd01446b389ac62e327a7aea7dac2d345939526061b5",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/13_refn.md",
+      "upstream_sha256": "05dc74f79684cc9f1bb4ec760d69ba4498e1fcca904fa504f58acde96442de74",
+      "local_sha256": "05dc74f79684cc9f1bb4ec760d69ba4498e1fcca904fa504f58acde96442de74",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/14_bi_gan.md",
+      "upstream_sha256": "47ca34530e8573fbe49818c0dcaf8553ce92be37279c03ae388e92e6faf6a82a",
+      "local_sha256": "47ca34530e8573fbe49818c0dcaf8553ce92be37279c03ae388e92e6faf6a82a",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/15_zhang_yimou.md",
+      "upstream_sha256": "9bc951babbf3e51f8c2f0e129216578378536d17fac42663596a8397b28505c3",
+      "local_sha256": "9bc951babbf3e51f8c2f0e129216578378536d17fac42663596a8397b28505c3",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/16_hou_hsiao_hsien.md",
+      "upstream_sha256": "c336fab4d549603beaf47a01ec0dbdcb52be99837d774425e50ec0350691f8b1",
+      "local_sha256": "c336fab4d549603beaf47a01ec0dbdcb52be99837d774425e50ec0350691f8b1",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/17_park_chan_wook.md",
+      "upstream_sha256": "8ada598768c187ea8b057a1b5e1107045b567811487eee73f64199507c1efb7b",
+      "local_sha256": "8ada598768c187ea8b057a1b5e1107045b567811487eee73f64199507c1efb7b",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/18_malick.md",
+      "upstream_sha256": "ee5c6786c58385772e99eb003430bd24eafea83db19023619d63e47954af1f95",
+      "local_sha256": "ee5c6786c58385772e99eb003430bd24eafea83db19023619d63e47954af1f95",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/19_michael_mann.md",
+      "upstream_sha256": "b34fd4c8b0ca4833818f4d3f6471777341c6b23481b6efc6f69b4cfb0554cf79",
+      "local_sha256": "b34fd4c8b0ca4833818f4d3f6471777341c6b23481b6efc6f69b4cfb0554cf79",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/20_coen_brothers.md",
+      "upstream_sha256": "4809d2861e696a54df4b28f3abe442311dc722b0a67f2f6e99db19dd385d5a68",
+      "local_sha256": "4809d2861e696a54df4b28f3abe442311dc722b0a67f2f6e99db19dd385d5a68",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/README.md",
+      "upstream_sha256": "fcd5fc6193e0b86765be168af4cb43ee30bd1cb805ceb5bcc27241dbcd2d1798",
+      "local_sha256": "fcd5fc6193e0b86765be168af4cb43ee30bd1cb805ceb5bcc27241dbcd2d1798",
+      "patched": false
+    },
+    {
+      "name": "references/director_styles/example_comparisons.md",
+      "upstream_sha256": "d13bd746f88418fdf259b25115b6cab4d259ba31ef6d57f251fdeeaddebc9504",
+      "local_sha256": "d13bd746f88418fdf259b25115b6cab4d259ba31ef6d57f251fdeeaddebc9504",
+      "patched": false
+    },
+    {
+      "name": "references/editing-and-assembly.md",
+      "upstream_sha256": "8256bb843e8d45ba66aba927edef30cd586a0a32030e4a4639d26be156e850de",
+      "local_sha256": "8256bb843e8d45ba66aba927edef30cd586a0a32030e4a4639d26be156e850de",
+      "patched": false
+    },
+    {
+      "name": "references/failure-modes.md",
+      "upstream_sha256": "9a374e78ac8257ed8c91d7c247ebc2f1d27a3484b0c1486fee7d77e554fb9be7",
+      "local_sha256": "9a374e78ac8257ed8c91d7c247ebc2f1d27a3484b0c1486fee7d77e554fb9be7",
+      "patched": false
+    },
+    {
+      "name": "references/genre-playbooks.md",
+      "upstream_sha256": "5713431b20dcd6c4804d086385106ecce9ef483210287dfdceacc351077d33e1",
+      "local_sha256": "5713431b20dcd6c4804d086385106ecce9ef483210287dfdceacc351077d33e1",
+      "patched": false
+    },
+    {
+      "name": "references/image-model-adapters.md",
+      "upstream_sha256": "307f429a66ce7ae2c4f4e7d6893e59b8017549dd12d944c2a1aefd605b2f543a",
+      "local_sha256": "307f429a66ce7ae2c4f4e7d6893e59b8017549dd12d944c2a1aefd605b2f543a",
+      "patched": false
+    },
+    {
+      "name": "references/lighting-and-color.md",
+      "upstream_sha256": "fb34edea030bbb29b047ff7e489968dded8978f1a3acb768ede230a1c106792b",
+      "local_sha256": "fb34edea030bbb29b047ff7e489968dded8978f1a3acb768ede230a1c106792b",
+      "patched": false
+    },
+    {
+      "name": "references/product-and-macro.md",
+      "upstream_sha256": "c6b791fe96db082517c8e3d639269228cee3ae68d55ddababbb7b09d967ca350",
+      "local_sha256": "c6b791fe96db082517c8e3d639269228cee3ae68d55ddababbb7b09d967ca350",
+      "patched": false
+    },
+    {
+      "name": "references/production-workflow.md",
+      "upstream_sha256": "3f5e431b23931ae636d6637c92b63bc084407a1b4a8b1625fb5e9c393bb97998",
+      "local_sha256": "3f5e431b23931ae636d6637c92b63bc084407a1b4a8b1625fb5e9c393bb97998",
+      "patched": false
+    },
+    {
+      "name": "references/prompt-lexicon.md",
+      "upstream_sha256": "8e2172f9255dbc9ce51b7f54af9cb570283808a6ad4aa34fcf439c56c513138f",
+      "local_sha256": "8e2172f9255dbc9ce51b7f54af9cb570283808a6ad4aa34fcf439c56c513138f",
+      "patched": false
+    },
+    {
+      "name": "references/sound-and-dialogue.md",
+      "upstream_sha256": "fcc99cacf1bc35caf3dd5e9430a0f3c731b5b65868171cc488282559017d43de",
+      "local_sha256": "fcc99cacf1bc35caf3dd5e9430a0f3c731b5b65868171cc488282559017d43de",
+      "patched": false
+    }
+  ]
+}

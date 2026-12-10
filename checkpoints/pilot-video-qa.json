@@ -1,0 +1,59 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "12/1",
+      "nb_frames": "5760"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "nb_frames": "22501"
+    },
+    {
+      "codec_name": "mov_text",
+      "codec_type": "subtitle",
+      "avg_frame_rate": "0/0",
+      "nb_frames": "107"
+    }
+  ],
+  "format": {
+    "duration": "480.000000",
+    "size": "13123337"
+  },
+  "full_decode": "PASS",
+  "shot_count": 24,
+  "distinct_shot_sample_frames": 24,
+  "voice_cues": 53,
+  "visual_ids": {
+    "AX": "AX01-CYAN-01",
+    "MARA": "MARA-AMBER-01",
+    "IRI": "IRI-CAPSULE-GREEN-01",
+    "TOWER": "TOWER03-ORANGE-01"
+  },
+  "render": {
+    "frames": 5760,
+    "seconds": 480.0,
+    "render_s": 21.78,
+    "max_rss_mib_python": 23.7,
+    "max_rss_mib_ffmpeg": 106.9,
+    "api_vnd": 0
+  },
+  "smoke_render": {
+    "frames": 540,
+    "seconds": 45.0,
+    "render_s": 2.57,
+    "max_rss_mib_python": 22.5,
+    "max_rss_mib_ffmpeg": 102.6,
+    "api_vnd": 0
+  },
+  "api_cost_vnd": 0
+}

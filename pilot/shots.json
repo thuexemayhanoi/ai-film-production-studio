@@ -1,0 +1,649 @@
+{
+  "title": "THE LISTENING WINDOW",
+  "parent": "THE LAST SIGNAL",
+  "fps": 12,
+  "duration_s": 480,
+  "width": 768,
+  "height": 432,
+  "shots": [
+    {
+      "id": "S01",
+      "start_s": 0,
+      "end_s": 20,
+      "location": "surface",
+      "actors": [
+        "AX"
+      ],
+      "action": "arrival",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "Lunar Colony, 2186",
+      "voice": [
+        {
+          "at_s": 7,
+          "who": "AX",
+          "text": "Inspection log. Tower Zero Three. One dark lamp, four kilometres of dust, and no reason to be late."
+        },
+        {
+          "at_s": 14,
+          "who": "MARA",
+          "text": "That lamp has been dark since before I was born."
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start_s": 20,
+      "end_s": 40,
+      "location": "control",
+      "actors": [
+        "MARA"
+      ],
+      "action": "listen",
+      "camera": "medium",
+      "transition": "cut",
+      "caption": "Routine maintenance",
+      "voice": [
+        {
+          "at_s": 23,
+          "who": "MARA",
+          "text": "Replace the marker and come home. Your rover has enough reserve for the return, not for a rescue."
+        },
+        {
+          "at_s": 31,
+          "who": "AX",
+          "text": "Understood. What are we marking?"
+        },
+        {
+          "at_s": 35,
+          "who": "MARA",
+          "text": "An old landing field. Nobody uses it."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start_s": 40,
+      "end_s": 60,
+      "location": "surface",
+      "actors": [
+        "AX"
+      ],
+      "action": "walk",
+      "camera": "tracking",
+      "transition": "cut",
+      "caption": "Two taps",
+      "voice": [
+        {
+          "at_s": 43,
+          "who": "AX",
+          "text": "Wait. Did you tap your microphone?"
+        },
+        {
+          "at_s": 49,
+          "who": "MARA",
+          "text": "No. I heard it too."
+        },
+        {
+          "at_s": 55,
+          "who": "AX",
+          "text": "It’s coming from the tower."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "start_s": 60,
+      "end_s": 80,
+      "location": "tower",
+      "actors": [
+        "AX"
+      ],
+      "action": "knock",
+      "camera": "close",
+      "transition": "cut",
+      "caption": "A signal from the dark",
+      "voice": [
+        {
+          "at_s": 64,
+          "who": "AX",
+          "text": "Tower Zero Three, this is maintenance. Can you hear me?"
+        },
+        {
+          "at_s": 73,
+          "who": "IRI",
+          "text": "One moment. I’m trying to see your light."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "start_s": 80,
+      "end_s": 100,
+      "location": "space",
+      "actors": [
+        "IRI"
+      ],
+      "action": "drift",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "An unmarked capsule",
+      "voice": [
+        {
+          "at_s": 83,
+          "who": "IRI",
+          "text": "I can see a blue world, but I can’t see a runway."
+        },
+        {
+          "at_s": 91,
+          "who": "AX",
+          "text": "Look for the smaller world. We’re on the dark side of it."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "start_s": 100,
+      "end_s": 120,
+      "location": "control",
+      "actors": [
+        "MARA"
+      ],
+      "action": "map",
+      "camera": "medium",
+      "transition": "cut",
+      "caption": "No landing lock",
+      "voice": [
+        {
+          "at_s": 102,
+          "who": "MARA",
+          "text": "I have a capsule on the edge of the field. Its steering light is dead."
+        },
+        {
+          "at_s": 111,
+          "who": "MARA",
+          "text": "If it lands without a marker, it will aim at the nearest light. That’s the colony."
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "start_s": 120,
+      "end_s": 140,
+      "location": "tower",
+      "actors": [
+        "AX"
+      ],
+      "action": "inspect",
+      "camera": "low",
+      "transition": "cut",
+      "caption": "The burnt socket",
+      "voice": [
+        {
+          "at_s": 124,
+          "who": "AX",
+          "text": "The lamp doesn’t need replacing. The tower has no power."
+        },
+        {
+          "at_s": 132,
+          "who": "MARA",
+          "text": "The colony feeds our air and heat first. There’s nothing spare on this line."
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "start_s": 140,
+      "end_s": 160,
+      "location": "space",
+      "actors": [
+        "IRI"
+      ],
+      "action": "drift",
+      "camera": "close",
+      "transition": "cut",
+      "caption": "The last turn",
+      "voice": [
+        {
+          "at_s": 144,
+          "who": "AX",
+          "text": "Can you turn away from the lights?"
+        },
+        {
+          "at_s": 151,
+          "who": "IRI",
+          "text": "I can turn once. If I choose wrong, I can’t choose again."
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "start_s": 160,
+      "end_s": 180,
+      "location": "surface",
+      "actors": [
+        "AX"
+      ],
+      "action": "walk",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "A dark landing field",
+      "voice": [
+        {
+          "at_s": 163,
+          "who": "AX",
+          "text": "Mara, do you remember what this field looked like with the lights on?"
+        },
+        {
+          "at_s": 171,
+          "who": "MARA",
+          "text": "No. But I remember the map. There’s a long flat strip just beyond you."
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "start_s": 180,
+      "end_s": 200,
+      "location": "control",
+      "actors": [
+        "MARA"
+      ],
+      "action": "map",
+      "camera": "close",
+      "transition": "cut",
+      "caption": "An old map, a new edge",
+      "voice": [
+        {
+          "at_s": 183,
+          "who": "MARA",
+          "text": "Wait. The west end is gone. There’s a crater where the map shows pavement."
+        },
+        {
+          "at_s": 193,
+          "who": "AX",
+          "text": "Then cross out the map. I’ll tell you what’s here."
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "start_s": 200,
+      "end_s": 220,
+      "location": "surface",
+      "actors": [
+        "AX"
+      ],
+      "action": "scan",
+      "camera": "tracking",
+      "transition": "cut",
+      "caption": "AX redraws the field",
+      "voice": [
+        {
+          "at_s": 203,
+          "who": "AX",
+          "text": "Flat rock. One ridge to the north. Clear ground to the east, all the way to the mast."
+        },
+        {
+          "at_s": 213,
+          "who": "MARA",
+          "text": "That’s our runway. But only if they can find it."
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "start_s": 220,
+      "end_s": 240,
+      "location": "tower",
+      "actors": [
+        "AX"
+      ],
+      "action": "check",
+      "camera": "medium",
+      "transition": "cut",
+      "caption": "The rover’s reserve",
+      "voice": [
+        {
+          "at_s": 223,
+          "who": "AX",
+          "text": "The rover’s power pack fits the old tower."
+        },
+        {
+          "at_s": 230,
+          "who": "MARA",
+          "text": "That’s your ride home. If you use it here, you’re walking in the dark."
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "start_s": 240,
+      "end_s": 260,
+      "location": "space",
+      "actors": [
+        "IRI"
+      ],
+      "action": "drift",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "Someone at the window",
+      "voice": [
+        {
+          "at_s": 244,
+          "who": "IRI",
+          "text": "If you can’t get a light, say so now. I can try for a place farther from your city."
+        },
+        {
+          "at_s": 253,
+          "who": "AX",
+          "text": "You would be turning without knowing where you’ll end up."
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "start_s": 260,
+      "end_s": 280,
+      "location": "control",
+      "actors": [
+        "MARA"
+      ],
+      "action": "listen",
+      "camera": "medium",
+      "transition": "cut",
+      "caption": "A different kind of reserve",
+      "voice": [
+        {
+          "at_s": 262,
+          "who": "MARA",
+          "text": "Let me think. Nobody’s going to win if we lose you too."
+        },
+        {
+          "at_s": 270,
+          "who": "AX",
+          "text": "You said I don’t have enough reserve for a rescue."
+        },
+        {
+          "at_s": 275,
+          "who": "AX",
+          "text": "I have enough to leave a light on."
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "start_s": 280,
+      "end_s": 300,
+      "location": "surface",
+      "actors": [
+        "AX"
+      ],
+      "action": "carry",
+      "camera": "tracking",
+      "transition": "cut",
+      "caption": "The choice",
+      "voice": [
+        {
+          "at_s": 284,
+          "who": "AX",
+          "text": "I’m taking the pack off the rover. I’ll carry it to the mast."
+        },
+        {
+          "at_s": 292,
+          "who": "MARA",
+          "text": "I can leave a lamp at the south gate. You’ll know which way to walk."
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "start_s": 300,
+      "end_s": 320,
+      "location": "tower",
+      "actors": [
+        "AX"
+      ],
+      "action": "connect",
+      "camera": "close",
+      "transition": "cut",
+      "caption": "The first attempt",
+      "voice": [
+        {
+          "at_s": 303,
+          "who": "AX",
+          "text": "The socket is seated. Lamp test."
+        },
+        {
+          "at_s": 311,
+          "who": "MARA",
+          "text": "I saw a flash. Only a flash."
+        },
+        {
+          "at_s": 316,
+          "who": "AX",
+          "text": "It wasn’t enough to finish the pattern."
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "start_s": 320,
+      "end_s": 340,
+      "location": "space",
+      "actors": [
+        "IRI"
+      ],
+      "action": "drift",
+      "camera": "close",
+      "transition": "cut",
+      "caption": "How long a light needs to last",
+      "voice": [
+        {
+          "at_s": 324,
+          "who": "IRI",
+          "text": "One flash could be a reflection. I need a short light, a pause, then two more."
+        },
+        {
+          "at_s": 333,
+          "who": "AX",
+          "text": "Three lights. I can make three."
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "start_s": 340,
+      "end_s": 360,
+      "location": "tower",
+      "actors": [
+        "AX"
+      ],
+      "action": "signal",
+      "camera": "medium",
+      "transition": "cut",
+      "caption": "One. Two. Three.",
+      "voice": [
+        {
+          "at_s": 344,
+          "who": "MARA",
+          "text": "There’s one. Let it rest. Now the next two."
+        },
+        {
+          "at_s": 354,
+          "who": "IRI",
+          "text": "I see you. Hold still. I’m turning now."
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "start_s": 360,
+      "end_s": 380,
+      "location": "space",
+      "actors": [
+        "IRI"
+      ],
+      "action": "turn",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "The capsule turns",
+      "voice": [
+        {
+          "at_s": 363,
+          "who": "IRI",
+          "text": "The city is moving to my left. Is that right?"
+        },
+        {
+          "at_s": 371,
+          "who": "MARA",
+          "text": "That’s right. Leave the city there. Follow the little light."
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "start_s": 380,
+      "end_s": 400,
+      "location": "surface",
+      "actors": [
+        "AX",
+        "IRI"
+      ],
+      "action": "land",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "Contact",
+      "voice": [
+        {
+          "at_s": 384,
+          "who": "AX",
+          "text": "You’ll see a ridge first. Keep the ridge on your left."
+        },
+        {
+          "at_s": 393,
+          "who": "IRI",
+          "text": "I’m past it. The ground is coming up."
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "start_s": 400,
+      "end_s": 420,
+      "location": "tower",
+      "actors": [
+        "AX"
+      ],
+      "action": "listen",
+      "camera": "close",
+      "transition": "cut",
+      "caption": "The first reply",
+      "voice": [
+        {
+          "at_s": 405,
+          "who": "AX",
+          "text": "Capsule, can you hear me?"
+        },
+        {
+          "at_s": 413,
+          "who": "IRI",
+          "text": "Yes. I’m on the ground. And there’s dust in everything."
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "start_s": 420,
+      "end_s": 440,
+      "location": "control",
+      "actors": [
+        "MARA"
+      ],
+      "action": "listen",
+      "camera": "medium",
+      "transition": "cut",
+      "caption": "The second light",
+      "voice": [
+        {
+          "at_s": 423,
+          "who": "MARA",
+          "text": "I can see your capsule from the gate. AX, look south."
+        },
+        {
+          "at_s": 431,
+          "who": "AX",
+          "text": "I see a lamp. Who put it there?"
+        },
+        {
+          "at_s": 435,
+          "who": "MARA",
+          "text": "Someone who knew you’d have to walk."
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "start_s": 440,
+      "end_s": 460,
+      "location": "surface",
+      "actors": [
+        "AX",
+        "IRI"
+      ],
+      "action": "walk",
+      "camera": "wide",
+      "transition": "cut",
+      "caption": "Room for another traveller",
+      "voice": [
+        {
+          "at_s": 444,
+          "who": "IRI",
+          "text": "You could have left the lamp dark."
+        },
+        {
+          "at_s": 451,
+          "who": "AX",
+          "text": "I was sent to change it. I think this counts."
+        },
+        {
+          "at_s": 457,
+          "who": "IRI",
+          "text": "Which way home?"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "start_s": 460,
+      "end_s": 480,
+      "location": "surface",
+      "actors": [
+        "AX",
+        "IRI"
+      ],
+      "action": "denouement",
+      "camera": "wide",
+      "transition": "fade",
+      "caption": "THE LISTENING WINDOW",
+      "voice": [
+        {
+          "at_s": 463,
+          "who": "AX",
+          "text": "Keep the little light on your right. I’ll walk with you."
+        }
+      ]
+    }
+  ],
+  "visual_ids": {
+    "AX": "AX01-CYAN-01",
+    "MARA": "MARA-AMBER-01",
+    "IRI": "IRI-CAPSULE-GREEN-01",
+    "TOWER": "TOWER03-ORANGE-01"
+  },
+  "render_policy": {
+    "paid_api": false,
+    "allow_network_during_render": false,
+    "render_style": "2D limited animation with 3 camera beats per scene"
+  }
+}

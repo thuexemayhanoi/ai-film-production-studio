@@ -1,0 +1,225 @@
+{
+  "origin": "https://github.com/ilkaydemiralay/vision_art_creator.git",
+  "pinned_main_sha": "9b93d2435b36bd5b92b6e1f375b46a95986ec0b5",
+  "published_v1_3_1_tag_sha": "8b9189d0fe58583d82ea8b29d59b953cb8ce0715",
+  "version": "1.3.1",
+  "license": "MIT",
+  "mode": "reference-only; upstream execution disabled; no loaded skills, plugins or Git metadata",
+  "role_count": 11,
+  "workflow_node_count": 12,
+  "files": [
+    {
+      "upstream": "CHANGELOG.md",
+      "relative_copy": "SOURCE-CHANGELOG.reference.txt",
+      "sha256": "5a5d251c3170b29b0615ebd1865ee391cc9a54b4c883b24074c8443c404a2b6b",
+      "bytes": 6451
+    },
+    {
+      "upstream": "LICENSE",
+      "relative_copy": "LICENSE",
+      "sha256": "efc3405651aeb7c0f373027d012f3f706852c6dccb80c6a07e7c4aba2d4b1edf",
+      "bytes": 1073
+    },
+    {
+      "upstream": "README.md",
+      "relative_copy": "SOURCE-README.reference.txt",
+      "sha256": "61f7ef95d4b20c9f9f6a375cff145ccfc86d0afa63a2436bf71641fce0a4d991",
+      "bytes": 8310
+    },
+    {
+      "upstream": "VERSION",
+      "relative_copy": "VERSION",
+      "sha256": "10e2e117b01523891ca271a615ae36e9d5e52348fd7d642f66727602c1b8dcbe",
+      "bytes": 6
+    },
+    {
+      "upstream": "schemas/artifact.schema.json",
+      "relative_copy": "graph-data/schemas/artifact.schema.json",
+      "sha256": "30d73afc08ab8d68c59a5b46059b5bb851fd130ea9a7ebc92a3176acf5ee8e55",
+      "bytes": 1232
+    },
+    {
+      "upstream": "schemas/manifest.schema.json",
+      "relative_copy": "graph-data/schemas/manifest.schema.json",
+      "sha256": "68f73f6daa5e226b9d07983431738ef90d871d6cb785ef61d8543a7781e89f25",
+      "bytes": 843
+    },
+    {
+      "upstream": "schemas/media-registry.schema.json",
+      "relative_copy": "graph-data/schemas/media-registry.schema.json",
+      "sha256": "1870764c0317b53f94ee62f86ee23b66062a4fd66d77d44d9b656824b25d2c4f",
+      "bytes": 2008
+    },
+    {
+      "upstream": "schemas/review.schema.json",
+      "relative_copy": "graph-data/schemas/review.schema.json",
+      "sha256": "0cc7be4470214e719e05dc8f7f53ce6540fc4451d332f77741396644dd33d5b0",
+      "bytes": 1926
+    },
+    {
+      "upstream": "schemas/revision.schema.json",
+      "relative_copy": "graph-data/schemas/revision.schema.json",
+      "sha256": "92e3056228fa988c4c30c6b83b9503e6f2d755b8e87c796d9e049243f591dca4",
+      "bytes": 1202
+    },
+    {
+      "upstream": "schemas/run.schema.json",
+      "relative_copy": "graph-data/schemas/run.schema.json",
+      "sha256": "f25ca132501c49a5b1319210e18bf34d79ff4e8841e5a0a2d608348ce9073fb1",
+      "bytes": 1884
+    },
+    {
+      "upstream": "schemas/workflow.schema.json",
+      "relative_copy": "graph-data/schemas/workflow.schema.json",
+      "sha256": "561f06398957d5fc4e07b04bf9c040a960b5d776f0053d59c41ce0080759994e",
+      "bytes": 2004
+    },
+    {
+      "upstream": "skills/creator-character-designer/SKILL.md",
+      "relative_copy": "role-guides/creator-character-designer.reference.txt",
+      "sha256": "17cf87bcf64e96c96778c4b18974bb40ae3741c0025fdff10123814557f27e17",
+      "bytes": 13260
+    },
+    {
+      "upstream": "skills/creator-cinematographer/SKILL.md",
+      "relative_copy": "role-guides/creator-cinematographer.reference.txt",
+      "sha256": "0af873c51d45dd3bcc5c98479d5001cb917f5e91a51dac4ee5f52266bcfd61e1",
+      "bytes": 9268
+    },
+    {
+      "upstream": "skills/creator-director/SKILL.md",
+      "relative_copy": "role-guides/creator-director.reference.txt",
+      "sha256": "ee1814f6cb87b696b2d21d610539c6dd3903d2745924ae7da28e2a5d8c555144",
+      "bytes": 10525
+    },
+    {
+      "upstream": "skills/creator-final-cut-editor/SKILL.md",
+      "relative_copy": "role-guides/creator-final-cut-editor.reference.txt",
+      "sha256": "77e564eb7292ab3709530c5219575dfc44381a4a5c4659ebed67d389e912b88b",
+      "bytes": 13660
+    },
+    {
+      "upstream": "skills/creator-pipeline-supervisor/SKILL.md",
+      "relative_copy": "role-guides/creator-pipeline-supervisor.reference.txt",
+      "sha256": "31b08f4a1788f069662f22447c059e80194b889b0772726a9021ec7484ffd2b2",
+      "bytes": 17591
+    },
+    {
+      "upstream": "skills/creator-pipeline-supervisor/references/continuity-bible-template.md",
+      "relative_copy": "templates/continuity-bible-template.reference.txt",
+      "sha256": "719c45d55a17cc711667a4c5decca870f22756956607a7e5a0238d89040ac17e",
+      "bytes": 1533
+    },
+    {
+      "upstream": "skills/creator-pipeline-supervisor/references/graph-workflow.md",
+      "relative_copy": "templates/graph-workflow.reference.txt",
+      "sha256": "d77b6f0a29338ee31d874c47bd3c90f0326cf9b05f55e8727b6514032c3fd82f",
+      "bytes": 6182
+    },
+    {
+      "upstream": "skills/creator-pipeline-supervisor/references/pipeline-diagram.md",
+      "relative_copy": "templates/pipeline-diagram.reference.txt",
+      "sha256": "862aeb7bba1a64848cf4952b811e4f1802d7caa59c00aea56fdc7ac1f9c93b36",
+      "bytes": 5265
+    },
+    {
+      "upstream": "skills/creator-pipeline-supervisor/references/project-bible-template.md",
+      "relative_copy": "templates/project-bible-template.reference.txt",
+      "sha256": "51805a5bc456de09239f435e48bc77b24df2a8f457978e53ab47602b4ab26b8f",
+      "bytes": 623
+    },
+    {
+      "upstream": "skills/creator-pipeline-supervisor/references/prompt-blocks-template.md",
+      "relative_copy": "templates/prompt-blocks-template.reference.txt",
+      "sha256": "6fd0a429b62966f210f6f547c88b3430d063a8df18cef0c5c46084b4461ce36f",
+      "bytes": 661
+    },
+    {
+      "upstream": "skills/creator-production-designer/SKILL.md",
+      "relative_copy": "role-guides/creator-production-designer.reference.txt",
+      "sha256": "5d15985442381785473efaa001113199476f9335e06a4618731b1401304fa2cf",
+      "bytes": 11134
+    },
+    {
+      "upstream": "skills/creator-production-designer/references/historical-evidence-table.md",
+      "relative_copy": "templates/historical-evidence-table.reference.txt",
+      "sha256": "ee96e8bc9b31d0becd556652c5cb55b226a7a3361494a12d28c9ceb1ae37106e",
+      "bytes": 2575
+    },
+    {
+      "upstream": "skills/creator-prompt-engineer/SKILL.md",
+      "relative_copy": "role-guides/creator-prompt-engineer.reference.txt",
+      "sha256": "bed09dc96cde98d24eef09e0e3606e23bd43dd332dffd86c542e3e55f64976cf",
+      "bytes": 12129
+    },
+    {
+      "upstream": "skills/creator-screenwriter/SKILL.md",
+      "relative_copy": "role-guides/creator-screenwriter.reference.txt",
+      "sha256": "9e87ab842a886ae34d9a89e43e7334ac11514dd41fe424f8da01cffc0538743d",
+      "bytes": 8315
+    },
+    {
+      "upstream": "skills/creator-shot-list-designer/SKILL.md",
+      "relative_copy": "role-guides/creator-shot-list-designer.reference.txt",
+      "sha256": "5eaf320b01b3896825d6f897b6636fc64169a723aec45c001dc5bc163ca1aec8",
+      "bytes": 11611
+    },
+    {
+      "upstream": "skills/creator-sound-music-designer/SKILL.md",
+      "relative_copy": "role-guides/creator-sound-music-designer.reference.txt",
+      "sha256": "3327a9d4da3fe9a9ec15b792fa02495c44a48a51c4cbf37f13f3242b45481e08",
+      "bytes": 12555
+    },
+    {
+      "upstream": "skills/creator-storyboard-artist/SKILL.md",
+      "relative_copy": "role-guides/creator-storyboard-artist.reference.txt",
+      "sha256": "9cc60f394fc1e225fcab437f409ae1246d1da05830176d15298eb1e0eca0f23d",
+      "bytes": 12580
+    },
+    {
+      "upstream": "workflows/single-scene.v1.json",
+      "relative_copy": "graph-data/workflows/single-scene.v1.json",
+      "sha256": "a600d66c14d392e592c164a1217ac5c66381e86b5696df66a461a0c8dc12bc24",
+      "bytes": 4361
+    }
+  ],
+  "source_static_imports": {
+    "scripts/validate_graph.py": {
+      "imports": [
+        "argparse",
+        "datetime",
+        "hashlib",
+        "json",
+        "jsonschema",
+        "pathlib",
+        "re",
+        "referencing"
+      ]
+    },
+    "skills/creator-pipeline-supervisor/scripts/media_registry.py": {
+      "imports": [
+        "PIL",
+        "__future__",
+        "argparse",
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys"
+      ]
+    },
+    "skills/creator-final-cut-editor/scripts/contact_sheet.py": {
+      "imports": [
+        "PIL",
+        "__future__",
+        "argparse",
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile"
+      ]
+    }
+  }
+}
