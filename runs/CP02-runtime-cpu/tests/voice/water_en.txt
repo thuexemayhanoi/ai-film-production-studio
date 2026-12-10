@@ -1,0 +1,5 @@
+s1 | The water cycle.
+s2 | The sun warms the sea, and water rises into the air as invisible vapor. This is evaporation.
+s3 | High in the sky, the vapor cools and gathers into tiny droplets. They form clouds. This is condensation.
+s4 | When the droplets grow heavy, they fall back down as rain.
+s5 | Rain flows into rivers, and the rivers carry the water home to the sea. Then the journey begins again.

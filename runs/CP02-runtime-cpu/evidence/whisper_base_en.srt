@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:07,360
+ The water cycle, the sun warms the sea, and water rises into the air as invisible vapor.
+
+2
+00:00:07,360 --> 00:00:09,360
+ This is evaporation.
+
+3
+00:00:09,360 --> 00:00:13,600
+ High in the sky, the vapor cools and gathers into tiny droplets.
+
+4
+00:00:13,600 --> 00:00:15,320
+ They form clouds.
+
+5
+00:00:15,320 --> 00:00:17,280
+ This is condensation.
+
+6
+00:00:17,280 --> 00:00:21,480
+ When the droplets grow heavy, they fall back down as rain.
+
+7
+00:00:21,480 --> 00:00:26,200
+ Rain flows into rivers, and the rivers carry the water home to the sea.
+
+8
+00:00:26,200 --> 00:00:27,760
+ Then the journey begins again.
+

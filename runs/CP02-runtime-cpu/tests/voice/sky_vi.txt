@@ -1,0 +1,12 @@
+# Cảnh 1: Mở đầu
+[voice=Hải Đăng]
+Vì sao bầu trời lại có màu xanh?
+
+# Cảnh 2: Ánh sáng
+Ánh sáng Mặt Trời trông như màu trắng, nhưng thật ra là nhiều màu trộn lại với nhau.
+
+# Cảnh 3: Tán xạ
+Khi đi vào khí quyển, ánh sáng va vào các phân tử khí rất nhỏ. Ánh sáng xanh có bước sóng ngắn, nên bị tán xạ mạnh hơn nhiều so với ánh sáng đỏ.
+
+# Cảnh 4: Kết luận
+Hiện tượng này gọi là tán xạ Rayleigh. Ánh sáng xanh bị hắt đi khắp nơi, nên khi ngước nhìn, ta thấy cả bầu trời ngập một màu xanh.

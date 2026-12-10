@@ -1,0 +1,31 @@
+1
+00:00:00,250 --> 00:00:01,940
+Vì sao bầu trời lại có màu xanh?
+
+2
+00:00:03,040 --> 00:00:06,610
+Ánh sáng Mặt Trời trông như màu trắng, nhưng
+thật ra là nhiều màu trộn lại với nhau.
+
+3
+00:00:07,710 --> 00:00:10,920
+Khi đi vào khí quyển, ánh sáng
+va vào các phân tử khí rất nhỏ.
+
+4
+00:00:11,220 --> 00:00:15,110
+Ánh sáng xanh có bước sóng ngắn, nên bị
+tán xạ mạnh hơn nhiều so với ánh sáng đỏ.
+
+5
+00:00:16,210 --> 00:00:17,989
+Hiện tượng này gọi là tán xạ Rayleigh.
+
+6
+00:00:17,989 --> 00:00:20,658
+Ánh sáng xanh bị hắt đi khắp
+nơi, nên khi ngước nhìn,
+
+7
+00:00:20,658 --> 00:00:22,660
+ta thấy cả bầu trời ngập một màu xanh.

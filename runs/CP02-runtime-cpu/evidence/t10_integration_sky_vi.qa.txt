@@ -1,0 +1,24 @@
+QA /home/claude/studio/out/t10_integration_sky_vi.mp4
+  [PASS] video codec: h264 (expected h264)
+  [INFO] profile: High level 40, 1920x1080
+  [PASS] pixel format: yuv420p (expected yuv420p)
+  [PASS] colour tags: color_space=bt709, color_primaries=bt709, color_transfer=bt709 (expected bt709)
+  [PASS] colour range: tv (expected tv)
+  [PASS] fps: 30.000 (expected 30)
+  [INFO] duration: 35.000 s
+  [PASS] audio codec: aac (expected aac)
+  [PASS] sample rate: 48000 Hz, 2 ch, 195 kb/s (expected 48000)
+  [PASS] audio length: 35.000 s vs video 35.000 s (+0.000)
+  [PASS] faststart: moov before mdat
+  [PASS] pops: 0 found, 0 unexplained
+  [PASS] one-frame flashes: 0 found, 0 unexplained
+  [FAIL] frozen spans: 6 spans >= 1 s, 6 unexplained
+      frames 75-119 t 2.50-3.97 (1.50 s) [unexplained]
+      frames 300-404 t 10.00-13.47 (3.50 s) [unexplained]
+      frames 570-623 t 19.00-20.77 (1.80 s) [unexplained]
+      frames 690-764 t 23.00-25.47 (2.50 s) [unexplained]
+      frames 855-914 t 28.50-30.47 (2.00 s) [unexplained]
+      frames 1005-1049 t 33.50-34.97 (1.50 s) [unexplained]
+  [PASS] black frames: 0 spans, 0 unexplained
+  [INFO] motion stats: 1050 frames, median step 0.016, max 4.32
+FAIL: 12 pass, 0 warn, 1 fail

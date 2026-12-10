@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Board Sans"; src: url("assets/fonts/DejaVuSans.ttf"); font-weight: 400; }
+      @font-face { font-family: "Board Sans"; src: url("assets/fonts/DejaVuSans-Bold.ttf"); font-weight: 700; }
+      :root { --ground: #fbfaf6; --ink: #1d2733; --blue: #2f6fd6; --orange: #e8892c; --font-display: "Board Sans"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); color: var(--ink); }
+      .label { position: absolute; font-size: 44px; font-weight: 700; }
+      #title { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 72px; font-weight: 700; }
+      #board { position: absolute; left: 0; top: 0; }
+      .stroke { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .blue { stroke: var(--blue); }
+      .orange { stroke: var(--orange); }
+      #outro { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 84px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1920" data-height="1080">
+      <div id="titleClip" class="clip" data-start="0" data-duration="29" data-track-index="0">
+        <h1 id="title">The Water Cycle</h1>
+      </div>
+
+      <div id="boardClip" class="clip" data-start="0" data-duration="29" data-track-index="1">
+        <svg id="board" width="1920" height="1080" viewBox="0 0 1920 1080">
+          <!-- sea -->
+          <path id="sea" class="stroke blue" d="M 120 900 q 80 -40 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0" />
+          <!-- sun -->
+          <circle id="sun" class="stroke orange" cx="300" cy="330" r="90" />
+          <path id="rays" class="stroke orange" d="M 300 200 L 300 160 M 300 460 L 300 500 M 170 330 L 130 330 M 430 330 L 470 330 M 210 240 L 182 212 M 390 420 L 418 448 M 390 240 L 418 212 M 210 420 L 182 448" />
+          <!-- evaporation arrows -->
+          <path id="evap" class="stroke blue" d="M 520 860 C 500 760 560 680 540 580 M 520 590 L 540 570 L 560 595 M 700 860 C 680 760 740 680 720 580 M 700 590 L 720 570 L 740 595" />
+          <!-- cloud -->
+          <path id="cloud" class="stroke" d="M 900 420 q -10 -90 90 -90 q 30 -80 130 -60 q 70 -60 150 0 q 100 -10 110 80 q 80 20 60 90 q -10 60 -90 60 l -360 0 q -100 -10 -90 -80 z" />
+          <!-- rain -->
+          <path id="rain" class="stroke blue" d="M 1000 560 L 980 640 M 1080 560 L 1060 640 M 1160 560 L 1140 640 M 1240 560 L 1220 640 M 1320 560 L 1300 640" />
+          <!-- mountain + river -->
+          <path id="mountain" class="stroke" d="M 1380 900 L 1560 600 L 1660 720 L 1760 560 L 1880 900" />
+          <path id="river" class="stroke blue" d="M 1560 640 C 1520 760 1460 800 1340 860 C 1200 900 1100 890 1060 900" />
+        </svg>
+        <div id="lbl1" class="label" style="left: 560px; top: 760px">Evaporation</div>
+        <div id="lbl2" class="label" style="left: 1010px; top: 470px">Condensation</div>
+        <div id="lbl3" class="label" style="left: 1360px; top: 470px">Rain</div>
+        <div id="lbl4" class="label" style="left: 1150px; top: 940px">Rivers return to the sea</div>
+      </div>
+
+      <div id="outroClip" class="clip" data-start="28.4" data-duration="2.6" data-track-index="2">
+        <div id="outro">The water cycle never stops ♻</div>
+      </div>
+      <audio id="vo1" class="clip" src="assets/audio/s1.wav" data-start="0.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/audio/s2.wav" data-start="2.0" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/audio/s3.wav" data-start="9.3" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/audio/s4.wav" data-start="17.0" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/audio/s5.wav" data-start="20.8" data-track-index="3" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-track-index="4" data-volume="0.22" data-fade-in="1.5" data-fade-out="2.5"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const draw = (sel, at, dur) => {
+        document.querySelectorAll(sel).forEach((el) => {
+          const len = el.getTotalLength();
+          gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 });
+          tl.set(el, { opacity: 1 }, at);
+          tl.to(el, { strokeDashoffset: 0, duration: dur, ease: "none" }, at);
+        });
+      };
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, at);
+
+      tl.fromTo("#title", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+      draw("#sea", 2.0, 1.6);
+      draw("#sun", 3.4, 1.4);
+      draw("#rays", 4.6, 0.8);
+      draw("#evap", 5.8, 2.0);
+      pop("#lbl1", 7.6);
+      draw("#cloud", 9.5, 2.8);
+      pop("#lbl2", 14.4);
+      draw("#rain", 17.0, 1.4);
+      pop("#lbl3", 18.2);
+      tl.to("#rain", { y: 18, duration: 0.6, repeat: 4, yoyo: true, ease: "sine.inOut" }, 18.4);
+      draw("#mountain", 21.0, 1.6);
+      draw("#river", 22.6, 2.4);
+      pop("#lbl4", 25.0);
+      tl.to(["#board", ".label", "#title"], { opacity: 0, duration: 0.8 }, 27.9);
+      tl.fromTo("#outro", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 28.6);
+      tl.set({}, {}, 31);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

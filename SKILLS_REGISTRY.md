@@ -30,3 +30,23 @@ PASS tham chiếu khác PASS runtime. BLOCKED gồm không cần cài, chưa đ�
 - Lemo-Opuscar 2.0.0 439b98af đã thử lab riêng. Không xác minh được Lemon Video/Claude đang chạy bên ngoài.
 - Remotion engine 4.0.549 có lock, tắt lifecycle scripts. [Điều khoản miễn phí](https://www.remotion.dev/pricing) theo đối tượng đủ điều kiện. Player PASS, native renderMedia FAIL ở interface.
 - CPU logic thấy 9; RAM khoảng 9,7 GiB; không xác minh GPU. Không giọng clone, mua model, script upload hoặc publish.
+
+## CP02 · Runtime CPU 2 vCPU / 6 GB (2026-12-10)
+
+Phần CP01 bên trên giữ nguyên. CP02 chạy trên máy khác, yếu hơn, và cập nhật trạng thái **runtime** bằng bằng chứng mới. Chi tiết: `runs/CP02-runtime-cpu/RUNTIME_REPORT.md`; số đo: sheet `CP02_*` trong MASTER_MATRIX.xlsx.
+
+| Repo | CP02 | Cách dùng |
+|---|---|---|
+| hyperframes 0.10.30 | **PASS** | `npm i --ignore-scripts`; luôn `init --skip-skills`; đặt `HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1`; không dùng tính năng HeyGen trả phí |
+| Remotion engine 4.0.549 | **PASS** (CLI native) | `npx remotion render … --color-space=bt709`. Skill `remotion-dev/skills` vẫn BLOCKED đóng gói vì repo không có LICENSE |
+| manim 0.22.1 | **PASS** | venv riêng; dùng `Text` với font có dấu tiếng Việt, không cần LaTeX |
+| whisper.cpp `1cffd26` | **PASS** | Chỉ là lane QA. Tiếng Việt: large-v3-turbo-q5 (WER 4,5 %). Tiếng Anh: base |
+| VieNeu-TTS | **PASS** | Qua skill `vieneu-tts` sẵn có. Không cài thêm bản thứ hai |
+| kokoro | **PASS** | Ưu tiên skill `kokoro-english-voice` (ONNX, nhanh hơn). SDK 0.9.4 chạy được nếu cài trước weights và model spaCy ghim |
+| FFmpeg 6.1.1 | **PASS** | Master cuối: loudnorm −14 LUFS và tag BT.709 |
+| media-production-skills | **PASS** lane QA | Chỉ `video-director/scripts/qa_video.py` |
+| agents-video-editing-skills | **PASS** lane QA | Chỉ `video-qa/scripts/probe.py` |
+| ComfyUI `9088485` | **PASS** (chỉ chạy một mình) | CPU 229 s/ảnh SD 1.5 512². RAM đỉnh 5,95 GB: không chạy cùng việc nặng khác. `--disable-partner-nodes`, chỉ bind 127.0.0.1 |
+| stable-diffusion.cpp `50caf6d` | **PASS** (chậm) | 643 s/ảnh SD 1.5 Q8_0, RAM 1,9 GB. Dùng khi cần chạy song song với việc khác. Build `--target sd-cli` |
+| ACE-Step | BLOCKED phần cứng | Weights 8,28 GB lớn hơn RAM 6 GB |
+| Các repo còn lại | Giữ kết luận CP01 | Không chạy thêm |

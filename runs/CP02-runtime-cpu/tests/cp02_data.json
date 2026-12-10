@@ -1,0 +1,60 @@
+{
+  "status_cols": {"CP02_RUNTIME": ["G"], "CP02_SECURITY": ["D"]},
+  "runtime_header": ["#", "Nhóm", "Repository", "Commit ghim", "Giấy phép", "CP01", "CP02", "Cài đặt CP02", "Bằng chứng chạy thật", "Benchmark (2 vCPU / 6 GB)", "Bảo mật (quét tự động + đọc tay)", "Điều kiện thương mại / YouTube", "Bước tiếp"],
+  "runtime_widths": [4, 12, 34, 11, 16, 22, 22, 30, 46, 30, 46, 38, 34],
+  "runtime_rows": [
+    [1, "Đạo diễn", "wuwangzhang1216/DirectorSKILL", "c65ae0d", "MIT", "PASS · cài local 45 tệp", "PASS (giữ CP01)", "Không cài lại", "Skill chỉ Markdown, không có code chạy", "—", "48 tệp md; không có lệnh thực thi", "Dùng tự do; giữ LICENSE", "Bật tay khi viết shot list"],
+    [2, "Đạo diễn", "dunkeyyfong/ai-film-director", "eeb6da7", "MIT", "PASS tham chiếu", "PASS-REF", "Không cài", "Chỉ Markdown", "—", "Cảnh báo 'do not tell the user Wan 3.0…' là thông tin phiên bản, không phải injection", "7/8 hướng dẫn model là dịch vụ trả phí; chỉ wan.md là model mở", "Chỉ dùng lớp kịch bản, Bible"],
+    [3, "Đạo diễn", "salomonMuriel/media-production-skills", "6ba4284", "MIT", "PASS tham chiếu", "PASS lane QA", "Chép scripts/ vào sandbox", "qa_video.py chạy trên T03, T10, T11, T12: phát hiện thiếu tag màu, chớp 1 khung, đứng hình", "~10–20 s mỗi video 30–40 s", "subprocess chỉ gọi ffprobe/ffmpeg; không mạng", "Loại image-generation (OpenAI) và voice-direction (ElevenLabs)", "Dùng qa_video.py --cuts cho mọi bản giao"],
+    [4, "Đạo diễn", "iamaanahmad/agents-video-editing-skills", "46b6dc3", "MIT + NOTICE", "PASS tham chiếu", "PASS lane QA", "Chép probe.py", "probe.py chạy trên 5 video: đúng 1920x1080, 30 fps, yuv420p", "< 1 s mỗi video", "Installer sửa nhiều thư mục agent (CP01): không chạy", "Giữ NOTICE", "Dùng probe.py kiểm spec trước khi giao"],
+    [5, "Đạo diễn", "madhavsomani/animation-skills", "d2b562d", "MIT", "PASS tham chiếu", "PASS-REF", "Không cài", "—", "—", "Không có lệnh nguy hiểm; pipeline gắn ElevenLabs/HeyGen", "Phong cách gắn với cá nhân tác giả; không dùng media demo", "Tham khảo case-file, dossier, paper-lab cho Comic History, khoa học"],
+    [6, "Đạo diễn", "MuhammadaliMS/motion-video-director", "d8ce630", "Không có LICENSE", "BLOCKED", "BLOCKED (giấy phép)", "Không cài", "—", "—", "Không có lệnh nguy hiểm", "Không có giấy phép: không được sao chép", "Chờ tác giả thêm LICENSE"],
+    [7, "Đạo diễn", "jdjf39/video-creator-skills", "14eff9f", "MIT / Apache-2.0", "PASS tham chiếu chọn lọc", "PASS-REF", "Không cài", "—", "—", "Cảnh báo HIGH là sự kiện WebXR của three.js và đọc biến PLAYWRIGHT; installer không an toàn (CP01)", "Đường tạo ảnh Codex là trả phí", "Chỉ đọc hướng dẫn motion"],
+    [8, "Đạo diễn", "vercel-labs/skills", "2e23a46", "MIT", "BLOCKED", "BLOCKED (không cần)", "Không cài", "—", "—", "CRITICAL là chú thích về chống symlink; telemetry bật mặc định", "Trùng find-skills-ultra", "Chỉ dùng cho agent khác với DISABLE_TELEMETRY=1"],
+    [9, "Dựng", "heygen-com/hyperframes", "221e7ce (npm 0.10.30)", "Apache-2.0", "BLOCKED (chưa chạy)", "PASS (CAUTION)", "npm --ignore-scripts; GSAP 3.15.0 và font để trong assets/", "T04 whiteboard 30 s; T11 whiteboard tiếng Anh có thoại + nhạc 31 s", "30 s → 49 s render, RSS 419 MB (1,6×)", "52 CRITICAL là danh sách chặn file bí mật (đã đọc received-env.mjs). init tự cài 6 skill toàn cục nếu thiếu --skip-skills (đã xóa). Telemetry mặc định bật", "Tính năng HeyGen (TTS, avatar, reverse) là trả phí: không dùng", "init --skip-skills; HYPERFRAMES_NO_TELEMETRY=1"],
+    [10, "Dựng", "remotion-dev/skills (+ engine Remotion)", "95b307d (engine 4.0.549)", "Skill: không có LICENSE; engine: Remotion License", "BLOCKED; renderMedia FAIL", "Engine PASS; skill BLOCKED đóng gói", "npm --ignore-scripts; Chrome Headless Shell tự tải từ remotion.media", "T03 Comic History 40 s, QA PASS sau khi sửa", "40 s → 2:03, RSS 1,3 GB (3,1×)", "Không có cảnh báo nặng", "Miễn phí cho cá nhân / công ty ≤ 3 người", "--color-space=bt709; cắt thẳng giữa panel"],
+    [11, "Dựng", "savepong/code-motion-skill", "c0215db", "MIT", "BLOCKED", "BLOCKED (giữ CP01)", "Không cài", "—", "—", "Không có cảnh báo nặng", "Edge TTS không có giấy phép thương mại; ElevenLabs trả phí", "Có thể dùng nếu thay giọng bằng VieNeu/Kokoro"],
+    [12, "Dựng", "ManimCommunity/manim", "637c86f (PyPI 0.22.1)", "MIT", "BLOCKED (chưa chạy)", "PASS", "venv riêng, pip 29 s; libcairo/libpango từ apt", "T02 khoa học 35 s; T10 bản ghép đủ thoại", "35 s → 28 s render, RSS 730 MB (0,8×)", "curl|sh chỉ có trong workflow CI, không chạy khi pip install", "Dùng tự do", "Lane mặc định cho khoa học"],
+    [13, "Dựng", "FFmpeg/FFmpeg", "f532626 (bản hệ thống 6.1.1)", "LGPL/GPL (bản GPL)", "PASS", "PASS", "Có sẵn", "T01 30 s; master T10, T11, T12", "30 s → 14,6 s; master âm thanh 2,7 s", "Không build lại", "Lemo-Opuscar cần ≥ 7 (dùng imageio-ffmpeg riêng)", "Master −14 LUFS + BT.709"],
+    [14, "Hình ảnh", "Comfy-Org/ComfyUI", "9088485", "GPL-3.0; model riêng", "BLOCKED (chưa chạy)", "PASS (chỉ chạy một mình)", "uv venv, torch 2.15.0+cpu, requirements thiết yếu", "SD 1.5 512x512, 20 bước qua API; ảnh t08", "229 s/ảnh (10,5 s/bước); RAM server 5,95 GB", "Tokenizer có câu 'do not tell the user' là chat template Qwen. comfy_api_nodes là dịch vụ trả phí: tắt bằng --disable-partner-nodes", "SD 1.5 OpenRAIL-M: thương mại được, có danh sách cấm", "Không chạy song song (đã bị hết RAM)"],
+    [15, "Hình ảnh", "leejet/stable-diffusion.cpp", "50caf6d", "MIT; model riêng", "BLOCKED (chưa chạy)", "PASS (chậm)", "Build --target sd-cli ~45 phút", "SD 1.5 Q8_0 GGUF 512x512, 20 bước; ảnh t09", "643 s/ảnh; RAM 1,9 GB", "Không có cảnh báo nặng", "SD 1.5 OpenRAIL-M", "Dùng khi cần chạy song song việc khác"],
+    [16, "Âm thanh", "pnnbao97/VieNeu-TTS", "e5013a1", "Apache-2.0 (v3 Turbo)", "BLOCKED (chưa thử)", "PASS", "Qua skill vieneu-tts sẵn có (venv ~/.vieneu-tts)", "Thoại tiếng Việt 23,2 s cho T10", "RTF 0,62; RSS 855 MB", "CRITICAL là lệnh cài uv trong Makefile (không dùng); BOM trong srt_speech.py vô hại", "Chỉ giọng v3 Turbo preset; giọng v2 CC BY-NC bị cấm", "Không cài bản thứ hai"],
+    [17, "Âm thanh", "hexgrad/kokoro", "dfb907a (PyPI 0.9.4)", "Apache-2.0", "BLOCKED (chưa chạy SDK)", "PASS (ONNX + SDK)", "SDK: uv venv, weights Kokoro-82M@f3ff357 + en_core_web_sm-3.8.0 tải trước", "Thoại tiếng Anh 32,9 s; Whisper nghe lại đúng 100 %", "SDK RTF 1,02 (lúc CPU đang build); ONNX 28,3 s/20,6 s", "misaki tự tải model spaCy lúc chạy: đã chặn bằng cài trước", "Apache-2.0", "Ưu tiên skill kokoro-english-voice (ONNX)"],
+    [18, "Âm thanh", "ACE-Music/ACE-Step", "1bee4c9", "Apache-2.0", "BLOCKED (CPU)", "BLOCKED (phần cứng)", "Không cài", "—", "Weights 8,28 GB > RAM 6 GB", "Ký tự ẩn trong vocab.json là token, vô hại", "Apache-2.0 (v1); v1.5 MIT", "Chạy v1.5 trên máy GPU, mang WAV về"],
+    [19, "Âm thanh", "ggml-org/whisper.cpp", "1cffd26", "MIT", "BLOCKED (chưa chạy)", "PASS", "cmake build whisper-cli 1:28", "SRT tiếng Việt và tiếng Anh", "VI turbo-q5: WER 4,5 %, RTF 2,0; EN base: WER 0 %, RTF 0,15", "Không có cảnh báo nặng", "Model OpenAI Whisper: MIT", "Chỉ dùng làm QA phụ đề"]
+  ],
+  "pipeline_header": ["Thể loại", "Hình chính", "Lớp chữ / chú thích", "Giọng", "Nhạc", "QA", "Render 10 phút (ước theo số đo)", "Mẫu đã thử"],
+  "pipeline_widths": [16, 34, 24, 22, 24, 28, 30, 20],
+  "pipeline_rows": [
+    ["2D", "Remotion (asset theo ID) / renderer 2D CP01", "Remotion", "VieNeu / Kokoro", "Tự tổng hợp / WAV gốc", "probe + qa_video --cuts", "≈ 31 phút hình + 6 phút giọng", "T03"],
+    ["3D", "Blender / Lemo-Opuscar (CP01)", "HyperFrames", "VieNeu / Kokoro", "ACE-Step v1.5 trên GPU", "probe + qa_video", "CP02 không đo", "—"],
+    ["Manga", "Panel người vẽ / đã duyệt; SD 1.5 chỉ làm nháp", "Remotion bong bóng thoại", "Nhiều giọng preset", "Tự tổng hợp", "probe + qa_video --cuts", "≈ 31 phút + ảnh AI 229–643 s/ảnh", "T03, T12"],
+    ["Comic History", "Remotion panel", "Bảng nguồn trong mô tả", "VieNeu", "Tự tổng hợp", "Kiểm niên đại + qa_video", "≈ 31 phút", "T03"],
+    ["Whiteboard", "HyperFrames nét SVG / skill whiteboard-video-factory-ultra", "HyperFrames", "VieNeu / Kokoro", "Tự tổng hợp", "qa_video (đứng hình)", "≈ 16 phút", "T04, T11"],
+    ["Khoa học", "Manim", "HyperFrames tiêu đề", "VieNeu / Kokoro", "Tự tổng hợp", "Kiểm nguồn + qa_video", "≈ 8 phút", "T02, T10"],
+    ["Lịch sử", "Comic History + bản đồ", "Remotion / HyperFrames", "VieNeu", "Tự tổng hợp", "Tách tư liệu và tái dựng", "≈ 16–31 phút", "T03, T12"],
+    ["Nhiều tập 8–30 phút", "Lane của thể loại chính, tách cảnh 30–90 s", "Template chung", "Giữ một giọng mỗi nhân vật", "Thư viện nhạc có ghi giấy phép", "QA mỗi cảnh + mỗi tập", "30 phút phim: 25 phút (Manim) đến 95 phút (Remotion) + 19 phút giọng", "—"]
+  ],
+  "security_header": ["Repository", "Quét tự động", "Mục nặng đã đọc tay", "Kết luận CP02", "Ghi chú"],
+  "security_widths": [36, 14, 60, 14, 50],
+  "security_rows": [
+    ["heygen-com/hyperframes", "BLOCK (52 CRIT)", "Danh sách chặn file bí mật, test, telemetry opt-out", "CAUTION", "Tắt telemetry; init --skip-skills"],
+    ["Comfy-Org/ComfyUI", "BLOCK (1 CRIT)", "Chat template Qwen; '.profile' là thuộc tính video", "CAUTION", "Tắt partner nodes; chỉ bind 127.0.0.1"],
+    ["ManimCommunity/manim", "BLOCK (1 CRIT)", "curl|sh trong CI cài TinyTeX", "PASS", "Không ảnh hưởng pip install"],
+    ["dunkeyyfong/ai-film-director", "BLOCK (1 CRIT)", "Câu thông tin phiên bản Wan", "PASS", "Không có code"],
+    ["pnnbao97/VieNeu-TTS", "BLOCK (2 CRIT)", "Makefile cài uv bằng curl|sh; BOM", "CAUTION", "Không chạy make; dùng skill có lockfile"],
+    ["vercel-labs/skills", "BLOCK (1 CRIT)", "Chú thích chống symlink", "CAUTION", "Telemetry mặc định"],
+    ["jdjf39/video-creator-skills", "REVIEW (8 HIGH)", "Sự kiện WebXR, đọc biến PLAYWRIGHT", "CAUTION", "Installer xóa thư mục trùng (CP01)"],
+    ["ACE-Music/ACE-Step", "REVIEW (1 HIGH)", "Ký tự ẩn là token trong vocab", "PASS", "BLOCKED vì phần cứng"],
+    ["Các repo còn lại", "PASS / CAUTION", "Chỉ mục MEDIUM: cài gói lúc chạy, nhắc API trả phí", "PASS / CAUTION", "Xem evidence/security_scan_summary.csv"]
+  ],
+  "env_rows": [
+    ["Máy", "2 vCPU Intel Xeon 2.1 GHz (AVX2, AVX-512 VNNI), RAM cgroup 6 GB (host 8 GB), không GPU"],
+    ["Hệ thống", "Ubuntu 24.04.5, Python 3.13, Node 22.23, FFmpeg 6.1.1 GPL, Chrome for Testing 158"],
+    ["Ngày chạy", "2026-12-10 → 2026-12-11 (Asia/Ho_Chi_Minh)"],
+    ["Chi phí API", "0 đồng"],
+    ["Model và hash", "ggml-base 60ed5bc3…; large-v3-turbo-q5_0 39422170…; sd15-Q8_0.gguf d0555243…; sd15-fp16.safetensors e9476a13…; Kokoro-82M@f3ff357; en_core_web_sm-3.8.0 1932429d…"],
+    ["Khác CP01", "CP01 chạy trên Dot Cloud 9 CPU, FFmpeg 7.1.6, Blender. CP02 không có Blender, không đo 3D"],
+    ["Tái lập", "runs/CP02-runtime-cpu/setup/install_cpu_toolchain.sh (cài vào thư mục mới)"]
+  ]
+}

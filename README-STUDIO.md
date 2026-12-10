@@ -6,3 +6,4 @@ Repo riêng tư, tài liệu + kiểm thử, không có GitHub Actions. Không c
 - AGENTS.md và CLAUDE.md: điều hướng, giới hạn và kiểm soát ngân sách.
 - SKILLS_REGISTRY.md: bằng chứng nguồn ghim phiên bản, license và trạng thái.
 - OPTIMIZATION.md: phép đo lặp lại được và phần chưa đo.
+- runs/CP02-runtime-cpu/: kiểm thử runtime thật trên 2 vCPU (RUNTIME_REPORT.md, PRODUCTION_WORKFLOW.md, script cài đặt ghim phiên bản, script test, bằng chứng QA và hash video mẫu).
