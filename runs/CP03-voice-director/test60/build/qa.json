@@ -1,0 +1,75 @@
+{
+ "pass": true,
+ "mouth_sync": {
+  "KE": {
+   "corr": 0.74,
+   "open_when_speaking": 0.89,
+   "open_when_silent": 0.015
+  },
+  "THAY": {
+   "corr": 0.76,
+   "open_when_speaking": 0.86,
+   "open_when_silent": 0.036
+  },
+  "TI": {
+   "corr": 0.8,
+   "open_when_speaking": 0.88,
+   "open_when_silent": 0.004
+  },
+  "JOHN": {
+   "corr": 0.64,
+   "open_when_speaking": 0.8,
+   "open_when_silent": 0.017
+  },
+  "CO": {
+   "corr": 0.72,
+   "open_when_speaking": 0.77,
+   "open_when_silent": 0.005
+  }
+ },
+ "lines": 14,
+ "duration_s": 59.447,
+ "retakes": [
+  "retake line 2 take 2: CER 0.278 -> 0.194",
+  "retake line 6 take 2: CER 0.226 -> 0.0",
+  "retake line 2 take 3: CER 0.194 -> 0.139"
+ ],
+ "cer_mean": 0.044,
+ "cer_bad_lines": [],
+ "overlaps": [],
+ "words_per_s_median": 3.725,
+ "master": {
+  "lufs": -14.6,
+  "true_peak": -2.0,
+  "aac_lufs": -14.7,
+  "aac_true_peak": -1.8
+ },
+ "lipsync": "14 lines -> build/face  | QA problems: l011 | chatter<=1 smoothed in mouth.json",
+ "cache": {
+  "hit": 14,
+  "miss": 0
+ },
+ "timing_s": {
+  "synth_post_asr_mix": 18.9,
+  "lipsync": 1.7,
+  "total": 20.6
+ },
+ "engines": [],
+ "cast_notes": [
+  "retake line 2 take 2: CER 0.278 -> 0.194",
+  "retake line 6 take 2: CER 0.226 -> 0.0",
+  "retake line 2 take 3: CER 0.194 -> 0.139"
+ ],
+ "sfx": [
+  {
+   "src": "es:sound=rooster/crow",
+   "t": 3.55,
+   "ok": true
+  },
+  {
+   "src": "es:three knocks on a wooden door",
+   "t": 12.48,
+   "ok": true
+  }
+ ]
+}

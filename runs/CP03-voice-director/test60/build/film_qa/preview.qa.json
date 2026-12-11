@@ -1,0 +1,138 @@
+{
+ "film": "/home/claude/ai-film-production-studio/runs/CP03-voice-director/test60/build/preview.mp4",
+ "verdict": "WARN",
+ "probe": {
+  "duration": 59.433333,
+  "size_mib": 1.9,
+  "video": {
+   "codec": "h264",
+   "w": 1280,
+   "h": 720,
+   "fps": 30.0,
+   "pix_fmt": "yuv420p"
+  },
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "ch": 2
+  }
+ },
+ "analysis": {
+  "black": [],
+  "freeze": [
+   [
+    0.6,
+    5.0
+   ],
+   [
+    5.5,
+    10.5667
+   ],
+   [
+    13.0333,
+    17.9
+   ],
+   [
+    21.4667,
+    28.6333
+   ],
+   [
+    29.0333,
+    32.7333
+   ],
+   [
+    37.6667,
+    41.1667
+   ],
+   [
+    41.4333,
+    45.1333
+   ],
+   [
+    46.1333,
+    49.6333
+   ],
+   [
+    52.5667,
+    57.2
+   ]
+  ],
+  "silence": [],
+  "lufs": -14.7,
+  "lra": 4.0,
+  "true_peak": -1.8
+ },
+ "checks": [
+  {
+   "check": "video stream",
+   "status": "PASS",
+   "detail": {
+    "codec": "h264",
+    "w": 1280,
+    "h": 720,
+    "fps": 30.0,
+    "pix_fmt": "yuv420p"
+   }
+  },
+  {
+   "check": "resolution",
+   "status": "PASS",
+   "detail": "1280x720"
+  },
+  {
+   "check": "fps",
+   "status": "PASS",
+   "detail": 30.0
+  },
+  {
+   "check": "pix_fmt yuv420p",
+   "status": "PASS",
+   "detail": "yuv420p"
+  },
+  {
+   "check": "audio stream",
+   "status": "PASS",
+   "detail": {
+    "codec": "aac",
+    "rate": 48000,
+    "ch": 2
+   }
+  },
+  {
+   "check": "loudness",
+   "status": "PASS",
+   "detail": "-14.7 LUFS (target -14.0\u00b11.5)"
+  },
+  {
+   "check": "true peak",
+   "status": "PASS",
+   "detail": "-1.8 dBTP (max -1.0)"
+  },
+  {
+   "check": "no long silence",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "no black gap >= 1.5 s inside film",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "short dark frames (title cards/act breaks: eyeball)",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "no frozen picture >= 6 s",
+   "status": "WARN",
+   "detail": [
+    [
+     21.4667,
+     28.6333
+    ]
+   ]
+  }
+ ],
+ "contact_sheet": "build/film_qa/preview.sheet.jpg"
+}

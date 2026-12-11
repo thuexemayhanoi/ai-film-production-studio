@@ -1,0 +1,252 @@
+{
+ "_licence": {
+  "vieneu": "VieNeu-TTS-v3-Turbo (pnnbao-ump) model card: Apache-2.0; preset voices consented, generated audio usable in commercial/monetized content. Whitelist = voices named on the model card (snapshot 2026-12-10). Other presets in the package: 'card_listed': false -> not auto-cast until verified. Package names map to card names via VieNeu's alias table: Thiện Minh=Anh Khôi, Hải Đăng=Minh Quân, Quốc Tuấn=Mạnh Dũng. Not on the card: Adam bựa, Thiền Tâm Đức (card_listed false).",
+  "qwen3": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice: apache-2.0 (model card metadata); 9 preset speakers, no extra restriction stated.",
+  "cloning": "Clone only voices you own or have written consent for (both model cards). Never clone real people without permission."
+ },
+ "vieneu": [
+  {
+   "id": "Adam bựa",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": false
+  },
+  {
+   "id": "Trúc Ly",
+   "gender": "female",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Thiện Minh",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách kể chuyện",
+   "card_listed": true,
+   "card_name": "Anh Khôi"
+  },
+  {
+   "id": "Mai Anh",
+   "gender": "female",
+   "region": "Bắc",
+   "style": "Phong cách tin tức",
+   "card_listed": true
+  },
+  {
+   "id": "Hải Đăng",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true,
+   "card_name": "Minh Quân"
+  },
+  {
+   "id": "Thùy Dung",
+   "gender": "female",
+   "region": "Nam",
+   "style": "Phong cách tin tức",
+   "card_listed": true
+  },
+  {
+   "id": "Thiền Tâm Đức",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách kể chuyện",
+   "card_listed": false
+  },
+  {
+   "id": "Ngọc Huyền",
+   "gender": "female",
+   "region": "Bắc",
+   "style": "Giọng đọc tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Quang Sơn",
+   "gender": "male",
+   "region": "Trung",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Ngọc Trân",
+   "gender": "female",
+   "region": "Trung",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Minh Đức",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách tin tức",
+   "card_listed": true
+  },
+  {
+   "id": "Phạm Tuyên",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Thái Sơn",
+   "gender": "male",
+   "region": "Nam",
+   "style": "Phong cách kể chuyện",
+   "card_listed": true
+  },
+  {
+   "id": "Xuân Vĩnh",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Thanh Bình",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách kể chuyện",
+   "card_listed": true
+  },
+  {
+   "id": "Ngọc Linh",
+   "gender": "female",
+   "region": "Bắc",
+   "style": "Phong cách kể chuyện",
+   "card_listed": true
+  },
+  {
+   "id": "Đoan Trang",
+   "gender": "female",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Thục Đoan",
+   "gender": "female",
+   "region": "Nam",
+   "style": "Phong cách kể chuyện",
+   "card_listed": true
+  },
+  {
+   "id": "Minh Triết",
+   "gender": "male",
+   "region": "Nam",
+   "style": "Phong cách tin tức",
+   "card_listed": true
+  },
+  {
+   "id": "Mỹ Duyên",
+   "gender": "female",
+   "region": "Nam",
+   "style": "Phong cách đọc truyện",
+   "card_listed": true
+  },
+  {
+   "id": "Quỳnh Anh",
+   "gender": "female",
+   "region": "Bắc",
+   "style": "Phong cách đọc truyện",
+   "card_listed": true
+  },
+  {
+   "id": "Đức Trí",
+   "gender": "male",
+   "region": "Nam",
+   "style": "Phong cách đọc truyện",
+   "card_listed": true
+  },
+  {
+   "id": "Kim Thanh",
+   "gender": "female",
+   "region": "Nam",
+   "style": "Phong cách đọc truyện",
+   "card_listed": true
+  },
+  {
+   "id": "Adam",
+   "gender": "male",
+   "region": "Nam",
+   "style": "Giọng đọc tự nhiên",
+   "card_listed": true
+  },
+  {
+   "id": "Quốc Tuấn",
+   "gender": "male",
+   "region": "Bắc",
+   "style": "Phong cách tự nhiên",
+   "card_listed": true,
+   "card_name": "Mạnh Dũng"
+  }
+ ],
+ "qwen3": [
+  {
+   "id": "Ryan",
+   "gender": "male",
+   "native": "English",
+   "style": "dynamic, rhythmic",
+   "card_listed": true
+  },
+  {
+   "id": "Aiden",
+   "gender": "male",
+   "native": "English",
+   "style": "sunny American, clear midrange",
+   "card_listed": true
+  },
+  {
+   "id": "Vivian",
+   "gender": "female",
+   "native": "Chinese",
+   "style": "bright, slightly edgy young",
+   "card_listed": true
+  },
+  {
+   "id": "Serena",
+   "gender": "female",
+   "native": "Chinese",
+   "style": "warm, gentle young",
+   "card_listed": true
+  },
+  {
+   "id": "Uncle_Fu",
+   "gender": "male",
+   "native": "Chinese",
+   "style": "seasoned, low mellow",
+   "card_listed": true
+  },
+  {
+   "id": "Dylan",
+   "gender": "male",
+   "native": "Chinese",
+   "style": "youthful Beijing",
+   "card_listed": true
+  },
+  {
+   "id": "Eric",
+   "gender": "male",
+   "native": "Chinese",
+   "style": "lively Chengdu, husky",
+   "card_listed": true
+  },
+  {
+   "id": "Ono_Anna",
+   "gender": "female",
+   "native": "Japanese",
+   "style": "playful, light",
+   "card_listed": true
+  },
+  {
+   "id": "Sohee",
+   "gender": "female",
+   "native": "Korean",
+   "style": "warm, emotional",
+   "card_listed": true
+  }
+ ]
+}

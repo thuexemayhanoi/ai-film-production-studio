@@ -50,3 +50,16 @@ Phần CP01 bên trên giữ nguyên. CP02 chạy trên máy khác, yếu hơn, 
 | stable-diffusion.cpp `50caf6d` | **PASS** (chậm) | 643 s/ảnh SD 1.5 Q8_0, RAM 1,9 GB. Dùng khi cần chạy song song với việc khác. Build `--target sd-cli` |
 | ACE-Step | BLOCKED phần cứng | Weights 8,28 GB lớn hơn RAM 6 GB |
 | Các repo còn lại | Giữ kết luận CP01 | Không chạy thêm |
+
+## CP03 · Đạo diễn giọng nói AI (2026-12-12)
+
+| Nguồn | Phiên bản / commit | Giấy phép | Kết luận |
+|---|---|---|---|
+| [rubykachu/agent-real-talk](https://github.com/rubykachu/agent-real-talk/tree/f474d0053d68) | f474d005 | **Không có file LICENSE** | **BLOCKED cho mã** · chỉ tham khảo kiến trúc (cache từng câu, take, kiểm ASR, timing JSON); không sao chép mã, tài liệu hay giọng clone mẫu của repo |
+| [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS/tree/e5013a1cadc2) | 3.8.7 (pin ở bộ vieneu-tts) | Apache-2.0 | **PASS runtime** · engine tiếng Việt |
+| [pnnbao-ump/VieNeu-TTS-v3-Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) | model card (bản lưu 2026-12-10) | Apache-2.0; giọng preset được đồng ý; output dùng thương mại/kiếm tiền | **PASS** · chỉ phân vai tự động giọng có tên trên card (20 + 3 bí danh); `Adam bựa`, `Thiền Tâm Đức` chờ xác minh. README repo ghi "personal use" ở roadmap, mâu thuẫn với card + LICENSE: theo card + LICENSE, ghi chú lại |
+| [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS/tree/022e286b98fb) | 022e286b, qwen-tts, torch 2.15.0+cpu, transformers 4.57.3 | Apache-2.0 | **PASS runtime (CPU chậm)** · RTF ≈ 5,8 trên 2 vCPU |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | HF, 2,4 GB ngoài Git | apache-2.0 | **PASS** · 9 giọng preset; tiếng Anh bản ngữ chỉ Ryan, Aiden (nam) |
+| studioigor/3d-animator-skill `lipsync.py` | 16919e10 | MIT | **PASS** · vendored nguyên bản `voice/third_party/lipsync/` |
+
+Chi tiết và số đo: `runs/CP03-voice-director/REPORT.md`.

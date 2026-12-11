@@ -1,0 +1,85 @@
+{
+ "series": "afps-test",
+ "characters": {
+  "KE": {
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "lang": "vi",
+   "tempo": 1.0,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": 0,
+   "narrator": true,
+   "hints": [
+    "narrator",
+    "male"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "THAY": {
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "lang": "vi",
+   "tempo": 0.94,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": -0.25,
+   "narrator": false,
+   "hints": [
+    "male",
+    "old",
+    "proud"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "TI": {
+   "engine": "vieneu",
+   "voice": "Xuân Vĩnh",
+   "lang": "vi",
+   "tempo": 1.04,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": 0.25,
+   "narrator": false,
+   "hints": [
+    "male",
+    "young"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "JOHN": {
+   "engine": "qwen3",
+   "voice": "Ryan",
+   "lang": "en",
+   "tempo": 1.0,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": -0.4,
+   "narrator": false,
+   "hints": [
+    "en",
+    "male"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "CO": {
+   "engine": "vieneu",
+   "voice": "Trúc Ly",
+   "lang": "vi",
+   "tempo": 1.0,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": 0.4,
+   "narrator": false,
+   "hints": [
+    "female"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  }
+ }
+}

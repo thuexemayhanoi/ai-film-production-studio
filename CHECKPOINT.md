@@ -17,3 +17,12 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. MASTER_MATRIX.xlsx: thêm sheet CP02_RUNTIME, CP02_BENCHMARK, CP02_PIPELINE, CP02_SECURITY, CP02_ENV. Sheet CP01 không đổi (script tự kiểm).
 ## Phiên sau
 Đọc `runs/CP02-runtime-cpu/PRODUCTION_WORKFLOW.md` để chọn lane và ước tính thời gian render. Cài lại bằng `runs/CP02-runtime-cpu/setup/install_cpu_toolchain.sh` vào thư mục mới. Pilot dài nên dùng lane đã PASS: Manim (khoa học), HyperFrames (whiteboard), Remotion (2D/comic). Thoại làm trước, hình theo thoại.
+
+# CHECKPOINT · CP03 · Đạo diễn giọng nói AI (2026-12-12)
+## Đã nghiệm thu
+1. Kiểm giấy phép 4 nguồn: VieNeu-TTS (code + model v3 Turbo) và Qwen3-TTS (code + model 0.6B CustomVoice) Apache-2.0, dùng thương mại; agent-real-talk không có giấy phép → chỉ tham khảo kiến trúc, mã `voice/` viết mới.
+2. `voice/director.py`: phân vai tự động + sổ vai khoá giọng theo series, cảm xúc/tốc độ/nghỉ/tiếng cười, cache SHA-256 (TTS + hậu kỳ + ASR), tự retake câu đọc sai, timeline, SRT/VTT, mouth.json 60 fps, nhạc nền thủ tục + SFX có ducking, master −14 LUFS, QA tự động; `batch` cho sản xuất hàng loạt; `preview.py` animatic kiểm đồng bộ.
+3. Bài thử 60 s, 5 nhân vật (4 Việt + 1 Anh), 14 câu: **QA PASS**. Lạnh 228 s / RSS đỉnh 5,0 GB; ấm (cache) 25 s / 0,55 GB; sửa 1 câu tiếng Anh 68 s (1 câu tạo lại). Tập 2 cùng series giữ nguyên 4/4 giọng.
+4. Model 2,4 GB và mọi âm thanh/video nằm ngoài Git (`/root/afps`, Drive). Chỉ commit mã, tài liệu, JSON bằng chứng.
+## Phiên sau
+Đọc `voice/README.md`. Thoại trước, hình theo `timeline.json` + `mouth.json`. Tiếng Anh nhiều: ước 6× thời lượng cho Qwen trên CPU, chạy 30 s mẫu trước. Nhân vật nữ nói tiếng Anh: chưa có giọng bản ngữ nữ (xem giới hạn).

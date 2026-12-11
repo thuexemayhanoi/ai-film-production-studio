@@ -1,0 +1,1200 @@
+{
+ "title": "Thầy đồ tiếp khách Tây",
+ "series": "afps-test",
+ "sr": 48000,
+ "duration": 59.447,
+ "cast": {
+  "KE": {
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "lang": "vi",
+   "tempo": 1.0,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": 0,
+   "narrator": true,
+   "hints": [
+    "narrator",
+    "male"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "THAY": {
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "lang": "vi",
+   "tempo": 0.94,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": -0.25,
+   "narrator": false,
+   "hints": [
+    "male",
+    "old",
+    "proud"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "TI": {
+   "engine": "vieneu",
+   "voice": "Xuân Vĩnh",
+   "lang": "vi",
+   "tempo": 1.04,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": 0.25,
+   "narrator": false,
+   "hints": [
+    "male",
+    "young"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "JOHN": {
+   "engine": "qwen3",
+   "voice": "Ryan",
+   "lang": "en",
+   "tempo": 1.0,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": -0.4,
+   "narrator": false,
+   "hints": [
+    "en",
+    "male"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  },
+  "CO": {
+   "engine": "vieneu",
+   "voice": "Trúc Ly",
+   "lang": "vi",
+   "tempo": 1.0,
+   "gain_db": 0.0,
+   "temperature": 0.4,
+   "pan": 0.4,
+   "narrator": false,
+   "hints": [
+    "female"
+   ],
+   "locked": true,
+   "since": "2026-12-12"
+  }
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "KE",
+   "text": "Ở làng nọ có một ông thầy đồ, chữ thì ít mà sĩ diện thì nhiều vô kể.",
+   "emotion": "narrate",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "temperature": 0.35,
+   "t0": 0.6,
+   "t1": 4.746,
+   "dur": 4.146,
+   "take": "1",
+   "key": "f79a74ae263d624da369632dc4b8ba695a0064f989f476fc5accdd95187f3597",
+   "cache": "hit",
+   "cer": 0.045,
+   "asr": "Ở làng nọ có một ông thầy đồ, chứ thì ít mà xí diện thì nhiều vô kể.",
+   "words": [
+    {
+     "w": "Ở",
+     "t0": 0.0,
+     "t1": 0.18
+    },
+    {
+     "w": "làng",
+     "t0": 0.18,
+     "t1": 0.38
+    },
+    {
+     "w": "nọ",
+     "t0": 0.38,
+     "t1": 0.58
+    },
+    {
+     "w": "có",
+     "t0": 0.58,
+     "t1": 0.74
+    },
+    {
+     "w": "một",
+     "t0": 0.74,
+     "t1": 0.94
+    },
+    {
+     "w": "ông",
+     "t0": 0.94,
+     "t1": 1.08
+    },
+    {
+     "w": "thầy",
+     "t0": 1.08,
+     "t1": 1.32
+    },
+    {
+     "w": "đồ,",
+     "t0": 1.32,
+     "t1": 1.52
+    },
+    {
+     "w": "chứ",
+     "t0": 1.8,
+     "t1": 2.04
+    },
+    {
+     "w": "thì",
+     "t0": 2.04,
+     "t1": 2.24
+    },
+    {
+     "w": "ít",
+     "t0": 2.24,
+     "t1": 2.52
+    },
+    {
+     "w": "mà",
+     "t0": 2.52,
+     "t1": 2.66
+    },
+    {
+     "w": "xí",
+     "t0": 2.66,
+     "t1": 2.84
+    },
+    {
+     "w": "diện",
+     "t0": 2.84,
+     "t1": 3.12
+    },
+    {
+     "w": "thì",
+     "t0": 3.12,
+     "t1": 3.26
+    },
+    {
+     "w": "nhiều",
+     "t0": 3.26,
+     "t1": 3.52
+    },
+    {
+     "w": "vô",
+     "t0": 3.52,
+     "t1": 3.84
+    },
+    {
+     "w": "kể.",
+     "t0": 3.84,
+     "t1": 4.04
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "who": "THAY",
+   "text": "Tí! Hôm nay có khách phương xa đến hỏi chữ. Con đứng sau, nhìn thầy mà học.",
+   "emotion": "proud",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "temperature": 0.45,
+   "t0": 5.496,
+   "t1": 10.313,
+   "dur": 4.817,
+   "take": "1",
+   "key": "728d7ff8ba07942e034b365b039843d2fe03262279ae4548437aca08622c58bc",
+   "cache": "hit",
+   "cer": 0.028,
+   "asr": "Tí, hôm nay có khách phương xa đến hỏi chữ còn đứng sau nhìn thấy mà học.",
+   "words": [
+    {
+     "w": "Tí,",
+     "t0": 0.0,
+     "t1": 0.28
+    },
+    {
+     "w": "hôm",
+     "t0": 0.64,
+     "t1": 0.98
+    },
+    {
+     "w": "nay",
+     "t0": 0.98,
+     "t1": 1.14
+    },
+    {
+     "w": "có",
+     "t0": 1.14,
+     "t1": 1.28
+    },
+    {
+     "w": "khách",
+     "t0": 1.28,
+     "t1": 1.48
+    },
+    {
+     "w": "phương",
+     "t0": 1.48,
+     "t1": 1.72
+    },
+    {
+     "w": "xa",
+     "t0": 1.72,
+     "t1": 2.04
+    },
+    {
+     "w": "đến",
+     "t0": 2.04,
+     "t1": 2.22
+    },
+    {
+     "w": "hỏi",
+     "t0": 2.22,
+     "t1": 2.44
+    },
+    {
+     "w": "chữ",
+     "t0": 2.44,
+     "t1": 2.7
+    },
+    {
+     "w": "còn",
+     "t0": 2.7,
+     "t1": 3.2
+    },
+    {
+     "w": "đứng",
+     "t0": 3.2,
+     "t1": 3.4
+    },
+    {
+     "w": "sau",
+     "t0": 3.4,
+     "t1": 3.68
+    },
+    {
+     "w": "nhìn",
+     "t0": 3.68,
+     "t1": 4.12
+    },
+    {
+     "w": "thấy",
+     "t0": 4.12,
+     "t1": 4.3
+    },
+    {
+     "w": "mà",
+     "t0": 4.3,
+     "t1": 4.5
+    },
+    {
+     "w": "học.",
+     "t0": 4.5,
+     "t1": 4.68
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "who": "TI",
+   "text": "Dạ, khách phương xa là ai thế hả thầy?",
+   "emotion": "surprised",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Xuân Vĩnh",
+   "temperature": 0.5,
+   "t0": 10.813,
+   "t1": 12.382,
+   "dur": 1.569,
+   "take": "3",
+   "key": "ba9350b405f425b051cc59bfed0b5369f52a5a4288ac40ac6e64114e31423d7e",
+   "cache": "hit",
+   "cer": 0.139,
+   "asr": "Dạ khách phương xa là IT hạ thầy.",
+   "words": [
+    {
+     "w": "Dạ",
+     "t0": 0.0,
+     "t1": 0.24
+    },
+    {
+     "w": "khách",
+     "t0": 0.24,
+     "t1": 0.38
+    },
+    {
+     "w": "phương",
+     "t0": 0.38,
+     "t1": 0.54
+    },
+    {
+     "w": "xa",
+     "t0": 0.54,
+     "t1": 0.76
+    },
+    {
+     "w": "là",
+     "t0": 0.76,
+     "t1": 0.82
+    },
+    {
+     "w": "IT",
+     "t0": 0.82,
+     "t1": 1.02
+    },
+    {
+     "w": "hạ",
+     "t0": 1.02,
+     "t1": 1.26
+    },
+    {
+     "w": "thầy.",
+     "t0": 1.26,
+     "t1": 1.52
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "who": "JOHN",
+   "text": "Excuse me, sir. Are you the famous teacher of this village?",
+   "emotion": "curious",
+   "lang": "en",
+   "engine": "qwen3",
+   "voice": "Ryan",
+   "temperature": 0.42,
+   "t0": 13.032,
+   "t1": 17.634,
+   "dur": 4.602,
+   "take": "1",
+   "key": "b0142d74c11398492ec26a596484b979225d5931056526b62624ff1fc738618d",
+   "cache": "hit",
+   "cer": 0.0,
+   "asr": "Excuse me sir, are you the famous teacher of this village?",
+   "words": [
+    {
+     "w": "Excuse",
+     "t0": 0.0,
+     "t1": 0.52
+    },
+    {
+     "w": "me",
+     "t0": 0.52,
+     "t1": 0.92
+    },
+    {
+     "w": "sir,",
+     "t0": 0.92,
+     "t1": 1.24
+    },
+    {
+     "w": "are",
+     "t0": 1.98,
+     "t1": 2.26
+    },
+    {
+     "w": "you",
+     "t0": 2.26,
+     "t1": 2.42
+    },
+    {
+     "w": "the",
+     "t0": 2.42,
+     "t1": 2.58
+    },
+    {
+     "w": "famous",
+     "t0": 2.58,
+     "t1": 3.0
+    },
+    {
+     "w": "teacher",
+     "t0": 3.0,
+     "t1": 3.42
+    },
+    {
+     "w": "of",
+     "t0": 3.42,
+     "t1": 3.72
+    },
+    {
+     "w": "this",
+     "t0": 3.72,
+     "t1": 3.9
+    },
+    {
+     "w": "village?",
+     "t0": 3.9,
+     "t1": 4.24
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "who": "THAY",
+   "text": "Phải, phải! Thầy đây biết hết chữ trong thiên hạ!",
+   "emotion": "happy",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "temperature": 0.5,
+   "t0": 18.284,
+   "t1": 20.898,
+   "dur": 2.614,
+   "take": "1",
+   "key": "c03ee21c4fd451e168859320edacc7bd8d10e90df6c22f8a610e7f888d9a25be",
+   "cache": "hit",
+   "cer": 0.0,
+   "asr": "Phải. Phải. Thầy đây biết hết chữ trong thiên hạ.",
+   "words": [
+    {
+     "w": "Phải.",
+     "t0": 0.0,
+     "t1": 0.28
+    },
+    {
+     "w": "Phải.",
+     "t0": 0.46,
+     "t1": 0.66
+    },
+    {
+     "w": "Thầy",
+     "t0": 1.06,
+     "t1": 1.3
+    },
+    {
+     "w": "đây",
+     "t0": 1.3,
+     "t1": 1.4
+    },
+    {
+     "w": "biết",
+     "t0": 1.4,
+     "t1": 1.6
+    },
+    {
+     "w": "hết",
+     "t0": 1.6,
+     "t1": 1.76
+    },
+    {
+     "w": "chữ",
+     "t0": 1.76,
+     "t1": 1.96
+    },
+    {
+     "w": "trong",
+     "t0": 1.96,
+     "t1": 2.14
+    },
+    {
+     "w": "thiên",
+     "t0": 2.14,
+     "t1": 2.34
+    },
+    {
+     "w": "hạ.",
+     "t0": 2.34,
+     "t1": 2.48
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "who": "JOHN",
+   "text": "Wonderful! Then please tell me, what does the word rice mean?",
+   "emotion": "happy",
+   "lang": "en",
+   "engine": "qwen3",
+   "voice": "Ryan",
+   "temperature": 0.5,
+   "t0": 21.448,
+   "t1": 28.351,
+   "dur": 6.903,
+   "take": "1",
+   "key": "b9f00ed2250aece752c49c5138c3298aabee172402113f64ea3f6e57e239a760",
+   "cache": "hit",
+   "cer": 0.0,
+   "asr": "Wonderful! Then please tell me, what does the word rice mean?",
+   "words": [
+    {
+     "w": "Wonderful!",
+     "t0": 0.0,
+     "t1": 0.64
+    },
+    {
+     "w": "Then",
+     "t0": 1.38,
+     "t1": 1.78
+    },
+    {
+     "w": "please",
+     "t0": 1.78,
+     "t1": 2.14
+    },
+    {
+     "w": "tell",
+     "t0": 2.14,
+     "t1": 2.66
+    },
+    {
+     "w": "me,",
+     "t0": 2.66,
+     "t1": 2.92
+    },
+    {
+     "w": "what",
+     "t0": 3.28,
+     "t1": 3.7
+    },
+    {
+     "w": "does",
+     "t0": 3.7,
+     "t1": 3.96
+    },
+    {
+     "w": "the",
+     "t0": 3.96,
+     "t1": 4.14
+    },
+    {
+     "w": "word",
+     "t0": 4.14,
+     "t1": 4.52
+    },
+    {
+     "w": "rice",
+     "t0": 4.52,
+     "t1": 5.8
+    },
+    {
+     "w": "mean?",
+     "t0": 5.8,
+     "t1": 6.58
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "who": "THAY",
+   "text": "À... cái chữ ấy... nó khó lắm, khó lắm.",
+   "emotion": "hesitant",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "temperature": 0.4,
+   "t0": 29.001,
+   "t1": 32.466,
+   "dur": 3.465,
+   "take": "2",
+   "key": "d684e44e9e73701072fc1530cdf319186911fec990d25c9759519dd241cf8d70",
+   "cache": "hit",
+   "cer": 0.0,
+   "asr": "À, cái chữ ấy nó khó lắm, khó lắm",
+   "words": [
+    {
+     "w": "À,",
+     "t0": 0.56,
+     "t1": 0.96
+    },
+    {
+     "w": "cái",
+     "t0": 1.14,
+     "t1": 1.2
+    },
+    {
+     "w": "chữ",
+     "t0": 1.2,
+     "t1": 1.44
+    },
+    {
+     "w": "ấy",
+     "t0": 1.44,
+     "t1": 1.64
+    },
+    {
+     "w": "nó",
+     "t0": 1.64,
+     "t1": 2.24
+    },
+    {
+     "w": "khó",
+     "t0": 2.24,
+     "t1": 2.58
+    },
+    {
+     "w": "lắm,",
+     "t0": 2.58,
+     "t1": 2.78
+    },
+    {
+     "w": "khó",
+     "t0": 2.9,
+     "t1": 3.14
+    },
+    {
+     "w": "lắm",
+     "t0": 3.14,
+     "t1": 3.34
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "who": "TI",
+   "text": "Thầy ơi, là cơm đấy thầy.",
+   "emotion": "whisper",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Xuân Vĩnh",
+   "temperature": 0.3,
+   "t0": 32.966,
+   "t1": 34.381,
+   "dur": 1.415,
+   "take": "1",
+   "key": "f2b1455cd2227be967b5466edc321a2b851b4f13ae5ce99ba15e144f2aafca91",
+   "cache": "hit",
+   "cer": 0.13,
+   "asr": "Thầy ơi là cơm lĩ thầy",
+   "words": [
+    {
+     "w": "Thầy",
+     "t0": 0.0,
+     "t1": 0.22
+    },
+    {
+     "w": "ơi",
+     "t0": 0.22,
+     "t1": 0.36
+    },
+    {
+     "w": "là",
+     "t0": 0.36,
+     "t1": 0.76
+    },
+    {
+     "w": "cơm",
+     "t0": 0.76,
+     "t1": 0.96
+    },
+    {
+     "w": "lĩ",
+     "t0": 0.96,
+     "t1": 1.06
+    },
+    {
+     "w": "thầy",
+     "t0": 1.06,
+     "t1": 1.32
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "who": "THAY",
+   "text": "Cơm! Là cơm! Thầy biết từ lâu rồi!",
+   "emotion": "shout",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "temperature": 0.6,
+   "t0": 34.881,
+   "t1": 37.089,
+   "dur": 2.208,
+   "take": "1",
+   "key": "19e89249281c728d082a4573f024657a67b984c8d1e2a9db83b8e54212b5a19c",
+   "cache": "hit",
+   "cer": 0.032,
+   "asr": "Cơm là cơm thấy biết từ lâu rồi.",
+   "words": [
+    {
+     "w": "Cơm",
+     "t0": 0.0,
+     "t1": 0.3
+    },
+    {
+     "w": "là",
+     "t0": 0.3,
+     "t1": 0.64
+    },
+    {
+     "w": "cơm",
+     "t0": 0.64,
+     "t1": 1.06
+    },
+    {
+     "w": "thấy",
+     "t0": 1.06,
+     "t1": 1.32
+    },
+    {
+     "w": "biết",
+     "t0": 1.32,
+     "t1": 1.5
+    },
+    {
+     "w": "từ",
+     "t0": 1.5,
+     "t1": 1.66
+    },
+    {
+     "w": "lâu",
+     "t0": 1.66,
+     "t1": 1.86
+    },
+    {
+     "w": "rồi.",
+     "t0": 1.86,
+     "t1": 2.02
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "who": "CO",
+   "text": "Ông nhà tôi biết chữ cơm vì ngày nào cũng ăn ba bát đầy đấy ạ.",
+   "emotion": "laugh",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Trúc Ly",
+   "temperature": 0.55,
+   "t0": 37.639,
+   "t1": 40.915,
+   "dur": 3.276,
+   "take": "1",
+   "key": "9a4a90c12542eecdb3cd3f351df46bc621114be9f8f11f8008b23214d8c675e2",
+   "cache": "hit",
+   "cer": 0.066,
+   "asr": "Ông nhà tôi biết chữ cơm vì ngày nào cũng anh bà bắt đầy đấy ạ.",
+   "words": [
+    {
+     "w": "Ông",
+     "t0": 0.38,
+     "t1": 0.7
+    },
+    {
+     "w": "nhà",
+     "t0": 0.7,
+     "t1": 0.8
+    },
+    {
+     "w": "tôi",
+     "t0": 0.8,
+     "t1": 0.96
+    },
+    {
+     "w": "biết",
+     "t0": 0.96,
+     "t1": 1.14
+    },
+    {
+     "w": "chữ",
+     "t0": 1.14,
+     "t1": 1.36
+    },
+    {
+     "w": "cơm",
+     "t0": 1.36,
+     "t1": 1.62
+    },
+    {
+     "w": "vì",
+     "t0": 1.62,
+     "t1": 1.72
+    },
+    {
+     "w": "ngày",
+     "t0": 1.72,
+     "t1": 1.84
+    },
+    {
+     "w": "nào",
+     "t0": 1.84,
+     "t1": 2.04
+    },
+    {
+     "w": "cũng",
+     "t0": 2.04,
+     "t1": 2.16
+    },
+    {
+     "w": "anh",
+     "t0": 2.16,
+     "t1": 2.36
+    },
+    {
+     "w": "bà",
+     "t0": 2.36,
+     "t1": 2.58
+    },
+    {
+     "w": "bắt",
+     "t0": 2.58,
+     "t1": 2.74
+    },
+    {
+     "w": "đầy",
+     "t0": 2.74,
+     "t1": 2.94
+    },
+    {
+     "w": "đấy",
+     "t0": 2.94,
+     "t1": 3.06
+    },
+    {
+     "w": "ạ.",
+     "t0": 3.06,
+     "t1": 3.2
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "who": "JOHN",
+   "text": "Ha! Then you are a true master of rice!",
+   "emotion": "laugh",
+   "lang": "en",
+   "engine": "qwen3",
+   "voice": "Ryan",
+   "temperature": 0.55,
+   "t0": 41.415,
+   "t1": 44.855,
+   "dur": 3.44,
+   "take": "1",
+   "key": "89f9d7175c480013ce2ec6fb5823cab7a92684d56bd9902ef97bbc02dbbb0cbd",
+   "cache": "hit",
+   "cer": 0.0,
+   "asr": "Ha! Then you are a true master of rice.",
+   "words": [
+    {
+     "w": "Ha!",
+     "t0": 0.0,
+     "t1": 0.5
+    },
+    {
+     "w": "Then",
+     "t0": 0.9,
+     "t1": 1.42
+    },
+    {
+     "w": "you",
+     "t0": 1.42,
+     "t1": 1.8
+    },
+    {
+     "w": "are",
+     "t0": 1.8,
+     "t1": 1.96
+    },
+    {
+     "w": "a",
+     "t0": 1.96,
+     "t1": 2.04
+    },
+    {
+     "w": "true",
+     "t0": 2.04,
+     "t1": 2.34
+    },
+    {
+     "w": "master",
+     "t0": 2.34,
+     "t1": 2.8
+    },
+    {
+     "w": "of",
+     "t0": 2.8,
+     "t1": 2.96
+    },
+    {
+     "w": "rice.",
+     "t0": 2.96,
+     "t1": 3.16
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "who": "THAY",
+   "text": "Thôi, hôm nay thầy cho cả lớp nghỉ... đi ăn cơm.",
+   "emotion": "sigh",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "temperature": 0.35,
+   "t0": 46.105,
+   "t1": 49.361,
+   "dur": 3.256,
+   "take": "1",
+   "key": "53b49ab11a99ce1e816ae6ab109a3963a4cc98037cc8b1ab2f2bbeff54f067c2",
+   "cache": "hit",
+   "cer": 0.047,
+   "asr": "Thôi, hôm nay thì cho cả lớp nghỉ đi ăn cơm.",
+   "words": [
+    {
+     "w": "Thôi,",
+     "t0": 0.56,
+     "t1": 0.96
+    },
+    {
+     "w": "hôm",
+     "t0": 1.18,
+     "t1": 1.38
+    },
+    {
+     "w": "nay",
+     "t0": 1.38,
+     "t1": 1.52
+    },
+    {
+     "w": "thì",
+     "t0": 1.52,
+     "t1": 1.6
+    },
+    {
+     "w": "cho",
+     "t0": 1.6,
+     "t1": 1.8
+    },
+    {
+     "w": "cả",
+     "t0": 1.8,
+     "t1": 1.96
+    },
+    {
+     "w": "lớp",
+     "t0": 1.96,
+     "t1": 2.2
+    },
+    {
+     "w": "nghỉ",
+     "t0": 2.2,
+     "t1": 2.5
+    },
+    {
+     "w": "đi",
+     "t0": 2.5,
+     "t1": 2.64
+    },
+    {
+     "w": "ăn",
+     "t0": 2.64,
+     "t1": 2.8
+    },
+    {
+     "w": "cơm.",
+     "t0": 2.8,
+     "t1": 3.12
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "who": "TI",
+   "text": "Hay quá! Con đi xới cơm cho thầy ngay!",
+   "emotion": "happy",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Xuân Vĩnh",
+   "temperature": 0.5,
+   "t0": 49.861,
+   "t1": 51.75,
+   "dur": 1.889,
+   "take": "1",
+   "key": "fac73f5efc488976b600880ebe1f320f64a71b49e0f911996dd2ed4b1b9b2292",
+   "cache": "hit",
+   "cer": 0.083,
+   "asr": "Hay quá, con đi sở cơm cho thầy ngay!",
+   "words": [
+    {
+     "w": "Hay",
+     "t0": 0.0,
+     "t1": 0.14
+    },
+    {
+     "w": "quá,",
+     "t0": 0.14,
+     "t1": 0.26
+    },
+    {
+     "w": "con",
+     "t0": 0.76,
+     "t1": 0.88
+    },
+    {
+     "w": "đi",
+     "t0": 0.88,
+     "t1": 0.98
+    },
+    {
+     "w": "sở",
+     "t0": 0.98,
+     "t1": 1.18
+    },
+    {
+     "w": "cơm",
+     "t0": 1.18,
+     "t1": 1.34
+    },
+    {
+     "w": "cho",
+     "t0": 1.34,
+     "t1": 1.42
+    },
+    {
+     "w": "thầy",
+     "t0": 1.42,
+     "t1": 1.62
+    },
+    {
+     "w": "ngay!",
+     "t0": 1.62,
+     "t1": 1.78
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "who": "KE",
+   "text": "Từ đó, cả làng gọi ông là thầy đồ chữ cơm, và ông cũng chẳng giận ai bao giờ.",
+   "emotion": "narrate",
+   "lang": "vi",
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "temperature": 0.35,
+   "t0": 52.55,
+   "t1": 56.947,
+   "dur": 4.397,
+   "take": "1",
+   "key": "24b8adf1260f221e7464842cc34e51804991e73dc32eac250dfd0e5edc6def60",
+   "cache": "hit",
+   "cer": 0.041,
+   "asr": "Từ đó, cả làng gọi ông là thầy đồ chữ cơm và ông cũng chẳng dẫn ai bao giờ.",
+   "words": [
+    {
+     "w": "Từ",
+     "t0": 0.0,
+     "t1": 0.16
+    },
+    {
+     "w": "đó,",
+     "t0": 0.16,
+     "t1": 0.36
+    },
+    {
+     "w": "cả",
+     "t0": 0.6,
+     "t1": 0.7
+    },
+    {
+     "w": "làng",
+     "t0": 0.7,
+     "t1": 0.96
+    },
+    {
+     "w": "gọi",
+     "t0": 0.96,
+     "t1": 1.1
+    },
+    {
+     "w": "ông",
+     "t0": 1.1,
+     "t1": 1.28
+    },
+    {
+     "w": "là",
+     "t0": 1.28,
+     "t1": 1.62
+    },
+    {
+     "w": "thầy",
+     "t0": 1.62,
+     "t1": 1.86
+    },
+    {
+     "w": "đồ",
+     "t0": 1.86,
+     "t1": 1.98
+    },
+    {
+     "w": "chữ",
+     "t0": 1.98,
+     "t1": 2.16
+    },
+    {
+     "w": "cơm",
+     "t0": 2.16,
+     "t1": 2.52
+    },
+    {
+     "w": "và",
+     "t0": 2.52,
+     "t1": 2.8
+    },
+    {
+     "w": "ông",
+     "t0": 2.8,
+     "t1": 3.02
+    },
+    {
+     "w": "cũng",
+     "t0": 3.02,
+     "t1": 3.18
+    },
+    {
+     "w": "chẳng",
+     "t0": 3.18,
+     "t1": 3.48
+    },
+    {
+     "w": "dẫn",
+     "t0": 3.48,
+     "t1": 3.7
+    },
+    {
+     "w": "ai",
+     "t0": 3.7,
+     "t1": 3.88
+    },
+    {
+     "w": "bao",
+     "t0": 3.88,
+     "t1": 4.06
+    },
+    {
+     "w": "giờ.",
+     "t0": 4.06,
+     "t1": 4.22
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "src": "es:sound=rooster/crow",
+   "t": 3.55,
+   "ok": true
+  },
+  {
+   "src": "es:three knocks on a wooden door",
+   "t": 12.48,
+   "ok": true
+  }
+ ],
+ "files": {
+  "mix": "mix.wav",
+  "mix_aac": "mix.m4a",
+  "stems": "stems/",
+  "srt": "subtitles.srt",
+  "vtt": "subtitles.vtt",
+  "mouth": "mouth.json"
+ }
+}

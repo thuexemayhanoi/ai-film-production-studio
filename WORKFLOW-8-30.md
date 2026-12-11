@@ -2,6 +2,7 @@
 1. Khóa logline, nhịp, kết và thời lượng. Chia chương 30–90s, ghi hành động làm thay đổi tình thế.
 2. Bible: ID nhân vật/bối cảnh/giọng, tỷ lệ, áo, bảng màu, hướng nhìn/di chuyển, nguồn và giấy phép. Đổi asset thì tăng bản và tách cache.
 3. DirectorSKILL bật tay xuất shotlist; Vision docs chỉ tham khảo QA. Một manifest ghi camera, in/out, chuyển cảnh và âm thanh. Dùng script kiểm trùng cue và thiếu shot.
+3b. Thoại trước hình (CP03): kịch bản hội thoại → `voice/director.py render|batch` (VieNeu tiếng Việt, Qwen3-TTS tiếng Anh/đa ngữ, sổ vai `voice/cast/<series>.json` khoá giọng cả series) → `timeline.json`, `mouth.json`, `subtitles.srt`, stems, `mix.wav`. Hình, khẩu hình và cắt cảnh bám theo các file này; sửa câu nào chỉ tạo lại câu đó (cache).
 4. Xuất mẫu 30–60s cảnh khó; so nhân vật/góc/cắt, tiếng, phụ đề và quyền sử dụng. Chỉ làm dài sau QA; checkpoint từng cảnh. Không tự đăng.
 
 | Lane | Khi chọn |
