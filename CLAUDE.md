@@ -6,3 +6,5 @@ Bản cách ly đã cài DirectorSKILL v2.1.0 theo allowlist Markdown, kích ho�
 Đầu ra chuẩn: script → shots.json có ID và thời gian → Bible → clip 30–60s → QA → pilot → checkpoint. Nếu thấy khác hash so với checkpoint, hỏi khi đích không rõ hoặc mở một run mới; không ghi đè bản cũ.
 
 CP02 (runtime CPU): Manim, Remotion CLI, HyperFrames, whisper.cpp, VieNeu, Kokoro và FFmpeg đã render thật trên 2 vCPU. Trước khi dựng, đọc `runs/CP02-runtime-cpu/PRODUCTION_WORKFLOW.md`. Dùng HyperFrames thì luôn `--skip-skills` và tắt telemetry. Video phải qua master −14 LUFS và tag BT.709 trước khi giao.
+
+CP03 (Voice Director): thoại nhiều nhân vật dùng `voice_director/vd.py` (đọc `voice_director/README.md`). Một voice bible lock cho mỗi bộ phim; không cài trùng TTS; model nằm ngoài Git.

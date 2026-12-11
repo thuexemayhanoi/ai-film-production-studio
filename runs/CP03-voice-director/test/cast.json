@@ -1,0 +1,8 @@
+{
+  "_doc": "Character sheet for auto-casting. Voices are chosen once and locked in voice_bible.lock.json; edit here + `vd.py cast --recast NAME` to change.",
+  "NGƯỜI KỂ": {"lang": "vi", "gender": "male", "age": "adult", "role": "narrator"},
+  "BÀ TƯ":    {"lang": "vi", "gender": "female", "age": "elder", "role": "vendor"},
+  "CU TÍ":    {"lang": "vi", "gender": "male", "age": "child", "role": "child"},
+  "TOM":      {"lang": "en", "gender": "male", "age": "young", "role": "tourist"},
+  "YUKI":     {"lang": "ja", "gender": "female", "age": "young", "role": "tourist"}
+}

@@ -1,0 +1,75 @@
+{
+ "schema": "vd-voice-bible-v1",
+ "characters": {
+  "NGƯỜI KỂ": {
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 88412,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Ha ha ha!",
+   "profile_sha": "849e49d28980886e55c7a08d6bed8f7327c681b151cd7fe65098415d150cef72",
+   "locked_at": "2026-12-11 19:21"
+  },
+  "BÀ TƯ": {
+   "engine": "vieneu",
+   "voice": "Kim Thanh",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 99402,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Hà hà hà!",
+   "profile_sha": "c40797456d60e43de71e8d5ce084b3f4b239c97f637eb530efac8f184d2041ad",
+   "locked_at": "2026-12-11 19:21"
+  },
+  "TOM": {
+   "engine": "qwen",
+   "voice": "aiden",
+   "lang": "en",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "model_rev": "0c0e3051f1",
+   "seed": 47837,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Haha!",
+   "profile_sha": "d5e5b10f44e31ea00708d64a3e405bc4b2424a31c22ff04d1f1cf682871e584c",
+   "locked_at": "2026-12-11 19:21"
+  },
+  "YUKI": {
+   "engine": "qwen",
+   "voice": "ono_anna",
+   "lang": "ja",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "model_rev": "0c0e3051f1",
+   "seed": 29948,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Fufufu!",
+   "profile_sha": "c5dc47b73c163dc9a06ac4c9d8b8c92a4ec5b152823a3e0737eb11192a358bb1",
+   "locked_at": "2026-12-11 19:21"
+  },
+  "CU TÍ": {
+   "engine": "vieneu",
+   "voice": "Quỳnh Anh",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 77310,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Hí hí hí!",
+   "profile_sha": "4d19e82734add91927249eb16c3e9a10e63ef5a65997d8f297e8d6309597d463",
+   "locked_at": "2026-12-11 19:21"
+  }
+ }
+}

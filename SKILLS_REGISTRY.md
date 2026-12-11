@@ -50,3 +50,14 @@ Phần CP01 bên trên giữ nguyên. CP02 chạy trên máy khác, yếu hơn, 
 | stable-diffusion.cpp `50caf6d` | **PASS** (chậm) | 643 s/ảnh SD 1.5 Q8_0, RAM 1,9 GB. Dùng khi cần chạy song song với việc khác. Build `--target sd-cli` |
 | ACE-Step | BLOCKED phần cứng | Weights 8,28 GB lớn hơn RAM 6 GB |
 | Các repo còn lại | Giữ kết luận CP01 | Không chạy thêm |
+
+## CP03 · Voice Director (2026-12-11)
+
+Chi tiết: `runs/CP03-voice-director/REPORT.md`, giấy phép: `voice_director/LICENSES.md`.
+
+| Nguồn | CP03 | Cách dùng |
+|---|---|---|
+| [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS/tree/022e286) + model 1.7B/0.6B CustomVoice | **PASS** (CPU chậm, RTF ~6) | venv riêng, `pip install --no-deps`, bf16; chỉ qua `voice_director/engines/qwen_worker.py` |
+| [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo | **PASS** (không đổi) | Qua skill `vieneu-tts` (`vtts`); không cài bản thứ hai |
+| [rubykachu/agent-real-talk](https://github.com/rubykachu/agent-real-talk/tree/f474d00) | **Tham khảo kiến trúc** | Không có LICENSE: không chép mã/tài liệu, không dùng giọng mẫu |
+| Rhubarb Lip Sync 1.14.0 | **PASS** | Khẩu hình cho `lipsync.json` (MIT) |

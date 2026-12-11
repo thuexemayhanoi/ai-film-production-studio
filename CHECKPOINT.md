@@ -17,3 +17,13 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. MASTER_MATRIX.xlsx: thêm sheet CP02_RUNTIME, CP02_BENCHMARK, CP02_PIPELINE, CP02_SECURITY, CP02_ENV. Sheet CP01 không đổi (script tự kiểm).
 ## Phiên sau
 Đọc `runs/CP02-runtime-cpu/PRODUCTION_WORKFLOW.md` để chọn lane và ước tính thời gian render. Cài lại bằng `runs/CP02-runtime-cpu/setup/install_cpu_toolchain.sh` vào thư mục mới. Pilot dài nên dùng lane đã PASS: Manim (khoa học), HyperFrames (whiteboard), Remotion (2D/comic). Thoại làm trước, hình theo thoại.
+
+# CHECKPOINT · CP03 · Voice Director (2026-12-11)
+## Đã nghiệm thu
+1. Kiểm giấy phép: VieNeu-TTS 3.8.7 + v3 Turbo, Qwen3-TTS (code 022e286, model 1.7B/0.6B CustomVoice) đều Apache-2.0, không gated. Giọng VieNeu v2 (CC BY-NC) bị loại. agent-real-talk không có LICENSE → chỉ tham khảo kiến trúc, không chép mã, không dùng 2 giọng mẫu không rõ nguồn. Chi tiết: `voice_director/LICENSES.md`.
+2. Cài Qwen3-TTS CPU trong venv riêng `/root/.cine3d/qwen-tts-venv` (torch CPU, `--no-deps`, không gradio). Model trong cache HF (1.7B 4,3 GB; 0.6B 2,4 GB), không vào Git. VieNeu dùng lại skill `vieneu-tts`, không cài thêm.
+3. Mã mới `voice_director/vd.py`: tự phân vai theo hồ sơ nhân vật, voice bible khóa giọng qua nhiều tập, cảm xúc/nhịp/cười/nghỉ/chen ngang, cache theo hash (clip thô, hậu kỳ, khẩu hình, ASR), tự thu lại khi CER cao, SRT theo chữ kịch bản, khẩu hình Rhubarb, nhạc sidechain duck + SFX, master −14 LUFS/−1,5 dBTP, QA và manifest (`api_usd: 0`).
+4. Bài thử 60 s "Gánh trà sáng" (5 nhân vật, Việt/Anh/Nhật): run3 QA PASS (60,22 s, −14,0 LUFS, CER 0,077), video thử BT.709 `film_qa.py` PASS. Chạy lại không đổi: 0 tổng hợp, 13,3 s, master giống từng byte.
+5. Giới hạn đo thật: Qwen CPU RTF ~6, RSS ~5 GB; Qwen có thể sinh lan man (đã thêm giới hạn token); Whisper-small nghe sai câu Việt rất ngắn. Chi tiết `runs/CP03-voice-director/REPORT.md`.
+## Phiên sau
+Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voice_director/README.md`. Giữ `voice_bible.lock.json` của từng bộ phim trong thư mục bộ phim đó và dùng lại cho mọi tập. Không chạy Qwen song song với render nặng trên máy ≤ 6 GB.

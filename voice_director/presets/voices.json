@@ -1,0 +1,422 @@
+{
+ "_doc": "Voice catalogue for auto-casting. Only voices cleared for commercial use / YouTube monetisation are listed (see voice_director/LICENSES.md). VieNeu v2 voices (Binh, Tuyen, Vinh, Doan, Ly, Ngoc: CC BY-NC 4.0) are deliberately absent.",
+ "engines": {
+  "vieneu": {
+   "langs": [
+    "vi"
+   ],
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "package": "vieneu==3.8.7 (via vtts CLI)",
+   "license": "Apache-2.0 (code, weights, v3 preset voices)",
+   "native_emotion": false,
+   "sr": 48000
+  },
+  "qwen": {
+   "langs": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "de",
+    "fr",
+    "ru",
+    "pt",
+    "es",
+    "it"
+   ],
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "model_rev": "0c0e3051f1",
+   "fast_model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+   "fast_model_rev": "85e237c12c",
+   "package": "qwen-tts 0.1.1 @ QwenLM/Qwen3-TTS 022e286, torch 2.x CPU, bf16",
+   "license": "Apache-2.0 (code, weights, preset speakers)",
+   "native_emotion": true,
+   "sr": 24000,
+   "instruct_anchor": "Keep the speaker's usual natural pitch and timbre; express the emotion through tone and pacing."
+  }
+ },
+ "voices": [
+  {
+   "engine": "vieneu",
+   "id": "Thiện Minh",
+   "gender": "male",
+   "age": "adult",
+   "region": "north",
+   "roles": [
+    "narrator"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Ngọc Linh",
+   "gender": "female",
+   "age": "adult",
+   "region": "north",
+   "roles": [
+    "narrator",
+    "mother"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Thiền Tâm Đức",
+   "gender": "male",
+   "age": "elder",
+   "region": "north",
+   "roles": [
+    "elder",
+    "king",
+    "sage"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Kim Thanh",
+   "gender": "female",
+   "age": "elder",
+   "region": "south",
+   "roles": [
+    "elder",
+    "grandmother",
+    "vendor"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Ngọc Huyền",
+   "gender": "female",
+   "age": "adult",
+   "region": "north",
+   "roles": [
+    "mother",
+    "fairy",
+    "vendor"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Quỳnh Anh",
+   "gender": "female",
+   "age": "child",
+   "region": "north",
+   "roles": [
+    "child"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Adam bựa",
+   "gender": "male",
+   "age": "young",
+   "region": "north",
+   "roles": [
+    "comic",
+    "friend"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Hải Đăng",
+   "gender": "male",
+   "age": "young",
+   "region": "north",
+   "roles": [
+    "hero",
+    "prince"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Trúc Ly",
+   "gender": "female",
+   "age": "young",
+   "region": "north",
+   "roles": [
+    "heroine",
+    "princess"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Đoan Trang",
+   "gender": "female",
+   "age": "young",
+   "region": "north",
+   "roles": [
+    "sister",
+    "guide"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Mai Anh",
+   "gender": "female",
+   "age": "adult",
+   "region": "north",
+   "roles": [
+    "host",
+    "news"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Minh Đức",
+   "gender": "male",
+   "age": "adult",
+   "region": "north",
+   "roles": [
+    "villain",
+    "official"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Phạm Tuyên",
+   "gender": "male",
+   "age": "adult",
+   "region": "north",
+   "roles": [
+    "father"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Quốc Tuấn",
+   "gender": "male",
+   "age": "young",
+   "region": "north",
+   "roles": [
+    "hero",
+    "worker"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Xuân Vĩnh",
+   "gender": "male",
+   "age": "young",
+   "region": "north",
+   "roles": [
+    "friend"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Quang Sơn",
+   "gender": "male",
+   "age": "adult",
+   "region": "central",
+   "roles": [
+    "central"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Ngọc Trân",
+   "gender": "female",
+   "age": "young",
+   "region": "central",
+   "roles": [
+    "central"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Thái Sơn",
+   "gender": "male",
+   "age": "adult",
+   "region": "south",
+   "roles": [
+    "narrator"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Thùy Dung",
+   "gender": "female",
+   "age": "adult",
+   "region": "south",
+   "roles": [
+    "host"
+   ],
+   "featured": true
+  },
+  {
+   "engine": "vieneu",
+   "id": "Mỹ Duyên",
+   "gender": "female",
+   "age": "adult",
+   "region": "south",
+   "roles": [
+    "narrator"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Adam",
+   "gender": "male",
+   "age": "young",
+   "region": "south",
+   "roles": [
+    "friend"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "vieneu",
+   "id": "Đức Trí",
+   "gender": "male",
+   "age": "adult",
+   "region": "south",
+   "roles": [
+    "narrator"
+   ],
+   "featured": false
+  },
+  {
+   "engine": "qwen",
+   "id": "aiden",
+   "gender": "male",
+   "age": "young",
+   "region": "en-us",
+   "roles": [
+    "hero",
+    "tourist",
+    "friend"
+   ],
+   "native": "en",
+   "featured": true,
+   "persona": "Sunny American male voice with a clear midrange."
+  },
+  {
+   "engine": "qwen",
+   "id": "ryan",
+   "gender": "male",
+   "age": "adult",
+   "region": "en",
+   "roles": [
+    "narrator",
+    "hero",
+    "villain"
+   ],
+   "native": "en",
+   "featured": true,
+   "persona": "Dynamic male voice with strong rhythmic drive."
+  },
+  {
+   "engine": "qwen",
+   "id": "serena",
+   "gender": "female",
+   "age": "young",
+   "region": "zh",
+   "roles": [
+    "heroine",
+    "mother"
+   ],
+   "native": "zh",
+   "featured": false,
+   "persona": "Warm, gentle young female voice."
+  },
+  {
+   "engine": "qwen",
+   "id": "vivian",
+   "gender": "female",
+   "age": "young",
+   "region": "zh",
+   "roles": [
+    "comic",
+    "friend"
+   ],
+   "native": "zh",
+   "featured": false,
+   "persona": "Bright, slightly edgy young female voice."
+  },
+  {
+   "engine": "qwen",
+   "id": "uncle_fu",
+   "gender": "male",
+   "age": "elder",
+   "region": "zh",
+   "roles": [
+    "elder",
+    "sage"
+   ],
+   "native": "zh",
+   "featured": false,
+   "persona": "Seasoned male voice with a low, mellow timbre."
+  },
+  {
+   "engine": "qwen",
+   "id": "dylan",
+   "gender": "male",
+   "age": "young",
+   "region": "zh-beijing",
+   "roles": [
+    "friend"
+   ],
+   "native": "zh",
+   "featured": false,
+   "persona": "Youthful male voice with a clear, natural timbre."
+  },
+  {
+   "engine": "qwen",
+   "id": "eric",
+   "gender": "male",
+   "age": "young",
+   "region": "zh-sichuan",
+   "roles": [
+    "comic"
+   ],
+   "native": "zh",
+   "featured": false,
+   "persona": "Lively male voice with a slightly husky brightness."
+  },
+  {
+   "engine": "qwen",
+   "id": "ono_anna",
+   "gender": "female",
+   "age": "young",
+   "region": "ja",
+   "roles": [
+    "tourist",
+    "friend"
+   ],
+   "native": "ja",
+   "featured": false,
+   "persona": "Playful female voice with a light, nimble timbre."
+  },
+  {
+   "engine": "qwen",
+   "id": "sohee",
+   "gender": "female",
+   "age": "young",
+   "region": "ko",
+   "roles": [
+    "heroine"
+   ],
+   "native": "ko",
+   "featured": false,
+   "persona": "Warm female voice with rich emotion."
+  }
+ ]
+}

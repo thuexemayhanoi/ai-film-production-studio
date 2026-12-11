@@ -26,3 +26,12 @@
 | Kiểm tra phụ đề | whisper.cpp (turbo-q5 cho tiếng Việt) | Chỉ để QA; phụ đề giao khách dùng chữ kịch bản |
 | Master và QA | FFmpeg; `probe.py`; `qa_video.py --cuts` | −14 LUFS, −1,5 dBTP, tag BT.709, `+faststart`; PASS QA mới giao |
 | Ảnh AI, nhạc AI | Xem `runs/CP02-runtime-cpu/RUNTIME_REPORT.md` | Không chạy ComfyUI song song với việc nặng khác (đã bị hết RAM). ACE-Step chỉ chạy trên máy GPU |
+
+## Bổ sung CP03 · Voice Director (thoại nhiều nhân vật)
+| Việc | Công cụ | Quy tắc bắt buộc |
+|---|---|---|
+| Thoại nhiều nhân vật, nhiều ngôn ngữ | `voice_director/vd.py` (VieNeu cho tiếng Việt, Qwen3-TTS 1.7B cho Anh/đa ngữ) | Một `voice_bible.lock.json` cho mỗi bộ phim, dùng lại mọi tập; đổi giọng chỉ bằng `cast --recast` |
+| Kiểm trước khi render | `vd.py plan` | Đọc chữ engine sẽ đọc; số, tên riêng sai thì sửa lexicon/kịch bản trước |
+| Giao âm thanh | `master.wav`, `dialogue.srt`, `lipsync.json`, `timing.json` | Chỉ giao khi `qa.json` PASS hoặc đã nghe lại các câu bị gắn cờ |
+| Giấy phép giọng | `voice_director/LICENSES.md` | Không giọng VieNeu v2; không clone giọng người thật khi chưa có văn bản đồng ý; mô tả video ghi công VieNeu/Qwen |
+| Tài nguyên | Qwen ~5 GB RAM, RTF ~6 | Không chạy song song với render nặng; model ở cache HF, không vào Git |

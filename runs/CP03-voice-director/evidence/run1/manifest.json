@@ -1,0 +1,86 @@
+{
+ "schema": "vd-manifest-v1",
+ "script": {
+  "path": "script.vd",
+  "sha256": "f8b62fd7d9f29f4e0de7dea5a9612c7d6076c7c0619e46aab4a3915c4fb09917"
+ },
+ "cast_sha256": "88d390e4a025bf373fb7128ada8ad4632f00d9fb098fe08dcc4129dd74154277",
+ "lock_sha256": "5428ca9fc48d1fa7ecadb63805734fbe70273a321da5001154cbd604f908a97e",
+ "music": {
+  "path": "/home/user/video-youtube/cine3d/music/cine3d/celshaded.ogg",
+  "sha256": "0bc55e3482026ac1651a464a5da9f7c3cc0cfb3a731204251c59b634d6deb7eb"
+ },
+ "sfx": {
+  "motorcycle_pass": "0368a6558da9c937",
+  "bicycle_bell_ring": "dcf81b4021608a66",
+  "drink_pour": "c1ca0fb4e38d5386",
+  "coin_cup": "e9fa4f9e8074f22c"
+ },
+ "engines": {
+  "vieneu": {
+   "precision": "int8",
+   "langs": [
+    "vi"
+   ],
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "package": "vieneu==3.8.7 (via vtts CLI)",
+   "license": "Apache-2.0 (code, weights, v3 preset voices)",
+   "native_emotion": false,
+   "sr": 48000
+  },
+  "qwen": {
+   "dtype": "bf16",
+   "langs": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "de",
+    "fr",
+    "ru",
+    "pt",
+    "es",
+    "it"
+   ],
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "model_rev": "0c0e3051f1",
+   "fast_model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+   "fast_model_rev": "85e237c12c",
+   "package": "qwen-tts 0.1.1 @ QwenLM/Qwen3-TTS 022e286, torch 2.x CPU, bf16",
+   "license": "Apache-2.0 (code, weights, preset speakers)",
+   "native_emotion": true,
+   "sr": 24000
+  }
+ },
+ "stats": {
+  "synth": 20,
+  "cache_hit": 0,
+  "asr": 18,
+  "retakes": 3,
+  "lips": 18,
+  "wall": {
+   "synth_asr": 287.2,
+   "post_lips": 37.3,
+   "mix": 3.8,
+   "total": 332.8
+  },
+  "qwen_rss_mb": 5092
+ },
+ "max_rss_children_mb": 5092,
+ "max_rss_self_mb": 100,
+ "api_usd": 0,
+ "backend": "CPU only, offline",
+ "outputs": {
+  "dialogue.srt": "0311da2006f198b2b98deb6b1e804bffec0ab5d133817ad5ef5614dbd31326a0",
+  "dialogue.wav": "029c8705df1bce71248bcd0344d410e77ddc56e1b911e7c85be1faea488312bb",
+  "lipsync.json": "9431d202b7da05d740e107ad467c29c5fb1cbae9f91a48992b0e04952efb30f9",
+  "master.wav": "e63f9f686b4426d5b0e1b3b818b54fc2b2e1d82cd7f2ddfa0633c4c0cea0295f",
+  "qa.json": "ca57d0a5388fd6059f9f6cd824f70a4c3f58b4c4db89c51fc91b0333f9ff7369",
+  "qa.md": "5c4a94f8fdb8f203796705584ca8b3c86772db2a5cf71450b920396983fc654f",
+  "sfx.wav": "d5cf6e69f67aaf40c984f37acd39d7b65b62f107966196b0270841a1180af514",
+  "timing.json": "6fb0d284ac2f13959a4ff5cd4353da082c5509230a4edb702a5ae3447ae77032",
+  "voice_bible.lock.json": "5428ca9fc48d1fa7ecadb63805734fbe70273a321da5001154cbd604f908a97e"
+ },
+ "qa_status": "WARN"
+}

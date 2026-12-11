@@ -1,0 +1,609 @@
+{
+ "schema": "vd-timing-v1",
+ "title": "Gánh trà sáng",
+ "duration": 60.222,
+ "sampleRate": 48000,
+ "lines": [
+  {
+   "id": "L001",
+   "scene": 1,
+   "speaker": "NGƯỜI KỂ",
+   "lang": "vi",
+   "emotion": "calm",
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "start": 0.5,
+   "end": 3.136,
+   "overlap": false,
+   "display": "Sáu giờ sáng, đầu ngõ phố cổ đã thơm mùi trà mạn.",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 0.5,
+     "t1": 3.136,
+     "wav": "/root/.cache/voice-director/post/ae04e3770c4ed9a7c5ece1965a27925abff2b9210c4745416b0573b53c8d8dbc.wav",
+     "gain_db": -0.5,
+     "text": "Sáu giờ sáng, đầu ngõ phố cổ đã thơm mùi trà mạn.",
+     "take": 0,
+     "cer": 0.1064
+    }
+   ]
+  },
+  {
+   "id": "L002",
+   "scene": 1,
+   "speaker": "BÀ TƯ",
+   "lang": "vi",
+   "emotion": "happy",
+   "engine": "vieneu",
+   "voice": "Kim Thanh",
+   "start": 3.511,
+   "end": 8.742,
+   "overlap": false,
+   "display": "Trà nóng đây! Năm nghìn một chén, uống vào là tỉnh cả người.",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 3.511,
+     "t1": 7.784,
+     "wav": "/root/.cache/voice-director/post/f09cae269351e81eeca4c9a94d46e7e17bc2875bc9fab0d197621b6115f3fad4.wav",
+     "gain_db": 0.5,
+     "text": "Trà nóng đây! Năm nghìn một chén, uống vào là tỉnh cả người.",
+     "take": 0,
+     "cer": 0.0526
+    },
+    {
+     "kind": "laugh",
+     "t0": 7.864,
+     "t1": 8.742,
+     "wav": "/root/.cache/voice-director/post/ce678abf3b490472e1a50a9b04b80d08215b6f3257ca3d1346ecedea8eec44d8.wav",
+     "gain_db": -1.5,
+     "text": "Hà hà hà!",
+     "take": 0,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "id": "L003",
+   "scene": 1,
+   "speaker": "CU TÍ",
+   "lang": "vi",
+   "emotion": "excited",
+   "engine": "vieneu",
+   "voice": "Quỳnh Anh",
+   "start": 9.011,
+   "end": 11.463,
+   "overlap": false,
+   "display": "Bà ơi bà, có hai người khách nước ngoài đang đi tới kìa!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 9.011,
+     "t1": 11.463,
+     "wav": "/root/.cache/voice-director/post/0037369fa304ba2891c5ac8f05edc6c84e8511bdd02cb6cfb4411da555fbdb46.wav",
+     "gain_db": 1.0,
+     "text": "Bà ơi bà, có hai người khách nước ngoài đang đi tới kìa!",
+     "take": 0,
+     "cer": 0.0185
+    }
+   ]
+  },
+  {
+   "id": "L004",
+   "scene": 1,
+   "speaker": "TOM",
+   "lang": "en",
+   "emotion": "curious",
+   "engine": "qwen",
+   "voice": "aiden",
+   "start": 11.811,
+   "end": 15.087,
+   "overlap": false,
+   "display": "Good morning! Is this green tea? It smells amazing.",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 11.811,
+     "t1": 15.087,
+     "wav": "/root/.cache/voice-director/post/52266eb8260876d9950cda0c2014e52d80155fa99e0a5461d7d7469e5cd43ebc.wav",
+     "gain_db": 0.0,
+     "text": "Good morning! Is this green tea? It smells amazing.",
+     "take": 0,
+     "cer": 0.0
+    }
+   ]
+  },
+  {
+   "id": "L005",
+   "scene": 1,
+   "speaker": "YUKI",
+   "lang": "ja",
+   "emotion": "happy",
+   "engine": "qwen",
+   "voice": "ono_anna",
+   "start": 15.393,
+   "end": 20.206,
+   "overlap": false,
+   "display": "おはようございます。いい香りですね。",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 15.393,
+     "t1": 20.206,
+     "wav": "/root/.cache/voice-director/post/48e0a5495bf9b965e1e0a865ceee31b528d4a07cdc105a1fcda900786b8837b2.wav",
+     "gain_db": 0.5,
+     "text": "おはようございます。いい香りですね。",
+     "take": 0,
+     "cer": 0.0
+    }
+   ]
+  },
+  {
+   "id": "L006",
+   "scene": 1,
+   "speaker": "CU TÍ",
+   "lang": "vi",
+   "emotion": "curious",
+   "engine": "vieneu",
+   "voice": "Quỳnh Anh",
+   "start": 20.56,
+   "end": 22.729,
+   "overlap": false,
+   "display": "Bà ơi, cô kia nói tiếng gì thế ạ?",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 20.56,
+     "t1": 22.729,
+     "wav": "/root/.cache/voice-director/post/44c5b31b9b76e679945aec69f1d2413dc8b270b804b101e5792f963757dbbbb5.wav",
+     "gain_db": 0.0,
+     "text": "Bà ơi, cô kia nói tiếng gì thế ạ?",
+     "take": 0,
+     "cer": 0.0323
+    }
+   ]
+  },
+  {
+   "id": "L007",
+   "scene": 1,
+   "speaker": "BÀ TƯ",
+   "lang": "vi",
+   "emotion": "teasing",
+   "engine": "vieneu",
+   "voice": "Kim Thanh",
+   "start": 22.938,
+   "end": 27.911,
+   "overlap": false,
+   "display": "Tiếng Nhật đấy cháu. Thôi, mau rót trà mời khách đi!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 22.938,
+     "t1": 26.944,
+     "wav": "/root/.cache/voice-director/post/5cc4b548cf868851ae21548617a6327547037cea4fc2fd07e4babf0647c614d8.wav",
+     "gain_db": 0.0,
+     "text": "Tiếng Nhật đấy cháu. Thôi, mau rót trà mời khách đi!",
+     "take": 0,
+     "cer": 0.0612
+    },
+    {
+     "kind": "laugh",
+     "t0": 27.024,
+     "t1": 27.911,
+     "wav": "/root/.cache/voice-director/post/0e83e26620650cb0dff06a130c3fdd9efa20bd3e35e8395856b8718bcb97af75.wav",
+     "gain_db": -2.0,
+     "text": "Hà hà hà!",
+     "take": 0,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "id": "L008",
+   "scene": 2,
+   "speaker": "TOM",
+   "lang": "en",
+   "emotion": "surprised",
+   "engine": "qwen",
+   "voice": "aiden",
+   "start": 29.031,
+   "end": 32.99,
+   "overlap": false,
+   "display": "Wow, it's hot! But really good. How much for two cups?",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 29.031,
+     "t1": 30.414,
+     "wav": "/root/.cache/voice-director/post/cb268b7987fb116c428b6281bef17c8b7bb09a93c486efb7a344de735a98ec1b.wav",
+     "gain_db": 0.5,
+     "text": "Wow, it's hot!",
+     "take": 0,
+     "cer": 0.0
+    },
+    {
+     "kind": "say",
+     "t0": 30.794,
+     "t1": 32.99,
+     "wav": "/root/.cache/voice-director/post/1248131ee5c3e50447282ea31bf09b3e19d90f2a34eddd66f4052ee47615d5ee.wav",
+     "gain_db": 0.5,
+     "text": "But really good. How much for two cups?",
+     "take": 0,
+     "cer": 0.0
+    }
+   ]
+  },
+  {
+   "id": "L009",
+   "scene": 2,
+   "speaker": "CU TÍ",
+   "lang": "vi",
+   "emotion": "excited",
+   "engine": "vieneu",
+   "voice": "Quỳnh Anh",
+   "start": 33.112,
+   "end": 34.135,
+   "overlap": false,
+   "display": "Hai chén mười nghìn ạ!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 33.112,
+     "t1": 34.135,
+     "wav": "/root/.cache/voice-director/post/0fb4461daaa96d13f16b3b244515b10897245ad65f48f4f8803809cdc373517c.wav",
+     "gain_db": 1.0,
+     "text": "Hai chén mười nghìn ạ!",
+     "take": 0,
+     "cer": 0.2857
+    }
+   ]
+  },
+  {
+   "id": "L010",
+   "scene": 2,
+   "speaker": "TOM",
+   "lang": "en",
+   "emotion": "happy",
+   "engine": "qwen",
+   "voice": "aiden",
+   "start": 34.527,
+   "end": 37.885,
+   "overlap": false,
+   "display": "Ten thousand dong? Here you go. Thank you so much!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 34.527,
+     "t1": 37.885,
+     "wav": "/root/.cache/voice-director/post/8f290fd6ad64ac87a39fc9c1b3588a944a920e98b166d50401dae9da0a78dc9a.wav",
+     "gain_db": 0.5,
+     "text": "Ten thousand dong? Here you go. Thank you so much!",
+     "take": 0,
+     "cer": 0.234
+    }
+   ]
+  },
+  {
+   "id": "L011",
+   "scene": 2,
+   "speaker": "TOM",
+   "lang": "en",
+   "emotion": "curious",
+   "engine": "qwen",
+   "voice": "aiden",
+   "start": 38.093,
+   "end": 40.13,
+   "overlap": false,
+   "display": "Yuki, try it. It's really good.",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 38.093,
+     "t1": 40.13,
+     "wav": "/root/.cache/voice-director/post/201607c8264d9643cd8ce03e0e69046d877a064b969d176476ebfc73cb72cf21.wav",
+     "gain_db": 0.0,
+     "text": "Yuki, try it. It's really good.",
+     "take": 0,
+     "cer": 0.0
+    }
+   ]
+  },
+  {
+   "id": "L012",
+   "scene": 2,
+   "speaker": "YUKI",
+   "lang": "ja",
+   "emotion": "surprised",
+   "engine": "qwen",
+   "voice": "ono_anna",
+   "start": 40.503,
+   "end": 43.43,
+   "overlap": false,
+   "display": "本当だ、美味しい！",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 40.503,
+     "t1": 43.43,
+     "wav": "/root/.cache/voice-director/post/8142d71f982aefe1249fdf275728bbf68cbad658e92b3bdd6226f26dc812c9d3.wav",
+     "gain_db": 0.5,
+     "text": "本当だ、美味しい！",
+     "take": 0,
+     "cer": 0.0
+    }
+   ]
+  },
+  {
+   "id": "L013",
+   "scene": 2,
+   "speaker": "BÀ TƯ",
+   "lang": "vi",
+   "emotion": "happy",
+   "engine": "vieneu",
+   "voice": "Kim Thanh",
+   "start": 43.801,
+   "end": 47.228,
+   "overlap": false,
+   "display": "Khách khen trà ngon kìa, Tí ơi!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 43.801,
+     "t1": 46.27,
+     "wav": "/root/.cache/voice-director/post/9197e09dc59d9e1a9e002288e902d32c6bc285ae546da9b61bf7459a786b080f.wav",
+     "gain_db": 0.5,
+     "text": "Khách khen trà ngon kìa, Tí ơi!",
+     "take": 0,
+     "cer": 0.1034
+    },
+    {
+     "kind": "laugh",
+     "t0": 46.35,
+     "t1": 47.228,
+     "wav": "/root/.cache/voice-director/post/ce678abf3b490472e1a50a9b04b80d08215b6f3257ca3d1346ecedea8eec44d8.wav",
+     "gain_db": -1.5,
+     "text": "Hà hà hà!",
+     "take": 0,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "id": "L014",
+   "scene": 2,
+   "speaker": "BÀ TƯ",
+   "lang": "vi",
+   "emotion": "happy",
+   "engine": "vieneu",
+   "voice": "Kim Thanh",
+   "start": 47.43,
+   "end": 50.774,
+   "overlap": false,
+   "display": "Cảm ơn cháu nhé. Mai lại ghé bà uống trà!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 47.43,
+     "t1": 50.774,
+     "wav": "/root/.cache/voice-director/post/74ac90908ac55c698730815120242c482232580a0c7ebc6c442643493fc1b5b8.wav",
+     "gain_db": 0.5,
+     "text": "Cảm ơn cháu nhé. Mai lại ghé bà uống trà!",
+     "take": 0,
+     "cer": 0.0513
+    }
+   ]
+  },
+  {
+   "id": "L015",
+   "scene": 2,
+   "speaker": "CU TÍ",
+   "lang": "vi",
+   "emotion": "excited",
+   "engine": "vieneu",
+   "voice": "Quỳnh Anh",
+   "start": 50.594,
+   "end": 52.802,
+   "overlap": true,
+   "display": "Nhớ rủ cả cô Nhật nữa nhé!",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 50.594,
+     "t1": 52.005,
+     "wav": "/root/.cache/voice-director/post/56849a1915b6504677619a70a2e0a171d6a4e407ca23ab1a480fc05ae3153fd0.wav",
+     "gain_db": 1.0,
+     "text": "Nhớ rủ cả cô Nhật nữa nhé!",
+     "take": 0,
+     "cer": 0.12
+    },
+    {
+     "kind": "laugh",
+     "t0": 52.085,
+     "t1": 52.802,
+     "wav": "/root/.cache/voice-director/post/c14bd489b6295d06ad023772c89720b733f4de93b463a808a2c051e7a9980e40.wav",
+     "gain_db": -1.0,
+     "text": "Hí hí hí!",
+     "take": 0,
+     "cer": null
+    }
+   ]
+  },
+  {
+   "id": "L016",
+   "scene": 2,
+   "speaker": "YUKI",
+   "lang": "ja",
+   "emotion": "teasing",
+   "engine": "qwen",
+   "voice": "ono_anna",
+   "start": 53.141,
+   "end": 55.318,
+   "overlap": false,
+   "display": "ふふ、また明日ね。",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 53.141,
+     "t1": 55.318,
+     "wav": "/root/.cache/voice-director/post/0be076dab1a974c8d887dbf9d4734382a88c7720a21070efb0679ae681087a5d.wav",
+     "gain_db": 0.0,
+     "text": "ふふ、また明日ね。",
+     "take": 1,
+     "cer": 0.25
+    }
+   ]
+  },
+  {
+   "id": "L017",
+   "scene": 2,
+   "speaker": "NGƯỜI KỂ",
+   "lang": "vi",
+   "emotion": "calm",
+   "engine": "vieneu",
+   "voice": "Thiện Minh",
+   "start": 55.769,
+   "end": 59.022,
+   "overlap": false,
+   "display": "Và thế là, gánh trà nhỏ đầu ngõ có thêm hai người bạn mới.",
+   "segments": [
+    {
+     "kind": "say",
+     "t0": 55.769,
+     "t1": 59.022,
+     "wav": "/root/.cache/voice-director/post/7f865663ed6e2ba39a369001c2e00ba63156ee7d99c39e6a711cfdbd43e4f7b8.wav",
+     "gain_db": -0.5,
+     "text": "Và thế là, gánh trà nhỏ đầu ngõ có thêm hai người bạn mới.",
+     "take": 0,
+     "cer": 0.0714
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "name": "motorcycle_pass",
+   "t": 0.5,
+   "gain": -14.0
+  },
+  {
+   "name": "bicycle_bell_ring",
+   "t": 8.742,
+   "gain": -12.0
+  },
+  {
+   "name": "drink_pour",
+   "t": 27.911,
+   "gain": -12.0
+  },
+  {
+   "name": "coin_cup",
+   "t": 37.885,
+   "gain": -10.0
+  }
+ ],
+ "cues": [
+  {
+   "t0": 0.5,
+   "t1": 3.136,
+   "text": "Sáu giờ sáng, đầu ngõ phố cổ đã\nthơm mùi trà mạn.",
+   "speaker": "NGƯỜI KỂ"
+  },
+  {
+   "t0": 3.511,
+   "t1": 8.742,
+   "text": "Trà nóng đây! Năm nghìn một chén,\nuống vào là tỉnh cả người.",
+   "speaker": "BÀ TƯ"
+  },
+  {
+   "t0": 9.011,
+   "t1": 11.463,
+   "text": "Bà ơi bà, có hai người khách nước\nngoài đang đi tới kìa!",
+   "speaker": "CU TÍ"
+  },
+  {
+   "t0": 11.811,
+   "t1": 15.087,
+   "text": "Good morning! Is this green tea?\nIt smells amazing.",
+   "speaker": "TOM"
+  },
+  {
+   "t0": 15.393,
+   "t1": 20.206,
+   "text": "おはようございます。いい香りですね。",
+   "speaker": "YUKI"
+  },
+  {
+   "t0": 20.56,
+   "t1": 22.729,
+   "text": "Bà ơi, cô kia nói tiếng gì thế ạ?",
+   "speaker": "CU TÍ"
+  },
+  {
+   "t0": 22.938,
+   "t1": 27.911,
+   "text": "Tiếng Nhật đấy cháu. Thôi, mau\nrót trà mời khách đi!",
+   "speaker": "BÀ TƯ"
+  },
+  {
+   "t0": 29.031,
+   "t1": 32.99,
+   "text": "Wow, it's hot! But really good.\nHow much for two cups?",
+   "speaker": "TOM"
+  },
+  {
+   "t0": 33.112,
+   "t1": 34.135,
+   "text": "Hai chén mười nghìn ạ!",
+   "speaker": "CU TÍ"
+  },
+  {
+   "t0": 34.527,
+   "t1": 37.885,
+   "text": "Ten thousand dong? Here you go.\nThank you so much!",
+   "speaker": "TOM"
+  },
+  {
+   "t0": 38.093,
+   "t1": 40.13,
+   "text": "Yuki, try it. It's really good.",
+   "speaker": "TOM"
+  },
+  {
+   "t0": 40.503,
+   "t1": 43.43,
+   "text": "本当だ、美味しい！",
+   "speaker": "YUKI"
+  },
+  {
+   "t0": 43.801,
+   "t1": 47.228,
+   "text": "Khách khen trà ngon kìa, Tí ơi!",
+   "speaker": "BÀ TƯ"
+  },
+  {
+   "t0": 47.43,
+   "t1": 50.554,
+   "text": "Cảm ơn cháu nhé. Mai lại ghé bà uống trà!",
+   "speaker": "BÀ TƯ"
+  },
+  {
+   "t0": 50.594,
+   "t1": 52.802,
+   "text": "Nhớ rủ cả cô Nhật nữa nhé!",
+   "speaker": "CU TÍ"
+  },
+  {
+   "t0": 53.141,
+   "t1": 55.318,
+   "text": "ふふ、また明日ね。",
+   "speaker": "YUKI"
+  },
+  {
+   "t0": 55.769,
+   "t1": 59.022,
+   "text": "Và thế là, gánh trà nhỏ đầu ngõ có\nthêm hai người bạn mới.",
+   "speaker": "NGƯỜI KỂ"
+  }
+ ]
+}

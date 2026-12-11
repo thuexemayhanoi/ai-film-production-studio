@@ -1,0 +1,27 @@
+@title: Gánh trà sáng
+@sfxdir: ../renders/sfx
+
+# Cảnh 1 — Đầu ngõ phố cổ
+[sfx: motorcycle_pass -14]
+NGƯỜI KỂ {calm}: Sáu giờ sáng, đầu ngõ phố cổ đã thơm mùi trà mạn.
+BÀ TƯ {vui}: Trà nóng đây! Năm nghìn một chén, uống vào là tỉnh cả người. [cười]
+[sfx: bicycle_bell_ring -12]
+CU TÍ {hào hứng, nhanh}: Bà ơi bà, có hai người khách nước ngoài đang đi tới kìa!
+TOM {en, curious}: Good morning! Is this green tea? It smells amazing.
+YUKI {ja, happy}: おはようございます。いい香りですね。
+CU TÍ {tò mò}: Bà ơi, cô kia nói tiếng gì thế ạ?
+BÀ TƯ {trêu}: Tiếng Nhật đấy cháu. Thôi, mau rót trà mời khách đi! [cười]
+
+# Cảnh 2 — Bên gánh trà
+[sfx: drink_pour -12]
+TOM {en, surprised}: Wow, it's hot! [nghỉ 0.3] But really good. How much for two cups?
+CU TÍ {hào hứng}: Hai chén mười nghìn ạ!
+TOM {en, happy}: Ten thousand dong? Here you go. Thank you so much!
+[sfx: coin_cup -10]
+TOM {en, curious}: Yuki, try it. It's really good.
+YUKI {ja, surprised}: 本当だ、美味しい！
+BÀ TƯ {vui}: Khách khen trà ngon kìa, Tí ơi! [cười]
+BÀ TƯ {vui}: Cảm ơn cháu nhé. Mai lại ghé bà uống trà!
+>> CU TÍ {hào hứng}: Nhớ rủ cả cô Nhật nữa nhé! [cười]
+YUKI {ja, teasing}: ふふ、また明日ね。
+NGƯỜI KỂ {calm}: Và thế là, gánh trà nhỏ đầu ngõ có thêm hai người bạn mới.

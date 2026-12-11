@@ -1,0 +1,95 @@
+{
+ "status": "PASS",
+ "checks": {
+  "loudness_-14±1": true,
+  "true_peak_<=-1.0": true,
+  "one_voice_per_character": true,
+  "asr_cer_ok": true,
+  "pitch_consistency": true,
+  "subtitles": true,
+  "lipsync_all_speech": true
+ },
+ "loudness": {
+  "I": -14.0,
+  "TP": -1.5
+ },
+ "duration": 60.22,
+ "lines": 17,
+ "clips": 18,
+ "cer_mean": 0.077,
+ "cer_max": 0.2857,
+ "flagged": [],
+ "voices": {
+  "NGƯỜI KỂ": [
+   "Thiện Minh"
+  ],
+  "BÀ TƯ": [
+   "Kim Thanh"
+  ],
+  "CU TÍ": [
+   "Quỳnh Anh"
+  ],
+  "TOM": [
+   "aiden"
+  ],
+  "YUKI": [
+   "ono_anna"
+  ]
+ },
+ "pitch": {
+  "NGƯỜI KỂ": {
+   "median_f0_hz": 113.0,
+   "max_dev_st": 0.68,
+   "outliers": [],
+   "emotional_lines_st": {}
+  },
+  "BÀ TƯ": {
+   "median_f0_hz": 245.6,
+   "max_dev_st": 1.24,
+   "outliers": [],
+   "emotional_lines_st": {}
+  },
+  "TOM": {
+   "median_f0_hz": 170.5,
+   "max_dev_st": 1.92,
+   "outliers": [],
+   "emotional_lines_st": {
+    "L008": 7.31
+   }
+  },
+  "YUKI": {
+   "median_f0_hz": 270.6,
+   "max_dev_st": 1.86,
+   "outliers": [],
+   "emotional_lines_st": {
+    "L012": 2.67
+   }
+  },
+  "CU TÍ": {
+   "median_f0_hz": 255.3,
+   "max_dev_st": 0.0,
+   "outliers": [],
+   "emotional_lines_st": {
+    "L003": -1.16,
+    "L009": -3.03,
+    "L015": -1.16
+   }
+  }
+ },
+ "overlaps": [
+  "L015"
+ ],
+ "stats": {
+  "synth": 2,
+  "cache_hit": 21,
+  "asr": 9,
+  "retakes": 1,
+  "lips": 8,
+  "wall": {
+   "synth_asr": 186.2,
+   "post_lips": 33.1,
+   "mix": 5.6
+  },
+  "qwen_rss_mb": 4937
+ }
+}

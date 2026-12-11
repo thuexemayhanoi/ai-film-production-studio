@@ -1,0 +1,40 @@
+{
+  "_doc": "Emotion → delivery. speed/pitch(semitones)/gain(dB) are applied in post for engines without native emotion (VieNeu). For Qwen the 'instruct' sentence drives emotion and only pace + gain are applied in post. gap = seconds added before the line (negative = picks up faster). Aliases map Vietnamese and English tags to one key.",
+  "emotions": {
+    "neutral":   {"speed": 1.00, "pitch": 0.0,  "gain": 0.0,  "gap": 0.00, "instruct": ""},
+    "calm":      {"speed": 0.96, "pitch": -0.3, "gain": -0.5, "gap": 0.05, "instruct": "Calm and measured, warm storytelling tone."},
+    "happy":     {"speed": 1.04, "pitch": 0.5,  "gain": 0.5,  "gap": -0.03, "instruct": "Cheerful and warm, smiling while speaking."},
+    "excited":   {"speed": 1.09, "pitch": 1.0,  "gain": 1.0,  "gap": -0.08, "instruct": "Very excited and energetic, bright and a little fast."},
+    "curious":   {"speed": 1.00, "pitch": 0.4,  "gain": 0.0,  "gap": 0.00, "instruct": "Curious and friendly, with a light questioning tone."},
+    "surprised": {"speed": 1.05, "pitch": 1.2,  "gain": 0.5,  "gap": -0.05, "instruct": "Surprised, with a rising, amazed intonation."},
+    "sad":       {"speed": 0.92, "pitch": -0.7, "gain": -1.5, "gap": 0.15, "instruct": "Sad and soft, slower, with a heavy heart."},
+    "angry":     {"speed": 1.05, "pitch": -0.3, "gain": 1.5,  "gap": -0.05, "instruct": "Angry, firm and forceful."},
+    "scared":    {"speed": 1.08, "pitch": 0.8,  "gain": -1.0, "gap": 0.00, "instruct": "Nervous and frightened, slightly shaky."},
+    "whisper":   {"speed": 0.95, "pitch": 0.0,  "gain": -6.0, "gap": 0.05, "instruct": "Whispering softly, close and quiet.", "lowpass": 5000},
+    "proud":     {"speed": 0.98, "pitch": 0.2,  "gain": 1.0,  "gap": 0.00, "instruct": "Proud and confident, steady and clear."},
+    "teasing":   {"speed": 1.03, "pitch": 0.6,  "gain": 0.0,  "gap": -0.03, "instruct": "Playful and teasing, with a smile in the voice."}
+  },
+  "aliases": {
+    "trung tính": "neutral", "bình thường": "neutral",
+    "điềm tĩnh": "calm", "trầm": "calm", "kể": "calm",
+    "vui": "happy", "vui vẻ": "happy", "hiền": "happy",
+    "hào hứng": "excited", "phấn khích": "excited",
+    "tò mò": "curious", "hỏi": "curious",
+    "ngạc nhiên": "surprised", "bất ngờ": "surprised",
+    "buồn": "sad", "giận": "angry", "tức": "angry",
+    "sợ": "scared", "lo": "scared", "thì thầm": "whisper", "nói nhỏ": "whisper",
+    "tự hào": "proud", "trêu": "teasing", "đùa": "teasing"
+  },
+  "pace": {"nhanh": 1.08, "fast": 1.08, "rất nhanh": 1.15, "chậm": 0.92, "slow": 0.92, "rất chậm": 0.85},
+  "timing": {
+    "lead_in": 0.5,
+    "scene_gap": 0.8,
+    "same_speaker": 0.22,
+    "turn": 0.38,
+    "answer_after_question": 0.22,
+    "interrupt_overlap": 0.18,
+    "jitter": 0.05,
+    "tail": 1.2
+  },
+  "laugh_gain_db": -2.0
+}
