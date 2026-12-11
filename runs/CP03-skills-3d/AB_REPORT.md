@@ -45,4 +45,4 @@ Cùng kịch bản (truyện cười dân gian, phạm vi công cộng), cùng 9
 | Tam-dai-con-ga_SAU.mp4 | `07dd24583c22a2da670c2372e32202f21b24834dc387ea49fe32e4b37e3af958` | 13819501 |
 | Tam-dai-con-ga_SO-SANH.mp4 | `4b49ac5cdd1464d7cab2c48c08eee0d774d44120c04e6c67348259b273c449ce` | 8328177 |
 
-MP4 không đưa vào Git (đã tải lên Google Drive). Bằng chứng QA: `runs/CP03-skills-3d/evidence/`.
+MP4 không đưa vào Git. Kết nối Google Drive giới hạn khoảng 7 MB mỗi tệp nên 3 MP4 chưa lên Drive (đã gửi trực tiếp cho chủ kênh); trên Drive có báo cáo này và ảnh so sánh, thư mục "AI Film Production Studio – CP03 QA (2026-12-12)". Bằng chứng QA: `runs/CP03-skills-3d/evidence/`.
