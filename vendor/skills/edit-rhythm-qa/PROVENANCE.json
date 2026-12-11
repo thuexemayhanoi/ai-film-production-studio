@@ -1,0 +1,55 @@
+{
+ "id": "edit-rhythm-qa",
+ "upstream": "https://github.com/qiyascc/ai-skills",
+ "commit": "828c3760da3185e5d21b177af1df1dc9bf7b8a03",
+ "license": "MIT",
+ "copied": "unmodified",
+ "note": "",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "945e6f92a7ab8684731d66504179c0eef2dfe8450097472692e16bf752798974",
+   "bytes": 1065
+  },
+  {
+   "path": "skills/cut-point-finder/SKILL.md",
+   "sha256": "d71265888b41711d768dace59fa30ba5f270f113ce45d18a3a831579eb4f8a48",
+   "bytes": 3674
+  },
+  {
+   "path": "skills/cut-point-finder/scripts/cutpoint.py",
+   "sha256": "81339afa1e261d518c6004e94b6281bbb00b17b67e2c656617f596ac22560efc",
+   "bytes": 12646
+  },
+  {
+   "path": "skills/retention-oracle/SKILL.md",
+   "sha256": "8595600fd4b4e8b2eabfa871b90fe983aed54cc7ddc16120cf91748752fadf0a",
+   "bytes": 3304
+  },
+  {
+   "path": "skills/retention-oracle/scripts/retention.py",
+   "sha256": "83e09ea64c2d4a184d58bab95183360303a46e3f60398946f5734054e0a99a60",
+   "bytes": 10705
+  },
+  {
+   "path": "skills/rhythm-architect/SKILL.md",
+   "sha256": "c771774f5d410d213091be68f1438718bdaa33569c36cf56b9279cb379cfc25a",
+   "bytes": 3280
+  },
+  {
+   "path": "skills/rhythm-architect/scripts/rhythm.py",
+   "sha256": "cbd9c6c8d1f7235b541f9a6b40e2a144cc8861b3397b5ded2aed25b2090d7993",
+   "bytes": 14117
+  },
+  {
+   "path": "skills/rule-of-six-judge/SKILL.md",
+   "sha256": "f1c0f30fedeca9462457c74601cd12043f1d308dbeb925007c8f09fa9e209708",
+   "bytes": 3514
+  },
+  {
+   "path": "skills/rule-of-six-judge/scripts/sixjudge.py",
+   "sha256": "c2a83000aa594c2f6d26aad965c01b2079f37752cb1aa025525427013a9f569a",
+   "bytes": 15043
+  }
+ ]
+}

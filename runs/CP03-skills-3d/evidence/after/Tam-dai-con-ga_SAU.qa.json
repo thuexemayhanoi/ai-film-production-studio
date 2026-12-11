@@ -1,0 +1,111 @@
+{
+  "video": "/home/claude/films/out/after/Tam-dai-con-ga_SAU.mp4",
+  "passed": true,
+  "checks": [
+    {
+      "name": "video codec",
+      "level": "PASS",
+      "summary": "h264 (expected h264)",
+      "details": []
+    },
+    {
+      "name": "profile",
+      "level": "INFO",
+      "summary": "High level 31, 720x1280",
+      "details": []
+    },
+    {
+      "name": "pixel format",
+      "level": "PASS",
+      "summary": "yuv420p (expected yuv420p)",
+      "details": []
+    },
+    {
+      "name": "colour tags",
+      "level": "PASS",
+      "summary": "color_space=bt709, color_primaries=bt709, color_transfer=bt709 (expected bt709)",
+      "details": []
+    },
+    {
+      "name": "colour range",
+      "level": "PASS",
+      "summary": "tv (expected tv)",
+      "details": []
+    },
+    {
+      "name": "fps",
+      "level": "INFO",
+      "summary": "24.000",
+      "details": []
+    },
+    {
+      "name": "duration",
+      "level": "PASS",
+      "summary": "42.000 s (expected 42, off +0.000, tolerance 0.092)",
+      "details": []
+    },
+    {
+      "name": "audio codec",
+      "level": "PASS",
+      "summary": "aac (expected aac)",
+      "details": []
+    },
+    {
+      "name": "sample rate",
+      "level": "PASS",
+      "summary": "48000 Hz, 2 ch, 192 kb/s (expected 48000)",
+      "details": []
+    },
+    {
+      "name": "audio length",
+      "level": "PASS",
+      "summary": "42.000 s vs video 42.000 s (+0.000)",
+      "details": []
+    },
+    {
+      "name": "faststart",
+      "level": "PASS",
+      "summary": "moov before mdat",
+      "details": []
+    },
+    {
+      "name": "pops",
+      "level": "PASS",
+      "summary": "8 found, 0 unexplained",
+      "details": [
+        "frame 58 t 2.417 diff 74.64 neighbours 11.90 [expected cut]",
+        "frame 154 t 6.417 diff 124.49 neighbours 0.88 [expected cut]",
+        "frame 226 t 9.417 diff 95.56 neighbours 2.86 [expected cut]",
+        "frame 360 t 15.000 diff 46.05 neighbours 2.73 [expected cut]",
+        "frame 494 t 20.583 diff 71.47 neighbours 1.96 [expected cut]",
+        "frame 590 t 24.583 diff 65.94 neighbours 1.69 [expected cut]",
+        "frame 696 t 29.000 diff 61.02 neighbours 5.02 [expected cut]",
+        "frame 830 t 34.583 diff 57.85 neighbours 0.79 [expected cut]"
+      ]
+    },
+    {
+      "name": "one-frame flashes",
+      "level": "PASS",
+      "summary": "0 found, 0 unexplained",
+      "details": []
+    },
+    {
+      "name": "frozen spans",
+      "level": "PASS",
+      "summary": "0 spans >= 1 s, 0 unexplained",
+      "details": []
+    },
+    {
+      "name": "black frames",
+      "level": "PASS",
+      "summary": "0 spans, 0 unexplained",
+      "details": []
+    },
+    {
+      "name": "motion stats",
+      "level": "INFO",
+      "summary": "1008 frames, median step 1.205, max 124.49",
+      "details": []
+    }
+  ]
+}

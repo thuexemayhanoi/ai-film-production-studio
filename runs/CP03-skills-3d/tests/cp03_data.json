@@ -1,0 +1,519 @@
+{
+ "audit": [
+  [
+   1,
+   "DisturbedMediaGroup/claude-animation-skill",
+   "f7db48f",
+   "MIT",
+   "PASS-INSTALL · PARTIAL (key trên 5.x)",
+   "Góc máy, ống kính, nhịp chuyển động",
+   15,
+   "camera_rig + framing + bảng overshoot/follow chạy trong clip A/B",
+   "key()/ease_move() dùng Action.fcurves đã bị bỏ ở Blender 5.x; runner tự key"
+  ],
+  [
+   2,
+   "studioigor/3d-animator-skill",
+   "16919e1",
+   "MIT",
+   "PASS-INSTALL",
+   "Khẩu hình, cảm xúc mặt, mocap, QA",
+   23,
+   "lipsync.py 4 câu Việt QA ok; apply_face_curves 32 ARKit keys trên MPFB",
+   "fetch_library chặn LAFAN1/Bandai (phi thương mại) mặc định"
+  ],
+  [
+   3,
+   "EL4CTEO/blender-skills",
+   "6a3a46f",
+   "MIT",
+   "PASS-INSTALL",
+   "Blender 5.3 headless: ánh sáng, QA lưới, mặt, rig, tóc, áo, NPR",
+   59,
+   "qa_check.py tìm 6 lỗi thật trên nhân vật; công thức lighting-lookdev dùng trong clip",
+   "Không chạy install/ (ghi ~/.claude)"
+  ],
+  [
+   4,
+   "Leonxlnx/earshot",
+   "7a7f7c5",
+   "MIT; đầu ra tự do; nguồn CC0/PD",
+   "PASS-INSTALL",
+   "SFX, foley, nền",
+   5,
+   "14 SFX trong clip; 2,3 s/âm; 279 MiB",
+   "Không cài extra listen (torch + 776 MB)"
+  ],
+  [
+   5,
+   "qiyascc/ai-skills",
+   "828c376",
+   "MIT",
+   "PASS-INSTALL",
+   "Nhịp phim, hook, giữ chân",
+   9,
+   "retention.py + rhythm.py chạy trên cả 2 clip",
+   "Bỏ 33 skill trading/quảng cáo; autonomous-director trùng qa_video CP02"
+  ],
+  [
+   6,
+   "calesthio/generative-media-skills",
+   "8c85352",
+   "MIT",
+   "PASS-INSTALL",
+   "Tham chiếu đạo diễn hình, diễn xuất, Shorts, foley, mix",
+   21,
+   "Dùng làm quy tắc cho camera/mix CP03",
+   "Bỏ ~70 bài hướng dẫn dịch vụ trả phí"
+  ],
+  [
+   7,
+   "Griff2325/cartoon-motion",
+   "96ea1b0",
+   "MIT",
+   "PASS-INSTALL",
+   "Tham chiếu biểu cảm hoạt hình",
+   7,
+   "Chỉ Markdown",
+   "—"
+  ],
+  [
+   8,
+   "RobLe3/cc-blender-skill",
+   "a2634b5",
+   "MIT",
+   "PASS-REF",
+   "Công thức camera/ánh sáng (MCP)",
+   0,
+   "Không chạy",
+   "Trùng EL4CTEO"
+  ],
+  [
+   9,
+   "MartinRapcan/blender-claude-skill",
+   "ae55304",
+   "MIT",
+   "PASS-REF",
+   "Tham chiếu bpy",
+   0,
+   "Không chạy",
+   "Trùng blender-core"
+  ],
+  [
+   10,
+   "mromidev/claude-blender-skills",
+   "567116b",
+   "MIT",
+   "PASS-REF",
+   "Công thức phim ngắn",
+   0,
+   "Không chạy",
+   "gen_sfx.py gọi ElevenLabs trả phí: loại"
+  ],
+  [
+   11,
+   "Evan1108-Coder/blender-cinematic-modeling-skill",
+   "526d4a9",
+   "MIT",
+   "PASS-REF",
+   "Dựng bối cảnh thủ tục",
+   0,
+   "Không chạy",
+   "Chỉ Markdown"
+  ],
+  [
+   12,
+   "arjun988/blender-skills",
+   "7b6c2b1",
+   "MIT",
+   "PASS-REF",
+   "Tra cứu phong cách",
+   0,
+   "Không chạy",
+   "Thiên về game; meshy-3d trả phí"
+  ],
+  [
+   13,
+   "MRCalderon3D/everything-ai-filmmaking",
+   "b1901fb",
+   "MIT",
+   "BLOCKED cài · PASS-REF",
+   "Cấu trúc kịch bản",
+   0,
+   "Không chạy",
+   "Installer ghi thư mục agent; nhà cung cấp fal/Replicate/ElevenLabs/Gemini"
+  ],
+  [
+   14,
+   "62656456/ai-film-skills",
+   "5fda574",
+   "Apache-2.0",
+   "PASS-REF",
+   "Storyboard/hook (tiếng Trung)",
+   0,
+   "Không chạy",
+   "Prompt cho dịch vụ sinh ảnh/video; module xianxia không giấy phép"
+  ],
+  [
+   15,
+   "UnderleveledBuilder/awesome-short-drama-skills",
+   "8f2168f",
+   "CC0",
+   "PASS-REF",
+   "Danh bạ skill phim ngắn",
+   0,
+   "Không chạy",
+   "Không có mã sản xuất"
+  ],
+  [
+   16,
+   "JCaraballo113/agent-skills (blender-character)",
+   "bb9c9dc",
+   "Không có LICENSE",
+   "BLOCKED",
+   "—",
+   0,
+   "Không chạy",
+   "Không có giấy phép: không chép, không dùng"
+  ],
+  [
+   "T1",
+   "makehumancommunity/mpfb2 2.0.18",
+   "3dd4b20",
+   "GPL-3.0 mã / CC0 tài sản / đầu ra tự do",
+   "PASS",
+   "Nhân vật người",
+   0,
+   "Dựng nhân vật 11 s, 449 MiB",
+   "Đã có trong cine3d, không cài trùng"
+  ],
+  [
+   "T2",
+   "Poly Haven",
+   "—",
+   "CC0",
+   "PASS",
+   "Mô hình, vân, HDRI",
+   0,
+   "Bối cảnh A/B",
+   "Đã có trong cine3d"
+  ],
+  [
+   "T3",
+   "DanielSWolf/rhubarb-lip-sync 1.14.0",
+   "release",
+   "MIT",
+   "PASS",
+   "Khẩu hình 9 hình (dự phòng)",
+   0,
+   "~1,1 s/câu, bản trước",
+   "Đã có trong cine3d"
+  ],
+  [
+   "R1",
+   "Blender EEVEE (bpy 5.3.1, không GPU)",
+   "—",
+   "GPL",
+   "BLOCKED",
+   "Render",
+   0,
+   "80 s/khung 320×180 (OpenGL phần mềm)",
+   "Dùng Cycles CPU"
+  ],
+  [
+   "R2",
+   "Mocap LAFAN1 / Bandai Namco",
+   "—",
+   "CC BY-NC-ND / CC BY-NC",
+   "BLOCKED",
+   "Chuyển động",
+   0,
+   "Không tải",
+   "Phi thương mại"
+  ]
+ ],
+ "catalog": [
+  [
+   "script-hook",
+   "Kịch bản, hook 0-2 s, beat ledger cho Shorts",
+   "craft-references/skills/production/content-formats/social-short-production/SKILL.md",
+   33675,
+   "",
+   ""
+  ],
+  [
+   "camera",
+   "Góc máy, ống kính, chuyển động máy, khung hình dọc 9:16",
+   "animation-direction/SKILL.md",
+   12670,
+   "animation-direction/scripts/anim_lib.py (import: camera_rig, aim_at, ease_move, settle, overshoot, distance_for_framing)",
+   ""
+  ],
+  [
+   "acting-body",
+   "Diễn xuất thân thể: anticipation, overshoot, follow-through, cử chỉ hài",
+   "3d-animator/references/performance.md",
+   11349,
+   "",
+   ""
+  ],
+  [
+   "face-lipsync",
+   "Khẩu hình, cảm xúc mặt, chớp mắt, liếc mắt, gật đầu",
+   "3d-animator/references/facial-animation.md",
+   26848,
+   "3d-animator/scripts/lipsync.py --audio X.wav --text '...' --lang vi --words words.json --out line.json; 3d-animator/scripts/apply_face_curves.py (keys ARKit shape keys on MPFB face units)",
+   ""
+  ],
+  [
+   "lighting",
+   "Ánh sáng theo giờ trong ngày, sương, đèn thực tế (đèn dầu, trăng)",
+   "blender-agent-skills/skills/blender-time-of-day/SKILL.md",
+   6841,
+   "blender-agent-skills/skills/blender-time-of-day/scripts/scene_mood.py (import run(time=..., fog_visibility=...))",
+   ""
+  ],
+  [
+   "materials",
+   "Vật liệu PBR: da, vải, gỗ, kim loại",
+   "blender-agent-skills/skills/blender-pbr-materials/SKILL.md",
+   6126,
+   "",
+   ""
+  ],
+  [
+   "character-build",
+   "Tạo nhân vật người (MPFB2, CC0), tóc, trang phục, rig",
+   "blender-agent-skills/skills/blender-clothing/SKILL.md",
+   5182,
+   "video-youtube: cine3d/blender/build_character.py (MPFB2 đã cài, không cài lại)",
+   ""
+  ],
+  [
+   "stylized-look",
+   "Cel/toon, viền nét, NPR khi cần phong cách hoạt hình người lớn",
+   "blender-agent-skills/skills/blender-stylized-npr/SKILL.md",
+   5843,
+   "blender-agent-skills/skills/blender-stylized-npr/scripts/toon_setup.py",
+   ""
+  ],
+  [
+   "render-cpu",
+   "Render Cycles CPU, không GPU",
+   "blender-agent-skills/skills/blender-rendering/SKILL.md",
+   5887,
+   "runs/CP03-skills-3d/BENCH.md (số đo thật trên 2 vCPU)",
+   ""
+  ],
+  [
+   "sfx-foley",
+   "Hiệu ứng âm thanh, foley, nền môi trường",
+   "earshot/skills/earshot/SKILL.md",
+   47768,
+   "earshot make \"<mô tả tiếng Anh>\" -o out.wav (venv CP03, CPU, không model nghe)",
+   ""
+  ],
+  [
+   "pacing-retention",
+   "Nhịp phim, hook, chỗ người xem bỏ đi, nhịp cắt",
+   "edit-rhythm-qa/skills/retention-oracle/SKILL.md",
+   3304,
+   "edit-rhythm-qa/skills/retention-oracle/scripts/retention.py; edit-rhythm-qa/skills/rhythm-architect/scripts/rhythm.py",
+   ""
+  ],
+  [
+   "qa-art-tech",
+   "QA mỹ thuật và kỹ thuật: lỗi lưới, khung hình, contact sheet, cắt",
+   "blender-agent-skills/skills/blender-asset-qa/SKILL.md",
+   5185,
+   "blender-agent-skills/skills/blender-asset-qa/scripts/qa_check.py; 3d-animator/scripts/contact_sheet.py; runs/CP02-runtime-cpu: qa_video.py --cuts, probe.py (giữ nguyên)",
+   ""
+  ],
+  [
+   "mix-master",
+   "Trộn và master âm thanh",
+   "Giữ đường CP02: FFmpeg loudnorm -14 LUFS / -1.5 dBTP. Chỉ mở craft-references/.../audio-mixing-mastering khi cần chẩn đoán",
+   0,
+   "",
+   ""
+  ]
+ ],
+ "ab": [
+  [
+   "Kỹ thuật giao",
+   "qa_video (codec, BT.709, thời lượng, chớp, đứng hình, khung đen)",
+   "13 pass, 0 warn, 0 fail",
+   "13 pass, 0 warn, 0 fail",
+   "SAME",
+   "qa/*.qa.txt"
+  ],
+  [
+   "Giữ chân (retention-oracle)",
+   "Điểm /100",
+   62,
+   68,
+   "BETTER",
+   "retention/report.md"
+  ],
+  [
+   "Giữ chân",
+   "Chuyển động đầu tiên (s)",
+   1.7,
+   0.0,
+   "BETTER",
+   "retention/report.json"
+  ],
+  [
+   "Giữ chân",
+   "Tổng đoạn chết (s, không chuyển động/không cắt)",
+   9.9,
+   3.4,
+   "BETTER",
+   "retention/report.json"
+  ],
+  [
+   "Nhịp",
+   "Shot TB (s) / số shot (cùng điểm cắt)",
+   "4.67 / 9",
+   "4.2 / 10",
+   "SAME",
+   "rhythm/rhythm.md"
+  ],
+  [
+   "Nhịp",
+   "Vùng phẳng ≥ 6 s (chuyển động thấp + tiếng đều)",
+   0,
+   0,
+   "SAME",
+   "rhythm/rhythm.json"
+  ],
+  [
+   "Khẩu hình",
+   "Tương quan miệng–giọng TB (4 câu)",
+   0.448,
+   0.478,
+   "BETTER",
+   "qa_lipsync.json"
+  ],
+  [
+   "Khẩu hình",
+   "Lệch đồng bộ (khung 60 fps, âm = miệng sớm)",
+   "[-1, -3, -5, -2]",
+   "[0, 0, 0, 0]",
+   "BETTER",
+   "qa_lipsync.json"
+  ],
+  [
+   "Mặt",
+   "Lớp cảm xúc / chớp mắt / liếc mắt / đầu",
+   "7 trạng thái giữ cố định; chớp ngẫu nhiên; không liếc; đầu không theo thoại",
+   "4 cảm xúc theo câu + 7 giữa câu; 13 chớp nghỉ + chớp trong câu; liếc mắt dẫn đầu quay; gật/nghiêng theo giọng",
+   "BETTER",
+   "face/film_face.json"
+  ],
+  [
+   "Diễn xuất thân",
+   "Lớp craft trên cùng blocking 24 khóa",
+   "Mọi khớp đổi cùng lúc",
+   "6 anticipation, 6 overshoot-settle, follow-through đầu 3 / tay 4 khung ±1",
+   "BETTER",
+   "render log 'skills'"
+  ],
+  [
+   "Góc máy",
+   "Khung 9:16, chuyển động máy",
+   "Nhắm tâm đầu (40 % trên trống); 2 máy di chuyển tuyến tính",
+   "Mặt 1/3 trên; tiêu cự theo lens_for_framing; 4 push-in + 2 dolly, xong trước cắt 8 khung; insert POV đọc xuôi",
+   "BETTER",
+   "sheet.jpg"
+  ],
+  [
+   "Ánh sáng",
+   "Công thức lighting-lookdev",
+   "Đèn bàn + cửa sổ + fill",
+   "+ portal cửa sổ, rim lạnh link nhân vật, catchlight theo máy, fill âm, bloom đèn, vignette, +0,5 EV",
+   "BETTER",
+   "sheet.jpg"
+  ],
+  [
+   "Nhân vật",
+   "Lỗi asset-QA (profile render)",
+   "6 lỗi (z-fighting tóc–da 218 cặp)",
+   "4 lỗi (tóc–da 0 cặp; còn mắt 2 lớp, giày, răng)",
+   "BETTER",
+   "asset_qa_*.json"
+  ],
+  [
+   "Âm thanh",
+   "SFX / nguồn",
+   "9 SFX thủ tục (Lemo), không có tiếng gà",
+   "14 SFX earshot (gà gáy, đồng xu, cửa, bước chạy, giấy, vải) đồng bộ khóa diễn",
+   "BETTER",
+   "mix_after.json"
+  ],
+  [
+   "Âm thanh",
+   "Nhạc dưới thoại",
+   "Hạ 8 dB theo hộp câu",
+   "Hạ 9 dB theo đường bao giọng + 3 lần ngắt nhạc trước câu chốt",
+   "BETTER",
+   "mix_cp03.py"
+  ],
+  [
+   "Âm thanh",
+   "Loudness / true peak",
+   "-14.2 LUFS / -1.5 dBTP",
+   "-14.1 LUFS / -1.5 dBTP",
+   "SAME",
+   "ebur128"
+  ],
+  [
+   "Render",
+   "s/khung (360×640, 6 mẫu, 1008 khung)",
+   6.08,
+   5.74,
+   "BETTER",
+   "bench.jsonl"
+  ],
+  [
+   "Render",
+   "RAM đỉnh MiB / CPU %",
+   "1560.8 / 187",
+   "1704.8 / 191",
+   "WORSE nhẹ (+9 % RAM)",
+   "bench.jsonl"
+  ]
+ ],
+ "rollout": [
+  [
+   1,
+   "Clip A/B 42 s 'Tam đại con gà'",
+   "Cùng kịch bản, cùng nhân vật/bối cảnh/cắt/thiết lập render",
+   "XONG"
+  ],
+  [
+   2,
+   "Duyệt bằng mắt của chủ kênh",
+   "Xem before/after/side-by-side trên Drive; đồng ý hay yêu cầu sửa",
+   "CHỜ DUYỆT"
+  ],
+  [
+   3,
+   "3 tập thí điểm (Shorts 9:16)",
+   "Bối cảnh làng/lớp học, trang phục truyền thống, 2 nhân vật; render thử 30–60 s trước",
+   "CHƯA CHẠY"
+  ],
+  [
+   4,
+   "60 Shorts",
+   "Theo lô 5 tập; mỗi lô QA PASS (qa_video, retention, lip-sync ≥ before) mới chạy lô sau",
+   "CHƯA CHẠY"
+  ],
+  [
+   5,
+   "211 truyện cười dân gian",
+   "Kịch bản kiểm nguồn dân gian (public domain), không bôi nhọ nhóm người; render theo lô qua đêm",
+   "CHƯA CHẠY"
+  ]
+ ]
+}

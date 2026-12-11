@@ -1,0 +1,171 @@
+{
+ "dur": 42.0,
+ "voices": [
+  {
+   "wav": "voices/t01.wav",
+   "t": 0.4,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/n01.wav",
+   "t": 2.6,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/n02.wav",
+   "t": 6.6,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/t02.wav",
+   "t": 11.6,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/n03.wav",
+   "t": 18.2,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/t03.wav",
+   "t": 21.0,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/n04.wav",
+   "t": 24.8,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/t04.wav",
+   "t": 29.2,
+   "pan": 0.0
+  },
+  {
+   "wav": "voices/n05.wav",
+   "t": 34.8,
+   "pan": 0.0
+  }
+ ],
+ "music": {
+  "wav": "music/bed.wav",
+  "gain_db": -17,
+  "duck_db": 9,
+  "dropouts": [
+   [
+    20.85,
+    22.7
+   ],
+   [
+    32.15,
+    34.7
+   ],
+   [
+    36.75,
+    38.6
+   ]
+  ]
+ },
+ "ambience": {
+  "wav": "sfx/s02.wav",
+  "gain_db": -24,
+  "duck_db": 4
+ },
+ "sfx": [
+  {
+   "wav": "sfx/s03.wav",
+   "t": 0.05,
+   "gain_db": -16,
+   "pan": 0.05,
+   "room": 0.2
+  },
+  {
+   "wav": "sfx/s08.wav",
+   "t": 3.15,
+   "gain_db": -18,
+   "pan": -0.15,
+   "room": 0.2
+  },
+  {
+   "wav": "sfx/s03.wav",
+   "t": 6.45,
+   "gain_db": -14,
+   "pan": 0.0,
+   "room": 0.15
+  },
+  {
+   "wav": "sfx/s12.wav",
+   "t": 9.72,
+   "gain_db": -24,
+   "pan": 0.3
+  },
+  {
+   "wav": "sfx/s12.wav",
+   "t": 10.52,
+   "gain_db": -24,
+   "pan": -0.3
+  },
+  {
+   "wav": "sfx/s08.wav",
+   "t": 15.55,
+   "gain_db": -18,
+   "pan": 0.0,
+   "room": 0.2
+  },
+  {
+   "wav": "sfx/s13.wav",
+   "t": 16.9,
+   "gain_db": -14,
+   "pan": 0.05,
+   "room": 0.3
+  },
+  {
+   "wav": "sfx/s11.wav",
+   "t": 20.4,
+   "gain_db": -18,
+   "pan": 0.0,
+   "room": 0.25
+  },
+  {
+   "wav": "sfx/s07.wav",
+   "t": 23.2,
+   "gain_db": -15,
+   "pan": -0.55,
+   "room": 0.35
+  },
+  {
+   "wav": "sfx/s06.wav",
+   "t": 24.72,
+   "gain_db": -12,
+   "pan": -0.6,
+   "room": 0.4
+  },
+  {
+   "wav": "sfx/s12.wav",
+   "t": 25.5,
+   "gain_db": -22,
+   "pan": -0.4
+  },
+  {
+   "wav": "sfx/s08.wav",
+   "t": 29.25,
+   "gain_db": -16,
+   "pan": -0.2,
+   "room": 0.2
+  },
+  {
+   "wav": "sfx/s01.wav",
+   "t": 36.9,
+   "gain_db": -9,
+   "pan": 0.35,
+   "room": 0.3
+  },
+  {
+   "wav": "sfx/s11.wav",
+   "t": 37.05,
+   "gain_db": -16,
+   "pan": 0.0,
+   "room": 0.25
+  }
+ ]
+}

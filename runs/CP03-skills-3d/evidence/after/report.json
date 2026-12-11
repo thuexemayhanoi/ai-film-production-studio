@@ -1,0 +1,549 @@
+{
+ "video": {
+  "w": 720,
+  "h": 1280,
+  "fps": 24.0,
+  "dur": 42.0,
+  "audio": true
+ },
+ "score": 68,
+ "likely_drop_second": 34,
+ "first_motion_s": 0.0,
+ "hook_s": 2.375,
+ "cuts": [
+  2.375,
+  2.417,
+  6.417,
+  9.417,
+  15.0,
+  20.583,
+  24.583,
+  29.0,
+  34.583
+ ],
+ "shots": [
+  2.38,
+  0.04,
+  4.0,
+  3.0,
+  5.58,
+  5.58,
+  4.0,
+  4.42,
+  5.58,
+  7.42
+ ],
+ "dead": [
+  [
+   25.3,
+   28.7
+  ]
+ ],
+ "first_text_s": 6.5,
+ "text": [
+  {
+   "t": 0.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 0.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 1.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 1.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 2.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 2.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 3.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 3.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 4.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 4.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 5.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 5.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 6.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 6.5,
+   "words": 3,
+   "text": "ay \\- Sk"
+  },
+  {
+   "t": 7.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 7.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 8.0,
+   "words": 4,
+   "text": "o> Vv \\- De"
+  },
+  {
+   "t": 8.5,
+   "words": 3,
+   "text": "AW, IS YO"
+  },
+  {
+   "t": 9.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 9.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 10.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 10.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 11.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 11.5,
+   "words": 1,
+   "text": "\\>"
+  },
+  {
+   "t": 12.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 12.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 13.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 13.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 14.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 14.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 15.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 15.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 16.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 16.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 17.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 17.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 18.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 18.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 19.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 19.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 20.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 20.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 21.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 21.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 22.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 22.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 23.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 23.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 24.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 24.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 25.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 25.5,
+   "words": 1,
+   "text": "rcs"
+  },
+  {
+   "t": 26.0,
+   "words": 1,
+   "text": "ro"
+  },
+  {
+   "t": 26.5,
+   "words": 1,
+   "text": "ro"
+  },
+  {
+   "t": 27.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 27.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 28.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 28.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 29.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 29.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 30.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 30.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 31.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 31.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 32.0,
+   "words": 1,
+   "text": "4)"
+  },
+  {
+   "t": 32.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 33.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 33.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 34.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 34.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 35.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 35.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 36.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 36.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 37.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 37.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 38.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 38.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 39.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 39.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 40.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 40.5,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 41.0,
+   "words": 0,
+   "text": ""
+  },
+  {
+   "t": 41.5,
+   "words": 0,
+   "text": ""
+  }
+ ],
+ "zone_hits": [
+  {
+   "t": 8.0,
+   "word": "o>"
+  }
+ ],
+ "audio_start_s": 0.1,
+ "silence_gaps": [
+  [
+   32.1,
+   34.8
+  ]
+ ],
+ "lufs": -14.1,
+ "true_peak": -1.4,
+ "tempo": {
+  "bpm": 139.0,
+  "first_beat": 0.176
+ },
+ "off_beat_cuts": [
+  2.417,
+  20.583,
+  29.0,
+  34.583
+ ],
+ "risk_per_second": [
+  25.0,
+  25.0,
+  40.0,
+  15.0,
+  15.0,
+  15.0,
+  30.0,
+  15.0,
+  15.0,
+  30.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  30.0,
+  15.0,
+  15.0,
+  15.0,
+  30.0,
+  40.0,
+  40.0,
+  40.0,
+  40.0,
+  15.0,
+  15.0,
+  15.0,
+  30.0,
+  30.0,
+  45.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0,
+  15.0
+ ],
+ "fixes": [
+  "Hook arrives at 2.4 s (first cut or text). Put the hook line/text on screen in the first 1.0 s.",
+  "Dead stretch 25.3-28.7 s (no motion, no cut): cut it, punch-in, or add B-roll/text.",
+  "Shot 2.4-6.4 s lasts 4.0 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 6.4-9.4 s lasts 3.0 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 9.4-15.0 s lasts 5.6 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 15.0-20.6 s lasts 5.6 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 20.6-24.6 s lasts 4.0 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 24.6-29.0 s lasts 4.4 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 29.0-34.6 s lasts 5.6 s: split it or move the camera (target 1.2-1.6 s).",
+  "Shot 34.6-42.0 s lasts 7.4 s: split it or move the camera (target 1.2-1.6 s).",
+  "Silence 32.1-34.8 s: fill with music/ambience or cut it.",
+  "Text inside shorts UI zones (hidden by buttons/caption): [8.0] s.",
+  "Cuts off the beat/eighth: [2.417, 20.583, 29.0, 34.583] s. Snap them (use beat-snap-reeditor)."
+ ]
+}

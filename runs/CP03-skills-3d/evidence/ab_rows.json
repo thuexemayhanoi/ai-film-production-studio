@@ -1,0 +1,146 @@
+[
+ [
+  "Kỹ thuật giao",
+  "qa_video (codec, BT.709, thời lượng, chớp, đứng hình, khung đen)",
+  "13 pass, 0 warn, 0 fail",
+  "13 pass, 0 warn, 0 fail",
+  "SAME",
+  "qa/*.qa.txt"
+ ],
+ [
+  "Giữ chân (retention-oracle)",
+  "Điểm /100",
+  62,
+  68,
+  "BETTER",
+  "retention/report.md"
+ ],
+ [
+  "Giữ chân",
+  "Chuyển động đầu tiên (s)",
+  1.7,
+  0.0,
+  "BETTER",
+  "retention/report.json"
+ ],
+ [
+  "Giữ chân",
+  "Tổng đoạn chết (s, không chuyển động/không cắt)",
+  9.9,
+  3.4,
+  "BETTER",
+  "retention/report.json"
+ ],
+ [
+  "Nhịp",
+  "Shot TB (s) / số shot (cùng điểm cắt)",
+  "4.67 / 9",
+  "4.2 / 10",
+  "SAME",
+  "rhythm/rhythm.md"
+ ],
+ [
+  "Nhịp",
+  "Vùng phẳng ≥ 6 s (chuyển động thấp + tiếng đều)",
+  0,
+  0,
+  "SAME",
+  "rhythm/rhythm.json"
+ ],
+ [
+  "Khẩu hình",
+  "Tương quan miệng–giọng TB (4 câu)",
+  0.448,
+  0.478,
+  "BETTER",
+  "qa_lipsync.json"
+ ],
+ [
+  "Khẩu hình",
+  "Lệch đồng bộ (khung 60 fps, âm = miệng sớm)",
+  "[-1, -3, -5, -2]",
+  "[0, 0, 0, 0]",
+  "BETTER",
+  "qa_lipsync.json"
+ ],
+ [
+  "Mặt",
+  "Lớp cảm xúc / chớp mắt / liếc mắt / đầu",
+  "7 trạng thái giữ cố định; chớp ngẫu nhiên; không liếc; đầu không theo thoại",
+  "4 cảm xúc theo câu + 7 giữa câu; 13 chớp nghỉ + chớp trong câu; liếc mắt dẫn đầu quay; gật/nghiêng theo giọng",
+  "BETTER",
+  "face/film_face.json"
+ ],
+ [
+  "Diễn xuất thân",
+  "Lớp craft trên cùng blocking 24 khóa",
+  "Mọi khớp đổi cùng lúc",
+  "6 anticipation, 6 overshoot-settle, follow-through đầu 3 / tay 4 khung ±1",
+  "BETTER",
+  "render log 'skills'"
+ ],
+ [
+  "Góc máy",
+  "Khung 9:16, chuyển động máy",
+  "Nhắm tâm đầu (40 % trên trống); 2 máy di chuyển tuyến tính",
+  "Mặt 1/3 trên; tiêu cự theo lens_for_framing; 4 push-in + 2 dolly, xong trước cắt 8 khung; insert POV đọc xuôi",
+  "BETTER",
+  "sheet.jpg"
+ ],
+ [
+  "Ánh sáng",
+  "Công thức lighting-lookdev",
+  "Đèn bàn + cửa sổ + fill",
+  "+ portal cửa sổ, rim lạnh link nhân vật, catchlight theo máy, fill âm, bloom đèn, vignette, +0,5 EV",
+  "BETTER",
+  "sheet.jpg"
+ ],
+ [
+  "Nhân vật",
+  "Lỗi asset-QA (profile render)",
+  "6 lỗi (z-fighting tóc–da 218 cặp)",
+  "4 lỗi (tóc–da 0 cặp; còn mắt 2 lớp, giày, răng)",
+  "BETTER",
+  "asset_qa_*.json"
+ ],
+ [
+  "Âm thanh",
+  "SFX / nguồn",
+  "9 SFX thủ tục (Lemo), không có tiếng gà",
+  "14 SFX earshot (gà gáy, đồng xu, cửa, bước chạy, giấy, vải) đồng bộ khóa diễn",
+  "BETTER",
+  "mix_after.json"
+ ],
+ [
+  "Âm thanh",
+  "Nhạc dưới thoại",
+  "Hạ 8 dB theo hộp câu",
+  "Hạ 9 dB theo đường bao giọng + 3 lần ngắt nhạc trước câu chốt",
+  "BETTER",
+  "mix_cp03.py"
+ ],
+ [
+  "Âm thanh",
+  "Loudness / true peak",
+  "-14.2 LUFS / -1.5 dBTP",
+  "-14.1 LUFS / -1.5 dBTP",
+  "SAME",
+  "ebur128"
+ ],
+ [
+  "Render",
+  "s/khung (360×640, 6 mẫu, 1008 khung)",
+  6.08,
+  5.74,
+  "BETTER",
+  "bench.jsonl"
+ ],
+ [
+  "Render",
+  "RAM đỉnh MiB / CPU %",
+  "1560.8 / 187",
+  "1704.8 / 191",
+  "WORSE nhẹ (+9 % RAM)",
+  "bench.jsonl"
+ ]
+]

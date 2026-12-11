@@ -1,0 +1,1 @@
+segment1 frames 1-368: 2284.0 s for 367 intervals -> 6.22 s/frame

@@ -14,3 +14,5 @@
 | Khoa học | Kiểm nguồn, ghi rõ mô hình minh họa; dùng diagram/3D theo case. |
 | Lịch sử | Tách tư liệu và tái dựng, kiểm nhân vật/địa danh, asset có quyền. |
 | Nhiều tập | Bible và ID dùng chung, checkpoint và output riêng từng tập, smoke công cụ trước khi đổi preset. |
+
+**CP03 · lane 3D:** xem `runs/CP03-skills-3d/PRODUCTION_3D_CP03.md` (nhân vật MPFB + sửa QA, khẩu hình Việt, craft diễn xuất, camera 9:16, look-dev, SFX earshot, QA nhịp). Chọn skill bằng `python3 tools/skill_pick.py <lane>`.

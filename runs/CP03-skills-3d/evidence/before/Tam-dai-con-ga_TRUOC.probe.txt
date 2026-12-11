@@ -1,0 +1,7 @@
+file      /home/claude/films/out/before/Tam-dai-con-ga_TRUOC.mp4
+duration  42.00 s
+size      9.11 MiB
+video     h264 720x1280 @ 24.00 fps, yuv420p
+audio     aac 48000 Hz, 2 ch
+
+OK    all checks passed

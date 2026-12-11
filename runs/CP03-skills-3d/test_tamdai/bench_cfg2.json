@@ -1,0 +1,7 @@
+[
+ {"name": "s1", "res": [360, 640], "samples": 1, "use_denoising": false},
+ {"name": "s4", "res": [360, 640], "samples": 4, "adaptive_threshold": 0.08, "sss": false, "max_bounces": 3, "diffuse_bounces": 1, "glossy_bounces": 1},
+ {"name": "s8_transp2", "res": [360, 640], "samples": 8, "adaptive_threshold": 0.06, "sss": false, "max_bounces": 3, "diffuse_bounces": 1, "glossy_bounces": 1, "transparent_max_bounces": 3},
+ {"name": "s8_nohair", "res": [360, 640], "samples": 8, "adaptive_threshold": 0.06, "sss": false, "max_bounces": 3, "diffuse_bounces": 1, "glossy_bounces": 1, "hide": ["_hair_", "eyelashes", "eyebrows"]},
+ {"name": "s8_noprops", "res": [360, 640], "samples": 8, "adaptive_threshold": 0.06, "sss": false, "max_bounces": 3, "diffuse_bounces": 1, "glossy_bounces": 1, "hide": ["bookshelf", "book_", "vase", "brass", "plant", "tea_set"]}
+]

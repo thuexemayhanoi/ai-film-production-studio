@@ -1,0 +1,741 @@
+{
+ "curves": "/home/claude/films/tamdai/face/film_face.json",
+ "id": "film",
+ "scene_fps": 24.0,
+ "curve_fps": 60.0,
+ "lead_in": 0.0,
+ "start_frame": 1,
+ "frame_range": [
+  1,
+  1009
+ ],
+ "meshes": {
+  "thaydo_body": {
+   "mapped": [
+    [
+     "browDownLeft",
+     "browDownLeft",
+     "exact"
+    ],
+    [
+     "browDownRight",
+     "browDownRight",
+     "exact"
+    ],
+    [
+     "browInnerUp",
+     "browInnerUp",
+     "exact"
+    ],
+    [
+     "browOuterUpLeft",
+     "browOuterUpLeft",
+     "exact"
+    ],
+    [
+     "browOuterUpRight",
+     "browOuterUpRight",
+     "exact"
+    ],
+    [
+     "cheekSquintLeft",
+     "cheekSquintLeft",
+     "exact"
+    ],
+    [
+     "cheekSquintRight",
+     "cheekSquintRight",
+     "exact"
+    ],
+    [
+     "eyeBlinkLeft",
+     "eyeBlinkLeft",
+     "exact"
+    ],
+    [
+     "eyeBlinkRight",
+     "eyeBlinkRight",
+     "exact"
+    ],
+    [
+     "eyeSquintLeft",
+     "eyeSquintLeft",
+     "exact"
+    ],
+    [
+     "eyeSquintRight",
+     "eyeSquintRight",
+     "exact"
+    ],
+    [
+     "eyeWideLeft",
+     "eyeWideLeft",
+     "exact"
+    ],
+    [
+     "eyeWideRight",
+     "eyeWideRight",
+     "exact"
+    ],
+    [
+     "jawOpen",
+     "jawOpen",
+     "exact"
+    ],
+    [
+     "mouthClose",
+     "mouthClose",
+     "exact"
+    ],
+    [
+     "mouthFrownLeft",
+     "mouthFrownLeft",
+     "exact"
+    ],
+    [
+     "mouthFrownRight",
+     "mouthFrownRight",
+     "exact"
+    ],
+    [
+     "mouthFunnel",
+     "mouthFunnel",
+     "exact"
+    ],
+    [
+     "mouthLowerDownLeft",
+     "mouthLowerDownLeft",
+     "exact"
+    ],
+    [
+     "mouthLowerDownRight",
+     "mouthLowerDownRight",
+     "exact"
+    ],
+    [
+     "mouthPressLeft",
+     "mouthPressLeft",
+     "exact"
+    ],
+    [
+     "mouthPressRight",
+     "mouthPressRight",
+     "exact"
+    ],
+    [
+     "mouthPucker",
+     "mouthPucker",
+     "exact"
+    ],
+    [
+     "mouthRollLower",
+     "mouthRollLower",
+     "exact"
+    ],
+    [
+     "mouthSmileLeft",
+     "mouthSmileLeft",
+     "exact"
+    ],
+    [
+     "mouthSmileRight",
+     "mouthSmileRight",
+     "exact"
+    ],
+    [
+     "mouthStretchLeft",
+     "mouthStretchLeft",
+     "exact"
+    ],
+    [
+     "mouthStretchRight",
+     "mouthStretchRight",
+     "exact"
+    ],
+    [
+     "mouthUpperUpLeft",
+     "mouthUpperUpLeft",
+     "exact"
+    ],
+    [
+     "mouthUpperUpRight",
+     "mouthUpperUpRight",
+     "exact"
+    ],
+    [
+     "noseSneerLeft",
+     "noseSneerLeft",
+     "exact"
+    ],
+    [
+     "noseSneerRight",
+     "noseSneerRight",
+     "exact"
+    ]
+   ],
+   "unused_keys": [
+    "$md-$as-$ma-$yn",
+    "$md-$as-$ma-old",
+    "$md-universal-$ma-$yn-min$mu-min$wg",
+    "$md-universal-$ma-$yn-min$mu-$av$wg",
+    "$md-universal-$ma-$yn-$av$mu-min$wg",
+    "$md-universal-$ma-$yn-$av$mu-$av$wg",
+    "$md-universal-$ma-old-min$mu-$av$wg",
+    "$md-universal-$ma-old-$av$mu-min$wg",
+    "$md-universal-$ma-old-$av$mu-$av$wg",
+    "$md-$ma-$yn-$av$mu-min$wg-max$hg",
+    "$md-$ma-$yn-$av$mu-$av$wg-max$hg",
+    "$md-$ma-old-$av$mu-$av$wg-max$hg",
+    "$md-$ma-$yn-min$mu-$av$wg-$id$pr",
+    "$md-$ma-$yn-$av$mu-min$wg-$id$pr",
+    "$md-$ma-$yn-$av$mu-$av$wg-$id$pr",
+    "$md-$ma-old-$av$mu-$av$wg-$id$pr",
+    "aa_02",
+    "aa_ah_ax_01",
+    "ao_03",
+    "aw_09",
+    "ay_11",
+    "d_t_n_19",
+    "er_05",
+    "ey_eh_uh_04",
+    "f_v_18",
+    "h_12",
+    "k_g_ng_20",
+    "l_14",
+    "ow_08",
+    "oy_10",
+    "p_b_m_21",
+    "r_13",
+    "sh_ch_jh_zh_16",
+    "sil_00",
+    "s_z_15",
+    "th_dh_17",
+    "w_uw_07",
+    "y_iy_ih_ix_06",
+    "cheekPuff",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthLeft",
+    "mouthRight",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "tongueOut"
+   ],
+   "clipped": {},
+   "action": "film_face.thaydo_body"
+  },
+  "thaydo_clothes_male_casualsuit01": {
+   "mapped": [],
+   "unused_keys": [],
+   "clipped": {}
+  },
+  "thaydo_clothes_shoes02": {
+   "mapped": [],
+   "unused_keys": [],
+   "clipped": {}
+  },
+  "thaydo_eyebrows_eyebrow005": {
+   "mapped": [
+    [
+     "browDownLeft",
+     "browDownLeft",
+     "exact"
+    ],
+    [
+     "browDownRight",
+     "browDownRight",
+     "exact"
+    ],
+    [
+     "browInnerUp",
+     "browInnerUp",
+     "exact"
+    ],
+    [
+     "browOuterUpLeft",
+     "browOuterUpLeft",
+     "exact"
+    ],
+    [
+     "browOuterUpRight",
+     "browOuterUpRight",
+     "exact"
+    ],
+    [
+     "cheekSquintLeft",
+     "cheekSquintLeft",
+     "exact"
+    ],
+    [
+     "cheekSquintRight",
+     "cheekSquintRight",
+     "exact"
+    ],
+    [
+     "eyeBlinkLeft",
+     "eyeBlinkLeft",
+     "exact"
+    ],
+    [
+     "eyeBlinkRight",
+     "eyeBlinkRight",
+     "exact"
+    ],
+    [
+     "eyeWideLeft",
+     "eyeWideLeft",
+     "exact"
+    ],
+    [
+     "eyeWideRight",
+     "eyeWideRight",
+     "exact"
+    ],
+    [
+     "noseSneerLeft",
+     "noseSneerLeft",
+     "exact"
+    ],
+    [
+     "noseSneerRight",
+     "noseSneerRight",
+     "exact"
+    ]
+   ],
+   "unused_keys": [
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight"
+   ],
+   "clipped": {},
+   "action": "film_face.thaydo_eyebrows_eyebrow005"
+  },
+  "thaydo_eyelashes_eyelashes02": {
+   "mapped": [
+    [
+     "browDownLeft",
+     "browDownLeft",
+     "exact"
+    ],
+    [
+     "browDownRight",
+     "browDownRight",
+     "exact"
+    ],
+    [
+     "cheekSquintLeft",
+     "cheekSquintLeft",
+     "exact"
+    ],
+    [
+     "cheekSquintRight",
+     "cheekSquintRight",
+     "exact"
+    ],
+    [
+     "eyeBlinkLeft",
+     "eyeBlinkLeft",
+     "exact"
+    ],
+    [
+     "eyeBlinkRight",
+     "eyeBlinkRight",
+     "exact"
+    ],
+    [
+     "eyeSquintLeft",
+     "eyeSquintLeft",
+     "exact"
+    ],
+    [
+     "eyeSquintRight",
+     "eyeSquintRight",
+     "exact"
+    ],
+    [
+     "eyeWideLeft",
+     "eyeWideLeft",
+     "exact"
+    ],
+    [
+     "eyeWideRight",
+     "eyeWideRight",
+     "exact"
+    ],
+    [
+     "mouthSmileLeft",
+     "mouthSmileLeft",
+     "exact"
+    ],
+    [
+     "mouthSmileRight",
+     "mouthSmileRight",
+     "exact"
+    ],
+    [
+     "mouthStretchLeft",
+     "mouthStretchLeft",
+     "exact"
+    ],
+    [
+     "mouthStretchRight",
+     "mouthStretchRight",
+     "exact"
+    ],
+    [
+     "noseSneerLeft",
+     "noseSneerLeft",
+     "exact"
+    ],
+    [
+     "noseSneerRight",
+     "noseSneerRight",
+     "exact"
+    ]
+   ],
+   "unused_keys": [
+    "cheekPuff",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight"
+   ],
+   "clipped": {},
+   "action": "film_face.thaydo_eyelashes_eyelashes02"
+  },
+  "thaydo_eyes_high-poly": {
+   "mapped": [],
+   "unused_keys": [
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight"
+   ],
+   "clipped": {}
+  },
+  "thaydo_hair_short02": {
+   "mapped": [
+    [
+     "browDownLeft",
+     "browDownLeft",
+     "exact"
+    ],
+    [
+     "browDownRight",
+     "browDownRight",
+     "exact"
+    ],
+    [
+     "browInnerUp",
+     "browInnerUp",
+     "exact"
+    ],
+    [
+     "browOuterUpLeft",
+     "browOuterUpLeft",
+     "exact"
+    ],
+    [
+     "browOuterUpRight",
+     "browOuterUpRight",
+     "exact"
+    ],
+    [
+     "cheekSquintLeft",
+     "cheekSquintLeft",
+     "exact"
+    ],
+    [
+     "cheekSquintRight",
+     "cheekSquintRight",
+     "exact"
+    ],
+    [
+     "jawOpen",
+     "jawOpen",
+     "exact"
+    ],
+    [
+     "mouthClose",
+     "mouthClose",
+     "exact"
+    ],
+    [
+     "mouthFrownLeft",
+     "mouthFrownLeft",
+     "exact"
+    ],
+    [
+     "mouthFrownRight",
+     "mouthFrownRight",
+     "exact"
+    ],
+    [
+     "mouthFunnel",
+     "mouthFunnel",
+     "exact"
+    ],
+    [
+     "mouthPressLeft",
+     "mouthPressLeft",
+     "exact"
+    ],
+    [
+     "mouthPressRight",
+     "mouthPressRight",
+     "exact"
+    ],
+    [
+     "mouthPucker",
+     "mouthPucker",
+     "exact"
+    ],
+    [
+     "mouthSmileLeft",
+     "mouthSmileLeft",
+     "exact"
+    ],
+    [
+     "mouthSmileRight",
+     "mouthSmileRight",
+     "exact"
+    ],
+    [
+     "mouthStretchLeft",
+     "mouthStretchLeft",
+     "exact"
+    ],
+    [
+     "mouthStretchRight",
+     "mouthStretchRight",
+     "exact"
+    ],
+    [
+     "noseSneerLeft",
+     "noseSneerLeft",
+     "exact"
+    ],
+    [
+     "noseSneerRight",
+     "noseSneerRight",
+     "exact"
+    ]
+   ],
+   "unused_keys": [
+    "aa_02",
+    "aa_ah_ax_01",
+    "ao_03",
+    "aw_09",
+    "ay_11",
+    "d_t_n_19",
+    "er_05",
+    "ey_eh_uh_04",
+    "f_v_18",
+    "h_12",
+    "k_g_ng_20",
+    "l_14",
+    "ow_08",
+    "oy_10",
+    "p_b_m_21",
+    "r_13",
+    "sh_ch_jh_zh_16",
+    "w_uw_07",
+    "y_iy_ih_ix_06",
+    "cheekPuff",
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthLeft",
+    "mouthRight"
+   ],
+   "clipped": {},
+   "action": "film_face.thaydo_hair_short02"
+  },
+  "thaydo_teeth_teeth_base": {
+   "mapped": [
+    [
+     "jawOpen",
+     "jawOpen",
+     "exact"
+    ]
+   ],
+   "unused_keys": [
+    "aa_02",
+    "aa_ah_ax_01",
+    "ao_03",
+    "aw_09",
+    "ay_11",
+    "d_t_n_19",
+    "er_05",
+    "ey_eh_uh_04",
+    "h_12",
+    "k_g_ng_20",
+    "l_14",
+    "ow_08",
+    "oy_10",
+    "p_b_m_21",
+    "th_dh_17",
+    "jawForward",
+    "jawLeft",
+    "jawRight"
+   ],
+   "clipped": {},
+   "action": "film_face.thaydo_teeth_teeth_base"
+  },
+  "thaydo_tongue_tongue01": {
+   "mapped": [
+    [
+     "jawOpen",
+     "jawOpen",
+     "exact"
+    ]
+   ],
+   "unused_keys": [
+    "aa_02",
+    "aa_ah_ax_01",
+    "ao_03",
+    "aw_09",
+    "ay_11",
+    "d_t_n_19",
+    "er_05",
+    "ey_eh_uh_04",
+    "h_12",
+    "k_g_ng_20",
+    "l_14",
+    "ow_08",
+    "oy_10",
+    "p_b_m_21",
+    "th_dh_17",
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "tongueOut"
+   ],
+   "clipped": {},
+   "action": "film_face.thaydo_tongue_tongue01"
+  }
+ },
+ "unmapped_curves": [],
+ "bones": {
+  "facing": {
+   "forward": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "from": "eye bones"
+  },
+  "mode": "layer",
+  "neck01": {
+   "share": 0.35,
+   "axes": {
+    "pitch": [
+     -0.9998611807823181,
+     -0.010050642304122448,
+     0.013292974792420864
+    ],
+    "yaw": [
+     -0.013292900286614895,
+     0.962079644203186,
+     -0.27244463562965393
+    ],
+    "roll": [
+     -0.010050636716187,
+     -0.27258527278900146,
+     -0.9620790481567383
+    ]
+   },
+   "rotation_mode": "QUATERNION",
+   "keys": 4036
+  },
+  "head": {
+   "share": 0.65,
+   "axes": {
+    "pitch": [
+     -1.0,
+     0.0,
+     7.450581485102248e-09
+    ],
+    "yaw": [
+     -1.1175871783564162e-08,
+     0.9970389604568481,
+     0.07689771056175232
+    ],
+    "roll": [
+     0.0,
+     0.07689787447452545,
+     -0.9970389604568481
+    ]
+   },
+   "rotation_mode": "QUATERNION",
+   "keys": 4036
+  },
+  "eye.L": {
+   "share": 1.0,
+   "axes": {
+    "pitch": [
+     0.9937773942947388,
+     -0.10709822922945023,
+     -0.030601361766457558
+    ],
+    "yaw": [
+     0.01054997555911541,
+     -0.18299540877342224,
+     0.9830572009086609
+    ]
+   },
+   "rotation_mode": "QUATERNION",
+   "keys": 4036
+  },
+  "eye.R": {
+   "share": 1.0,
+   "axes": {
+    "pitch": [
+     0.9937773942947388,
+     0.10709822922945023,
+     0.030601361766457558
+    ],
+    "yaw": [
+     -0.010549945756793022,
+     -0.18299540877342224,
+     0.9830572009086609
+    ]
+   },
+   "rotation_mode": "QUATERNION",
+   "keys": 4036
+  },
+  "nla": {
+   "pushed_down": "thaydo_rigAction",
+   "track": "FaceCurves"
+  },
+  "action": "film_face.thaydo_rig"
+ },
+ "keys_written": 100900
+}

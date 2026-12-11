@@ -1,0 +1,28 @@
+QA /home/claude/films/out/after/Tam-dai-con-ga_SAU.mp4
+  [PASS] video codec: h264 (expected h264)
+  [INFO] profile: High level 31, 720x1280
+  [PASS] pixel format: yuv420p (expected yuv420p)
+  [PASS] colour tags: color_space=bt709, color_primaries=bt709, color_transfer=bt709 (expected bt709)
+  [PASS] colour range: tv (expected tv)
+  [INFO] fps: 24.000
+  [PASS] duration: 42.000 s (expected 42, off +0.000, tolerance 0.092)
+  [PASS] audio codec: aac (expected aac)
+  [PASS] sample rate: 48000 Hz, 2 ch, 192 kb/s (expected 48000)
+  [PASS] audio length: 42.000 s vs video 42.000 s (+0.000)
+  [PASS] faststart: moov before mdat
+  [PASS] pops: 8 found, 0 unexplained
+      frame 58 t 2.417 diff 74.64 neighbours 11.90 [expected cut]
+      frame 154 t 6.417 diff 124.49 neighbours 0.88 [expected cut]
+      frame 226 t 9.417 diff 95.56 neighbours 2.86 [expected cut]
+      frame 360 t 15.000 diff 46.05 neighbours 2.73 [expected cut]
+      frame 494 t 20.583 diff 71.47 neighbours 1.96 [expected cut]
+      frame 590 t 24.583 diff 65.94 neighbours 1.69 [expected cut]
+      frame 696 t 29.000 diff 61.02 neighbours 5.02 [expected cut]
+      frame 830 t 34.583 diff 57.85 neighbours 0.79 [expected cut]
+  [PASS] one-frame flashes: 0 found, 0 unexplained
+  [PASS] frozen spans: 0 spans >= 1 s, 0 unexplained
+  [PASS] black frames: 0 spans, 0 unexplained
+  [INFO] motion stats: 1008 frames, median step 1.205, max 124.49
+PASS: 13 pass, 0 warn, 0 fail
+wrote /home/claude/films/out/after/qa/Tam-dai-con-ga_SAU.qa.txt
+wrote /home/claude/films/out/after/qa/Tam-dai-con-ga_SAU.qa.json

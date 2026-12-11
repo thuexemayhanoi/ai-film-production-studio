@@ -6,3 +6,4 @@
 - Không dịch vụ trả phí, không secret, không upload source cho vendor, không cài global.
 - Mở CHECKPOINT.md → tiếp bước còn thiếu. So hash trước khi rerender.
 - Dùng lại visual ID và cue sheet. Script làm việc lặp. Một tác nhân mặc định.
+- 3D (CP03): lane opt-in `runs/CP03-skills-3d/pipeline/`; skill ngoài chỉ mở qua `tools/skill_pick.py <lane>` (tối đa 3 tệp).

@@ -1,0 +1,51 @@
+{
+ "events": [
+  {
+   "name": "crickets",
+   "t": 0.0,
+   "dur": 42.0,
+   "gain": 0.5
+  },
+  {
+   "name": "whoosh",
+   "t": 9.75,
+   "gain": 0.4
+  },
+  {
+   "name": "rattle",
+   "t": 16.4,
+   "dur": 0.8,
+   "gain": 0.45
+  },
+  {
+   "name": "clink",
+   "t": 17.4,
+   "gain": 0.45
+  },
+  {
+   "name": "chair",
+   "t": 20.4,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 24.2,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 24.55,
+   "gain": 0.5
+  },
+  {
+   "name": "door",
+   "t": 24.8,
+   "gain": 0.55
+  },
+  {
+   "name": "ding",
+   "t": 36.9,
+   "gain": 0.6
+  }
+ ]
+}

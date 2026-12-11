@@ -1,0 +1,54 @@
+{
+ "t01": {
+  "before_rhubarb": {
+   "r": 0.555,
+   "lag_frames_60fps": -1,
+   "closed_share_voiced": 0.044
+  },
+  "after_lipsync": {
+   "r": 0.606,
+   "lag_frames_60fps": 0,
+   "closed_share_voiced": 0.0
+  }
+ },
+ "t02": {
+  "before_rhubarb": {
+   "r": 0.496,
+   "lag_frames_60fps": -3,
+   "closed_share_voiced": 0.13
+  },
+  "after_lipsync": {
+   "r": 0.606,
+   "lag_frames_60fps": 0,
+   "closed_share_voiced": 0.109
+  }
+ },
+ "t03": {
+  "before_rhubarb": {
+   "r": 0.441,
+   "lag_frames_60fps": -5,
+   "closed_share_voiced": 0.059
+  },
+  "after_lipsync": {
+   "r": 0.395,
+   "lag_frames_60fps": 0,
+   "closed_share_voiced": 0.0
+  }
+ },
+ "t04": {
+  "before_rhubarb": {
+   "r": 0.299,
+   "lag_frames_60fps": -2,
+   "closed_share_voiced": 0.064
+  },
+  "after_lipsync": {
+   "r": 0.304,
+   "lag_frames_60fps": 0,
+   "closed_share_voiced": 0.0
+  }
+ },
+ "_mean_r": {
+  "before_rhubarb": 0.448,
+  "after_lipsync": 0.478
+ }
+}

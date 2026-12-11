@@ -1,0 +1,22 @@
+{"label": "tts_vieneu_9lines", "rc": 0, "wall_s": 17.76, "cpu_pct": 95, "max_rss_mib": 843.2, "at": "2026-12-12T00:51:58+07:00"}
+{"label": "lipsync_t04", "rc": 0, "wall_s": 1.2, "cpu_pct": 90, "max_rss_mib": 115.2, "at": "2026-12-12T00:52:20+07:00"}
+{"label": "build_character_thaydo", "rc": 0, "wall_s": 11.07, "cpu_pct": 96, "max_rss_mib": 448.8, "at": "2026-12-12T00:53:06+07:00"}
+{"label": "rhubarb_t01", "rc": 0, "wall_s": 1.13, "cpu_pct": 80, "max_rss_mib": 68.3, "at": "2026-12-12T00:53:33+07:00"}
+{"label": "rhubarb_t02", "rc": 0, "wall_s": 1.07, "cpu_pct": 96, "max_rss_mib": 68.6, "at": "2026-12-12T00:53:34+07:00"}
+{"label": "rhubarb_t03", "rc": 0, "wall_s": 1.03, "cpu_pct": 83, "max_rss_mib": 68.4, "at": "2026-12-12T00:53:36+07:00"}
+{"label": "rhubarb_t04", "rc": 0, "wall_s": 1.04, "cpu_pct": 99, "max_rss_mib": 68.6, "at": "2026-12-12T00:53:37+07:00"}
+{"label": "probe_still", "rc": 0, "wall_s": 15.58, "cpu_pct": 172, "max_rss_mib": 1549.9, "at": "2026-12-12T00:53:59+07:00"}
+{"label": "bench_before_12f", "rc": -15, "wall_s": 623.65, "cpu_pct": 192, "max_rss_mib": 1689.3, "at": "2026-12-12T01:06:29+07:00"}
+{"label": "anim_test_8f", "rc": 0, "wall_s": 63.87, "cpu_pct": 179, "max_rss_mib": 1559.5, "at": "2026-12-12T01:11:11+07:00"}
+{"label": "lipsync_4lines", "rc": 0, "wall_s": 2.11, "cpu_pct": 61, "max_rss_mib": 115.8, "at": "2026-12-12T01:14:48+07:00"}
+{"label": "after_stills", "rc": 1, "wall_s": 16.49, "cpu_pct": 96, "max_rss_mib": 472.5, "at": "2026-12-12T01:15:16+07:00"}
+{"label": "after_stills", "rc": 0, "wall_s": 76.88, "cpu_pct": 96, "max_rss_mib": 1711.0, "at": "2026-12-12T01:16:46+07:00"}
+{"label": "earshot_one", "rc": 0, "wall_s": 2.32, "cpu_pct": 94, "max_rss_mib": 278.5, "at": "2026-12-12T01:19:50+07:00"}
+{"label": "music_bed", "rc": 0, "wall_s": 14.81, "cpu_pct": 95, "max_rss_mib": 288.2, "at": "2026-12-12T01:20:21+07:00"}
+{"label": "mix_before", "rc": 0, "wall_s": 17.25, "cpu_pct": 92, "max_rss_mib": 308.9, "at": "2026-12-12T01:20:57+07:00"}
+{"label": "mix_after", "rc": 0, "wall_s": 5.31, "cpu_pct": 90, "max_rss_mib": 337.4, "at": "2026-12-12T01:21:41+07:00"}
+{"label": "asset_qa_thaydo", "rc": 0, "wall_s": 5.17, "cpu_pct": 89, "max_rss_mib": 460.8, "at": "2026-12-12T01:22:33+07:00"}
+{"label": "render_before_full", "rc": 0, "wall_s": 6126.14, "cpu_pct": 187, "max_rss_mib": 1560.8, "at": "2026-12-12T02:53:29+07:00"}
+{"label": "render_after_resume", "rc": 0, "wall_s": 3478.17, "cpu_pct": 191, "max_rss_mib": 1704.8, "at": "2026-12-12T04:45:14+07:00"}
+{"label": "render_after_full", "rc": 0, "wall_s": 5781.17, "cpu_pct": 191, "max_rss_mib": 1704.8, "at": "2026-12-12T04:45:14+07:00", "note": "2 segments (environment restart at frame 368): 2303 s + 3478 s"}
+{"label": "render_after_shot6_fix", "rc": 0, "wall_s": 592.71, "cpu_pct": 192, "max_rss_mib": 1712.0, "at": "2026-12-12T05:05:49+07:00"}

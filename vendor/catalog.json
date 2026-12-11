@@ -1,0 +1,84 @@
+{
+ "version": "CP03-2026-12-12",
+ "rule": "Open only the files listed for the current task (at most 3). Never load a whole vendor folder. Scripts are run, not read.",
+ "root": "vendor/skills",
+ "lanes": {
+  "script-hook": {
+   "vi": "Kịch bản, hook 0-2 s, beat ledger cho Shorts",
+   "open": ["craft-references/skills/production/content-formats/social-short-production/SKILL.md"],
+   "with": "DirectorSKILL (đã cài ở CP01) vẫn là skill chính; file này chỉ thêm hook và bảng beat cho Shorts dọc",
+   "run": []
+  },
+  "camera": {
+   "vi": "Góc máy, ống kính, chuyển động máy, khung hình dọc 9:16",
+   "open": ["animation-direction/SKILL.md"],
+   "more": ["animation-direction/references/camera-moves.md", "craft-references/skills/production/creative-direction/cinematic-shot-direction/SKILL.md"],
+   "run": ["animation-direction/scripts/anim_lib.py (import: camera_rig, aim_at, ease_move, settle, overshoot, distance_for_framing)"]
+  },
+  "acting-body": {
+   "vi": "Diễn xuất thân thể: anticipation, overshoot, follow-through, cử chỉ hài",
+   "open": ["3d-animator/references/performance.md"],
+   "more": ["cartoon-motion/skills/cartoon-motion/SKILL.md", "animation-direction/references/motion-principles.md"],
+   "run": []
+  },
+  "face-lipsync": {
+   "vi": "Khẩu hình, cảm xúc mặt, chớp mắt, liếc mắt, gật đầu",
+   "open": ["3d-animator/references/facial-animation.md"],
+   "run": ["3d-animator/scripts/lipsync.py --audio X.wav --text '...' --lang vi --words words.json --out line.json",
+           "3d-animator/scripts/apply_face_curves.py (keys ARKit shape keys on MPFB face units)"],
+   "requires": ["numpy", "scipy", "espeak-ng (G2P tiếng Việt)"]
+  },
+  "lighting": {
+   "vi": "Ánh sáng theo giờ trong ngày, sương, đèn thực tế (đèn dầu, trăng)",
+   "open": ["blender-agent-skills/skills/blender-time-of-day/SKILL.md"],
+   "more": ["blender-agent-skills/skills/blender-lighting-lookdev/SKILL.md", "craft-references/skills/production/creative-direction/lighting-direction/SKILL.md"],
+   "run": ["blender-agent-skills/skills/blender-time-of-day/scripts/scene_mood.py (import run(time=..., fog_visibility=...))"]
+  },
+  "materials": {
+   "vi": "Vật liệu PBR: da, vải, gỗ, kim loại",
+   "open": ["blender-agent-skills/skills/blender-pbr-materials/SKILL.md"],
+   "run": []
+  },
+  "character-build": {
+   "vi": "Tạo nhân vật người (MPFB2, CC0), tóc, trang phục, rig",
+   "open": ["blender-agent-skills/skills/blender-clothing/SKILL.md"],
+   "more": ["blender-agent-skills/skills/blender-hair-grooming/SKILL.md", "blender-agent-skills/skills/blender-character-rigging/SKILL.md", "craft-references/skills/production/creative-direction/character-design-continuity/SKILL.md"],
+   "run": ["video-youtube: cine3d/blender/build_character.py (MPFB2 đã cài, không cài lại)"]
+  },
+  "stylized-look": {
+   "vi": "Cel/toon, viền nét, NPR khi cần phong cách hoạt hình người lớn",
+   "open": ["blender-agent-skills/skills/blender-stylized-npr/SKILL.md"],
+   "run": ["blender-agent-skills/skills/blender-stylized-npr/scripts/toon_setup.py"]
+  },
+  "render-cpu": {
+   "vi": "Render Cycles CPU, không GPU",
+   "open": ["blender-agent-skills/skills/blender-rendering/SKILL.md"],
+   "run": ["runs/CP03-skills-3d/BENCH.md (số đo thật trên 2 vCPU)"]
+  },
+  "sfx-foley": {
+   "vi": "Hiệu ứng âm thanh, foley, nền môi trường",
+   "open": ["earshot/skills/earshot/SKILL.md"],
+   "more": ["craft-references/skills/production/audio-craft/sound-design-foley/SKILL.md"],
+   "run": ["earshot make \"<mô tả tiếng Anh>\" -o out.wav (venv CP03, CPU, không model nghe)"]
+  },
+  "pacing-retention": {
+   "vi": "Nhịp phim, hook, chỗ người xem bỏ đi, nhịp cắt",
+   "open": ["edit-rhythm-qa/skills/retention-oracle/SKILL.md"],
+   "more": ["edit-rhythm-qa/skills/rhythm-architect/SKILL.md", "craft-references/skills/production/post-production/editing-montage/SKILL.md"],
+   "run": ["edit-rhythm-qa/skills/retention-oracle/scripts/retention.py", "edit-rhythm-qa/skills/rhythm-architect/scripts/rhythm.py"]
+  },
+  "qa-art-tech": {
+   "vi": "QA mỹ thuật và kỹ thuật: lỗi lưới, khung hình, contact sheet, cắt",
+   "open": ["blender-agent-skills/skills/blender-asset-qa/SKILL.md"],
+   "more": ["3d-animator/references/qa.md", "edit-rhythm-qa/skills/rule-of-six-judge/SKILL.md"],
+   "run": ["blender-agent-skills/skills/blender-asset-qa/scripts/qa_check.py", "3d-animator/scripts/contact_sheet.py",
+           "runs/CP02-runtime-cpu: qa_video.py --cuts, probe.py (giữ nguyên)"]
+  },
+  "mix-master": {
+   "vi": "Trộn và master âm thanh",
+   "open": [],
+   "with": "Giữ đường CP02: FFmpeg loudnorm -14 LUFS / -1.5 dBTP. Chỉ mở craft-references/.../audio-mixing-mastering khi cần chẩn đoán",
+   "run": []
+  }
+ }
+}

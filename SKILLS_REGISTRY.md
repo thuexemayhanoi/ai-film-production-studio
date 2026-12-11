@@ -50,3 +50,29 @@ Phần CP01 bên trên giữ nguyên. CP02 chạy trên máy khác, yếu hơn, 
 | stable-diffusion.cpp `50caf6d` | **PASS** (chậm) | 643 s/ảnh SD 1.5 Q8_0, RAM 1,9 GB. Dùng khi cần chạy song song với việc khác. Build `--target sd-cli` |
 | ACE-Step | BLOCKED phần cứng | Weights 8,28 GB lớn hơn RAM 6 GB |
 | Các repo còn lại | Giữ kết luận CP01 | Không chạy thêm |
+
+## CP03 · 16 repo skill + 3 công cụ (2026-12-12)
+
+Chi tiết và lý do: `runs/CP03-skills-3d/AUDIT_16_REPOS.md`. Danh mục nạp theo việc: `SKILL_CATALOG.md`, `vendor/catalog.json`.
+
+| Repo | Commit | Giấy phép | CP03 | Đã chép |
+|---|---|---|---|---|
+| DisturbedMediaGroup/claude-animation-skill | f7db48f | MIT | **PASS-INSTALL** · `key()`/`ease_move()` FAIL trên Blender 5.x | 15 tệp |
+| studioigor/3d-animator-skill | 16919e1 | MIT | **PASS-INSTALL** | 23 tệp |
+| EL4CTEO/blender-skills | 6a3a46f | MIT | **PASS-INSTALL** (13/28 skill) | 59 tệp |
+| Leonxlnx/earshot | 7a7f7c5 | MIT | **PASS-INSTALL** (pip ghim commit) | 5 tệp (SKILL.md + CREDITS) |
+| qiyascc/ai-skills | 828c376 | MIT | **PASS-INSTALL** (4/37) | 9 tệp |
+| calesthio/generative-media-skills | 8c85352 | MIT | **PASS-INSTALL** (9/153 tham chiếu) | 21 tệp |
+| Griff2325/cartoon-motion | 96ea1b0 | MIT | **PASS-INSTALL** (tham chiếu) | 7 tệp |
+| RobLe3/cc-blender-skill | a2634b5 | MIT | PASS-REF (trùng EL4CTEO) | — |
+| MartinRapcan/blender-claude-skill | ae55304 | MIT | PASS-REF (trùng blender-core) | — |
+| mromidev/claude-blender-skills | 567116b | MIT | PASS-REF; `gen_sfx.py` loại (ElevenLabs trả phí) | — |
+| Evan1108-Coder/blender-cinematic-modeling-skill | 526d4a9 | MIT | PASS-REF | — |
+| arjun988/blender-skills | 7b6c2b1 | MIT | PASS-REF (game/genre) | — |
+| MRCalderon3D/everything-ai-filmmaking | b1901fb | MIT | BLOCKED cài (installer + nhà cung cấp trả phí) · PASS-REF | — |
+| 62656456/ai-film-skills | 5fda574 | Apache-2.0 | PASS-REF (prompt cho dịch vụ sinh ảnh/video) | — |
+| UnderleveledBuilder/awesome-short-drama-skills | 8f2168f | CC0 | PASS-REF (danh bạ) | — |
+| JCaraballo113/agent-skills (blender-character) | bb9c9dc | **không có** | **BLOCKED** | — |
+| makehumancommunity/mpfb2 2.0.18 | 3dd4b20 | GPL-3.0 mã / CC0 tài sản | PASS (đã có ở cine3d) | — |
+| Poly Haven | — | CC0 | PASS (đã có ở cine3d) | — |
+| DanielSWolf/rhubarb-lip-sync 1.14.0 | release | MIT | PASS (đã có) · dự phòng | — |

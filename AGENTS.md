@@ -26,3 +26,19 @@
 | Kiểm tra phụ đề | whisper.cpp (turbo-q5 cho tiếng Việt) | Chỉ để QA; phụ đề giao khách dùng chữ kịch bản |
 | Master và QA | FFmpeg; `probe.py`; `qa_video.py --cuts` | −14 LUFS, −1,5 dBTP, tag BT.709, `+faststart`; PASS QA mới giao |
 | Ảnh AI, nhạc AI | Xem `runs/CP02-runtime-cpu/RUNTIME_REPORT.md` | Không chạy ComfyUI song song với việc nặng khác (đã bị hết RAM). ACE-Step chỉ chạy trên máy GPU |
+
+## Bổ sung CP03 · lane 3D nâng cấp (2026-12-12)
+8. Skill bên ngoài nằm trong `vendor/skills/` (chép nguyên bản, có `PROVENANCE.json` + SHA-256). Chọn bằng `python3 tools/skill_pick.py <lane>`; mở tối đa 3 tệp. Không sửa tệp trong `vendor/`: vá ở runner của mình và ghi lý do.
+9. Lane 3D mới là **opt-in**: `runs/CP03-skills-3d/pipeline/render_film_cp03.py` đọc cùng `film.json` của `cine3d/blender/render_film.py` và thêm các khóa `face_curves`, `craft`, `camera`, `look`. Không sửa `render_film.py` của cine3d.
+10. Chỉ dùng tài sản/dữ liệu thương mại được: MPFB CC0, Poly Haven CC0, earshot (đầu ra tự do), mocap CMU/100STYLE/Mesh2Motion. Cấm LAFAN1, Bandai Namco (phi thương mại), skill không có LICENSE (`blender-character`).
+
+| Việc | Đường CP03 | Quy tắc |
+|---|---|---|
+| Nhân vật | `build_character.py` (cine3d) → `fix_character_cp03.py` → `qa_check.py` (profile render) | Không giao nhân vật còn lỗi z-fighting tóc/da. Lỗi còn lại phải ghi lý do |
+| Khẩu hình Việt | `vi_syllable_words.py` → `lipsync.py --words --emotion` → `make_face.py` | Đo bằng `qa_lipsync_metric.py`: lệch 0–2 khung (60 fps), không để miệng trễ hơn tiếng |
+| Diễn xuất | `craft`: anticipation, overshoot, follow-through (độ trễ đầu 3, tay 4 khung, xê dịch ±1) | Blocking vẫn viết tay; craft chỉ là lớp trên |
+| Góc máy 9:16 | `camera`: rig 3 đối tượng (vị trí / nhắm / lấy nét), mặt ở 1/3 trên, push-in chậm, chuyển động xong trước điểm cắt 8 khung | Đặt `sensor_width` rõ ràng; khẩu độ không mở hết |
+| Ánh sáng nội cảnh | `look`: portal cửa sổ, rim lạnh link riêng nhân vật, catchlight theo camera, fill âm | Bloom chỉ cho đèn (ngưỡng ≥ 3) |
+| Âm thanh | earshot SFX theo khóa diễn xuất + `mix_cp03.py` (duck theo đường bao giọng, ngắt nhạc trước câu chốt) | −14 LUFS, −1,5 dBTP như CP02 |
+| QA nhịp | `retention.py`, `rhythm.py` + CP02 `qa_video.py --cuts`, `probe.py` | Hook ≤ 2 s; không đoạn chết > 3 s |
+| Render CPU | Cycles; 360×640 / 6 mẫu ≈ 6–7 s/khung trên 2 vCPU (thử A/B) | EEVEE BLOCKED trên máy không GPU |

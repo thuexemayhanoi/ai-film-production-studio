@@ -1,0 +1,7 @@
+[
+ {"name": "a_s24", "res": [360, 640], "samples": 24},
+ {"name": "b_s10", "res": [360, 640], "samples": 10, "adaptive_threshold": 0.05},
+ {"name": "c_s10_nosss", "res": [360, 640], "samples": 10, "adaptive_threshold": 0.05, "sss": false},
+ {"name": "d_s8_lite", "res": [360, 640], "samples": 8, "adaptive_threshold": 0.06, "sss": false, "max_bounces": 3, "diffuse_bounces": 1, "glossy_bounces": 1},
+ {"name": "e_s8_lite_540", "res": [540, 960], "samples": 8, "adaptive_threshold": 0.06, "sss": false, "max_bounces": 3, "diffuse_bounces": 1, "glossy_bounces": 1}
+]
