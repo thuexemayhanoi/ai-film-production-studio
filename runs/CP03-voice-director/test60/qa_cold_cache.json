@@ -1,0 +1,167 @@
+{
+ "pass": true,
+ "lines": 14,
+ "duration_s": 59.447,
+ "retakes": [
+  "retake line 2 take 2: CER 0.278 -> 0.194",
+  "retake line 6 take 2: CER 0.226 -> 0.0",
+  "retake line 2 take 3: CER 0.194 -> 0.139"
+ ],
+ "cer_mean": 0.044,
+ "cer_bad_lines": [],
+ "overlaps": [],
+ "words_per_s_median": 3.725,
+ "master": {
+  "lufs": -14.4,
+  "true_peak": -1.5
+ },
+ "lipsync": "14 lines -> /tmp/cold_build/face  | QA problems: l011 | chatter<=1 smoothed in mouth.json",
+ "cache": {
+  "hit": 0,
+  "miss": 14
+ },
+ "timing_s": {
+  "synth_post_asr_mix": 225.0,
+  "lipsync": 1.7,
+  "total": 226.7
+ },
+ "engines": [
+  {
+   "engine": "vieneu-v3-turbo",
+   "precision": "int8",
+   "sr": 48000,
+   "load_and_run_s": 23.2,
+   "jobs": [
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/72/728d7ff8ba07942e034b365b039843d2fe03262279ae4548437aca08622c58bc.wav",
+     "synth_s": 2.83,
+     "audio_s": 4.08
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/c0/c03ee21c4fd451e168859320edacc7bd8d10e90df6c22f8a610e7f888d9a25be.wav",
+     "synth_s": 1.81,
+     "audio_s": 2.72
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/8d/8d8a89d83d718dd0947774739fa512989bf3e05e31ac3755970155ae5052df90.wav",
+     "synth_s": 1.66,
+     "audio_s": 2.64
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/19/19e89249281c728d082a4573f024657a67b984c8d1e2a9db83b8e54212b5a19c.wav",
+     "synth_s": 1.24,
+     "audio_s": 2.24
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/53/53b49ab11a99ce1e816ae6ab109a3963a4cc98037cc8b1ab2f2bbeff54f067c2.wav",
+     "synth_s": 1.95,
+     "audio_s": 3.04
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/f7/f79a74ae263d624da369632dc4b8ba695a0064f989f476fc5accdd95187f3597.wav",
+     "synth_s": 2.75,
+     "audio_s": 4.16
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/24/24b8adf1260f221e7464842cc34e51804991e73dc32eac250dfd0e5edc6def60.wav",
+     "synth_s": 2.49,
+     "audio_s": 4.56
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/9a/9a4a90c12542eecdb3cd3f351df46bc621114be9f8f11f8008b23214d8c675e2.wav",
+     "synth_s": 2.0,
+     "audio_s": 3.44
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/37/37049987c532b5ce271e74e6824deb59ef9ebcae7abf3a5f5a889a1549e92e10.wav",
+     "synth_s": 1.26,
+     "audio_s": 2.08
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/f2/f2b1455cd2227be967b5466edc321a2b851b4f13ae5ce99ba15e144f2aafca91.wav",
+     "synth_s": 0.98,
+     "audio_s": 1.6
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/fa/fac73f5efc488976b600880ebe1f320f64a71b49e0f911996dd2ed4b1b9b2292.wav",
+     "synth_s": 1.37,
+     "audio_s": 2.4
+    }
+   ],
+   "wall_s": 23.4
+  },
+  {
+   "engine": "qwen3-tts",
+   "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+   "load_and_run_s": 108.9,
+   "jobs": [
+    {
+     "out": "/root/afps/voice-cache-cold/qwen3/b0/b0142d74c11398492ec26a596484b979225d5931056526b62624ff1fc738618d.wav",
+     "synth_s": 31.09,
+     "audio_s": 5.44
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/qwen3/b9/b9f00ed2250aece752c49c5138c3298aabee172402113f64ea3f6e57e239a760.wav",
+     "synth_s": 46.95,
+     "audio_s": 8.0
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/qwen3/89/89f9d7175c480013ce2ec6fb5823cab7a92684d56bd9902ef97bbc02dbbb0cbd.wav",
+     "synth_s": 25.01,
+     "audio_s": 4.24
+    }
+   ],
+   "wall_s": 115.4
+  },
+  {
+   "engine": "vieneu-v3-turbo",
+   "precision": "int8",
+   "sr": 48000,
+   "load_and_run_s": 6.2,
+   "jobs": [
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/d6/d684e44e9e73701072fc1530cdf319186911fec990d25c9759519dd241cf8d70.wav",
+     "synth_s": 2.11,
+     "audio_s": 3.2
+    },
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/77/77079cf2dbfab9afd454a59e102e642aa3d0842417d85f51c59221df8d2932a5.wav",
+     "synth_s": 1.42,
+     "audio_s": 2.16
+    }
+   ],
+   "wall_s": 6.4
+  },
+  {
+   "engine": "vieneu-v3-turbo",
+   "precision": "int8",
+   "sr": 48000,
+   "load_and_run_s": 3.8,
+   "jobs": [
+    {
+     "out": "/root/afps/voice-cache-cold/vieneu/ba/ba9350b405f425b051cc59bfed0b5369f52a5a4288ac40ac6e64114e31423d7e.wav",
+     "synth_s": 1.26,
+     "audio_s": 1.84
+    }
+   ],
+   "wall_s": 4.0
+  }
+ ],
+ "cast_notes": [
+  "retake line 2 take 2: CER 0.278 -> 0.194",
+  "retake line 6 take 2: CER 0.226 -> 0.0",
+  "retake line 2 take 3: CER 0.194 -> 0.139"
+ ],
+ "sfx": [
+  {
+   "src": "es:sound=rooster/crow",
+   "t": 3.55,
+   "ok": true
+  },
+  {
+   "src": "es:three knocks on a wooden door",
+   "t": 12.48,
+   "ok": true
+  }
+ ]
+}

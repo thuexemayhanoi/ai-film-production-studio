@@ -8,3 +8,12 @@ runtime/
 renders/
 *.cache
 __pycache__/
+# CP03 voice director: audio/video outputs and caches stay out of Git (Drive / local cache)
+runs/CP03-voice-director/**/*.wav
+runs/CP03-voice-director/**/*.m4a
+runs/CP03-voice-director/**/*.mp4
+runs/CP03-voice-director/**/run*.log
+voice-cache/
+runs/CP03-voice-director/**/face/l*.json
+runs/CP03-voice-director/**/face/index.json
+runs/CP03-voice-director/**/face/lines.json

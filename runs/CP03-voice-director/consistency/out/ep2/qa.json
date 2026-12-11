@@ -1,0 +1,63 @@
+{
+ "pass": true,
+ "lines": 5,
+ "duration_s": 16.832,
+ "retakes": [
+  "retake line 4 take 2: CER 0.22 -> 0.268",
+  "retake line 4 take 3: CER 0.22 -> 0.317"
+ ],
+ "cer_mean": 0.084,
+ "cer_bad_lines": [],
+ "overlaps": [],
+ "words_per_s_median": 4.0,
+ "master": {
+  "lufs": -14.2,
+  "true_peak": -1.5
+ },
+ "lipsync": "5 lines -> consistency/out/ep2/face  | QA problems: none",
+ "cache": {
+  "hit": 0,
+  "miss": 5
+ },
+ "timing_s": {
+  "synth_post_asr_mix": 38.5,
+  "lipsync": 1.1,
+  "total": 39.6
+ },
+ "engines": [
+  {
+   "engine": "vieneu-v3-turbo",
+   "precision": "int8",
+   "sr": 48000,
+   "load_and_run_s": 4.5,
+   "jobs": [
+    {
+     "out": "/root/afps/voice-cache/vieneu/1d/1dd152e860a2827016525a31758db8bca548d6126b4db23a575047abb8e7cd8f.wav",
+     "synth_s": 1.66,
+     "audio_s": 2.48
+    }
+   ],
+   "wall_s": 4.7
+  },
+  {
+   "engine": "vieneu-v3-turbo",
+   "precision": "int8",
+   "sr": 48000,
+   "load_and_run_s": 4.4,
+   "jobs": [
+    {
+     "out": "/root/afps/voice-cache/vieneu/1f/1ff1431c455bb79e785c938c37d2ab43dddb4d173817f8e58485b1d902a92055.wav",
+     "synth_s": 1.8,
+     "audio_s": 2.56
+    }
+   ],
+   "wall_s": 4.6
+  }
+ ],
+ "cast_notes": [
+  "THAY: script asks voice Ngọc, registry keeps Hải Đăng (use --recast)",
+  "retake line 4 take 2: CER 0.22 -> 0.268",
+  "retake line 4 take 3: CER 0.22 -> 0.317"
+ ],
+ "sfx": []
+}

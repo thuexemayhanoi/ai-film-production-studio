@@ -26,3 +26,11 @@
 | Kiểm tra phụ đề | whisper.cpp (turbo-q5 cho tiếng Việt) | Chỉ để QA; phụ đề giao khách dùng chữ kịch bản |
 | Master và QA | FFmpeg; `probe.py`; `qa_video.py --cuts` | −14 LUFS, −1,5 dBTP, tag BT.709, `+faststart`; PASS QA mới giao |
 | Ảnh AI, nhạc AI | Xem `runs/CP02-runtime-cpu/RUNTIME_REPORT.md` | Không chạy ComfyUI song song với việc nặng khác (đã bị hết RAM). ACE-Step chỉ chạy trên máy GPU |
+
+## Bổ sung CP03 · đạo diễn giọng nói (đã chạy thật)
+| Việc | Công cụ | Quy tắc |
+|---|---|---|
+| Thoại nhiều nhân vật Việt/Anh | `voice/director.py` (VieNeu cho tiếng Việt, Qwen3-TTS cho Anh/đa ngữ) | Thoại làm trước; một series một sổ vai `voice/cast/<series>.json` (khoá giọng); chỉ giọng có trên model card; clone chỉ khi có đồng ý bằng văn bản |
+| Hàng loạt | `director.py batch tap*.md` | Mỗi engine nạp 1 lần; cache theo nội dung; sửa một câu chỉ tạo lại câu đó |
+| Đồng bộ hình | `timeline.json`, `mouth.json`, `subtitles.srt`, stems | Renderer đọc file, không gọi lại TTS; `voice/preview.py` để kiểm đồng bộ |
+| QA thoại | `qa.json` của director | PASS: CER ≤ 0,25 mọi câu (tự retake > 0,15), −14 LUFS, AAC ≤ −1,5 dBTP, tương quan miệng ≥ 0,5 |

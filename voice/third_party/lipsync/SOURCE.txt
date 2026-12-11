@@ -1,0 +1,1 @@
+source: https://github.com/studioigor/3d-animator-skill @ 16919e10713107df981f8a45c5ac850de41ebab4 (MIT), scripts/lipsync.py unmodified. Licence: LICENSE in this folder.

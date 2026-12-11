@@ -1,0 +1,46 @@
+{
+ "pass": true,
+ "lines": 14,
+ "duration_s": 59.447,
+ "retakes": [
+  "retake line 2 take 2: CER 0.278 -> 0.194",
+  "retake line 6 take 2: CER 0.226 -> 0.0",
+  "retake line 2 take 3: CER 0.194 -> 0.139"
+ ],
+ "cer_mean": 0.044,
+ "cer_bad_lines": [],
+ "overlaps": [],
+ "words_per_s_median": 3.725,
+ "master": {
+  "lufs": -14.4,
+  "true_peak": -1.5
+ },
+ "lipsync": "14 lines -> consistency/out/ep1/face  | QA problems: l011 | chatter<=1 smoothed in mouth.json",
+ "cache": {
+  "hit": 14,
+  "miss": 0
+ },
+ "timing_s": {
+  "synth_post_asr_mix": 19.1,
+  "lipsync": 1.8,
+  "total": 20.9
+ },
+ "engines": [],
+ "cast_notes": [
+  "retake line 2 take 2: CER 0.278 -> 0.194",
+  "retake line 6 take 2: CER 0.226 -> 0.0",
+  "retake line 2 take 3: CER 0.194 -> 0.139"
+ ],
+ "sfx": [
+  {
+   "src": "es:sound=rooster/crow",
+   "t": 3.55,
+   "ok": true
+  },
+  {
+   "src": "es:three knocks on a wooden door",
+   "t": 12.48,
+   "ok": true
+  }
+ ]
+}

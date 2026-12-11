@@ -1,0 +1,37 @@
+{
+ "KE": {
+  "speech_frames": 398,
+  "open_when_speaking": 0.89,
+  "open_when_silent": 0.015,
+  "corr": 0.74,
+  "best_lag_frames": -2
+ },
+ "THAY": {
+  "speech_frames": 691,
+  "open_when_speaking": 0.86,
+  "open_when_silent": 0.036,
+  "corr": 0.76,
+  "best_lag_frames": -1
+ },
+ "TI": {
+  "speech_frames": 221,
+  "open_when_speaking": 0.88,
+  "open_when_silent": 0.004,
+  "corr": 0.8,
+  "best_lag_frames": -1
+ },
+ "JOHN": {
+  "speech_frames": 665,
+  "open_when_speaking": 0.8,
+  "open_when_silent": 0.017,
+  "corr": 0.64,
+  "best_lag_frames": -3
+ },
+ "CO": {
+  "speech_frames": 155,
+  "open_when_speaking": 0.77,
+  "open_when_silent": 0.005,
+  "corr": 0.72,
+  "best_lag_frames": -2
+ }
+}
