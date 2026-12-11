@@ -1,0 +1,7 @@
+file      video/comfy-sd15.mp4
+duration  30.00 s
+size      0.89 MiB
+video     h264 720x720 @ 24.00 fps, yuv420p
+
+WARN  no audio stream
+OK    passed with warnings

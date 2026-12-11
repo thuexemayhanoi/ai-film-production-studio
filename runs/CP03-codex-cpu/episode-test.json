@@ -1,0 +1,889 @@
+{
+  "video": [
+    640,
+    360,
+    12
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S08",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S09",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S11",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S12",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S13",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S14",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S15",
+      "duration_s": 30,
+      "video": "video/blender-orbits.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S16",
+      "duration_s": 30,
+      "video": "video/lemo-orbital.mp4",
+      "voice": {
+        "vi": "audio/voice-vi.wav",
+        "en": "audio/voice-en.wav"
+      },
+      "cues": {
+        "vi": [
+          [
+            1000,
+            4280,
+            "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh."
+          ],
+          [
+            4780,
+            7900,
+            "Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh."
+          ],
+          [
+            8400,
+            12000,
+            "Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát."
+          ],
+          [
+            12500,
+            16020,
+            "Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+          ]
+        ],
+        "en": [
+          [
+            1000,
+            5125,
+            "Imagine three satellites moving around a blue planet."
+          ],
+          [
+            5625,
+            10100,
+            "Each circle on the screen traces the path of one satellite."
+          ],
+          [
+            10600,
+            15700,
+            "In this model, the satellites are enlarged so you can see them more easily."
+          ],
+          [
+            16200,
+            20875,
+            "You can follow the position of each satellite by watching its color."
+          ]
+        ]
+      }
+    }
+  ]
+}

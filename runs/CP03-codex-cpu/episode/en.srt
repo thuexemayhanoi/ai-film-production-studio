@@ -1,0 +1,255 @@
+1
+00:00:01,000 --> 00:00:05,125
+Imagine three satellites moving around a blue planet.
+
+2
+00:00:05,625 --> 00:00:10,100
+Each circle on the screen traces the path of one satellite.
+
+3
+00:00:10,600 --> 00:00:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+4
+00:00:16,200 --> 00:00:20,875
+You can follow the position of each satellite by watching its color.
+
+5
+00:00:31,000 --> 00:00:35,125
+Imagine three satellites moving around a blue planet.
+
+6
+00:00:35,625 --> 00:00:40,100
+Each circle on the screen traces the path of one satellite.
+
+7
+00:00:40,600 --> 00:00:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+8
+00:00:46,200 --> 00:00:50,875
+You can follow the position of each satellite by watching its color.
+
+9
+00:01:01,000 --> 00:01:05,125
+Imagine three satellites moving around a blue planet.
+
+10
+00:01:05,625 --> 00:01:10,100
+Each circle on the screen traces the path of one satellite.
+
+11
+00:01:10,600 --> 00:01:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+12
+00:01:16,200 --> 00:01:20,875
+You can follow the position of each satellite by watching its color.
+
+13
+00:01:31,000 --> 00:01:35,125
+Imagine three satellites moving around a blue planet.
+
+14
+00:01:35,625 --> 00:01:40,100
+Each circle on the screen traces the path of one satellite.
+
+15
+00:01:40,600 --> 00:01:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+16
+00:01:46,200 --> 00:01:50,875
+You can follow the position of each satellite by watching its color.
+
+17
+00:02:01,000 --> 00:02:05,125
+Imagine three satellites moving around a blue planet.
+
+18
+00:02:05,625 --> 00:02:10,100
+Each circle on the screen traces the path of one satellite.
+
+19
+00:02:10,600 --> 00:02:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+20
+00:02:16,200 --> 00:02:20,875
+You can follow the position of each satellite by watching its color.
+
+21
+00:02:31,000 --> 00:02:35,125
+Imagine three satellites moving around a blue planet.
+
+22
+00:02:35,625 --> 00:02:40,100
+Each circle on the screen traces the path of one satellite.
+
+23
+00:02:40,600 --> 00:02:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+24
+00:02:46,200 --> 00:02:50,875
+You can follow the position of each satellite by watching its color.
+
+25
+00:03:01,000 --> 00:03:05,125
+Imagine three satellites moving around a blue planet.
+
+26
+00:03:05,625 --> 00:03:10,100
+Each circle on the screen traces the path of one satellite.
+
+27
+00:03:10,600 --> 00:03:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+28
+00:03:16,200 --> 00:03:20,875
+You can follow the position of each satellite by watching its color.
+
+29
+00:03:31,000 --> 00:03:35,125
+Imagine three satellites moving around a blue planet.
+
+30
+00:03:35,625 --> 00:03:40,100
+Each circle on the screen traces the path of one satellite.
+
+31
+00:03:40,600 --> 00:03:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+32
+00:03:46,200 --> 00:03:50,875
+You can follow the position of each satellite by watching its color.
+
+33
+00:04:01,000 --> 00:04:05,125
+Imagine three satellites moving around a blue planet.
+
+34
+00:04:05,625 --> 00:04:10,100
+Each circle on the screen traces the path of one satellite.
+
+35
+00:04:10,600 --> 00:04:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+36
+00:04:16,200 --> 00:04:20,875
+You can follow the position of each satellite by watching its color.
+
+37
+00:04:31,000 --> 00:04:35,125
+Imagine three satellites moving around a blue planet.
+
+38
+00:04:35,625 --> 00:04:40,100
+Each circle on the screen traces the path of one satellite.
+
+39
+00:04:40,600 --> 00:04:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+40
+00:04:46,200 --> 00:04:50,875
+You can follow the position of each satellite by watching its color.
+
+41
+00:05:01,000 --> 00:05:05,125
+Imagine three satellites moving around a blue planet.
+
+42
+00:05:05,625 --> 00:05:10,100
+Each circle on the screen traces the path of one satellite.
+
+43
+00:05:10,600 --> 00:05:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+44
+00:05:16,200 --> 00:05:20,875
+You can follow the position of each satellite by watching its color.
+
+45
+00:05:31,000 --> 00:05:35,125
+Imagine three satellites moving around a blue planet.
+
+46
+00:05:35,625 --> 00:05:40,100
+Each circle on the screen traces the path of one satellite.
+
+47
+00:05:40,600 --> 00:05:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+48
+00:05:46,200 --> 00:05:50,875
+You can follow the position of each satellite by watching its color.
+
+49
+00:06:01,000 --> 00:06:05,125
+Imagine three satellites moving around a blue planet.
+
+50
+00:06:05,625 --> 00:06:10,100
+Each circle on the screen traces the path of one satellite.
+
+51
+00:06:10,600 --> 00:06:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+52
+00:06:16,200 --> 00:06:20,875
+You can follow the position of each satellite by watching its color.
+
+53
+00:06:31,000 --> 00:06:35,125
+Imagine three satellites moving around a blue planet.
+
+54
+00:06:35,625 --> 00:06:40,100
+Each circle on the screen traces the path of one satellite.
+
+55
+00:06:40,600 --> 00:06:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+56
+00:06:46,200 --> 00:06:50,875
+You can follow the position of each satellite by watching its color.
+
+57
+00:07:01,000 --> 00:07:05,125
+Imagine three satellites moving around a blue planet.
+
+58
+00:07:05,625 --> 00:07:10,100
+Each circle on the screen traces the path of one satellite.
+
+59
+00:07:10,600 --> 00:07:15,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+60
+00:07:16,200 --> 00:07:20,875
+You can follow the position of each satellite by watching its color.
+
+61
+00:07:31,000 --> 00:07:35,125
+Imagine three satellites moving around a blue planet.
+
+62
+00:07:35,625 --> 00:07:40,100
+Each circle on the screen traces the path of one satellite.
+
+63
+00:07:40,600 --> 00:07:45,700
+In this model, the satellites are enlarged so you can see them more easily.
+
+64
+00:07:46,200 --> 00:07:50,875
+You can follow the position of each satellite by watching its color.

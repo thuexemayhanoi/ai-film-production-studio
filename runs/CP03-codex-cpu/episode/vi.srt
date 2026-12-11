@@ -1,0 +1,255 @@
+1
+00:00:01,000 --> 00:00:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+2
+00:00:04,780 --> 00:00:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+3
+00:00:08,400 --> 00:00:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+4
+00:00:12,500 --> 00:00:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+5
+00:00:31,000 --> 00:00:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+6
+00:00:34,780 --> 00:00:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+7
+00:00:38,400 --> 00:00:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+8
+00:00:42,500 --> 00:00:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+9
+00:01:01,000 --> 00:01:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+10
+00:01:04,780 --> 00:01:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+11
+00:01:08,400 --> 00:01:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+12
+00:01:12,500 --> 00:01:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+13
+00:01:31,000 --> 00:01:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+14
+00:01:34,780 --> 00:01:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+15
+00:01:38,400 --> 00:01:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+16
+00:01:42,500 --> 00:01:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+17
+00:02:01,000 --> 00:02:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+18
+00:02:04,780 --> 00:02:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+19
+00:02:08,400 --> 00:02:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+20
+00:02:12,500 --> 00:02:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+21
+00:02:31,000 --> 00:02:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+22
+00:02:34,780 --> 00:02:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+23
+00:02:38,400 --> 00:02:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+24
+00:02:42,500 --> 00:02:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+25
+00:03:01,000 --> 00:03:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+26
+00:03:04,780 --> 00:03:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+27
+00:03:08,400 --> 00:03:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+28
+00:03:12,500 --> 00:03:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+29
+00:03:31,000 --> 00:03:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+30
+00:03:34,780 --> 00:03:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+31
+00:03:38,400 --> 00:03:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+32
+00:03:42,500 --> 00:03:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+33
+00:04:01,000 --> 00:04:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+34
+00:04:04,780 --> 00:04:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+35
+00:04:08,400 --> 00:04:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+36
+00:04:12,500 --> 00:04:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+37
+00:04:31,000 --> 00:04:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+38
+00:04:34,780 --> 00:04:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+39
+00:04:38,400 --> 00:04:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+40
+00:04:42,500 --> 00:04:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+41
+00:05:01,000 --> 00:05:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+42
+00:05:04,780 --> 00:05:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+43
+00:05:08,400 --> 00:05:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+44
+00:05:12,500 --> 00:05:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+45
+00:05:31,000 --> 00:05:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+46
+00:05:34,780 --> 00:05:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+47
+00:05:38,400 --> 00:05:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+48
+00:05:42,500 --> 00:05:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+49
+00:06:01,000 --> 00:06:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+50
+00:06:04,780 --> 00:06:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+51
+00:06:08,400 --> 00:06:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+52
+00:06:12,500 --> 00:06:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+53
+00:06:31,000 --> 00:06:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+54
+00:06:34,780 --> 00:06:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+55
+00:06:38,400 --> 00:06:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+56
+00:06:42,500 --> 00:06:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+57
+00:07:01,000 --> 00:07:04,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+58
+00:07:04,780 --> 00:07:07,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+59
+00:07:08,400 --> 00:07:12,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+60
+00:07:12,500 --> 00:07:16,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+
+61
+00:07:31,000 --> 00:07:34,280
+Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh.
+
+62
+00:07:34,780 --> 00:07:37,900
+Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+63
+00:07:38,400 --> 00:07:42,000
+Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+64
+00:07:42,500 --> 00:07:46,020
+Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.

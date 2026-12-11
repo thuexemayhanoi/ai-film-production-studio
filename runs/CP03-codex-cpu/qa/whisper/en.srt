@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:05,280
+ Imagine three satellites moving around a blue planet.
+
+2
+00:00:05,280 --> 00:00:10,280
+ Each circle on the screen traces the path of one satellite.
+
+3
+00:00:10,280 --> 00:00:15,760
+ In this model, the satellites are enlarged so you can see them more easily.
+
+4
+00:00:15,760 --> 00:00:21,040
+ You can follow the position of each satellite by watching its color.
+

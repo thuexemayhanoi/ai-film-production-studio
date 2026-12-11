@@ -1,0 +1,12 @@
+{
+  "Ngày kiểm": "2026-12-11 UTC",
+  "CPU": "AMD EPYC 9V74 (x86_64); 5 logic nhìn thấy, quota 4 vCPU",
+  "RAM": "16 GiB cgroup; không swap",
+  "GPU": "Không thấy thiết bị GPU; dùng CPU/SwiftShader",
+  "Ổ đĩa trước cài": "30 GiB trống",
+  "Hệ điều hành": "Debian 13.7 (Trixie)",
+  "Python / Node / Chromium": "3.12.14 / 24.22.3 / 156.0.8078.79",
+  "Nguồn CP02": "9f0278780ce04f4895b9c9c47b2559db55eb59; 60 blob đã đối chiếu",
+  "Phạm vi nền": "Một số phép đo chồng lấn tác vụ; RSS theo /usr/bin/time nếu có",
+  "Chi phí API": "0 VND; không gọi API dựng phim trả phí"
+}

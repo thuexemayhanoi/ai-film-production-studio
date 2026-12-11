@@ -17,3 +17,6 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. MASTER_MATRIX.xlsx: thêm sheet CP02_RUNTIME, CP02_BENCHMARK, CP02_PIPELINE, CP02_SECURITY, CP02_ENV. Sheet CP01 không đổi (script tự kiểm).
 ## Phiên sau
 Đọc `runs/CP02-runtime-cpu/PRODUCTION_WORKFLOW.md` để chọn lane và ước tính thời gian render. Cài lại bằng `runs/CP02-runtime-cpu/setup/install_cpu_toolchain.sh` vào thư mục mới. Pilot dài nên dùng lane đã PASS: Manim (khoa học), HyperFrames (whiteboard), Remotion (2D/comic). Thoại làm trước, hình theo thoại.
+
+## CP03 · Kiểm thử lại trong Codex Cloud
+Xem [checkpoint CP03](checkpoints/CP03-codex-cpu.md), [báo cáo runtime](runs/CP03-codex-cpu/RUNTIME_REPORT.md) và các sheet `CP03_*` của Master Matrix.

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": {
+    "h264_yuv420p": true,
+    "all_bt709": true,
+    "faststart": true,
+    "two_stereo_aac": true,
+    "two_soft_subtitles": true,
+    "loudness": true
+  },
+  "cues": {
+    "vi": 64,
+    "en": 64
+  },
+  "audio": {
+    "vi": {
+      "lufs": -14.23,
+      "dbtp": -1.95
+    },
+    "en": {
+      "lufs": -14.39,
+      "dbtp": -1.99
+    }
+  }
+}

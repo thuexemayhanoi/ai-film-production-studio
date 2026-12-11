@@ -1,0 +1,23 @@
+repo,runtime,qa,version,evidence
+wuwangzhang1216/DirectorSKILL,PASS,PASS handoff,2.1.0 c65ae0d,Đối chiếu 45 hash upstream; scope cục bộ; manifest 3 cảnh / 30 giây
+dunkeyyfong/ai-film-director,BLOCKED,Tham chiếu CP02,eeb6da7,Tài liệu kịch bản; giữ tham chiếu CP02 và tránh trùng DirectorSKILL
+salomonMuriel/media-production-skills,PASS,PASS thực thi script,6ba4284,qa_video.py phát hiện hold của hai cảnh và tag màu Manim
+iamaanahmad/agents-video-editing-skills,PASS,PASS thực thi script,46b6dc3,probe.py chạy trên MP4 mẫu và master
+madhavsomani/animation-skills,BLOCKED,Tham chiếu CP02,d2b562d,Tham chiếu phong cách; lane mặc định phụ thuộc dịch vụ
+MuhammadaliMS/motion-video-director,BLOCKED,Giấy phép wrapper,d8ce630,Giữ kết luận CP02 vì chưa có giấy phép wrapper
+jdjf39/video-creator-skills,BLOCKED,Tham chiếu CP02,14eff9f,Installer có hành vi thay thế skill; giữ tài liệu tham chiếu
+vercel-labs/skills,BLOCKED,Trùng chức năng,2e23a46,Không cần CLI cài skill hàng loạt cho runtime project-local
+heygen-com/hyperframes,PASS,FAIL QA hình,0.10.30,31 s; 1080p30; 8 đoạn đứng hình trong mẫu trắng; font và GSAP dùng cục bộ
+remotion-dev/skills (+ engine Remotion),PASS,BLOCKED skill; thương mại có điều kiện,4.0.549,Engine 40 s 1080p30; PASS QA hình với 1 cảnh báo clip không có audio
+savepong/code-motion-skill,BLOCKED,Tham chiếu CP02,c0215db,Đường mặc định của skill phụ thuộc TTS online hoặc dịch vụ trả phí
+ManimCommunity/manim,PASS,FAIL QA hình,0.22.1,35 s 1080p30; sửa BT.709 và faststart; còn 6 đoạn hold
+FFmpeg/FFmpeg,PASS,PASS smoke ghép và giải mã,7.1.5 Debian,Dùng bản hệ thống thay pin CP02 6.1.1 / 7.1.6 để tránh cài trùng
+Comfy-Org/ComfyUI,PASS,PASS ảnh và MP4 Ken Burns,9088485 / torch 2.15.0+cpu,SD 1.5 safetensors; 512² 20 bước; 475.59 s; RSS đỉnh 6.60 GiB; đã thu ảnh sau lỗi copy của helper CP02
+leejet/stable-diffusion.cpp,BLOCKED,Tham chiếu runtime CP02,50caf6d,Runtime CPU đã có ở CP02; CP03 chưa chạy lại lane thứ hai
+pnnbao97/VieNeu-TTS,PASS,PASS clip thoại tiếng Việt,3.8.7 e5013a1 / v3 Turbo INT8,16.520 s audio với preset Phạm Tuyên; clip MP4 30 s
+hexgrad/kokoro,PASS,PASS clip thoại tiếng Anh,0.9.4 dfb907a / model f3ff357,21.375 s audio với am_michael; clip MP4 30 s
+ACE-Music/ACE-Step,BLOCKED,Phần cứng,1bee4c9,Không thấy GPU; giữ điều kiện phần cứng CP02
+ggml-org/whisper.cpp,PASS,PASS ASR hai ngôn ngữ,1cffd26,Input thử 30 s mỗi ngôn ngữ; WER 0% trên 57 từ VI và 45 từ EN
+blender/blender,PASS,PASS render CPU,4.3.2,30 s 480×270 12 fps / 360 khung; Cycles CPU
+lemomo-ai/lemo-opuscar,PASS,PASS render Canvas,2.0.0 tag 2ef41cc,30 s 640×360 12 fps / 360 khung; cảnh gốc qua core/render/video.mjs
+Studio 8–30 phút,PASS,PASS QA kỹ thuật MP4,CP03,Bản kiểm 480 s / 16 cảnh; 14 cache hit; VI/EN có cả track AAC và SRT

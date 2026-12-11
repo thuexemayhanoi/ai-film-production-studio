@@ -1,0 +1,24 @@
+QA video/hyperframes-en-fonts.mp4
+  [PASS] video codec: h264 (expected h264)
+  [INFO] profile: High level 40, 1920x1080
+  [PASS] pixel format: yuv420p (expected yuv420p)
+  [PASS] colour tags: color_space=bt709, color_primaries=bt709, color_transfer=bt709 (expected bt709)
+  [PASS] colour range: tv (expected tv)
+  [INFO] fps: 30.000
+  [INFO] duration: 31.000 s
+  [WARN] audio: no audio stream
+  [PASS] faststart: moov before mdat
+  [PASS] pops: 0 found, 0 unexplained
+  [PASS] one-frame flashes: 0 found, 0 unexplained
+  [FAIL] frozen spans: 8 spans >= 1 s, 8 unexplained
+      frames 22-137 t 0.73-4.57 (3.87 s) [unexplained]
+      frames 141-174 t 4.70-5.80 (1.13 s) [unexplained]
+      frames 179-228 t 5.97-7.60 (1.67 s) [unexplained]
+      frames 242-432 t 8.07-14.40 (6.37 s) [unexplained]
+      frames 446-510 t 14.87-17.00 (2.17 s) [unexplained]
+      frames 641-750 t 21.37-25.00 (3.67 s) [unexplained]
+      frames 764-837 t 25.47-27.90 (2.47 s) [unexplained]
+      frames 881-929 t 29.37-30.97 (1.63 s) [unexplained]
+  [PASS] black frames: 0 spans, 0 unexplained
+  [INFO] motion stats: 930 frames, median step 0.004, max 0.55
+FAIL: 8 pass, 1 warn, 1 fail

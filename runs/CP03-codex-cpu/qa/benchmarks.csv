@@ -1,0 +1,14 @@
+tool,test,media_s,wall_s,rss_kib,evidence
+Manim,1080p30 cảnh khoa học,35,49.46,706856,manim-render.log
+HyperFrames,1080p30 tái render có font và chờ lock,31,213.99,523416,hyper-render-fonts.log (render riêng 72.4 s)
+Remotion,1080p30 comic 1 worker,40,125.82,1310020,remotion-render-retry.log
+Blender,480x270 Cycles CPU 1 sample mỗi khung,30,25.34,266308,blender.log
+Lemo,640x360 Canvas 1 worker,30,32.23,133476,lemo-render.log
+VieNeu-TTS,ONNX INT8 CPU,16.520,9.43,886132,speech-vi.log
+Kokoro,PyTorch CPU,21.375,36.55,1514468,speech-en.log
+Whisper VI,large-v3-turbo-q5_0,30,69.38,818676,whisper-vi.log
+Whisper EN,base,30,3.87,282728,whisper-en.log
+FFmpeg,Synthetic 640x360 + thoại thử + giải mã,30,4.90,154280,ffmpeg-smoke.log
+ComfyUI,1 ảnh SD1.5 512x512 20 bước,,475.59,6915680,comfy-server.log và comfy-memory.log
+FFmpeg,Ken Burns từ ảnh ComfyUI,30,3.58,123764,comfy-video.log
+Studio,MP4 VI/EN 640x360 và decode toàn bộ,480,83.92,218620,episode-final.log

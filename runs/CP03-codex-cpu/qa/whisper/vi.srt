@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:07,640
+ Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh, vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.
+
+2
+00:00:08,520 --> 00:00:11,820
+ Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.
+
+3
+00:00:12,660 --> 00:00:15,820
+ Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.
+

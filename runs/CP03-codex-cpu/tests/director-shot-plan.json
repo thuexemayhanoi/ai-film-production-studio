@@ -1,0 +1,71 @@
+{
+  "title": "Orbital Paths",
+  "fps": 12,
+  "duration_s": 30,
+  "visual_ids": [
+    "Planet",
+    "Satellite",
+    "Narrator"
+  ],
+  "render_policy": {
+    "paid_api": false,
+    "allow_network_during_render": false,
+    "render_style": "original orbital motion"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start_s": 0,
+      "end_s": 10,
+      "camera": "wide",
+      "transition": "cut",
+      "actors": [
+        "Planet",
+        "Satellite"
+      ],
+      "voice": [
+        {
+          "who": "Narrator",
+          "at_s": 1,
+          "text": "Introduce orbit paths"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start_s": 10,
+      "end_s": 20,
+      "camera": "medium",
+      "transition": "cut",
+      "actors": [
+        "Planet",
+        "Satellite"
+      ],
+      "voice": [
+        {
+          "who": "Narrator",
+          "at_s": 11,
+          "text": "Differentiate the satellites"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start_s": 20,
+      "end_s": 30,
+      "camera": "close",
+      "transition": "cut",
+      "actors": [
+        "Planet",
+        "Satellite"
+      ],
+      "voice": [
+        {
+          "who": "Narrator",
+          "at_s": 21,
+          "text": "Show the scale as illustrative"
+        }
+      ]
+    }
+  ]
+}

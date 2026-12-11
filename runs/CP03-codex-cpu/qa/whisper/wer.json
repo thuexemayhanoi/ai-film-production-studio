@@ -1,0 +1,16 @@
+{
+  "vi": {
+    "reference_words": 57,
+    "word_errors": 0,
+    "wer": 0.0,
+    "reference": "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh. Vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh. Trong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát. Bạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu.",
+    "transcript": "Hãy tưởng tượng ba vệ tinh đang chuyển động quanh một hành tinh xanh, vòng tròn trên màn hình biểu diễn đường đi của từng vệ tinh.\nTrong mô hình này, chúng ta đã phóng to vệ tinh để dễ quan sát.\nBạn có thể theo dõi vị trí của chúng bằng cách nhìn vào từng màu."
+  },
+  "en": {
+    "reference_words": 45,
+    "word_errors": 0,
+    "wer": 0.0,
+    "reference": "Imagine three satellites moving around a blue planet. Each circle on the screen traces the path of one satellite. In this model, the satellites are enlarged so you can see them more easily. You can follow the position of each satellite by watching its color.",
+    "transcript": "Imagine three satellites moving around a blue planet.\nEach circle on the screen traces the path of one satellite.\nIn this model, the satellites are enlarged so you can see them more easily.\nYou can follow the position of each satellite by watching its color."
+  }
+}
