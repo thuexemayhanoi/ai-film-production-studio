@@ -1,0 +1,66 @@
+{
+ "dresses": [
+  "aethelraed_flapper_dress.mhclo",
+  "fedora01.mhclo",
+  "fedora_cocked.mhclo",
+  "female_casualsuit01.mhclo",
+  "female_casualsuit02.mhclo",
+  "female_elegantsuit01.mhclo",
+  "female_sportsuit01.mhclo",
+  "male_casualsuit01.mhclo",
+  "male_casualsuit02.mhclo",
+  "male_casualsuit03.mhclo",
+  "male_casualsuit04.mhclo",
+  "male_casualsuit05.mhclo",
+  "male_casualsuit06.mhclo",
+  "male_elegantsuit01.mhclo",
+  "male_worksuit01.mhclo",
+  "mindfront_kimono.mhclo",
+  "shoes01.mhclo",
+  "shoes02.mhclo",
+  "shoes03.mhclo",
+  "shoes04.mhclo",
+  "shoes05.mhclo",
+  "shoes06.mhclo",
+  "toigo_bodice_dress_with_lace_ruffle_skirt.mhclo",
+  "toigo_camisole_dress_with_full_skirt.mhclo",
+  "toigo_cut_out_dress.mhclo",
+  "toigo_dress_with_tiered_skirt.mhclo",
+  "toigo_halter_dress_knee_length.mhclo",
+  "toigo_halter_dress_midi.mhclo",
+  "toigo_halter_dress_with_fluted_skirt.mhclo",
+  "toigo_keyhole_neck_dress.mhclo",
+  "toigo_shift_dress.mhclo",
+  "toigo_strapless_ruffle_top_dress.mhclo",
+  "wdg_mycenaean_tunic.mhclo"
+ ],
+ "pose_ok": [
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ]
+ ],
+ "equipped": [
+  "high-poly.mhclo",
+  "eyebrow001.mhclo",
+  "eyelashes01.mhclo",
+  "teeth_base.mhclo",
+  "long01.mhclo",
+  "toigo_shift_dress.mhclo",
+  "toigo_shift_dress.mhclo"
+ ],
+ "axes_s": 9.7,
+ "face_s": 6.1
+}
