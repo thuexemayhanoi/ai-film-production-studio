@@ -27,3 +27,9 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. Giới hạn đo thật: Qwen CPU RTF ~6, RSS ~5 GB; Qwen có thể sinh lan man (đã thêm giới hạn token); Whisper-small nghe sai câu Việt rất ngắn. Chi tiết `runs/CP03-voice-director/REPORT.md`.
 ## Phiên sau
 Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voice_director/README.md`. Giữ `voice_bible.lock.json` của từng bộ phim trong thư mục bộ phim đó và dùng lại cho mọi tập. Không chạy Qwen song song với render nặng trên máy ≤ 6 GB.
+
+## CP04 · Horror Studio — EXPERIMENTAL (2026-12-14)
+- Base: 6e3237f90f149142dfb448b3199de0f82f0b2093. New isolated module at horror-studio/. Existing runtime unchanged.
+- Local CPU audio benchmark: 75s, 180 recipe IDs, 14 cues, -14.04 LUFS, -1.69 dBTP, ducking ratio 0.2229 measured on detector tone, 9.168s wall, API USD 0. Evidence: horror-studio/evidence/local-audio-qa.json. No subjective listening claim.
+- 180 recipes defined, NOT 180 rendered assets. Batch blocked until GitHub Actions benchmark evidence and operator approval. New TTS/MPFB2/audio engines: research only, NOT_RUN. Full horror film / real speech / human motion: NOT_RUN. Main merge blocked.
+- Next: verify committed files, verify the outcome of the single branch-restricted, five-minute-limit GitHub Actions smoke benchmark (runner billing not verified), pin individual code/models/assets and test CPU adapters. Then run 30s speech/visual test and full 60–120s pilot; only after all QA consider merge.

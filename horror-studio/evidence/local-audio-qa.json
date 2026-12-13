@@ -1,0 +1,17 @@
+{
+  "status": "PASS_AUDIO_TECHNICAL_ONLY",
+  "seconds": 75,
+  "catalog_count": 180,
+  "cue_count": 14,
+  "ducking_ratio": 0.2229,
+  "lufs": -14.04,
+  "true_peak_dbtp": -1.69,
+  "wall_seconds": 9.168,
+  "master_sha256": "a6386ede445a74ad4d9f328c622b519c57359becc15bc4c4182c2abc5cb102d8",
+  "api_usd": 0,
+  "film_qa": "NOT_RUN",
+  "human_motion": "NOT_RUN",
+  "speech": "NOT_RUN",
+  "ci_run_id": null,
+  "ci_commit": null
+}

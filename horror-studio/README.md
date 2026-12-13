@@ -1,0 +1,4 @@
+# Horror Studio CP04 (experimental)
+CPU-first original procedural music/foley, 180 recipe slots and scene cue planning; existing Voice Director and renderer integration contract in references/INTEGRATION.md. Read SKILL.md first. This is not yet a full horror film pipeline.
+
+Run from repo root: `python horror-studio/scripts/horror.py benchmark --out /tmp/horror-bench` with NumPy and FFmpeg installed. The benchmark generates a 75-second audio-only pilot and tests a synthetic ducking detector. The checked-in evidence is from a local CPU container, not a GitHub Actions runner. No audio files or weights committed. The new workflow is restricted to the CP04 branch and a single bounded software benchmark on changes to its workflow file. Runner billing/remaining minutes are not verified; no paid AI API is called. No bulk generation occurs in CI. Full film and new backend integration gates remain open.

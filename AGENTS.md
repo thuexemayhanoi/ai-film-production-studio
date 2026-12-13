@@ -35,3 +35,7 @@
 | Giao âm thanh | `master.wav`, `dialogue.srt`, `lipsync.json`, `timing.json` | Chỉ giao khi `qa.json` PASS hoặc đã nghe lại các câu bị gắn cờ |
 | Giấy phép giọng | `voice_director/LICENSES.md` | Không giọng VieNeu v2; không clone giọng người thật khi chưa có văn bản đồng ý; mô tả video ghi công VieNeu/Qwen |
 | Tài nguyên | Qwen ~5 GB RAM, RTF ~6 | Không chạy song song với render nặng; model ở cache HF, không vào Git |
+
+## CP04 · Horror Studio (experimental branch)
+- Read `horror-studio/SKILL.md` and `horror-studio/references/INTEGRATION.md` before choosing a horror lane.
+- Existing Voice Director and renderer remain authoritative; do not install optional engines automatically. Run only bounded CPU audio tests, no paid API, no bulk generation before verified CI approval. Never treat an audio-only QA result as full-film PASS. Keep main unchanged until the full 60–120s original film passes visual, motion, speech and licensing gates.
