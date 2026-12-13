@@ -1,0 +1,1354 @@
+{
+  "status": "completed",
+  "output": null,
+  "dry_run": false,
+  "commands": [
+    "/usr/bin/ffmpeg -hide_banner -nostdin -protocol_whitelist file -i /home/runner/work/ai-film-production-studio/ai-film-production-studio/deliver/film.mp4 -map 0:a:0 -vn -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -",
+    "/usr/bin/ffmpeg -hide_banner -nostdin -protocol_whitelist file -copyts -i /home/runner/work/ai-film-production-studio/ai-film-production-studio/deliver/film.mp4 -map 0:V:0 -an -sn -dn -vf 'setpts=PTS-0.000000/TB,signalstats=stat=brng,metadata=print:file=/tmp/ffskill_levels_h8p8dpv_/stats.txt,lutyuv=y='\\''255*(lt(val\\,16)+gt(val\\,235))'\\'':u='\\''255*(lt(val\\,16)+gt(val\\,240))'\\'':v='\\''255*(lt(val\\,16)+gt(val\\,240))'\\'',signalstats,metadata=print:file=-' -f null -"
+  ],
+  "verified": false,
+  "lossless": false,
+  "verification": [],
+  "platform": "youtube",
+  "checks": [
+    {
+      "check": "duration",
+      "status": "PASS",
+      "value": "428.01s",
+      "expected": "<= 43200s",
+      "fix": "choose what to keep with cut.py, or explicitly retime with fit.py --duration N --method speed",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "guidance"
+    },
+    {
+      "check": "aspect",
+      "status": "PASS",
+      "value": "16:9",
+      "expected": "16:9/9:16/1:1/4:3",
+      "fix": "fit.py --aspect 16:9 --fit pad (keeps everything, adds bars) or crop (fills the frame, loses the edges: check the subject with look.py)",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "resolution",
+      "status": "PASS",
+      "value": "1920x1080",
+      "expected": "short side >= 720",
+      "fix": "upscaling will not add detail; re-export from the master",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "fps",
+      "status": "PASS",
+      "value": "24",
+      "expected": "<= 60",
+      "fix": "fit.py --fps 30 (drops half the frames of 60 fps motion; fine for talking heads, visible on sports/gaming)",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "vfr",
+      "status": "PASS",
+      "value": "constant",
+      "expected": "constant",
+      "fix": "fit.py --fps N (any re-encode conforms it)",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "video codec",
+      "status": "PASS",
+      "value": "h264",
+      "expected": "h264/hevc/prores/av1/vp9",
+      "fix": "export.py --preset youtube",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "colour",
+      "status": "PASS",
+      "value": "bt709/bt709",
+      "expected": "bt709/bt709 tagged (or HDR)",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "file size",
+      "status": "PASS",
+      "value": "289.7 MB",
+      "expected": "<= 262144 MB",
+      "fix": "export.py --crf 24 or lower resolution",
+      "reason": "",
+      "kind": "format",
+      "basis": "guidance"
+    },
+    {
+      "check": "audio",
+      "status": "PASS",
+      "value": "aac 2ch 48000Hz",
+      "expected": "present",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "subtitles",
+      "status": "PASS",
+      "value": "1 (vie)",
+      "expected": "every track tagged with its language",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "loudness",
+      "status": "PASS",
+      "value": "-14.0 LUFS",
+      "expected": "-14 ± 2 LUFS",
+      "fix": "loudness.py -I -14 for speech or music; leave ambience/near-silence (<= -40 LUFS) alone and say so",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "true peak",
+      "status": "PASS",
+      "value": "-1.0 dBTP",
+      "expected": "<= -1 dBTP (+0.1 dB tolerance)",
+      "fix": "loudness.py --tp -1",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "legal levels",
+      "status": "PASS",
+      "value": "luma 0.205%, chroma 0.000% out of range (worst frame at 10.17s: luma 0.826%, chroma 0.000%); Y 0-255, U 56-168, V 61-242",
+      "expected": "every frame <= 1% of luma and of chroma samples outside bt709",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    }
+  ],
+  "failed": 0,
+  "warnings": 0,
+  "ok": true,
+  "levels": {
+    "standard": "bt709",
+    "reference": "ITU-R BT.709 nominal range: luma 16-235, chroma 16-240 (8-bit; 10-bit 64-940 / 64-960)",
+    "bit_depth": 8,
+    "legal": {
+      "y": [
+        16,
+        235
+      ],
+      "c": [
+        16,
+        240
+      ]
+    },
+    "window_seconds": 10.0,
+    "frames": 10272,
+    "out_of_range_pct": {
+      "y": 0.2048,
+      "u": 0.0,
+      "v": 0.0,
+      "chroma": 0.0
+    },
+    "brng_pct": 0.2048,
+    "worst_frame": {
+      "time": 10.167,
+      "y_pct": 0.8262,
+      "chroma_pct": 0.0
+    },
+    "min": {
+      "y": 0,
+      "u": 56,
+      "v": 61
+    },
+    "max": {
+      "y": 255,
+      "u": 168,
+      "v": 242
+    },
+    "windows": [
+      {
+        "start": 0.0,
+        "end": 10.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.5329,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.5329,
+        "worst_frame": {
+          "time": 4.833,
+          "y_pct": 0.8229,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 3,
+          "u": 83,
+          "v": 80
+        },
+        "max": {
+          "y": 243,
+          "u": 154,
+          "v": 169
+        }
+      },
+      {
+        "start": 10.0,
+        "end": 20.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2959,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2959,
+        "worst_frame": {
+          "time": 10.167,
+          "y_pct": 0.8262,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 83,
+          "v": 81
+        },
+        "max": {
+          "y": 248,
+          "u": 154,
+          "v": 175
+        }
+      },
+      {
+        "start": 20.0,
+        "end": 30.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0758,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0758,
+        "worst_frame": {
+          "time": 20.083,
+          "y_pct": 0.6406,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 81,
+          "v": 116
+        },
+        "max": {
+          "y": 247,
+          "u": 141,
+          "v": 177
+        }
+      },
+      {
+        "start": 30.0,
+        "end": 40.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0692,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0692,
+        "worst_frame": {
+          "time": 31.25,
+          "y_pct": 0.2409,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 80,
+          "v": 113
+        },
+        "max": {
+          "y": 242,
+          "u": 141,
+          "v": 178
+        }
+      },
+      {
+        "start": 40.0,
+        "end": 50.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1174,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1174,
+        "worst_frame": {
+          "time": 42.25,
+          "y_pct": 0.3389,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 78,
+          "v": 114
+        },
+        "max": {
+          "y": 244,
+          "u": 147,
+          "v": 180
+        }
+      },
+      {
+        "start": 50.0,
+        "end": 60.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2321,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2321,
+        "worst_frame": {
+          "time": 59.167,
+          "y_pct": 0.5565,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 63,
+          "v": 72
+        },
+        "max": {
+          "y": 255,
+          "u": 158,
+          "v": 187
+        }
+      },
+      {
+        "start": 60.0,
+        "end": 70.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2344,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2344,
+        "worst_frame": {
+          "time": 60.25,
+          "y_pct": 0.5712,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 66,
+          "v": 77
+        },
+        "max": {
+          "y": 255,
+          "u": 153,
+          "v": 188
+        }
+      },
+      {
+        "start": 70.0,
+        "end": 80.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2005,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2005,
+        "worst_frame": {
+          "time": 70.0,
+          "y_pct": 0.448,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 63,
+          "v": 83
+        },
+        "max": {
+          "y": 255,
+          "u": 151,
+          "v": 186
+        }
+      },
+      {
+        "start": 80.0,
+        "end": 90.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2633,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2633,
+        "worst_frame": {
+          "time": 84.5,
+          "y_pct": 0.462,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 3,
+          "u": 68,
+          "v": 84
+        },
+        "max": {
+          "y": 255,
+          "u": 150,
+          "v": 192
+        }
+      },
+      {
+        "start": 90.0,
+        "end": 100.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.3081,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.3081,
+        "worst_frame": {
+          "time": 92.583,
+          "y_pct": 0.5416,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 5,
+          "u": 68,
+          "v": 123
+        },
+        "max": {
+          "y": 246,
+          "u": 140,
+          "v": 192
+        }
+      },
+      {
+        "start": 100.0,
+        "end": 110.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2037,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2037,
+        "worst_frame": {
+          "time": 103.542,
+          "y_pct": 0.3508,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 81,
+          "v": 113
+        },
+        "max": {
+          "y": 254,
+          "u": 144,
+          "v": 179
+        }
+      },
+      {
+        "start": 110.0,
+        "end": 120.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0987,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0987,
+        "worst_frame": {
+          "time": 116.333,
+          "y_pct": 0.2724,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 60,
+          "v": 110
+        },
+        "max": {
+          "y": 255,
+          "u": 145,
+          "v": 189
+        }
+      },
+      {
+        "start": 120.0,
+        "end": 130.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0925,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0925,
+        "worst_frame": {
+          "time": 127.5,
+          "y_pct": 0.3616,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 66,
+          "v": 108
+        },
+        "max": {
+          "y": 255,
+          "u": 143,
+          "v": 191
+        }
+      },
+      {
+        "start": 130.0,
+        "end": 140.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.3602,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.3602,
+        "worst_frame": {
+          "time": 136.75,
+          "y_pct": 0.5094,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 69,
+          "v": 123
+        },
+        "max": {
+          "y": 255,
+          "u": 134,
+          "v": 192
+        }
+      },
+      {
+        "start": 140.0,
+        "end": 150.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2177,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2177,
+        "worst_frame": {
+          "time": 148.5,
+          "y_pct": 0.4866,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 1,
+          "u": 67,
+          "v": 80
+        },
+        "max": {
+          "y": 253,
+          "u": 164,
+          "v": 188
+        }
+      },
+      {
+        "start": 150.0,
+        "end": 160.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2386,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2386,
+        "worst_frame": {
+          "time": 152.167,
+          "y_pct": 0.4982,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 64,
+          "v": 76
+        },
+        "max": {
+          "y": 248,
+          "u": 166,
+          "v": 188
+        }
+      },
+      {
+        "start": 160.0,
+        "end": 170.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.395,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.395,
+        "worst_frame": {
+          "time": 165.292,
+          "y_pct": 0.5265,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 98,
+          "v": 98
+        },
+        "max": {
+          "y": 252,
+          "u": 167,
+          "v": 181
+        }
+      },
+      {
+        "start": 170.0,
+        "end": 180.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2157,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2157,
+        "worst_frame": {
+          "time": 179.917,
+          "y_pct": 0.4512,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 64,
+          "v": 104
+        },
+        "max": {
+          "y": 255,
+          "u": 168,
+          "v": 188
+        }
+      },
+      {
+        "start": 180.0,
+        "end": 190.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0952,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0952,
+        "worst_frame": {
+          "time": 180.167,
+          "y_pct": 0.4537,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 1,
+          "u": 62,
+          "v": 114
+        },
+        "max": {
+          "y": 252,
+          "u": 147,
+          "v": 193
+        }
+      },
+      {
+        "start": 190.0,
+        "end": 200.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.5236,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.5236,
+        "worst_frame": {
+          "time": 190.0,
+          "y_pct": 0.6793,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 78,
+          "v": 111
+        },
+        "max": {
+          "y": 255,
+          "u": 149,
+          "v": 208
+        }
+      },
+      {
+        "start": 200.0,
+        "end": 210.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0792,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0792,
+        "worst_frame": {
+          "time": 200.083,
+          "y_pct": 0.3485,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 2,
+          "u": 77,
+          "v": 114
+        },
+        "max": {
+          "y": 242,
+          "u": 146,
+          "v": 205
+        }
+      },
+      {
+        "start": 210.0,
+        "end": 220.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1858,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1858,
+        "worst_frame": {
+          "time": 212.417,
+          "y_pct": 0.3447,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 76,
+          "v": 116
+        },
+        "max": {
+          "y": 245,
+          "u": 140,
+          "v": 187
+        }
+      },
+      {
+        "start": 220.0,
+        "end": 230.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.3269,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.3269,
+        "worst_frame": {
+          "time": 226.417,
+          "y_pct": 0.6117,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 6,
+          "u": 75,
+          "v": 116
+        },
+        "max": {
+          "y": 243,
+          "u": 145,
+          "v": 183
+        }
+      },
+      {
+        "start": 230.0,
+        "end": 240.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2169,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2169,
+        "worst_frame": {
+          "time": 239.833,
+          "y_pct": 0.4917,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 1,
+          "u": 75,
+          "v": 115
+        },
+        "max": {
+          "y": 244,
+          "u": 146,
+          "v": 206
+        }
+      },
+      {
+        "start": 240.0,
+        "end": 250.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1325,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1325,
+        "worst_frame": {
+          "time": 241.167,
+          "y_pct": 0.4987,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 75,
+          "v": 110
+        },
+        "max": {
+          "y": 243,
+          "u": 147,
+          "v": 205
+        }
+      },
+      {
+        "start": 250.0,
+        "end": 260.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2652,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2652,
+        "worst_frame": {
+          "time": 254.333,
+          "y_pct": 0.373,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 5,
+          "u": 79,
+          "v": 119
+        },
+        "max": {
+          "y": 244,
+          "u": 150,
+          "v": 180
+        }
+      },
+      {
+        "start": 260.0,
+        "end": 270.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0563,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0563,
+        "worst_frame": {
+          "time": 268.167,
+          "y_pct": 0.2137,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 4,
+          "u": 58,
+          "v": 114
+        },
+        "max": {
+          "y": 252,
+          "u": 156,
+          "v": 198
+        }
+      },
+      {
+        "start": 270.0,
+        "end": 280.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2263,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2263,
+        "worst_frame": {
+          "time": 276.75,
+          "y_pct": 0.4275,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 61,
+          "v": 75
+        },
+        "max": {
+          "y": 252,
+          "u": 154,
+          "v": 211
+        }
+      },
+      {
+        "start": 280.0,
+        "end": 290.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1244,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1244,
+        "worst_frame": {
+          "time": 282.917,
+          "y_pct": 0.4103,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 59,
+          "v": 65
+        },
+        "max": {
+          "y": 253,
+          "u": 159,
+          "v": 217
+        }
+      },
+      {
+        "start": 290.0,
+        "end": 300.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1319,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1319,
+        "worst_frame": {
+          "time": 296.417,
+          "y_pct": 0.3238,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 62,
+          "v": 109
+        },
+        "max": {
+          "y": 249,
+          "u": 160,
+          "v": 203
+        }
+      },
+      {
+        "start": 300.0,
+        "end": 310.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2629,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2629,
+        "worst_frame": {
+          "time": 307.667,
+          "y_pct": 0.6843,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 56,
+          "v": 61
+        },
+        "max": {
+          "y": 252,
+          "u": 157,
+          "v": 241
+        }
+      },
+      {
+        "start": 310.0,
+        "end": 320.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2236,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2236,
+        "worst_frame": {
+          "time": 314.167,
+          "y_pct": 0.7491,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 58,
+          "v": 63
+        },
+        "max": {
+          "y": 255,
+          "u": 146,
+          "v": 242
+        }
+      },
+      {
+        "start": 320.0,
+        "end": 330.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1803,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1803,
+        "worst_frame": {
+          "time": 326.875,
+          "y_pct": 0.5088,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 77,
+          "v": 113
+        },
+        "max": {
+          "y": 244,
+          "u": 156,
+          "v": 183
+        }
+      },
+      {
+        "start": 330.0,
+        "end": 340.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1313,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1313,
+        "worst_frame": {
+          "time": 339.208,
+          "y_pct": 0.4833,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 71,
+          "v": 110
+        },
+        "max": {
+          "y": 247,
+          "u": 154,
+          "v": 196
+        }
+      },
+      {
+        "start": 340.0,
+        "end": 350.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1031,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1031,
+        "worst_frame": {
+          "time": 341.167,
+          "y_pct": 0.5016,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 61,
+          "v": 111
+        },
+        "max": {
+          "y": 255,
+          "u": 156,
+          "v": 200
+        }
+      },
+      {
+        "start": 350.0,
+        "end": 360.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.0767,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.0767,
+        "worst_frame": {
+          "time": 357.417,
+          "y_pct": 0.2942,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 59,
+          "v": 109
+        },
+        "max": {
+          "y": 255,
+          "u": 154,
+          "v": 198
+        }
+      },
+      {
+        "start": 360.0,
+        "end": 370.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1723,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1723,
+        "worst_frame": {
+          "time": 368.583,
+          "y_pct": 0.3693,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 60,
+          "v": 113
+        },
+        "max": {
+          "y": 255,
+          "u": 150,
+          "v": 195
+        }
+      },
+      {
+        "start": 370.0,
+        "end": 380.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.162,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.162,
+        "worst_frame": {
+          "time": 377.958,
+          "y_pct": 0.4772,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 2,
+          "u": 83,
+          "v": 85
+        },
+        "max": {
+          "y": 250,
+          "u": 158,
+          "v": 176
+        }
+      },
+      {
+        "start": 380.0,
+        "end": 390.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2447,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2447,
+        "worst_frame": {
+          "time": 388.875,
+          "y_pct": 0.6061,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 92,
+          "v": 86
+        },
+        "max": {
+          "y": 255,
+          "u": 161,
+          "v": 170
+        }
+      },
+      {
+        "start": 390.0,
+        "end": 400.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.1916,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.1916,
+        "worst_frame": {
+          "time": 392.375,
+          "y_pct": 0.4681,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 89,
+          "v": 111
+        },
+        "max": {
+          "y": 249,
+          "u": 141,
+          "v": 178
+        }
+      },
+      {
+        "start": 400.0,
+        "end": 410.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.2114,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2114,
+        "worst_frame": {
+          "time": 407.417,
+          "y_pct": 0.3705,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 85,
+          "v": 116
+        },
+        "max": {
+          "y": 247,
+          "u": 140,
+          "v": 178
+        }
+      },
+      {
+        "start": 410.0,
+        "end": 420.0,
+        "frames": 240,
+        "out_of_range_pct": {
+          "y": 0.103,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.103,
+        "worst_frame": {
+          "time": 417.458,
+          "y_pct": 0.3281,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 86,
+          "v": 119
+        },
+        "max": {
+          "y": 247,
+          "u": 138,
+          "v": 178
+        }
+      },
+      {
+        "start": 420.0,
+        "end": 430.0,
+        "frames": 192,
+        "out_of_range_pct": {
+          "y": 0.2308,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.2308,
+        "worst_frame": {
+          "time": 423.833,
+          "y_pct": 0.5083,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 82,
+          "v": 120
+        },
+        "max": {
+          "y": 244,
+          "u": 137,
+          "v": 178
+        }
+      }
+    ]
+  },
+  "input_identity": {
+    "size": 303755054,
+    "mtime_ns": 1797168358994653696
+  }
+}

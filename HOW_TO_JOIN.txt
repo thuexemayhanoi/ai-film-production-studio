@@ -1,0 +1,1 @@
+Ghép lại: cat film.mp4.part* > film.mp4 && sha256sum -c film.mp4.sha256

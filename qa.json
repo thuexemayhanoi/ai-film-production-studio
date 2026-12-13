@@ -1,0 +1,673 @@
+{
+ "file": "film.mp4",
+ "bytes": 303755054,
+ "result": "PASS",
+ "checks": [
+  {
+   "check": "video_stream",
+   "result": "PASS",
+   "value": "h264",
+   "want": "h264"
+  },
+  {
+   "check": "size",
+   "result": "PASS",
+   "value": "1920x1080",
+   "want": "1920x1080"
+  },
+  {
+   "check": "fps",
+   "result": "PASS",
+   "value": 24.0,
+   "want": 24
+  },
+  {
+   "check": "pix_fmt",
+   "result": "PASS",
+   "value": "yuv420p",
+   "want": "yuv420p"
+  },
+  {
+   "check": "bt709_tags",
+   "result": "PASS",
+   "value": {
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_space": "bt709"
+   },
+   "want": "bt709 x3"
+  },
+  {
+   "check": "duration",
+   "result": "PASS",
+   "value": 428.01,
+   "want": 428.0
+  },
+  {
+   "check": "audio_stream",
+   "result": "PASS",
+   "value": "aac 2ch",
+   "want": "aac"
+  },
+  {
+   "check": "audio_not_silent",
+   "result": "PASS",
+   "value": "-15.7 dB",
+   "want": "> -40 dB"
+  },
+  {
+   "check": "loudness",
+   "result": "PASS",
+   "value": -14.0,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "check": "true_peak",
+   "result": "PASS",
+   "value": -1.0,
+   "want": "<= -0.5 dBTP"
+  },
+  {
+   "check": "no_black_gap_over_0.5s",
+   "result": "PASS",
+   "value": [],
+   "want": "none"
+  },
+  {
+   "check": "srt_utf8_nfc",
+   "result": "PASS",
+   "value": "NFC",
+   "want": "NFC"
+  },
+  {
+   "check": "srt_text_matches_script",
+   "result": "PASS",
+   "value": [
+    "Có một ông lão sống bên bờ biển này. Ba mươi ba năm, ông chỉ biết một việc: thả lưới, rồi chờ.",
+    "Ông có một người vợ, một căn chòi dột, và một cái máng lợn nứt dọc thân.",
+    "Lần này đừng về tay không nữa đấy.",
+    "Mẻ lưới thứ nhất. Chỉ có bùn.",
+    "Mẻ thứ hai. Rong rêu quấn lấy tay ông.",
+    "Mẻ thứ ba, lưới nhẹ tênh.",
+    "Nhưng trong mắt lưới có một thứ ánh sáng ông chưa từng thấy trong đời.",
+    "Ông lão ơi, thả tôi về biển. Ông muốn gì, tôi sẽ đền.",
+    "Tôi chẳng cần gì đâu. Về đi.",
+    "Ông thả nó đi, như thả một hạt nắng.",
+    "Hôm nay tôi bắt được một con cá biết nói. Tôi thả nó rồi.",
+    "Thả? Ông không xin lấy một thứ gì à?",
+    "Ông nhìn cái máng này đi. Nứt toác cả rồi. Ra mà xin cái máng mới!",
+    "Biển hôm ấy gợn lên, như có ai vừa thở dài.",
+    "Cá vàng ơi... vợ tôi muốn một cái máng mới.",
+    "Về đi, ông lão. Biển đã nghe rồi.",
+    "Máng mới. Gỗ thơm, không một vết nứt.",
+    "Một cái máng! Ông chỉ biết xin một cái máng!",
+    "Đi! Xin cho tôi một ngôi nhà. Nhà ngói, cửa gỗ đàng hoàng.",
+    "Lần này, biển nổi sóng.",
+    "Cá vàng ơi, bà ấy chưa vừa lòng. Bà ấy muốn một ngôi nhà.",
+    "Về đi. Biển đã nghe rồi.",
+    "Nhà ngói ba gian. Sân gạch. Bà vợ mặc lụa.",
+    "Nhà thì có rồi. Nhưng tôi chán làm vợ một lão đánh cá lắm rồi.",
+    "Tôi muốn làm nhất phẩm phu nhân. Đi đi.",
+    "Biển vẩn đục. Ông lão đứng lâu hơn trước khi dám gọi.",
+    "Cá vàng ơi... bà ấy muốn làm phu nhân.",
+    "Về đi.",
+    "Dinh thự mái cong, cột son, đèn lồng đỏ. Người hầu đi không dám thành tiếng.",
+    "Trà nguội thế này mà dám bưng lên à? Lui ra!",
+    "Bà... giờ bà vừa lòng chưa?",
+    "Ai cho ông đứng đây? Áo ông hôi mùi cá.",
+    "Đưa lão xuống chuồng ngựa.",
+    "Ông há miệng. Rồi lại thôi.",
+    "Đêm ấy, ông ngủ cạnh những con ngựa. Chúng không bắt ông đi xin gì cả.",
+    "Được vài tuần, bà lại cho gọi ông lên.",
+    "Phu nhân thì vẫn phải cúi đầu trước người khác. Tôi không cúi nữa.",
+    "Bảo con cá: tôi muốn làm nữ hoàng.",
+    "Biển đen lại. Mặt nước nặng như dầu.",
+    "Cá vàng ơi... tôi xin lỗi. Bà ấy muốn làm nữ hoàng.",
+    "Về đi, ông lão.",
+    "Nó không nói thêm gì nữa.",
+    "Cung điện. Trống chiêng. Yến tiệc ba ngày không dứt.",
+    "Bà ngồi trên ngai, và cả triều đình cúi rạp dưới chân.",
+    "Bà ơi... là tôi đây.",
+    "Bà nhìn thấy ông. Rồi bà quay mặt đi.",
+    "Ngai vàng này cao thật. Nhưng biển vẫn không cúi đầu trước tôi.",
+    "Ông ra bảo con cá: tôi muốn làm bà chúa biển cả. Nó phải hầu tôi.",
+    "Bà ơi, biển nó...",
+    "Đi!",
+    "Lần cuối cùng ông ra biển, trời và nước đã thành một khối đen.",
+    "Cá vàng ơi!",
+    "Bà ấy muốn làm chúa biển cả... muốn cá phải hầu bà ấy.",
+    "Tôi xin cá... tôi xin lỗi.",
+    "Lần này, cá vàng không trả lời.",
+    "Ông đứng đó rất lâu. Đến khi bão tự mệt, tự tan.",
+    "Rồi ông quay về, theo con đường ba mươi ba năm vẫn đi.",
+    "Không còn mái cong, không còn cột son, không còn ai cúi đầu.",
+    "Chỉ có căn chòi. Và bà, ngồi trước cái máng lợn cũ.",
+    "Lẽ ra... tôi phải nói từ cái máng đầu tiên.",
+    "Bà không đáp. Lần đầu tiên, bà cũng im lặng.",
+    "Biển lấy lại tất cả những gì nó đã cho.",
+    "Chỉ còn vết nứt, thứ đã có ở đó từ trước khi có con cá vàng."
+   ],
+   "want": [
+    "Có một ông lão sống bên bờ biển này. Ba mươi ba năm, ông chỉ biết một việc: thả lưới, rồi chờ.",
+    "Ông có một người vợ, một căn chòi dột, và một cái máng lợn nứt dọc thân.",
+    "Lần này đừng về tay không nữa đấy.",
+    "Mẻ lưới thứ nhất. Chỉ có bùn.",
+    "Mẻ thứ hai. Rong rêu quấn lấy tay ông.",
+    "Mẻ thứ ba, lưới nhẹ tênh.",
+    "Nhưng trong mắt lưới có một thứ ánh sáng ông chưa từng thấy trong đời.",
+    "Ông lão ơi, thả tôi về biển. Ông muốn gì, tôi sẽ đền.",
+    "Tôi chẳng cần gì đâu. Về đi.",
+    "Ông thả nó đi, như thả một hạt nắng.",
+    "Hôm nay tôi bắt được một con cá biết nói. Tôi thả nó rồi.",
+    "Thả? Ông không xin lấy một thứ gì à?",
+    "Ông nhìn cái máng này đi. Nứt toác cả rồi. Ra mà xin cái máng mới!",
+    "Biển hôm ấy gợn lên, như có ai vừa thở dài.",
+    "Cá vàng ơi... vợ tôi muốn một cái máng mới.",
+    "Về đi, ông lão. Biển đã nghe rồi.",
+    "Máng mới. Gỗ thơm, không một vết nứt.",
+    "Một cái máng! Ông chỉ biết xin một cái máng!",
+    "Đi! Xin cho tôi một ngôi nhà. Nhà ngói, cửa gỗ đàng hoàng.",
+    "Lần này, biển nổi sóng.",
+    "Cá vàng ơi, bà ấy chưa vừa lòng. Bà ấy muốn một ngôi nhà.",
+    "Về đi. Biển đã nghe rồi.",
+    "Nhà ngói ba gian. Sân gạch. Bà vợ mặc lụa.",
+    "Nhà thì có rồi. Nhưng tôi chán làm vợ một lão đánh cá lắm rồi.",
+    "Tôi muốn làm nhất phẩm phu nhân. Đi đi.",
+    "Biển vẩn đục. Ông lão đứng lâu hơn trước khi dám gọi.",
+    "Cá vàng ơi... bà ấy muốn làm phu nhân.",
+    "Về đi.",
+    "Dinh thự mái cong, cột son, đèn lồng đỏ. Người hầu đi không dám thành tiếng.",
+    "Trà nguội thế này mà dám bưng lên à? Lui ra!",
+    "Bà... giờ bà vừa lòng chưa?",
+    "Ai cho ông đứng đây? Áo ông hôi mùi cá.",
+    "Đưa lão xuống chuồng ngựa.",
+    "Ông há miệng. Rồi lại thôi.",
+    "Đêm ấy, ông ngủ cạnh những con ngựa. Chúng không bắt ông đi xin gì cả.",
+    "Được vài tuần, bà lại cho gọi ông lên.",
+    "Phu nhân thì vẫn phải cúi đầu trước người khác. Tôi không cúi nữa.",
+    "Bảo con cá: tôi muốn làm nữ hoàng.",
+    "Biển đen lại. Mặt nước nặng như dầu.",
+    "Cá vàng ơi... tôi xin lỗi. Bà ấy muốn làm nữ hoàng.",
+    "Về đi, ông lão.",
+    "Nó không nói thêm gì nữa.",
+    "Cung điện. Trống chiêng. Yến tiệc ba ngày không dứt.",
+    "Bà ngồi trên ngai, và cả triều đình cúi rạp dưới chân.",
+    "Bà ơi... là tôi đây.",
+    "Bà nhìn thấy ông. Rồi bà quay mặt đi.",
+    "Ngai vàng này cao thật. Nhưng biển vẫn không cúi đầu trước tôi.",
+    "Ông ra bảo con cá: tôi muốn làm bà chúa biển cả. Nó phải hầu tôi.",
+    "Bà ơi, biển nó...",
+    "Đi!",
+    "Lần cuối cùng ông ra biển, trời và nước đã thành một khối đen.",
+    "Cá vàng ơi!",
+    "Bà ấy muốn làm chúa biển cả... muốn cá phải hầu bà ấy.",
+    "Tôi xin cá... tôi xin lỗi.",
+    "Lần này, cá vàng không trả lời.",
+    "Ông đứng đó rất lâu. Đến khi bão tự mệt, tự tan.",
+    "Rồi ông quay về, theo con đường ba mươi ba năm vẫn đi.",
+    "Không còn mái cong, không còn cột son, không còn ai cúi đầu.",
+    "Chỉ có căn chòi. Và bà, ngồi trước cái máng lợn cũ.",
+    "Lẽ ra... tôi phải nói từ cái máng đầu tiên.",
+    "Bà không đáp. Lần đầu tiên, bà cũng im lặng.",
+    "Biển lấy lại tất cả những gì nó đã cho.",
+    "Chỉ còn vết nứt, thứ đã có ở đó từ trước khi có con cá vàng."
+   ]
+  },
+  {
+   "check": "vietnamese_diacritics_present",
+   "result": "PASS",
+   "value": "ÁÔàáâãèêìòóôùúăũơưạảấầẩẫậắẳặẹẻẽếềểệỉọỏốồổỗộớờởợụủứừửữự",
+   "want": ">= 10 ký tự có dấu"
+  },
+  {
+   "check": "subtitle_pixels_visible",
+   "result": "PASS",
+   "value": [
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0
+   ],
+   "want": "YMAX >= 200 ở dải phụ đề"
+  }
+ ],
+ "subtitle_frames": [
+  {
+   "cue": 1,
+   "t": 6.68,
+   "png": "sub_01.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 2,
+   "t": 17.79,
+   "png": "sub_02.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 3,
+   "t": 23.05,
+   "png": "sub_03.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 4,
+   "t": 31.48,
+   "png": "sub_04.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 5,
+   "t": 43.8,
+   "png": "sub_05.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 6,
+   "t": 53.08,
+   "png": "sub_06.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 7,
+   "t": 58.38,
+   "png": "sub_07.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 8,
+   "t": 68.08,
+   "png": "sub_08.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 9,
+   "t": 73.11,
+   "png": "sub_09.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 10,
+   "t": 76.87,
+   "png": "sub_10.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 11,
+   "t": 85.72,
+   "png": "sub_11.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 12,
+   "t": 89.58,
+   "png": "sub_12.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 13,
+   "t": 94.45,
+   "png": "sub_13.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 14,
+   "t": 103.59,
+   "png": "sub_14.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 15,
+   "t": 108.37,
+   "png": "sub_15.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 16,
+   "t": 117.37,
+   "png": "sub_16.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 17,
+   "t": 129.32,
+   "png": "sub_17.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 18,
+   "t": 133.22,
+   "png": "sub_18.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 19,
+   "t": 138.24,
+   "png": "sub_19.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 20,
+   "t": 144.93,
+   "png": "sub_20.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 21,
+   "t": 149.67,
+   "png": "sub_21.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 22,
+   "t": 153.92,
+   "png": "sub_22.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 23,
+   "t": 160.47,
+   "png": "sub_23.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 24,
+   "t": 165.31,
+   "png": "sub_24.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 25,
+   "t": 169.59,
+   "png": "sub_25.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 26,
+   "t": 178.11,
+   "png": "sub_26.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 27,
+   "t": 182.25,
+   "png": "sub_27.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 28,
+   "t": 185.38,
+   "png": "sub_28.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 29,
+   "t": 193.09,
+   "png": "sub_29.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 30,
+   "t": 198.3,
+   "png": "sub_30.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 31,
+   "t": 206.54,
+   "png": "sub_31.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 32,
+   "t": 210.74,
+   "png": "sub_32.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 33,
+   "t": 214.24,
+   "png": "sub_33.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 34,
+   "t": 218.06,
+   "png": "sub_34.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 35,
+   "t": 224.77,
+   "png": "sub_35.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 36,
+   "t": 234.82,
+   "png": "sub_36.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 37,
+   "t": 239.16,
+   "png": "sub_37.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 38,
+   "t": 243.74,
+   "png": "sub_38.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 39,
+   "t": 251.78,
+   "png": "sub_39.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 40,
+   "t": 256.36,
+   "png": "sub_40.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 41,
+   "t": 265.33,
+   "png": "sub_41.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 42,
+   "t": 268.87,
+   "png": "sub_42.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 43,
+   "t": 276.46,
+   "png": "sub_43.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 44,
+   "t": 281.21,
+   "png": "sub_44.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 45,
+   "t": 290.44,
+   "png": "sub_45.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 46,
+   "t": 294.82,
+   "png": "sub_46.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 47,
+   "t": 305.6,
+   "png": "sub_47.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 48,
+   "t": 311.6,
+   "png": "sub_48.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 49,
+   "t": 315.23,
+   "png": "sub_49.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 50,
+   "t": 316.24,
+   "png": "sub_50.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 51,
+   "t": 324.96,
+   "png": "sub_51.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 52,
+   "t": 334.53,
+   "png": "sub_52.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 53,
+   "t": 339.37,
+   "png": "sub_53.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 54,
+   "t": 344.53,
+   "png": "sub_54.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 55,
+   "t": 358.09,
+   "png": "sub_55.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 56,
+   "t": 366.34,
+   "png": "sub_56.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 57,
+   "t": 376.29,
+   "png": "sub_57.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 58,
+   "t": 386.98,
+   "png": "sub_58.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 59,
+   "t": 393.34,
+   "png": "sub_59.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 60,
+   "t": 402.02,
+   "png": "sub_60.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 61,
+   "t": 408.65,
+   "png": "sub_61.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 62,
+   "t": 416.24,
+   "png": "sub_62.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 63,
+   "t": 421.93,
+   "png": "sub_63.png",
+   "ymax_band": 235.0
+  }
+ ]
+}
