@@ -1,0 +1,35 @@
+{
+ "equip": {
+  "chong": [
+   "high-poly.mhclo",
+   "eyebrow001.mhclo",
+   "eyelashes01.mhclo",
+   "teeth_base.mhclo",
+   "short02.mhclo",
+   "male_casualsuit04.mhclo"
+  ],
+  "ma": [
+   "high-poly.mhclo",
+   "eyebrow001.mhclo",
+   "eyelashes01.mhclo",
+   "teeth_base.mhclo",
+   "long01.mhclo",
+   "toigo_shift_dress.mhclo",
+   "toigo_shift_dress.mhclo"
+  ]
+ },
+ "recolor": {
+  "dress": 2,
+  "hair_ma": 1,
+  "shirt": 1
+ },
+ "portrait_s": 4.4,
+ "shots": {
+  "H07": {
+   "frames": 120,
+   "s": 3046.3,
+   "s_per_frame": 25.39
+  }
+ },
+ "total_s": 3056.6
+}
