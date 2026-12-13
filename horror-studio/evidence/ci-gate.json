@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_CI_NO_RUNNER",
+  "run_id": 49151332447,
+  "job_id": 151198671577,
+  "head_sha": "fd02c62c2338b54a7bec1d2eb72f0404a78614ad",
+  "conclusion": "failure",
+  "runner_id": 0,
+  "runner_name": "",
+  "steps": [],
+  "artifact_count": 0,
+  "log_access": "404 BlobNotFound",
+  "reason": "not established",
+  "bulk_synthesis": "NOT_RUN",
+  "full_film": "NOT_RUN",
+  "main_merge": "BLOCKED"
+}

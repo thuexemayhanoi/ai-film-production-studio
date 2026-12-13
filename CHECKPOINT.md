@@ -33,3 +33,8 @@ Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voi
 - Local CPU audio benchmark: 75s, 180 recipe IDs, 14 cues, -14.04 LUFS, -1.69 dBTP, ducking ratio 0.2229 measured on detector tone, 9.168s wall, API USD 0. Evidence: horror-studio/evidence/local-audio-qa.json. No subjective listening claim.
 - 180 recipes defined, NOT 180 rendered assets. Batch blocked until GitHub Actions benchmark evidence and operator approval. New TTS/MPFB2/audio engines: research only, NOT_RUN. Full horror film / real speech / human motion: NOT_RUN. Main merge blocked.
 - Next: verify committed files, verify the outcome of the single branch-restricted, five-minute-limit GitHub Actions smoke benchmark (runner billing not verified), pin individual code/models/assets and test CPU adapters. Then run 30s speech/visual test and full 60–120s pilot; only after all QA consider merge.
+
+### GitHub Actions CP04 gate — BLOCKED
+- Run 49151332447, job 151198671577, head fd02c62c2338b54a7bec1d2eb72f0404a78614ad: completed/failure after approximately 4 seconds; runner_id=0, runner_name empty, steps=[]; no artifact; log fetch returned 404 BlobNotFound. Cause not established. This is a CI orchestration failure, not a measured CPU benchmark failure.
+- No retry without diagnosing GitHub runner availability, Actions policy or billing; runner charges not verified. No bulk synthesis, no main merge, no API charges incurred by local benchmark.
+- Local code Git blob SHA 5d99a2992d83e43ad3efd4d6888986fa158246a5 matches committed code. Local QA only. Resume on this branch; require a real CI PASS plus full-film and individual commercial-rights/runtime gates.
