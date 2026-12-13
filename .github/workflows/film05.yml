@@ -98,8 +98,8 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "CP05 film run ${{ github.run_id }} from ${{ github.sha }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/renders/${{ github.run_id }}
-      - name: Xoá nhánh tạm của lần chạy này
-        if: always()
+      - name: Xoá nhánh tạm của lần chạy này (chỉ khi thành công, để có thể chạy lại job ghép)
+        if: success()
         run: |
           for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
             git push -q origin --delete "$b" || true

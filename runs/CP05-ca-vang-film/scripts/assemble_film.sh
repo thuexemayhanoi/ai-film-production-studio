@@ -12,10 +12,14 @@ import json,sys
 for s in json.load(open(sys.argv[1]))["shots"]: print(f"file '{sys.argv[2]}/{s['id']}.mp4'")
 PY
 T() { date +%s; }; t0=$(T)
-ffmpeg -v error -y -f concat -safe 0 -i "$WORK/list.txt" -c copy "$WORK/picture.mp4"
-python3 "$SK/color.py" "$WORK/picture.mp4" --correct --legalize bt709 --overwrite -o "$WORK/picture_legal.mp4" --json-brief
+if [ -z "${SKIP_PICTURE:-}" ] || [ ! -s "$WORK/picture_legal.mp4" ]; then
+  ffmpeg -v error -y -f concat -safe 0 -i "$WORK/list.txt" -c copy "$WORK/picture.mp4"
+  python3 "$SK/color.py" "$WORK/picture.mp4" --correct --legalize bt709 --overwrite -o "$WORK/picture_legal.mp4" --json-brief
+fi
 t1=$(T)
 python3 "$HERE/audio_film.py" --film "$FILM" --work "$WORK" ${PIPER:+--piper "$PIPER"}
+# nén nhẹ + loudnorm động để bản master đạt −14 LUFS mà không vượt true peak
+ffmpeg -v error -y -i "$WORK/mix.wav" -af "acompressor=threshold=-24dB:ratio=4:attack=5:release=120:makeup=3,alimiter=limit=0.7:attack=3:release=60,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000" -ar 48000 "$WORK/mix_c.wav" && mv "$WORK/mix_c.wav" "$WORK/mix.wav"
 t2=$(T)
 DUR=$(python3 -c "import json;print(json.load(open('$WORK/spec.json'))['format']['duration'])")
 ffmpeg -v error -y -i "$WORK/picture_legal.mp4" -i "$WORK/mix.wav" -map 0:v:0 -map 1:a:0 -t "$DUR" -c:v copy -c:a aac -b:a 192k "$WORK/av.mp4"

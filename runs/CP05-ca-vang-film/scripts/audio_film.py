@@ -3,7 +3,7 @@ Dùng: python audio_film.py --film film.json --work WORK [--piper vi.onnx]
 Ghi WORK/mix.wav, WORK/film.srt, WORK/spec.json (cho qa.py), WORK/audio.json
 """
 import argparse
-import asyncio
+import asyncio, os
 import json
 import shutil
 import subprocess
@@ -65,13 +65,17 @@ async def edge_all():
         out = W / f"{ln['id']}.mp3"
         for k in range(3):
             try:
-                await edge_tts.Communicate(ln["text"], v, rate=r, pitch=p).save(str(out)); break
+                await asyncio.wait_for(edge_tts.Communicate(ln["text"], v, rate=r, pitch=p).save(str(out)), 40); break
             except Exception:
                 await asyncio.sleep(2 + 3 * k)
         ln["raw"] = out
+        if not out.exists() or out.stat().st_size < 1000:
+            raise RuntimeError(f"edge-tts không tạo được {out.name}")
 
 
 try:
+    if os.environ.get("NO_EDGE"):
+        raise RuntimeError("NO_EDGE")
     asyncio.run(edge_all())
     assert all(Path(l["raw"]).exists() and Path(l["raw"]).stat().st_size > 1000 for l in lines)
 except Exception as e:  # dự phòng Piper cục bộ
