@@ -1,0 +1,36 @@
+{
+ "id": "earshot",
+ "upstream": "https://github.com/Leonxlnx/earshot",
+ "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+ "license": "MIT",
+ "copied": "unmodified",
+ "note": "Code installed as a pinned pip package (setup/install_cp03.sh), not vendored.",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "d9177365c7471d18ecd623ce7b8849e26ab8d7e7fea13e1fcbda62397ecb9db8",
+   "bytes": 1065
+  },
+  {
+   "path": "earshot/data/drums/CREDITS.md",
+   "sha256": "3f2e4ad1fcc931dfc118055dc12df68195ddfb18c8a9cf946d4af3a04a872cc2",
+   "bytes": 26425
+  },
+  {
+   "path": "earshot/data/resyn/CREDITS.md",
+   "sha256": "50094502a6d55a5a520572e18062857209df16fbde547a54e6744cad2d3f1a21",
+   "bytes": 144586
+  },
+  {
+   "path": "earshot/data/textures/CREDITS.md",
+   "sha256": "452c51db8678e0f487e7772ae9ee87c2a3ca76f3cb8f1e490a96f24c900d77a3",
+   "bytes": 5349
+  },
+  {
+   "path": "skills/earshot/SKILL_UPSTREAM.md",
+   "sha256": "41425a9986200073533d31d16bfdf1c5221151c0440db4fc2d049158ea09117b",
+   "bytes": 47768
+  }
+ ],
+ "packaging_note": "SKILL.md renamed to SKILL_UPSTREAM.md (content unchanged, same sha256) so the bundle has exactly one SKILL.md"
+}

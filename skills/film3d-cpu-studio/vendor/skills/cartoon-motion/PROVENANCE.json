@@ -1,0 +1,46 @@
+{
+ "id": "cartoon-motion",
+ "upstream": "https://github.com/Griff2325/cartoon-motion",
+ "commit": "96ea1b04f2512698ae9faf0a1e110a5a426a4570",
+ "license": "MIT",
+ "copied": "unmodified",
+ "note": "",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "31e4d7b3d255b5d5731dfb21c00088452e1203758c8695a9dcbefee61fe8a8d9",
+   "bytes": 1066
+  },
+  {
+   "path": "README.md",
+   "sha256": "ee3e208150edfc24c8491af0cb02d53ca27c5fc913594ccbf68f18a48221cc3e",
+   "bytes": 5433
+  },
+  {
+   "path": "skills/cartoon-motion/SKILL_UPSTREAM.md",
+   "sha256": "58bef40768fe52d097061f8d546cd39445fe15c1bdb22b9eb42a20fda411b526",
+   "bytes": 10001
+  },
+  {
+   "path": "skills/cartoon-motion/agents/openai.yaml",
+   "sha256": "f71d1b3f9eb4cca5812b4e2813b5e643c182ba335f7a8730814478d1b50123a2",
+   "bytes": 261
+  },
+  {
+   "path": "skills/cartoon-motion/references/blender.md",
+   "sha256": "c161a6ab68eda61ae2a76d18f2c2c6b782ce4f0d73c0784a8669a18b66bc70b3",
+   "bytes": 14647
+  },
+  {
+   "path": "skills/cartoon-motion/references/code-drawn-svg.md",
+   "sha256": "969adf30ddb6a93d5cbc80e0f6b570635aa154fdf58f77ae13cb3eda2c1a389f",
+   "bytes": 7404
+  },
+  {
+   "path": "skills/cartoon-motion/references/rig-and-runtime.md",
+   "sha256": "09fe3e31ae39282175fa3d788c5a637841bbf979141c7783e6ac97760559591c",
+   "bytes": 5263
+  }
+ ],
+ "packaging_note": "SKILL.md renamed to SKILL_UPSTREAM.md (content unchanged, same sha256) so the bundle has exactly one SKILL.md"
+}

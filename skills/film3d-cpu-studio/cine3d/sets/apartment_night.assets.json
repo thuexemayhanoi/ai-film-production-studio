@@ -1,0 +1,28 @@
+{
+ "models": {
+  "desk_lamp_arm_01": "1k",
+  "binder_notebook": "1k",
+  "potted_plant_04": "1k",
+  "standing_picture_frame_01": "1k",
+  "wooden_bookshelf_worn": "1k",
+  "tea_set_01": "1k",
+  "hanging_picture_frame_01": "1k",
+  "gallinera_table": "1k",
+  "gallinera_chair": "1k",
+  "dining_chair_02": "1k",
+  "wooden_table_02": "1k",
+  "book_encyclopedia_set_01": "1k",
+  "ceramic_vase_01": "1k",
+  "brass_pot_01": "1k",
+  "ceramic_vase_03": "1k"
+ },
+ "textures": {
+  "painted_plaster_wall": "1k",
+  "laminate_floor_02": "1k",
+  "plastered_wall_04": "1k"
+ },
+ "hdris": {
+  "shanghai_bund": "2k",
+  "modern_buildings_night": "2k"
+ }
+}

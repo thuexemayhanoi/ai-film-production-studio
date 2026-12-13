@@ -1,0 +1,19 @@
+{
+ "id": "probe-cp02",
+ "upstream": "https://github.com/iamaanahmad/agents-video-editing-skills",
+ "commit": "46b6dc3e4f8a5e2104d18ac13190d0d8a2fea932",
+ "license": "MIT",
+ "copied": "unmodified",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "29b1aa03aed95107aa1058bbc123970b20c63e46ccf192a6a3bdf82ba16cdf60",
+   "bytes": 1097
+  },
+  {
+   "path": "probe.py",
+   "sha256": "066d20c157dba371dadd68ebe6f9e389dda3372b06a4062949a39492eac85a8a",
+   "bytes": 5171
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "id": "t01",
+  "audio": "../voices/t01.wav",
+  "text": "Chữ... chữ gì thế này?",
+  "lang": "vi",
+  "emotion": "puzzled:0.8",
+  "direction": "squints at the page",
+  "words": "../words/t01.json"
+ },
+ {
+  "id": "t02",
+  "audio": "../voices/t02.wav",
+  "text": "Hỏi học trò thì mất mặt lắm. Thôi, khấn thổ công vậy.",
+  "lang": "vi",
+  "emotion": "hushed:0.7,nervous:0.4",
+  "direction": "whispers, looks around",
+  "words": "../words/t02.json"
+ },
+ {
+  "id": "t03",
+  "audio": "../voices/t03.wav",
+  "text": "Dủ dỉ là con dù dì!",
+  "lang": "vi",
+  "emotion": "shout:0.7,excited:0.5",
+  "words": "../words/t03.json"
+ },
+ {
+  "id": "t04",
+  "audio": "../voices/t04.wav",
+  "text": "Dủ dỉ là chị con công, con công là ông con gà!",
+  "lang": "vi",
+  "emotion": "firm:0.8,smirk:0.3",
+  "words": "../words/t04.json"
+ }
+]

@@ -1,0 +1,11 @@
+[
+ {"id": "t01", "text": "Chữ... chữ gì thế này?", "voice": "Adam bựa", "speed": 0.95},
+ {"id": "n01", "text": "Anh đồ nọ học hành chẳng ra sao, vậy mà vẫn nhận lời dạy trẻ trong làng.", "voice": "Thiện Minh", "speed": 1.05},
+ {"id": "n02", "text": "Hôm ấy, gặp ngay chữ kê, nghĩa là con gà.", "voice": "Thiện Minh", "speed": 1.0},
+ {"id": "t02", "text": "Hỏi học trò thì mất mặt lắm. Thôi, khấn thổ công vậy.", "voice": "Adam bựa", "speed": 1.0},
+ {"id": "n03", "text": "Gieo quẻ thấy được, anh đồ ưỡn ngực đọc to:", "voice": "Thiện Minh", "speed": 1.05},
+ {"id": "t03", "text": "Dủ dỉ là con dù dì!", "voice": "Adam bựa", "speed": 0.9},
+ {"id": "n04", "text": "Chủ nhà nghe con đọc lạ quá, vội chạy vào hỏi. Anh đồ đỏ mặt, cãi luôn:", "voice": "Thiện Minh", "speed": 1.08},
+ {"id": "t04", "text": "Dủ dỉ là chị con công, con công là ông con gà!", "voice": "Adam bựa", "speed": 1.0},
+ {"id": "n05", "text": "Thế mới gọi là, tam đại con gà.", "voice": "Thiện Minh", "speed": 0.95}
+]

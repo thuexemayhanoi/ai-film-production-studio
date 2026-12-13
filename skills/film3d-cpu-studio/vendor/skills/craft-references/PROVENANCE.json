@@ -1,0 +1,116 @@
+{
+ "id": "craft-references",
+ "upstream": "https://github.com/calesthio/generative-media-skills",
+ "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+ "license": "MIT",
+ "copied": "unmodified",
+ "note": "",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "27570f011a5a53e84412bcb6abcce17654c4e2b0e68c3522dca8885de7deaf93",
+   "bytes": 1093
+  },
+  {
+   "path": "skills/production/audio-craft/audio-mixing-mastering/EVAL.md",
+   "sha256": "5c2c34fdd97558e835952186319136c83a6185f70787df6ce1e9c5a8bcba0fbc",
+   "bytes": 9309
+  },
+  {
+   "path": "skills/production/audio-craft/audio-mixing-mastering/SKILL_UPSTREAM.md",
+   "sha256": "19e8d97bef7c2f0035022e6f2d4f1aee6d2ab6656c2510d3845d043e1120102b",
+   "bytes": 28117
+  },
+  {
+   "path": "skills/production/audio-craft/audio-mixing-mastering/scripts/measure_loudness.py",
+   "sha256": "1aab624db42927beff06e9258ee6df226a2c6be0aa02a737dbe7cfaced8cf4f5",
+   "bytes": 11153
+  },
+  {
+   "path": "skills/production/audio-craft/audio-mixing-mastering/tests/test_measure_loudness.py",
+   "sha256": "517a5cd1fc15c8bcdaac129ebb040f811bce5407e7614b7fde21ff55d261d80d",
+   "bytes": 7445
+  },
+  {
+   "path": "skills/production/audio-craft/sound-design-foley/EVAL.md",
+   "sha256": "ba0fe1ef28ba72ad1853bd35c1c5c5b89d05fcf78453490da785435ccdd6c730",
+   "bytes": 13110
+  },
+  {
+   "path": "skills/production/audio-craft/sound-design-foley/SKILL_UPSTREAM.md",
+   "sha256": "d7b11a82bfcf1ae9a36dbc89fa9ed760be95b27210077d19a9e4f340331a66bd",
+   "bytes": 24644
+  },
+  {
+   "path": "skills/production/content-formats/social-short-production/EVAL.md",
+   "sha256": "4bc3de25793e3a4b249d9d3ff36c0cc32cd8c900517d107055203c6e76fe6ab1",
+   "bytes": 18663
+  },
+  {
+   "path": "skills/production/content-formats/social-short-production/SKILL_UPSTREAM.md",
+   "sha256": "ab74fa1593456bbf69ff60530cfab13bddbd87976dce5b3a7332a9b15ef2ae3c",
+   "bytes": 33675
+  },
+  {
+   "path": "skills/production/creative-direction/character-design-continuity/EVAL.md",
+   "sha256": "23acca2bc47dacf1b12b603513c4bbf0cdefc3325977e7899a7e1fffcbcefe88",
+   "bytes": 13679
+  },
+  {
+   "path": "skills/production/creative-direction/character-design-continuity/SKILL_UPSTREAM.md",
+   "sha256": "ab9b8a9c6d13f656bdc5ad45004ab60868464fd8f400da0a7edfae89dd8e7889",
+   "bytes": 25885
+  },
+  {
+   "path": "skills/production/creative-direction/cinematic-shot-direction/EVAL.md",
+   "sha256": "ea19cedd24f786a1fc02e1db194d2090661183f32ef40f85434c9386df27cb8c",
+   "bytes": 18017
+  },
+  {
+   "path": "skills/production/creative-direction/cinematic-shot-direction/SKILL_UPSTREAM.md",
+   "sha256": "4f04d4a1c4a160be5b60082927b7a4d084edbc31105533d3794f66c136912dfd",
+   "bytes": 31233
+  },
+  {
+   "path": "skills/production/creative-direction/lighting-direction/EVAL.md",
+   "sha256": "0ccc3c159002b9015f74db96e2664f0e54c1eb1c248340136d0b7528b4f6bf6d",
+   "bytes": 12431
+  },
+  {
+   "path": "skills/production/creative-direction/lighting-direction/SKILL_UPSTREAM.md",
+   "sha256": "22730df9e87e439601e126f0fe706b8766c53a280c6bdb34de8ae3c632105a8e",
+   "bytes": 24875
+  },
+  {
+   "path": "skills/production/creative-direction/performance-direction/EVAL.md",
+   "sha256": "b483a22dea2baca5d71b55c9864bad7dc5174e22e808194d68421352960ed9e6",
+   "bytes": 9454
+  },
+  {
+   "path": "skills/production/creative-direction/performance-direction/SKILL_UPSTREAM.md",
+   "sha256": "7a81000d406667c497ee377762e6a70a4556deecc1c049d23a9ed0979572ed18",
+   "bytes": 22685
+  },
+  {
+   "path": "skills/production/creative-direction/storyboard-previsualization/EVAL.md",
+   "sha256": "ea17a15407152c539d154cc4569dea78e6e69cc3124b2b00830eee30e903326d",
+   "bytes": 12257
+  },
+  {
+   "path": "skills/production/creative-direction/storyboard-previsualization/SKILL_UPSTREAM.md",
+   "sha256": "9625d8f7e77ee68003a9496c7567eb53a397b0f705c47c251b2aeb72ecce5fd9",
+   "bytes": 24009
+  },
+  {
+   "path": "skills/production/post-production/editing-montage/EVAL.md",
+   "sha256": "d291421d5db4aa48991e0786ff324a5398d9ee6ec0f8325cca7f24bdb3ff5d78",
+   "bytes": 14630
+  },
+  {
+   "path": "skills/production/post-production/editing-montage/SKILL_UPSTREAM.md",
+   "sha256": "c1cc77a249f5607d11ab4b562a3982dfc61583a5f79dfbcc3755550fcc5cfe1a",
+   "bytes": 30783
+  }
+ ],
+ "packaging_note": "SKILL.md renamed to SKILL_UPSTREAM.md (content unchanged, same sha256) so the bundle has exactly one SKILL.md"
+}

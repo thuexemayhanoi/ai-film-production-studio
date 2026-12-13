@@ -28,3 +28,9 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 6. Môi trường bị khởi động lại 1 lần giữa render: tiếp tục từ khung 369 bằng `--from`, không mất khung.
 ## Phiên sau
 Chủ kênh duyệt clip trước/sau (Drive). Nếu đồng ý: 3 tập thí điểm với bối cảnh làng/lớp học, áo the khăn xếp, 2 nhân vật, cắt 1,2–2 s ở đoạn mở theo `retention-oracle`; rồi mới tới 60 Shorts và 211 truyện cười theo lô 5 tập, mỗi lô QA PASS mới chạy tiếp. Không render hàng loạt khi chưa duyệt.
+
+## CP03-skill · 2026-12-13
+- Đóng gói lane 3D CP03 thành skill `film3d-cpu-studio` (nguồn: `skills/film3d-cpu-studio/`, gói `.skill` gửi chủ kênh trong chat).
+- Kiểm: cài mới vào thư mục riêng `FILM3D_HOME` (55 s) → `install.sh check` OK hết; `smoke_test.sh` SMOKE PASS (2 lần); `finish_clip.sh` trên clip thử 42 s → qa_video 13/13 PASS, retention 68 (khớp A/B CP03).
+- SKILL.md con của 7 skill vendor đổi tên thành `SKILL_UPSTREAM.md` (nội dung nguyên, SHA-256 khớp 0 lệch) để gói chỉ có 1 SKILL.md.
+- Chưa áp dụng cho 60 Shorts / 211 truyện cười: chờ duyệt.

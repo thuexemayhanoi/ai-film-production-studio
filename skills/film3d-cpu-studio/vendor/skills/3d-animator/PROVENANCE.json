@@ -1,0 +1,126 @@
+{
+ "id": "3d-animator",
+ "upstream": "https://github.com/studioigor/3d-animator-skill",
+ "commit": "16919e10713107df981f8a45c5ac850de41ebab4",
+ "license": "MIT",
+ "copied": "unmodified",
+ "note": "",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "d944c78a875784aedeef95947dc75bc8a1584a94f9fa312ee007e095914eccc0",
+   "bytes": 1067
+  },
+  {
+   "path": "README.md",
+   "sha256": "5647ae72a6654602446e2500147729bb765ff9c900b1c56cd2b9a44421cd669a",
+   "bytes": 9664
+  },
+  {
+   "path": "SKILL_UPSTREAM.md",
+   "sha256": "d89e95037720ad1e68bae0c6558a7a5139a2e5f31cb249fb4bab2ae9dc2df24a",
+   "bytes": 9816
+  },
+  {
+   "path": "references/clips-retarget.md",
+   "sha256": "76b929b795481868fcb9cb550b1d0bd45cfce8f515bbbe311438ef3f6d60c08c",
+   "bytes": 16068
+  },
+  {
+   "path": "references/engine-unity.md",
+   "sha256": "b738ad594612008d4be387969c6913431bc48e9d3ec2424cb91fa05f15c1c4ba",
+   "bytes": 21881
+  },
+  {
+   "path": "references/facial-animation.md",
+   "sha256": "c859ddeda35455cadb2dd9525eacb57cf428c04805927f3dfdbf74a10669dbdf",
+   "bytes": 26848
+  },
+  {
+   "path": "references/facial-rig.md",
+   "sha256": "15fa56c2b4c7ef2d4aaed4ce71bda8dcf9615d4c69239971143f1843ff03eff2",
+   "bytes": 31888
+  },
+  {
+   "path": "references/locomotion.md",
+   "sha256": "fc3eb781eceb1d83ea827b0a13161791e199febcc4bd13ec4beb9faa1663a8b0",
+   "bytes": 18692
+  },
+  {
+   "path": "references/performance.md",
+   "sha256": "5e04490461ed521efb2e2030de14ac981d2b8b4faf48379abe53a247413a2b53",
+   "bytes": 11349
+  },
+  {
+   "path": "references/procedural.md",
+   "sha256": "9a63080e986118102086cb093311edba5bffed794de582ac4ca3e00295d13943",
+   "bytes": 24447
+  },
+  {
+   "path": "references/qa.md",
+   "sha256": "6594293addb8edda9f48f38c8194bb067a8933b6429339282f633acc9a30f6af",
+   "bytes": 22445
+  },
+  {
+   "path": "references/rigging.md",
+   "sha256": "b4d20eaef43040964d47c4873866b29ff2625ad775cd16691dd37b1b30f585ec",
+   "bytes": 16608
+  },
+  {
+   "path": "references/setup.md",
+   "sha256": "ce019c3463859bfbb3de25ee07c10072407ef482baa903b426958a4baffc4601",
+   "bytes": 7036
+  },
+  {
+   "path": "scripts/apply_face_curves.py",
+   "sha256": "f4e6f75fe0fb7916ae35604ada5049f8c738c3d9572f106e0fa9a6276741a52c",
+   "bytes": 33190
+  },
+  {
+   "path": "scripts/bvh_probe.py",
+   "sha256": "59cbdebb426a5648ebe5efa1caf22346b02f20d9fb8a154b38fdaade81708548",
+   "bytes": 24024
+  },
+  {
+   "path": "scripts/check_tools.py",
+   "sha256": "1c95fa406996255d09dbd6ddc2267cc8ed49e3fc4d2bee03f97e4c18f931f476",
+   "bytes": 4833
+  },
+  {
+   "path": "scripts/contact_sheet.py",
+   "sha256": "02569cd2ea10ff725e85975b8f575d75cbc63213d8480c047bf42bb11ba04c98",
+   "bytes": 18242
+  },
+  {
+   "path": "scripts/face_capture.py",
+   "sha256": "8d522b29a98c32928deda93b0bd6c7ebe9104ab2ef61b9c6aaab862faeaf5105",
+   "bytes": 36817
+  },
+  {
+   "path": "scripts/fetch_library.py",
+   "sha256": "1e7e7d53cef08189c5db8d85adf8b0894ebf0d056f7827960478c2acdb21340f",
+   "bytes": 12274
+  },
+  {
+   "path": "scripts/identity_check.py",
+   "sha256": "6360f89d04f738490bda84ed8c9ebf58c243fd583a57ec0ebd9f41cdbe932a32",
+   "bytes": 14944
+  },
+  {
+   "path": "scripts/lipsync.py",
+   "sha256": "255de7d4634a585bc6dcf1239785de00dca27699c7efaa9c0ab0af7c69d720b0",
+   "bytes": 159247
+  },
+  {
+   "path": "scripts/mesh_gate.py",
+   "sha256": "2365dd8c72f649e2f9373403d984eb6bbeecb4bebc4b3ace427472a7b3ebdd66",
+   "bytes": 25400
+  },
+  {
+   "path": "scripts/subdiv_keys.py",
+   "sha256": "5defdb8151853ddde2bd1aebbb7828bf5ef7d63fcbc4d1ede061771b9c3bcfbc",
+   "bytes": 10438
+  }
+ ],
+ "packaging_note": "SKILL.md renamed to SKILL_UPSTREAM.md (content unchanged, same sha256) so the bundle has exactly one SKILL.md"
+}

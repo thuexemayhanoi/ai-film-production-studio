@@ -1,0 +1,86 @@
+{
+ "id": "animation-direction",
+ "upstream": "https://github.com/DisturbedMediaGroup/claude-animation-skill",
+ "commit": "f7db48fb1ff26da363f0f3359834bf2d35915e32",
+ "license": "MIT",
+ "copied": "unmodified",
+ "note": "",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "d68bca889b00b7cd5c718d7b1f0d816547ae9a23175fa4360b2e14b72cbbebdb",
+   "bytes": 1075
+  },
+  {
+   "path": "README.md",
+   "sha256": "29d0b356a5b4cb854936c06af4aaaf097d0b542c5c69bb5364382cf283c786be",
+   "bytes": 7745
+  },
+  {
+   "path": "SKILL_UPSTREAM.md",
+   "sha256": "621b8bd902bc01bc94b03d8c33bfeeac404fd81a2c530f6922a908d654f464e2",
+   "bytes": 12670
+  },
+  {
+   "path": "references/blender-fcurves.md",
+   "sha256": "6336c9bd9ad2f4f1abf6b2e1b423325778c50c8cc1ad7ad296381c5a1572e385",
+   "bytes": 14962
+  },
+  {
+   "path": "references/bpy-api.md",
+   "sha256": "d0b567ac152d6e3a1b6a11878987c33e1e9e097fbd5232fe85e1dcba5de26af1",
+   "bytes": 13077
+  },
+  {
+   "path": "references/camera-moves.md",
+   "sha256": "4cd0140a70bea05356968e3fb72580ce9e28815d43f3cdacf58e3805a565103d",
+   "bytes": 10942
+  },
+  {
+   "path": "references/cinematography.md",
+   "sha256": "47de858cbdf90aebe5913e6e7950fbe06f6a846352eecdaab37d300f8875879e",
+   "bytes": 11201
+  },
+  {
+   "path": "references/forced-perspective.md",
+   "sha256": "45fc6f189d1cc459d641abad4e175d7c1635fd96c52917f2cd77e635849eac5b",
+   "bytes": 14514
+  },
+  {
+   "path": "references/motion-principles.md",
+   "sha256": "de0b3f749fa97e1647fe7ffae5f2061896ac8d47e0271dc2a1b448f6e5e2e4b3",
+   "bytes": 17930
+  },
+  {
+   "path": "scripts/anim_lib.py",
+   "sha256": "96d54e1dfd908cd54f3676f08a781a854cc42a02f7d3f77c4bdabc78a05ada4f",
+   "bytes": 32659
+  },
+  {
+   "path": "scripts/recipes/dolly_zoom.py",
+   "sha256": "88dccb3970f34ee1534e7fb90f4cfcdd40c161a8d6c474598fd018e2e8cf3ae1",
+   "bytes": 4189
+  },
+  {
+   "path": "scripts/recipes/exploded_view.py",
+   "sha256": "71bf1a149390aa7eb3bb1d413acdd1a92cd9fe2ae3c9cc23f9aac53e2ce1cb25",
+   "bytes": 6525
+  },
+  {
+   "path": "scripts/recipes/hero_reveal.py",
+   "sha256": "1d6fd5adbc79c2e155c1912c52dc44c64fd9f0b16a678bae4c8e59e016dca2c5",
+   "bytes": 6850
+  },
+  {
+   "path": "scripts/recipes/product_drop.py",
+   "sha256": "6f5fe183e29ad8b7cadd667b7f1d5113b428f41ce51216ae1b0b57f4e17ed9b3",
+   "bytes": 6869
+  },
+  {
+   "path": "scripts/recipes/turntable.py",
+   "sha256": "63970ca94837bca3a95ff653e32b447508cb3d08010d51c762b9aa16fc8a3ad9",
+   "bytes": 3330
+  }
+ ],
+ "packaging_note": "SKILL.md renamed to SKILL_UPSTREAM.md (content unchanged, same sha256) so the bundle has exactly one SKILL.md"
+}

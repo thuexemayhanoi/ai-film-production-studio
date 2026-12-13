@@ -1,0 +1,29 @@
+{
+ "id": "minh",
+ "note": "Test character for the CPU 3D upgrade A/B: Vietnamese man, ~28, office worker. Adult proportions, not a child or doll.",
+ "macro": {
+  "gender": 1.0,
+  "age": 0.52,
+  "muscle": 0.55,
+  "weight": 0.47,
+  "height": 0.62,
+  "proportions": 0.6,
+  "race": {
+   "asian": 1.0,
+   "caucasian": 0.0,
+   "african": 0.0
+  }
+ },
+ "targets": {},
+ "skin": "young_asian_male.mhmat",
+ "eyebrows": "eyebrow002.mhclo",
+ "eyelashes": "eyelashes02.mhclo",
+ "hair": "short04.mhclo",
+ "clothes": [
+  "male_casualsuit03.mhclo",
+  "shoes02.mhclo"
+ ],
+ "rig": "default",
+ "visemes": true,
+ "faceunits": true
+}

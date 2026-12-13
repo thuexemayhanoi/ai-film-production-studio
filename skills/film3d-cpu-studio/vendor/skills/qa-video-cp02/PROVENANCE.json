@@ -1,0 +1,29 @@
+{
+ "id": "qa-video-cp02",
+ "upstream": "https://github.com/salomonMuriel/media-production-skills",
+ "commit": "6ba42845c9d355776fb10091e47ee32e035509fc",
+ "license": "MIT",
+ "copied": "unmodified",
+ "files": [
+  {
+   "path": "LICENSE",
+   "sha256": "6153990a3e9f7c3e45b09ced9db901b250fa4a2346baeb27d16415d662fa258b",
+   "bytes": 1072
+  },
+  {
+   "path": "_qa_video_motion.py",
+   "sha256": "3f7b54754fb382f633c51b4da6c2b31f85510bd955eb6cf810008296b5856e1a",
+   "bytes": 7565
+  },
+  {
+   "path": "_qa_video_spec.py",
+   "sha256": "e784b6ba808d620f532239071d2573d81642c3e71af03456c1ac089be06b151c",
+   "bytes": 6516
+  },
+  {
+   "path": "qa_video.py",
+   "sha256": "43a030a9043524b8b23ee8486ad43de5e0612fa0f326690d30b49b2fd349181b",
+   "bytes": 7283
+  }
+ ]
+}

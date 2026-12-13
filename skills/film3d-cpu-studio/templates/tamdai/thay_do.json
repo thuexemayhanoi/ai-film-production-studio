@@ -1,0 +1,13 @@
+{
+ "id": "thaydo",
+ "note": "CP03 A/B test actor: anh đồ (village tutor), Vietnamese man ~40, thin, adult proportions; same actor in before and after.",
+ "macro": {"gender": 1.0, "age": 0.62, "muscle": 0.45, "weight": 0.40, "height": 0.55, "proportions": 0.6,
+           "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0}},
+ "targets": {},
+ "skin": "middleage_asian_male.mhmat",
+ "eyebrows": "eyebrow005.mhclo",
+ "eyelashes": "eyelashes02.mhclo",
+ "hair": "short02.mhclo",
+ "clothes": ["male_casualsuit01.mhclo", "shoes02.mhclo"],
+ "rig": "default", "visemes": true, "faceunits": true
+}
