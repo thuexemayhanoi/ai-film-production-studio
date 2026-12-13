@@ -14,6 +14,8 @@ env:
   MPFB_REF: v2.0.18
   PACK_URL: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
   PACK_URL2: https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+  DRESS_URL: https://files.makehumancommunity.org/asset_packs/dress01/dress01_cc0.zip
+  DRESS_URL2: https://files2.makehumancommunity.org/asset_packs/dress01/dress01_cc0.zip
 
 jobs:
   human:
@@ -27,7 +29,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/mh
-          key: mpfb-${{ env.MPFB_REF }}-sysassets-v1
+          key: mpfb-${{ env.MPFB_REF }}-sysassets-dress01-v2
       - name: Cài bpy 4.2 + MPFB2 + asset CC0
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
@@ -35,11 +37,12 @@ jobs:
           mkdir -p ~/mh && cd ~/mh
           [ -d mpfb2 ] || git clone -q --depth 1 --branch "$MPFB_REF" https://github.com/makehumancommunity/mpfb2.git
           [ -s sys.zip ] || curl -fsSL -o sys.zip "$PACK_URL" || curl -fsSL -o sys.zip "$PACK_URL2"
-          ls -la ~/mh; (cd mpfb2 && git rev-parse HEAD) | tee ~/mh/mpfb_commit.txt; sha256sum sys.zip | tee ~/mh/pack_sha256.txt
+          [ -s dress01.zip ] || curl -fsSL -o dress01.zip "$DRESS_URL" || curl -fsSL -o dress01.zip "$DRESS_URL2"
+          ls -la ~/mh; (cd mpfb2 && git rev-parse HEAD) | tee ~/mh/mpfb_commit.txt; sha256sum sys.zip dress01.zip | tee ~/mh/pack_sha256.txt
       - name: Probe người tả thực (Cycles CPU)
         run: |
           mkdir -p probe
-          /usr/bin/time -v python3 runs/CP06-horror/human/mpfb_probe.py --mpfb ~/mh/mpfb2/src/mpfb --pack ~/mh/sys.zip --out probe --samples 64 --res 1280x720 2> probe/time.txt | tail -40
+          /usr/bin/time -v python3 runs/CP06-horror/human/pose_test.py --mpfb ~/mh/mpfb2/src/mpfb --packs ~/mh/sys.zip,$HOME/mh/dress01.zip --out probe 2> probe/time.txt | grep -vE "^Fra:" | tail -30
           grep -E "Maximum resident|Elapsed" probe/time.txt || true
           cp ~/mh/mpfb_commit.txt ~/mh/pack_sha256.txt probe/ ; rm -f probe/probe.blend
       - name: Đẩy kết quả lên nhánh tạm
@@ -48,6 +51,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
 
   sound:
+    if: ${{ !contains(github.event.head_commit.message, '[no-sound]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

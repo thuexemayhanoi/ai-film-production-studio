@@ -124,7 +124,7 @@ def main():
     a = ap.parse_args()
     S = json.loads(Path(a.scenes).read_text()); L = Lib(a.lib); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     dur = float(S["duration"]); N = int(dur * SR) + 1
-    music, amb, sfx = (np.zeros((N, 2), np.float32) for _ in range(3))
+    music, amb, sfx, hits = (np.zeros((N, 2), np.float32) for _ in range(4))
     sheet, used, scares, pre_sil = [], [], [], []
     scenes = S["scenes"]
     for i, sc in enumerate(scenes):
@@ -163,10 +163,10 @@ def main():
             key = f"{sc['id']}_{k}"
             if typ == "scare":
                 sw = L.choose("SWELL_REVERSE", key); xs = L.load(sw)
-                place(sfx, xs, et - len(xs) / SR, -2)
-                st = L.choose("STING_SCARE", key); place(sfx, L.load(st), et, 0)
-                scares.append(et); pre_sil.append((et - 0.8, et - 0.05))
-                sheet += [{"t": round(et - len(xs) / SR, 2), "scene": sc["id"], "layer": "sfx", "cue": sw, "why": "hút ngược trước hù"},
+                place(sfx, xs, et - 0.8 - len(xs) / SR, -2)  # hút ngược kết thúc ngay trước khoảng lặng
+                st = L.choose("STING_SCARE", key); place(hits, L.load(st), et, 0)
+                scares.append(et); pre_sil.append((et - 0.75, et - 0.02))
+                sheet += [{"t": round(et - 0.8 - len(xs) / SR, 2), "scene": sc["id"], "layer": "sfx", "cue": sw, "why": "hút ngược trước hù"},
                           {"t": et, "scene": sc["id"], "layer": "sfx", "cue": st, "why": "jump scare"}]
                 continue
             pref = EVENT_SFX.get(typ)
@@ -185,7 +185,7 @@ def main():
         s0, s1 = int(a0 * SR), int(a1 * SR); r = int(0.25 * SR)
         g[max(s0 - r, 0):s0] = np.minimum(g[max(s0 - r, 0):s0], np.linspace(1, db(-24), min(r, s0))) if s0 > 0 else g[:0]
         g[s0:s1] = db(-24); g[s1:s1 + int(0.06 * SR)] = np.linspace(db(-24), 1, len(g[s1:s1 + int(0.06 * SR)]))
-    music *= g[:, None]; amb *= g[:, None]
+    music *= g[:, None]; amb *= g[:, None]; sfx *= g[:, None]
     # --- thoại + duck ---
     dia = np.zeros((N, 2), np.float32); segs = []
     if a.dialogue:
@@ -196,6 +196,20 @@ def main():
         segs = json.loads(Path(a.segments).read_text()) if a.segments else []
         duck = env_from_segments(segs, N, depth_db=a.duck_db)
         music *= duck[:, None]; amb *= duck[:, None]; sfx *= np.sqrt(duck)[:, None]
+        # duck thích nghi: nếu nền vẫn còn to (< 12 dB dưới thoại) thì hạ thêm đúng phần thiếu (tối đa −18 dB nữa)
+        extra = np.ones(N, np.float32)
+        for t0, t1 in segs:
+            s0, s1 = int(t0 * SR), int(t1 * SR)
+            if s1 <= s0:
+                continue
+            gap = rms_db(dia[s0:s1]) - rms_db((music + amb + sfx + hits)[s0:s1])
+            if gap < 13:
+                need = max(-18.0, gap - 13.0)
+                a0, b0 = max(int((t0 - 0.2) * SR), 0), min(int((t1 + 0.4) * SR), N)
+                extra[a0:b0] = np.minimum(extra[a0:b0], db(need))
+        k = int(0.15 * SR); extra = np.convolve(extra, np.ones(k) / k, mode="same").astype(np.float32)
+        music *= extra[:, None]; amb *= extra[:, None]; sfx *= extra[:, None]; hits *= extra[:, None]
+    sfx = sfx + hits
     mix = music + amb + sfx + dia
     pk = np.abs(mix).max()
     if pk > 0.89:
@@ -210,7 +224,7 @@ def main():
         if s1 - s0 > SR * 0.3:
             ratios.append(round(rms_db(dia[s0:s1]) - rms_db(bg[s0:s1]), 1))
     sil = [round(rms_db(bg[int(a0 * SR):int(a1 * SR)]), 1) for a0, a1 in pre_sil]
-    peaks = [round(rms_db(sfx[int(t * SR):int((t + 0.5) * SR)]) - rms_db(bg[int((t - 1.5) * SR):int((t - 0.9) * SR)]), 1) for t in scares]
+    peaks = [round(rms_db(sfx[int(t * SR):int((t + 0.5) * SR)]) - rms_db(bg[int((t - 0.7) * SR):int((t - 0.05) * SR)]), 1) for t in scares]
     qa = {"dialogue_to_bg_db": ratios,
           "dialogue_to_bg_min": min(ratios) if ratios else None, "dialogue_to_bg_median": float(np.median(ratios)) if ratios else None,
           "pre_scare_bg_dbfs": sil, "scare_jump_db": peaks, "n_cues": len(sheet), "unique_cues": len({c["cue"] for c in sheet})}
