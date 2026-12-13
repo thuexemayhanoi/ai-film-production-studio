@@ -9,7 +9,7 @@ import path from 'node:path';
 const [sceneDir, framesDir, SHOT, W, H, FPS] = process.argv.slice(2, 8);
 const w = +W, h = +H, fps = +FPS;
 const film = JSON.parse(fs.readFileSync(path.join(sceneDir, 'film.json'), 'utf8'));
-const secs = film.shots.find((s) => s.id === SHOT).dur;
+const secs = (film.shots.find((s) => s.id === SHOT) || { dur: 1 }).dur;
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv.slice(i + 1) : null; };
 const tArg = arg('--times'), wArg = arg('--worker');
 
@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
   });
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/index.html?shot=${SHOT}&w=${w}&h=${h}`;
+const url = `http://127.0.0.1:${server.address().port}/index.html?shot=${SHOT}&w=${w}&h=${h}${process.env.Q || ''}`;
 
 let frames;
 if (tArg) frames = tArg[0].split(',').map((t, i) => ({ t: +t, name: `${SHOT}_t${String(t).replace('.', '_')}` }));

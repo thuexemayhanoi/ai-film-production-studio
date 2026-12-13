@@ -4,7 +4,7 @@
 </head><body>
 <script type="module">
 import * as THREE from 'three';
-import * as W from './world.js';
+const W = await import(new URLSearchParams(location.search).get('sheet') ? './sheet.js' : './world.js');
 const q = new URLSearchParams(location.search);
 const w = +(q.get('w') || 1920), h = +(q.get('h') || 1080);
 const film = await (await fetch('./film.json')).json();

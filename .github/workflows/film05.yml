@@ -1,0 +1,106 @@
+name: CP05 phim "Biển Đã Nghe Rồi" (render CPU, không gọi API)
+
+# Engine three.js do Claude viết sẵn (đã commit). Workflow chỉ render + lồng tiếng edge-tts + ghép, KHÔNG gọi API Claude.
+# Chạy khi sửa runs/CP05-ca-vang-film/RENDER.json (đổi "rev") hoặc chạy tay.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["runs/CP05-ca-vang-film/RENDER.json"]
+
+permissions:
+  contents: write
+
+env:
+  RUN_DIR: runs/CP05-ca-vang-film
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shots: ${{ steps.p.outputs.shots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "shots=$(python3 -c "import json;print(json.dumps([s['id'] for s in json.load(open('$RUN_DIR/out/screenplay.json'))['shots']]))")" >> $GITHUB_OUTPUT
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: ${{ fromJSON(needs.plan.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cài three r170 + Playwright Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          cd $RUN_DIR/engine && npm ci --no-audit --no-fund && ln -sfn node_modules/three three && cp ../out/screenplay.json film.json
+          cd ../scripts && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Render ${{ matrix.shot }} 1920x1080 24fps
+        run: |
+          mkdir -p frames out
+          t0=$(date +%s)
+          node $RUN_DIR/scripts/render_shot.mjs $RUN_DIR/engine frames ${{ matrix.shot }} 1920 1080 24 | grep -E "ERR|INFO setup|INFO f_.*(00000|00240)" || true
+          n=$(ls frames | wc -l); t1=$(date +%s)
+          test "$n" -gt 0
+          ffmpeg -v error -y -framerate 24 -pattern_type glob -i 'frames/f_*.jpg' -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/${{ matrix.shot }}.mp4
+          echo "{\"shot\":\"${{ matrix.shot }}\",\"frames\":$n,\"render_s\":$((t1-t0)),\"s_per_frame\":$(python3 -c "print(round(($t1-$t0)/$n,2))"),\"cpus\":$(nproc)}" | tee out/timing_${{ matrix.shot }}.json
+      - name: Gửi shot qua nhánh tạm
+        run: bash runs/CP04-trailer15/scripts/push_part.sh out "${{ matrix.shot }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  assemble:
+    needs: render
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cài FFmpeg, edge-tts, Piper (dự phòng)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+          pip install -q numpy scipy edge-tts piper-tts==1.2.0
+          mkdir -p /tmp/voice && cd /tmp/voice
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium
+          curl -fsSL -o vi.onnx "$B/vi_VN-vais1000-medium.onnx" && curl -fsSL -o vi.onnx.json "$B/vi_VN-vais1000-medium.onnx.json" || true
+      - name: Lấy shot từ các nhánh tạm
+        run: |
+          mkdir -p shots
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git fetch -q --depth 1 origin "$b" && git --work-tree=shots checkout FETCH_HEAD -- . && git reset -q
+          done
+          ls shots | wc -l
+      - name: Ghép, lồng tiếng, phụ đề, −14 LUFS, BT.709, QA
+        run: |
+          mkdir -p deliver
+          cp shots/timing_*.json deliver/ || true
+          t0=$(date +%s)
+          bash $RUN_DIR/scripts/assemble_film.sh shots work deliver /tmp/voice/vi.onnx
+          echo "{\"assemble_total_s\":$(( $(date +%s)-t0 ))}" > deliver/timing_total_assemble.json
+          ls -la deliver
+      - name: Đẩy kết quả lên nhánh renders/${{ github.run_id }}
+        if: always()
+        run: |
+          cd deliver
+          git init -q && git checkout -q -b renders/${{ github.run_id }}
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "CP05 film run ${{ github.run_id }} from ${{ github.sha }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/renders/${{ github.run_id }}
+      - name: Xoá nhánh tạm của lần chạy này
+        if: always()
+        run: |
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git push -q origin --delete "$b" || true
+          done

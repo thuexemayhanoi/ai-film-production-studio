@@ -46,6 +46,7 @@ def ask(step, system, content, effort="high", max_tokens=128000):
     pin, pout = PRICE.get(MODEL, (4.0, 20.0))
     u = msg.usage
     cost = (u.input_tokens * pin + u.output_tokens * pout) / 1e6
+    led = ledger()  # đọc lại: có thể nhiều tiến trình chạy song song
     led["calls"].append({"step": step, "model": MODEL, "effort": effort, "in": u.input_tokens, "out": u.output_tokens,
                          "usd": round(cost, 4), "secs": round(time.time() - t0, 1), "stop": msg.stop_reason})
     led["total_usd"] = round(sum(c["usd"] for c in led["calls"]), 4)
@@ -169,20 +170,35 @@ def main():
         txt = ask("engine", ENGINE_SYS, ENGINE_TASK.format(screenplay=sp), effort="high")
         (ENG / "world.js").write_text(fenced(txt, "javascript"), encoding="utf-8")
         print("world.js", (ENG / "world.js").stat().st_size, "bytes")
+    elif step == "module":
+        name = sys.argv[2]
+        sp = json.loads((OUT / "screenplay.json").read_text(encoding="utf-8"))
+        brief = json.dumps({"bible": sp["bible"], "sets_used": sorted({x["set"] for x in sp["shots"]}),
+                            "poses": sorted({v for x in sp["shots"] for v in x["pose"].values()}),
+                            "cameras": sorted({x["camera"]["type"] for x in sp["shots"]})}, ensure_ascii=False, indent=1)
+        task = (ROOT / "engine" / "CONTRACT.md").read_text(encoding="utf-8")
+        txt = ask(f"module_{name}", ENGINE_SYS,
+                  f"Tóm tắt phim:\n{brief}\n\nHợp đồng engine (đọc kỹ):\n{task}\n\nNHIỆM VỤ: viết file `{name}.js` đúng hợp đồng trên. "
+                  "Gọn (≤ 900 dòng), suy nghĩ ngắn rồi viết code ngay. Trả lời MỘT khối ```javascript``` chứa toàn bộ file.",
+                  effort=os.environ.get("FILM_EFFORT", "medium"), max_tokens=64000)
+        (ENG / f"{name}.js").write_text(fenced(txt, "javascript"), encoding="utf-8")
+        print(f"{name}.js", (ENG / f"{name}.js").stat().st_size, "bytes")
     elif step == "repair":
-        note = sys.argv[2] if len(sys.argv) > 2 else ""
+        mod = sys.argv[2]                       # people|sets|camera
+        note = sys.argv[3] if len(sys.argv) > 3 else ""
+        f = ENG / f"{mod}.js"
         imgs = sorted((OUT / "test").glob("*.jpg"))
         errors = (OUT / "test" / "errors.txt").read_text() if (OUT / "test" / "errors.txt").exists() else "không"
         content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
                                                  "data": base64.b64encode(p.read_bytes()).decode()}} for p in imgs]
-        content.append({"type": "text", "text": REPAIR_TASK.format(code=(ENG / "world.js").read_text(),
-                        captions=", ".join(p.stem for p in imgs), errors=errors[-4000:], note=note)})
-        n = len(list(ENG.glob("world.v*.js")))
-        (ENG / f"world.v{n}.js").write_text((ENG / "world.js").read_text())
-        txt = ask(f"repair{n}", ENGINE_SYS, content, effort="high")
-        (ENG / "world.js").write_text(fenced(txt, "javascript"), encoding="utf-8")
-        print("world.js", (ENG / "world.js").stat().st_size, "bytes")
-
+        content.append({"type": "text", "text": "Hợp đồng engine:\n" + (ENG / "CONTRACT.md").read_text(encoding="utf-8") + "\n\n" +
+                        REPAIR_TASK.replace("world.js", f"{mod}.js").format(code=f.read_text(), captions=", ".join(p.stem for p in imgs),
+                                                                            errors=errors[-4000:], note=note)})
+        n = len(list(ENG.glob(f"{mod}.v*.js")))
+        (ENG / f"{mod}.v{n}.js").write_text(f.read_text())
+        txt = ask(f"repair_{mod}{n}", ENGINE_SYS, content, effort=os.environ.get("FILM_EFFORT", "medium"), max_tokens=int(os.environ.get("FILM_MAXTOK", "64000")))
+        f.write_text(fenced(txt, "javascript"), encoding="utf-8")
+        print(f"{mod}.js", f.stat().st_size, "bytes")
 
 if __name__ == "__main__":
     main()

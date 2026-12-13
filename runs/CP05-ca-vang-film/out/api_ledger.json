@@ -19,7 +19,119 @@
    "usd": 1.3487,
    "secs": 684.2,
    "stop": "max_tokens"
+  },
+  {
+   "step": "engine",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "in": 17249,
+   "out": 128000,
+   "usd": 2.629,
+   "secs": 1408.4,
+   "stop": "max_tokens"
+  },
+  {
+   "step": "module_sets",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 4329,
+   "out": 62028,
+   "usd": 1.2579,
+   "secs": 552.8,
+   "stop": "end_turn"
+  },
+  {
+   "step": "module_camera",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 4329,
+   "out": 7607,
+   "usd": 0.169,
+   "secs": null,
+   "stop": "end_turn",
+   "note": "kh\u00f4i ph\u1ee5c t\u1eeb log (race ghi song song)"
+  },
+  {
+   "step": "module_people",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 4328,
+   "out": 56494,
+   "usd": 1.147,
+   "secs": null,
+   "stop": "end_turn",
+   "note": "kh\u00f4i ph\u1ee5c t\u1eeb log (race ghi song song)"
+  },
+  {
+   "step": "repair_sets0",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 37457,
+   "out": 53086,
+   "usd": 1.2115,
+   "secs": 431.0,
+   "stop": "end_turn"
+  },
+  {
+   "step": "repair_camera0",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 15636,
+   "out": 54212,
+   "usd": 1.1468,
+   "secs": 502.3,
+   "stop": "end_turn"
+  },
+  {
+   "step": "repair_people0",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 28031,
+   "out": 64000,
+   "usd": 1.3921,
+   "secs": 667.8,
+   "stop": "max_tokens"
+  },
+  {
+   "step": "repair_people1",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "in": 28355,
+   "out": 26520,
+   "usd": 0.6438,
+   "secs": 191.4,
+   "stop": "end_turn"
+  },
+  {
+   "step": "repair_people2",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "in": 29363,
+   "out": 26214,
+   "usd": 0.6417,
+   "secs": 190.4,
+   "stop": "end_turn"
+  },
+  {
+   "step": "repair_people3",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "in": 29255,
+   "out": 24979,
+   "usd": 0.6166,
+   "secs": 169.2,
+   "stop": "end_turn"
+  },
+  {
+   "step": "repair_sets1",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "in": 37552,
+   "out": 34198,
+   "usd": 0.8342,
+   "secs": 228.5,
+   "stop": "end_turn"
   }
  ],
- "total_usd": 1.9038
+ "total_usd": 13.5934
 }

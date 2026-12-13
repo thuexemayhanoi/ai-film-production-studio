@@ -12,8 +12,8 @@ ap.add_argument("--shots", required=True)
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 OUT = Path(a.out)
-mp4 = OUT / "trailer.mp4"
 spec = json.loads(Path(a.shots).read_text(encoding="utf-8"))
+mp4 = OUT / spec.get("mp4_name", "trailer.mp4")
 fmt = spec["format"]
 rows = []
 
@@ -53,7 +53,7 @@ blacks = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bd)
 row("no_black_gap_over_0.5s", not blacks, blacks, "none")
 
 # Phụ đề: UTF-8, NFC, khớp đúng từng chữ với kịch bản, có dấu tiếng Việt.
-raw = (OUT / "trailer.srt").read_bytes()
+raw = (OUT / spec.get("srt_name", "trailer.srt")).read_bytes()
 txt = raw.decode("utf-8")
 cues = re.findall(r"(\d\d:\d\d:\d\d,\d\d\d) --> (\d\d:\d\d:\d\d,\d\d\d)\n(.+?)\n\n", txt, re.S)
 want = [l["text"] for l in spec["lines"]]
@@ -70,13 +70,14 @@ def secs(s):
 
 
 # Ảnh khung giữa mỗi câu thoại (để người/AI xem phụ đề), và kiểm tra vùng phụ đề có chữ sáng.
+band = spec.get("sub_band", [430, 200])
 frames = []
 for i, (s0, s1, t) in enumerate(cues, 1):
     tm = (secs(s0) + secs(s1)) / 2
     png = OUT / f"sub_{i:02d}.png"
     sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{tm:.2f}", "-i", str(mp4), "-frames:v", "1", str(png)])
     # Độ sáng tối đa ở dải dưới (nơi đặt phụ đề)
-    st = sh(["ffmpeg", "-v", "info", "-i", str(png), "-vf", f"crop=iw:200:0:ih-430,signalstats,metadata=print:key=lavfi.signalstats.YMAX",
+    st = sh(["ffmpeg", "-v", "info", "-i", str(png), "-vf", f"crop=iw:{band[1]}:0:ih-{band[0]},signalstats,metadata=print:key=lavfi.signalstats.YMAX",
              "-f", "null", "-"]).stderr
     ymax = re.findall(r"YMAX=([\d.]+)", st)
     frames.append({"cue": i, "t": round(tm, 2), "png": png.name, "ymax_band": float(ymax[-1]) if ymax else None})
