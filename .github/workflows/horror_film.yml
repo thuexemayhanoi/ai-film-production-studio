@@ -1,0 +1,169 @@
+name: CP06 Horror · phim "Bốn Mươi Chín Ngày" (Blender Cycles CPU + MPFB2 + SuperCollider + VieNeu)
+
+# Không gọi API trả phí. Chạy khi sửa runs/CP06-horror/RENDER.json trên nhánh claude/**.
+# mode=stills: 1 khung/shot để duyệt hình (rẻ). mode=film: render matrix từng shot + âm thanh + ghép + QA.
+# reuse_run: id run cũ để dùng lại shot đã render (chỉ làm lại âm thanh/ghép).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["runs/CP06-horror/RENDER.json"]
+
+permissions:
+  contents: write
+
+env:
+  MPFB_REF: v2.0.18
+  PACK_URL: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+  PACK_URL2: https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+  DRESS_URL: https://files.makehumancommunity.org/asset_packs/dress01/dress01_cc0.zip
+  DRESS_URL2: https://files2.makehumancommunity.org/asset_packs/dress01/dress01_cc0.zip
+  SP: runs/CP06-horror/out/screenplay.json
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.p.outputs.mode }}
+      shots: ${{ steps.p.outputs.shots }}
+      src: ${{ steps.p.outputs.src }}
+      fps: ${{ steps.p.outputs.fps }}
+      samples: ${{ steps.p.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          r = json.load(open("runs/CP06-horror/RENDER.json")); sp = json.load(open(os.environ["SP"]))
+          print("mode=" + r.get("mode", "stills")); print("fps=" + str(r.get("fps", 12))); print("samples=" + str(r.get("samples", 16)))
+          print("shots=" + json.dumps([s["id"] for s in sp["shots"]]))
+          print("src=" + (str(r.get("reuse_run") or "") or os.environ["GITHUB_RUN_ID"]))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  stills:
+    needs: plan
+    if: needs.plan.outputs.mode == 'stills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/mh, key: "mpfb-${{ env.MPFB_REF }}-sysassets-dress01-v2" }
+      - run: bash runs/CP06-horror/scripts/setup_human.sh
+      - name: 1 khung/shot + kiểm tra gối
+        run: |
+          mkdir -p stills
+          /usr/bin/time -v python3 runs/CP06-horror/human/horror_shots.py --mpfb ~/mh/mpfb2/src/mpfb --packs ~/mh/sys.zip,$HOME/mh/dress01.zip \
+            --screenplay "$SP" --mode stills --samples ${{ needs.plan.outputs.samples }} --out stills 2> stills/time.txt | grep -E "STILL|SHOTS|WARN|Error|rror" | tail -40
+          grep -E "Maximum resident|Elapsed" stills/time.txt || true
+          cp ~/mh/mpfb_commit.txt ~/mh/pack_sha256.txt stills/
+      - if: always()
+        run: bash runs/CP04-trailer15/scripts/push_part.sh stills stills
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  shots:
+    needs: plan
+    if: needs.plan.outputs.mode == 'film' && needs.plan.outputs.src == github.run_id
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(needs.plan.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/mh, key: "mpfb-${{ env.MPFB_REF }}-sysassets-dress01-v2" }
+      - run: bash runs/CP06-horror/scripts/setup_human.sh
+      - name: Render ${{ matrix.shot }}
+        run: |
+          mkdir -p r out
+          python3 runs/CP06-horror/human/horror_shots.py --mpfb ~/mh/mpfb2/src/mpfb --packs ~/mh/sys.zip,$HOME/mh/dress01.zip \
+            --screenplay "$SP" --mode anim --shot ${{ matrix.shot }} --fps ${{ needs.plan.outputs.fps }} --samples ${{ needs.plan.outputs.samples }} \
+            --out r | grep -E "SHOTS|WARN|rror|Fra:.*Sample 1/" | tail -30
+          ffmpeg -v error -y -framerate ${{ needs.plan.outputs.fps }} -i r/${{ matrix.shot }}/f_%04d.png -c:v libx264 -preset slow -crf 12 \
+            -pix_fmt yuv420p out/${{ matrix.shot }}.mp4
+          cp r/shots_anim_${{ matrix.shot }}.json out/
+          ls -la out
+      - if: always()
+        run: bash runs/CP04-trailer15/scripts/push_part.sh out shot_${{ matrix.shot }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  audio:
+    needs: plan
+    if: needs.plan.outputs.mode == 'film'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: "hf-vieneu-3.8.7-v3turbo" }
+      - name: Cài SuperCollider (GPL-3, công cụ) + VieNeu v3 Turbo (Apache-2.0)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends supercollider-server supercollider-language ffmpeg >/dev/null
+          pip install -q -r runs/CP06-horror/scripts/requirements-voice.txt && pip install -q --no-deps "vieneu==3.8.7"
+      - name: Thư viện 180 cue + lồng tiếng + chấm nhạc theo cảnh
+        run: |
+          T() { date +%s; }; t0=$(T)
+          python3 runs/CP06-horror/sound/gen_library.py --out lib && python3 runs/CP06-horror/sound/post_library.py --lib lib | tail -2
+          t1=$(T)
+          python3 runs/CP06-horror/scripts/horror_voice.py --screenplay "$SP" --out audio
+          t2=$(T)
+          python3 runs/CP06-horror/sound/horror_score.py --scenes audio/scenes.json --lib lib --out audio \
+            --dialogue audio/dialogue.wav --segments audio/segments.json | tail -12
+          t3=$(T)
+          echo "{\"library_s\":$((t1-t0)),\"voice_s\":$((t2-t1)),\"score_s\":$((t3-t2))}" | tee audio/timing_audio.json
+          rm -f audio/music.wav audio/amb.wav audio/sfx.wav
+          ls -la audio
+      - if: always()
+        run: bash runs/CP04-trailer15/scripts/push_part.sh audio audio
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  assemble:
+    needs: [plan, shots, audio]
+    if: always() && needs.plan.outputs.mode == 'film' && needs.audio.result == 'success' && (needs.shots.result == 'success' || needs.shots.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: { SRC: "${{ needs.plan.outputs.src }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null
+      - name: Lấy shot + âm thanh từ nhánh tạm
+        run: |
+          mkdir -p shots audio
+          for b in $(git ls-remote --heads origin "work/$SRC/shot_*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git fetch -q --depth 1 origin "$b" && git --work-tree=shots checkout FETCH_HEAD -- . && git reset -q
+          done
+          git fetch -q --depth 1 origin "work/${{ github.run_id }}/audio" && git --work-tree=audio checkout FETCH_HEAD -- . && git reset -q
+          ls shots audio
+      - name: Ghép + master + QA
+        run: |
+          bash runs/CP06-horror/scripts/assemble_horror.sh shots audio work deliver
+          cp shots/shots_anim_*.json audio/timing_audio.json deliver/ 2>/dev/null || true
+      - name: Giao bản phim lên nhánh renders/
+        if: always()
+        run: |
+          cd deliver && ls -la
+          git init -q && git checkout -q -b renders/${{ github.run_id }}
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.postBuffer 524288000
+          for f in $(find . -maxdepth 1 -type f -size +90M); do split -b 90M -d -a 2 "$f" "$f.part"; sha256sum "$f" > "$f.sha256"; rm "$f"; done
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          push() { for k in 1 2 3 4; do git push -q "$URL" HEAD:refs/heads/renders/${{ github.run_id }} && return 0; sleep $((k*10)); done; return 1; }
+          git add $(ls | grep -v -E '\.part[0-9]+$') && git commit -qm "CP06 horror run ${{ github.run_id }} (shot từ run $SRC)" && push
+          for f in $(ls | grep -E '\.part[0-9]+$'); do git add "$f" && git commit -qm "part $f" && push; done
+      - name: Dọn nhánh tạm khi thành công
+        if: success()
+        run: |
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            case "$b" in */shot_*) [ "$SRC" = "${{ github.run_id }}" ] && continue;; esac
+            git push -q origin --delete "$b" || true
+          done

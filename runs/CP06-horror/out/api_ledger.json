@@ -1,0 +1,14 @@
+{
+ "calls": [
+  {
+   "step": "horror_screenplay",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 1200,
+   "out": 4354,
+   "usd": 0.0919,
+   "s": 40.0
+  }
+ ],
+ "total_usd": 0.0919
+}

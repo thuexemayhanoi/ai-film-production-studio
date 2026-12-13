@@ -1,0 +1,12 @@
+# VieNeu-TTS v3 Turbo (Apache-2.0) runtime trên CPU, torch-free — cùng pin với skill vieneu-tts (audit 2026-12-10).
+# vieneu==3.8.7 cài riêng bằng --no-deps (bỏ gradio/librosa). Chỉ dùng giọng preset v3; cấm v2 (CC BY-NC) và clone giọng.
+sea-g2p==0.11.0
+onnxruntime==1.32.0
+numpy==2.5.5
+soundfile==0.14.0
+soxr==1.2.0
+kaldi-native-fbank==1.23.3
+tokenizers==0.23.3
+huggingface-hub==2.6.0
+pyyaml==6.0.4
+scipy

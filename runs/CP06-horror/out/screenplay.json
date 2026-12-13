@@ -1,0 +1,409 @@
+{
+ "title": "Bốn Mươi Chín Ngày",
+ "logline": "Đêm mưa phùn mất điện, người chồng cầm đèn dầu chờ vợ về vào ngày thứ bốn mươi chín. Nhưng người mặc đồ trắng trong nhà không đi tìm anh.",
+ "shots": [
+  {
+   "id": "H01",
+   "dur": 10.0,
+   "mood": "calm",
+   "location": "indoor",
+   "light": "lamp_only",
+   "camera": {
+    "type": "wide",
+    "subject": "chong",
+    "move": "slow_push"
+   },
+   "chong": {
+    "action": "walk_slow",
+    "position": "center"
+   },
+   "ma": {
+    "action": "absent",
+    "position": "corridor"
+   },
+   "events": [
+    {
+     "t": 0.5,
+     "type": "drip",
+     "pan": -0.4,
+     "dist": "near"
+    },
+    {
+     "t": 3.2,
+     "type": "gecko",
+     "pan": 0.6,
+     "dist": "far"
+    },
+    {
+     "t": 7.8,
+     "type": "thunder",
+     "pan": 0.0,
+     "dist": "far"
+    }
+   ],
+   "lines": [
+    {
+     "at": 5.0,
+     "speaker": "chong",
+     "text": "Em ơi, hôm nay đủ bốn mươi chín ngày rồi.",
+     "delivery": "normal"
+    }
+   ],
+   "note": "Gian giữa nhà gỗ chìm trong bóng tối, chỉ một quầng đèn dầu vàng đục theo bước chân người đàn ông."
+  },
+  {
+   "id": "H02",
+   "dur": 8.0,
+   "mood": "unease",
+   "location": "indoor",
+   "light": "lamp_only",
+   "camera": {
+    "type": "insert_altar",
+    "subject": "altar",
+    "move": "static"
+   },
+   "chong": {
+    "action": "kneel_altar",
+    "position": "altar"
+   },
+   "ma": {
+    "action": "absent",
+    "position": "corridor"
+   },
+   "events": [
+    {
+     "t": 1.5,
+     "type": "bell",
+     "pan": -0.7,
+     "dist": "far"
+    },
+    {
+     "t": 4.0,
+     "type": "clock",
+     "pan": 0.3,
+     "dist": "near"
+    }
+   ],
+   "lines": [
+    {
+     "at": 3.0,
+     "speaker": "chong",
+     "text": "Em về thì về, đừng để anh đợi.",
+     "delivery": "whisper"
+    }
+   ],
+   "note": "Ba nén hương cháy dở, khung ảnh thờ bị ánh đèn hắt loá, không nhìn rõ mặt người trong ảnh."
+  },
+  {
+   "id": "H03",
+   "dur": 9.0,
+   "mood": "unease",
+   "location": "indoor",
+   "light": "lamp_moon",
+   "camera": {
+    "type": "over_shoulder",
+    "subject": "window",
+    "move": "slow_push"
+   },
+   "chong": {
+    "action": "raise_lamp",
+    "position": "window"
+   },
+   "ma": {
+    "action": "appear",
+    "position": "window"
+   },
+   "events": [
+    {
+     "t": 2.0,
+     "type": "creak",
+     "pan": 0.5,
+     "dist": "near"
+    },
+    {
+     "t": 6.5,
+     "type": "owl",
+     "pan": 0.8,
+     "dist": "far"
+    }
+   ],
+   "lines": [],
+   "note": "Qua vai anh, ô cửa sổ song gỗ mờ hơi mưa, một vệt trắng lặng lẽ hiện ở góc kính rồi đứng yên."
+  },
+  {
+   "id": "H04",
+   "dur": 8.0,
+   "mood": "dread",
+   "location": "indoor",
+   "light": "lamp_only",
+   "camera": {
+    "type": "close_face",
+    "subject": "chong",
+    "move": "static"
+   },
+   "chong": {
+    "action": "turn_head_left",
+    "position": "window"
+   },
+   "ma": {
+    "action": "stand_still",
+    "position": "corridor"
+   },
+   "events": [
+    {
+     "t": 1.0,
+     "type": "breath",
+     "pan": -0.6,
+     "dist": "near"
+    },
+    {
+     "t": 4.5,
+     "type": "whisper",
+     "pan": -0.8,
+     "dist": "near"
+    }
+   ],
+   "lines": [
+    {
+     "at": 5.0,
+     "speaker": "ma",
+     "text": "Mưa thế này, chắc anh lạnh lắm.",
+     "delivery": "whisper"
+    }
+   ],
+   "note": "Mặt anh nửa sáng nửa tối, mắt đứng tròng khi tiếng thì thầm phả sát bên tai trái."
+  },
+  {
+   "id": "H05",
+   "dur": 11.0,
+   "mood": "dread",
+   "location": "indoor",
+   "light": "lightning_flash",
+   "camera": {
+    "type": "pov_dolly",
+    "subject": "ma",
+    "move": "slow_push"
+   },
+   "chong": {
+    "action": "walk_slow",
+    "position": "corridor"
+   },
+   "ma": {
+    "action": "head_tilt",
+    "position": "corridor"
+   },
+   "events": [
+    {
+     "t": 1.0,
+     "type": "steps",
+     "pan": 0.0,
+     "dist": "near"
+    },
+    {
+     "t": 5.5,
+     "type": "breath",
+     "pan": 0.2,
+     "dist": "near"
+    },
+    {
+     "t": 9.0,
+     "type": "scare",
+     "pan": 0.0,
+     "dist": "near"
+    },
+    {
+     "t": 9.1,
+     "type": "thunder",
+     "pan": 0.3,
+     "dist": "near"
+    }
+   ],
+   "lines": [
+    {
+     "at": 6.5,
+     "speaker": "chong",
+     "text": "Em đấy à?",
+     "delivery": "shaky"
+    }
+   ],
+   "note": "Ống kính tiến dần vào hành lang hẹp; tia chớp loé lên, người đàn bà tóc che mặt đã đứng cách một sải tay, đầu nghiêng."
+  },
+  {
+   "id": "H06",
+   "dur": 9.0,
+   "mood": "silence",
+   "location": "indoor",
+   "light": "darkness",
+   "camera": {
+    "type": "medium",
+    "subject": "chong",
+    "move": "static"
+   },
+   "chong": {
+    "action": "freeze",
+    "position": "center"
+   },
+   "ma": {
+    "action": "vanish",
+    "position": "corridor"
+   },
+   "events": [
+    {
+     "t": 3.0,
+     "type": "drip",
+     "pan": -0.3,
+     "dist": "near"
+    },
+    {
+     "t": 6.5,
+     "type": "dog",
+     "pan": 0.9,
+     "dist": "far"
+    }
+   ],
+   "lines": [],
+   "note": "Bóng tối gần như đặc, chỉ ngọn đèn dầu run rẩy trong tay anh, hành lang phía sau trống không."
+  },
+  {
+   "id": "H07",
+   "dur": 10.0,
+   "mood": "terror",
+   "location": "indoor",
+   "light": "lamp_moon",
+   "camera": {
+    "type": "low_angle",
+    "subject": "ma",
+    "move": "slow_pull"
+   },
+   "chong": {
+    "action": "look_back",
+    "position": "center"
+   },
+   "ma": {
+    "action": "step_closer",
+    "position": "center"
+   },
+   "events": [
+    {
+     "t": 2.0,
+     "type": "scrape",
+     "pan": -0.4,
+     "dist": "near"
+    },
+    {
+     "t": 6.0,
+     "type": "scare",
+     "pan": 0.0,
+     "dist": "near"
+    },
+    {
+     "t": 7.5,
+     "type": "gong",
+     "pan": -0.5,
+     "dist": "far"
+    }
+   ],
+   "lines": [
+    {
+     "at": 8.0,
+     "speaker": "chong",
+     "text": "Em nhìn anh đi.",
+     "delivery": "shaky"
+    }
+   ],
+   "note": "Nàng bước qua ngay quầng đèn của anh mà ngọn lửa không hề lay; mắt nàng nhìn xuyên qua anh, về phía bàn thờ."
+  },
+  {
+   "id": "H08",
+   "dur": 10.0,
+   "mood": "dread",
+   "location": "indoor",
+   "light": "lamp_moon",
+   "camera": {
+    "type": "insert_altar",
+    "subject": "altar",
+    "move": "slow_push"
+   },
+   "chong": {
+    "action": "idle",
+    "position": "altar"
+   },
+   "ma": {
+    "action": "stand_still",
+    "position": "altar"
+   },
+   "events": [
+    {
+     "t": 1.0,
+     "type": "mo",
+     "pan": -0.2,
+     "dist": "far"
+    },
+    {
+     "t": 5.0,
+     "type": "bell",
+     "pan": -0.6,
+     "dist": "far"
+    }
+   ],
+   "lines": [
+    {
+     "at": 4.0,
+     "speaker": "ma",
+     "text": "Anh về ăn cơm với mẹ con em nhé.",
+     "delivery": "whisper"
+    }
+   ],
+   "note": "Ánh trăng rọi lên ảnh thờ: chính là gương mặt anh, trong chiếc sơ mi cũ ấy; nàng đội khăn tang trắng, đặt bát cơm úp quả trứng."
+  },
+  {
+   "id": "H09",
+   "dur": 10.0,
+   "mood": "release",
+   "location": "indoor",
+   "light": "lamp_moon",
+   "camera": {
+    "type": "wide",
+    "subject": "altar",
+    "move": "slow_pull"
+   },
+   "chong": {
+    "action": "idle",
+    "position": "altar"
+   },
+   "ma": {
+    "action": "stand_still",
+    "position": "altar"
+   },
+   "events": [
+    {
+     "t": 1.5,
+     "type": "ru",
+     "pan": 0.4,
+     "dist": "far"
+    },
+    {
+     "t": 4.0,
+     "type": "danbau",
+     "pan": -0.3,
+     "dist": "far"
+    },
+    {
+     "t": 8.5,
+     "type": "gecko",
+     "pan": 0.7,
+     "dist": "far"
+    }
+   ],
+   "lines": [
+    {
+     "at": 5.0,
+     "speaker": "chong",
+     "text": "Hoá ra… người đợi là em.",
+     "delivery": "whisper"
+    }
+   ],
+   "note": "Khung hình lùi xa: người vợ áo tang quỳ một mình trước bàn thờ, ngọn đèn dầu trong tay anh lụi dần rồi tắt, chỉ còn đốm hương đỏ."
+  }
+ ]
+}
