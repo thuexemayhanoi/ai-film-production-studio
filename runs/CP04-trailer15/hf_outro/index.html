@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Film Serif"; src: url("assets/fonts/DejaVuSerif-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Film Sans"; src: url("assets/fonts/DejaVuSans.ttf"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden;
+              background: radial-gradient(ellipse 90% 55% at 50% 45%, #2a1a06 0%, #0b0703 55%, #000 100%); }
+      .t { position: absolute; left: 0; right: 0; text-align: center; font-family: "Film Serif"; font-weight: 700; opacity: 0; }
+      #a { top: 440px; font-size: 58px; letter-spacing: 8px; color: #f6e2b0; text-shadow: 0 0 22px rgba(255,190,80,0.5); }
+      #b { top: 520px; font-size: 40px; letter-spacing: 5px; color: #ffcf5c; text-shadow: 0 0 22px rgba(255,190,80,0.5); }
+      #line { position: absolute; left: 140px; top: 600px; width: 440px; height: 2px; background: linear-gradient(90deg, transparent, #ffcf5c, transparent); }
+      #soon { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: "Film Sans"; font-size: 30px; letter-spacing: 12px; color: #e9e2d0; opacity: 0; }
+      #fish { position: absolute; left: 310px; top: 300px; width: 100px; height: 100px; border-radius: 50%;
+              background: radial-gradient(circle, rgba(255,214,110,0.95) 0%, rgba(255,170,40,0.35) 35%, rgba(0,0,0,0) 70%); opacity: 0; }
+      #fade { position: absolute; inset: 0; background: #000; opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="outro" data-start="0" data-duration="3" data-fps="30" data-width="720" data-height="1280">
+      <div id="scene" class="clip" data-start="0" data-duration="3" data-track-index="0">
+        <div id="fish"></div>
+        <div id="a" class="t">ÔNG LÃO</div>
+        <div id="b" class="t">&amp; CON CÁ VÀNG</div>
+        <div id="line"></div>
+        <div id="soon">SẮP RA MẮT</div>
+        <div id="fade"></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#fade", { opacity: 0, duration: 0.4 }, 0)
+        .fromTo("#fish", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 2.2, duration: 1.6, ease: "power2.out" }, 0.1)
+        .fromTo("#a", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }, 0.2)
+        .fromTo("#b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.5)
+        .fromTo("#line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 0.8)
+        .fromTo("#soon", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.1)
+        .to("#fade", { opacity: 1, duration: 0.5, ease: "power1.in" }, 2.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["outro"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Film Serif"; src: url("assets/fonts/DejaVuSerif-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Film Sans"; src: url("assets/fonts/DejaVuSans.ttf"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #03060b; }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden;
+              background: radial-gradient(ellipse 120% 70% at 50% 62%, #0d2a3a 0%, #061521 45%, #020409 100%); }
+      .dot { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffd77a; opacity: 0; }
+      #glow { position: absolute; left: 110px; top: 420px; width: 500px; height: 500px; border-radius: 50%;
+              background: radial-gradient(circle, rgba(255,196,84,0.55) 0%, rgba(255,160,40,0.12) 45%, rgba(0,0,0,0) 70%); opacity: 0; }
+      #tag { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-family: "Film Sans";
+             font-size: 24px; letter-spacing: 6px; color: #b9c7d1; opacity: 0; }
+      .t { position: absolute; left: 0; right: 0; text-align: center; font-family: "Film Serif"; font-weight: 700; color: #f6e2b0;
+           text-shadow: 0 0 18px rgba(255,190,80,0.55), 0 4px 18px rgba(0,0,0,0.9); opacity: 0; }
+      #t1 { top: 520px; font-size: 82px; letter-spacing: 10px; }
+      #t2 { top: 625px; font-size: 54px; letter-spacing: 6px; color: #ffcf5c; }
+      #bar { position: absolute; left: 160px; top: 720px; width: 400px; height: 2px; background: #ffcf5c; }
+      #fade { position: absolute; inset: 0; background: #000; opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="intro" data-start="0" data-duration="3" data-fps="30" data-width="720" data-height="1280">
+      <div id="scene" class="clip" data-start="0" data-duration="3" data-track-index="0">
+        <div id="glow"></div>
+        <div id="dots"></div>
+        <div id="tag">MỘT TRUYỆN CỔ TÍCH CHO NGƯỜI LỚN</div>
+        <div id="t1" class="t">ÔNG LÃO</div>
+        <div id="t2" class="t">&amp; CON CÁ VÀNG</div>
+        <div id="bar"></div>
+        <div id="fade"></div>
+      </div>
+    </div>
+    <script>
+      // Hạt bụi vàng: vị trí tất định (LCG có seed), không Math.random.
+      let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const dots = document.getElementById("dots");
+      const tl = gsap.timeline({ paused: true });
+      for (let i = 0; i < 46; i++) {
+        const d = document.createElement("div"); d.className = "dot";
+        const x = 40 + rnd() * 640, y = 300 + rnd() * 760, sz = 2 + rnd() * 4;
+        d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = sz + "px"; d.style.height = sz + "px";
+        dots.appendChild(d);
+        tl.fromTo(d, { opacity: 0, y: 0 }, { opacity: 0.25 + rnd() * 0.6, y: -60 - rnd() * 90, duration: 3, ease: "none" }, 0);
+      }
+      tl.to("#fade", { opacity: 0, duration: 0.6, ease: "power1.out" }, 0)
+        .fromTo("#glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.05, duration: 2.4, ease: "power2.out" }, 0.1)
+        .fromTo("#tag", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out" }, 0.25)
+        .fromTo("#t1", { opacity: 0, y: 30, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out" }, 0.55)
+        .fromTo("#t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0.95)
+        .fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.2)
+        .to(["#t1", "#t2", "#tag", "#bar"], { opacity: 0, filter: "blur(6px)", duration: 0.45, ease: "power1.in" }, 2.5)
+        .to("#fade", { opacity: 0.85, duration: 0.3 }, 2.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["intro"] = tl;
+    </script>
+  </body>
+</html>

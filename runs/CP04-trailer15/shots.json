@@ -1,0 +1,29 @@
+{
+  "id": "CP04-trailer15",
+  "title": "Ông Lão và Con Cá Vàng",
+  "format": {"width": 720, "height": 1280, "fps": 30, "duration": 15.0},
+  "loudness_lufs": -14,
+  "color": "bt709",
+  "shots": [
+    {"id": "S01", "t0": 0.0,  "t1": 3.0,  "engine": "hyperframes", "src": "hf_intro",  "desc": "Tiêu đề chữ động trên nền biển đêm"},
+    {"id": "S02", "t0": 3.0,  "t1": 6.0,  "engine": "blender", "cam": "wide",  "desc": "Thuyền nhỏ giữa biển lúc hoàng hôn, camera trôi chậm"},
+    {"id": "S03", "t0": 6.0,  "t1": 9.0,  "engine": "blender", "cam": "glow",  "desc": "Ánh vàng trồi lên từ mặt nước cạnh mạn thuyền"},
+    {"id": "S04", "t0": 9.0,  "t1": 12.0, "engine": "blender", "cam": "storm", "desc": "Trời tối sầm, biển dậy sóng, đèn thuyền chao đảo"},
+    {"id": "S05", "t0": 12.0, "t1": 15.0, "engine": "hyperframes", "src": "hf_outro", "desc": "Tên phim + Sắp ra mắt"}
+  ],
+  "lines": [
+    {"id": "L1", "at": 0.35, "slot": 2.9, "text": "Ba mươi năm quăng lưới, lão chỉ xin biển một bữa no."},
+    {"id": "L2", "at": 3.6,  "slot": 2.6, "text": "Cho đến đêm lưới kéo lên một ánh vàng biết nói."},
+    {"id": "L3", "at": 6.6,  "slot": 2.6, "text": "Mỗi điều ước đều có cái giá của nó."},
+    {"id": "L4", "at": 9.6,  "slot": 2.4, "text": "Và lòng tham thì không bao giờ biết đủ."},
+    {"id": "L5", "at": 12.4, "slot": 2.3, "text": "Ông lão và con cá vàng. Sắp ra mắt."}
+  ],
+  "sfx": [
+    {"type": "boom",   "at": 0.05},
+    {"type": "whoosh", "at": 2.75},
+    {"type": "shimmer","at": 6.2},
+    {"type": "thunder","at": 9.05},
+    {"type": "whoosh", "at": 11.75},
+    {"type": "boom",   "at": 12.05}
+  ]
+}
