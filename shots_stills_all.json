@@ -1,0 +1,67 @@
+{
+ "equip": {
+  "chong": [
+   "high-poly.mhclo",
+   "eyebrow001.mhclo",
+   "eyelashes01.mhclo",
+   "teeth_base.mhclo",
+   "short02.mhclo",
+   "male_casualsuit04.mhclo",
+   "female_casualsuit01.mhclo"
+  ],
+  "ma": [
+   "high-poly.mhclo",
+   "eyebrow001.mhclo",
+   "eyelashes01.mhclo",
+   "teeth_base.mhclo",
+   "long01.mhclo",
+   "toigo_shift_dress.mhclo",
+   "toigo_shift_dress.mhclo"
+  ]
+ },
+ "recolor": {
+  "dress": 2,
+  "hair_ma": 1,
+  "shirt": 2
+ },
+ "portrait_s": 8.0,
+ "shots": {
+  "H01": {
+   "frame": 61,
+   "s": 61.9
+  },
+  "H02": {
+   "frame": 49,
+   "s": 62.7
+  },
+  "H03": {
+   "frame": 73,
+   "s": 55.0
+  },
+  "H04": {
+   "frame": 73,
+   "s": 58.9
+  },
+  "H05": {
+   "frame": 113,
+   "s": 50.9
+  },
+  "H06": {
+   "frame": 55,
+   "s": 55.5
+  },
+  "H07": {
+   "frame": 75,
+   "s": 61.2
+  },
+  "H08": {
+   "frame": 61,
+   "s": 53.6
+  },
+  "H09": {
+   "frame": 85,
+   "s": 55.5
+  }
+ },
+ "total_s": 601.2
+}
