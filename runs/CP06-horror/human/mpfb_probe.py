@@ -21,13 +21,17 @@ def step(name, **kw):
 
 import bpy, addon_utils  # noqa: E402
 
-# --- cài MPFB như addon cục bộ (thư mục scripts/addons của phiên Blender này) ---
-addons = Path(bpy.utils.user_resource("SCRIPTS", path="addons", create=True))
-dst = addons / "mpfb"
+# --- cài MPFB dạng extension (bl_ext.user_default.mpfb) — bắt buộc từ MPFB 2.0.x ---
+ext = Path(bpy.utils.user_resource("EXTENSIONS", path="user_default", create=True))
+dst = ext / "mpfb"
 if not dst.exists():
     os.symlink(Path(a.mpfb).resolve(), dst)
-bpy.utils.refresh_script_paths()
-mod = addon_utils.enable("mpfb", default_set=True, persistent=True)
+try:
+    bpy.ops.extensions.repo_refresh_all()
+except Exception as e:
+    print("repo_refresh_all:", e)
+MODNAME = "bl_ext.user_default.mpfb"
+mod = addon_utils.enable(MODNAME, default_set=True, persistent=True)
 step("mpfb_enabled", ok=bool(mod))
 
 
@@ -64,7 +68,7 @@ step("inventory", **{k: len(v) for k, v in inv.items()})
 
 # --- dọn cảnh ---
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mod = addon_utils.enable("mpfb", default_set=True)
+mod = addon_utils.enable(MODNAME, default_set=True)
 
 
 def pick(lst, *keys, default=None):
