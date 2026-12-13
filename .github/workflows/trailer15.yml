@@ -25,8 +25,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
+      fail-fast: false
       matrix:
         shot: [wide, glow, storm]
+        part: ["1-45", "46-90"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,20 +39,21 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1
           pip install -q bpy==4.2.0
           python -c "import bpy; print('Blender', bpy.app.version_string)"
-      - name: Render ${{ matrix.shot }} (90 khung)
+      - name: Render ${{ matrix.shot }} khung ${{ matrix.part }}
         run: |
           mkdir -p frames out
+          P=${{ matrix.part }}; A=${P%-*}; B=${P#*-}; N=${{ matrix.shot }}_$A
           t0=$(date +%s)
-          python $RUN_DIR/scripts/blender_shot.py --shot ${{ matrix.shot }} --out frames --frames 90 --samples 12 2>&1 | grep -E "^Fra:.*Sample 12/12|Saved|DONE|Error|Traceback" | tail -n 200
+          python $RUN_DIR/scripts/blender_shot.py --shot ${{ matrix.shot }} --out frames --frames 90 --range $P --samples 12 2>&1 | grep -E "Saved|DONE|Error|Traceback" | tail -n 200
           t1=$(date +%s)
-          ffmpeg -v error -y -framerate 30 -i frames/f_%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p \
-            -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/${{ matrix.shot }}.mp4
-          echo "{\"shot\":\"${{ matrix.shot }}\",\"frames\":90,\"render_s\":$((t1-t0)),\"s_per_frame\":$(python -c "print(round(($t1-$t0)/90,2))"),\"cpus\":$(nproc)}" > out/timing_${{ matrix.shot }}.json
-          cat out/timing_${{ matrix.shot }}.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shot-${{ matrix.shot }}
-          path: out/
+          ffmpeg -v error -y -framerate 30 -start_number $A -i frames/f_%04d.png -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/$N.mp4
+          echo "{\"shot\":\"${{ matrix.shot }}\",\"frames\":\"$P\",\"render_s\":$((t1-t0)),\"s_per_frame\":$(python -c "print(round(($t1-$t0)/($B-$A+1),2))"),\"cpus\":$(nproc)}" > out/timing_$N.json
+          cat out/timing_$N.json
+      - name: Gửi clip qua nhánh tạm (artifact storage đã đầy)
+        run: bash $RUN_DIR/scripts/push_part.sh out "${{ matrix.shot }}_${{ matrix.part }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   hyperframes:
     runs-on: ubuntu-24.04
@@ -82,10 +85,10 @@ jobs:
             echo "{\"clip\":\"$p\",\"render_s\":$(( $(date +%s)-t0 ))}" > out/timing_$p.json
           done
           cat out/timing_*.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hf-titles
-          path: out/
+      - name: Gửi clip qua nhánh tạm (artifact storage đã đầy)
+        run: bash $RUN_DIR/scripts/push_part.sh out titles
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   assemble:
     needs: [blender, hyperframes]
@@ -105,23 +108,26 @@ jobs:
           curl -fsSL -o vi.onnx "$B/vi_VN-vais1000-medium.onnx" && curl -fsSL -o vi.onnx.json "$B/vi_VN-vais1000-medium.onnx.json" \
             && echo "Chào bạn" | piper --model vi.onnx --output_file t.wav && echo "PIPER=/tmp/voice/vi.onnx" >> $GITHUB_ENV \
             || echo "Piper không sẵn sàng, dùng espeak-ng"
-      - uses: actions/download-artifact@v4
-        with:
-          path: art
+      - name: Lấy clip từ các nhánh tạm
+        run: |
+          mkdir -p art
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git fetch -q --depth 1 origin "$b" && git --work-tree=art checkout FETCH_HEAD -- . && git reset -q
+          done
+          ls -la art
       - name: Ghép, phụ đề, −14 LUFS, BT.709, QA
         run: |
           mkdir -p work deliver
-          cp art/shot-*/*.mp4 art/hf-titles/*.mp4 work/
-          cp art/shot-*/timing_*.json art/hf-titles/timing_*.json deliver/
+          for n in wide glow storm; do
+            printf "file '%s'\nfile '%s'\n" "$PWD/art/${n}_1.mp4" "$PWD/art/${n}_46.mp4" > /tmp/$n.txt
+            ffmpeg -v error -y -f concat -safe 0 -i /tmp/$n.txt -c copy work/$n.mp4
+          done
+          cp art/intro.mp4 art/outro.mp4 work/
+          cp art/timing_*.json deliver/
           t0=$(date +%s)
           bash $RUN_DIR/scripts/assemble.sh work deliver "${PIPER:-}"
           echo "{\"assemble_total_s\":$(( $(date +%s)-t0 ))}" > deliver/timing_total_assemble.json
           ls -la deliver
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: trailer15
-          path: deliver/
       - name: Đẩy kết quả lên nhánh renders/${{ github.run_id }}
         if: always()
         run: |
@@ -130,3 +136,9 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "CP04 trailer15 run ${{ github.run_id }} from ${{ github.sha }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/renders/${{ github.run_id }}
+      - name: Xoá nhánh tạm của lần chạy này
+        if: always()
+        run: |
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git push -q origin --delete "$b" || true
+          done

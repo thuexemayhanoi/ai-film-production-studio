@@ -19,6 +19,7 @@ ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--width", type=int, default=720)
 ap.add_argument("--height", type=int, default=1280)
 ap.add_argument("--only", type=str, default="", help="danh sách khung, vd 1,45,90 (thử nhanh)")
+ap.add_argument("--range", type=str, default="", help="chỉ render khung a-b (chia việc cho nhiều runner)")
 a = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -264,5 +265,8 @@ if a.only:
         sc.render.filepath = a.out.rstrip("/") + f"/test_{a.shot}_{f:03d}.png"
         bpy.ops.render.render(write_still=True)
 else:
+    if a.range:
+        r0, r1 = (int(x) for x in a.range.split("-"))
+        sc.frame_start, sc.frame_end = r0, r1
     bpy.ops.render.render(animation=True)
 print("DONE", a.shot)
