@@ -1,0 +1,151 @@
+{
+ "file": "trailer.mp4",
+ "bytes": 3195198,
+ "result": "PASS",
+ "checks": [
+  {
+   "check": "video_stream",
+   "result": "PASS",
+   "value": "h264",
+   "want": "h264"
+  },
+  {
+   "check": "size",
+   "result": "PASS",
+   "value": "720x1280",
+   "want": "720x1280"
+  },
+  {
+   "check": "fps",
+   "result": "PASS",
+   "value": 30.0,
+   "want": 30
+  },
+  {
+   "check": "pix_fmt",
+   "result": "PASS",
+   "value": "yuv420p",
+   "want": "yuv420p"
+  },
+  {
+   "check": "bt709_tags",
+   "result": "PASS",
+   "value": {
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_space": "bt709"
+   },
+   "want": "bt709 x3"
+  },
+  {
+   "check": "duration",
+   "result": "PASS",
+   "value": 15.018,
+   "want": 15.0
+  },
+  {
+   "check": "audio_stream",
+   "result": "PASS",
+   "value": "aac 2ch",
+   "want": "aac"
+  },
+  {
+   "check": "audio_not_silent",
+   "result": "PASS",
+   "value": "-16.8 dB",
+   "want": "> -40 dB"
+  },
+  {
+   "check": "loudness",
+   "result": "PASS",
+   "value": -14.0,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "check": "true_peak",
+   "result": "PASS",
+   "value": -4.4,
+   "want": "<= -0.5 dBTP"
+  },
+  {
+   "check": "no_black_gap_over_0.5s",
+   "result": "PASS",
+   "value": [],
+   "want": "none"
+  },
+  {
+   "check": "srt_utf8_nfc",
+   "result": "PASS",
+   "value": "NFC",
+   "want": "NFC"
+  },
+  {
+   "check": "srt_text_matches_script",
+   "result": "PASS",
+   "value": [
+    "Ba mươi năm quăng lưới, lão chỉ xin biển một bữa no.",
+    "Cho đến đêm lưới kéo lên một ánh vàng biết nói.",
+    "Mỗi điều ước đều có cái giá của nó.",
+    "Và lòng tham thì không bao giờ biết đủ.",
+    "Ông lão và con cá vàng. Sắp ra mắt."
+   ],
+   "want": [
+    "Ba mươi năm quăng lưới, lão chỉ xin biển một bữa no.",
+    "Cho đến đêm lưới kéo lên một ánh vàng biết nói.",
+    "Mỗi điều ước đều có cái giá của nó.",
+    "Và lòng tham thì không bao giờ biết đủ.",
+    "Ông lão và con cá vàng. Sắp ra mắt."
+   ]
+  },
+  {
+   "check": "vietnamese_diacritics_present",
+   "result": "PASS",
+   "value": "Ôàáãéêìòóôăơưắếềểỉỗộớờủữ",
+   "want": ">= 10 ký tự có dấu"
+  },
+  {
+   "check": "subtitle_pixels_visible",
+   "result": "PASS",
+   "value": [
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0
+   ],
+   "want": "YMAX >= 200 ở dải phụ đề"
+  }
+ ],
+ "subtitle_frames": [
+  {
+   "cue": 1,
+   "t": 1.85,
+   "png": "sub_01.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 2,
+   "t": 4.83,
+   "png": "sub_02.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 3,
+   "t": 7.56,
+   "png": "sub_03.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 4,
+   "t": 10.56,
+   "png": "sub_04.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 5,
+   "t": 13.37,
+   "png": "sub_05.png",
+   "ymax_band": 235.0
+  }
+ ]
+}

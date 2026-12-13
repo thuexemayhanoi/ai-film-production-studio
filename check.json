@@ -1,0 +1,251 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "error": {
+    "kind": "verification",
+    "message": "1 of 13 shorts checks failed: legal levels",
+    "code": "VERIFICATION_FAILED",
+    "retryable": false
+  },
+  "commands": [
+    "/usr/bin/ffmpeg -hide_banner -nostdin -protocol_whitelist file -i /home/runner/work/ai-film-production-studio/ai-film-production-studio/deliver/trailer.mp4 -map 0:a:0 -vn -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -",
+    "/usr/bin/ffmpeg -hide_banner -nostdin -protocol_whitelist file -copyts -i /home/runner/work/ai-film-production-studio/ai-film-production-studio/deliver/trailer.mp4 -map 0:V:0 -an -sn -dn -vf 'setpts=PTS-0.000000/TB,signalstats=stat=brng,metadata=print:file=/tmp/ffskill_levels_38h8xrj2/stats.txt,lutyuv=y='\\''255*(lt(val\\,16)+gt(val\\,235))'\\'':u='\\''255*(lt(val\\,16)+gt(val\\,240))'\\'':v='\\''255*(lt(val\\,16)+gt(val\\,240))'\\'',signalstats,metadata=print:file=-' -f null -"
+  ],
+  "output": null,
+  "dry_run": false,
+  "platform": "shorts",
+  "checks": [
+    {
+      "check": "duration",
+      "status": "PASS",
+      "value": "15.02s",
+      "expected": "<= 180s",
+      "fix": "choose what to keep with cut.py, or explicitly retime with fit.py --duration N --method speed",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "guidance"
+    },
+    {
+      "check": "aspect",
+      "status": "PASS",
+      "value": "9:16",
+      "expected": "9:16/1:1",
+      "fix": "fit.py --aspect 9:16 --fit pad (keeps everything, adds bars) or crop (fills the frame, loses the edges: check the subject with look.py)",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "resolution",
+      "status": "WARN",
+      "value": "720x1280",
+      "expected": "short side >= 1080",
+      "fix": "upscaling will not add detail; re-export from the master",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "fps",
+      "status": "PASS",
+      "value": "30",
+      "expected": "<= 60",
+      "fix": "fit.py --fps 30 (drops half the frames of 60 fps motion; fine for talking heads, visible on sports/gaming)",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "vfr",
+      "status": "PASS",
+      "value": "constant",
+      "expected": "constant",
+      "fix": "fit.py --fps N (any re-encode conforms it)",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "video codec",
+      "status": "PASS",
+      "value": "h264",
+      "expected": "h264/hevc",
+      "fix": "export.py --preset shorts",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "colour",
+      "status": "PASS",
+      "value": "bt709/bt709",
+      "expected": "bt709/bt709 tagged (or HDR)",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "file size",
+      "status": "PASS",
+      "value": "3.0 MB",
+      "expected": "<= 262144 MB",
+      "fix": "export.py --crf 24 or lower resolution",
+      "reason": "",
+      "kind": "format",
+      "basis": "guidance"
+    },
+    {
+      "check": "audio",
+      "status": "PASS",
+      "value": "aac 2ch 48000Hz",
+      "expected": "present",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "subtitles",
+      "status": "PASS",
+      "value": "1 (vie)",
+      "expected": "every track tagged with its language",
+      "fix": "",
+      "reason": "",
+      "kind": "format",
+      "basis": "requirement"
+    },
+    {
+      "check": "loudness",
+      "status": "PASS",
+      "value": "-14.0 LUFS",
+      "expected": "-14 ± 2 LUFS",
+      "fix": "loudness.py -I -14 for speech or music; leave ambience/near-silence (<= -40 LUFS) alone and say so",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "true peak",
+      "status": "PASS",
+      "value": "-4.4 dBTP",
+      "expected": "<= -1 dBTP (+0.1 dB tolerance)",
+      "fix": "loudness.py --tp -1",
+      "reason": "",
+      "kind": "judgement",
+      "basis": "requirement"
+    },
+    {
+      "check": "legal levels",
+      "status": "FAIL",
+      "value": "luma 0.474%, chroma 0.000% out of range (worst frame at 2.97s: luma 1.144%, chroma 0.000%); Y 0-255, U 67-149, V 109-162",
+      "expected": "every frame <= 1% of luma and of chroma samples outside bt709",
+      "fix": "color.py /home/runner/work/ai-film-production-studio/ai-film-production-studio/deliver/trailer.mp4 --legalize bt709 (clamps after the 4:2:0 conversion and measures the result), or pull the highlights and shadows in with a soft clip in the grade and check again",
+      "reason": "a broadcaster's QC rejects or clips a picture whose levels leave the legal range",
+      "kind": "format",
+      "basis": "requirement"
+    }
+  ],
+  "failed": 1,
+  "warnings": 1,
+  "ok": false,
+  "levels": {
+    "standard": "bt709",
+    "reference": "ITU-R BT.709 nominal range: luma 16-235, chroma 16-240 (8-bit; 10-bit 64-940 / 64-960)",
+    "bit_depth": 8,
+    "legal": {
+      "y": [
+        16,
+        235
+      ],
+      "c": [
+        16,
+        240
+      ]
+    },
+    "window_seconds": 10.0,
+    "frames": 450,
+    "out_of_range_pct": {
+      "y": 0.4738,
+      "u": 0.0,
+      "v": 0.0,
+      "chroma": 0.0
+    },
+    "brng_pct": 0.4738,
+    "worst_frame": {
+      "time": 2.967,
+      "y_pct": 1.1441,
+      "chroma_pct": 0.0
+    },
+    "min": {
+      "y": 0,
+      "u": 67,
+      "v": 109
+    },
+    "max": {
+      "y": 255,
+      "u": 149,
+      "v": 162
+    },
+    "windows": [
+      {
+        "start": 0.0,
+        "end": 10.0,
+        "frames": 300,
+        "out_of_range_pct": {
+          "y": 0.5174,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.5174,
+        "worst_frame": {
+          "time": 2.967,
+          "y_pct": 1.1441,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 67,
+          "v": 109
+        },
+        "max": {
+          "y": 255,
+          "u": 148,
+          "v": 162
+        }
+      },
+      {
+        "start": 10.0,
+        "end": 20.0,
+        "frames": 150,
+        "out_of_range_pct": {
+          "y": 0.3867,
+          "u": 0.0,
+          "v": 0.0,
+          "chroma": 0.0
+        },
+        "brng_pct": 0.3867,
+        "worst_frame": {
+          "time": 11.2,
+          "y_pct": 0.6258,
+          "chroma_pct": 0.0
+        },
+        "min": {
+          "y": 0,
+          "u": 67,
+          "v": 115
+        },
+        "max": {
+          "y": 248,
+          "u": 149,
+          "v": 159
+        }
+      }
+    ]
+  },
+  "input_identity": {
+    "size": 3195198,
+    "mtime_ns": 1797155466174832305
+  }
+}

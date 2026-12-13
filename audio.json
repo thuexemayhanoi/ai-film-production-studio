@@ -1,0 +1,40 @@
+{
+ "tts_engine": "piper:vi.onnx",
+ "cues": [
+  {
+   "id": "L1",
+   "start": 0.35,
+   "end": 3.342,
+   "text": "Ba mươi năm quăng lưới, lão chỉ xin biển một bữa no.",
+   "tempo": 1.0
+  },
+  {
+   "id": "L2",
+   "start": 3.6,
+   "end": 6.051,
+   "text": "Cho đến đêm lưới kéo lên một ánh vàng biết nói.",
+   "tempo": 1.0
+  },
+  {
+   "id": "L3",
+   "start": 6.6,
+   "end": 8.518,
+   "text": "Mỗi điều ước đều có cái giá của nó.",
+   "tempo": 1.0
+  },
+  {
+   "id": "L4",
+   "start": 9.6,
+   "end": 11.528,
+   "text": "Và lòng tham thì không bao giờ biết đủ.",
+   "tempo": 1.0
+  },
+  {
+   "id": "L5",
+   "start": 12.4,
+   "end": 14.333,
+   "text": "Ông lão và con cá vàng. Sắp ra mắt.",
+   "tempo": 1.0
+  }
+ ]
+}
