@@ -35,3 +35,14 @@
 | Giao âm thanh | `master.wav`, `dialogue.srt`, `lipsync.json`, `timing.json` | Chỉ giao khi `qa.json` PASS hoặc đã nghe lại các câu bị gắn cờ |
 | Giấy phép giọng | `voice_director/LICENSES.md` | Không giọng VieNeu v2; không clone giọng người thật khi chưa có văn bản đồng ý; mô tả video ghi công VieNeu/Qwen |
 | Tài nguyên | Qwen ~5 GB RAM, RTF ~6 | Không chạy song song với render nặng; model ở cache HF, không vào Git |
+
+## Bổ sung CP06 · Phim kinh dị / ma (CPU, GitHub Actions)
+Đọc `runs/CP06-horror/SKILL.md` (5 vai: Director, Voice, Lighting, Sound, QA) và `runs/CP06-horror/LICENSES_AUDIT.md` trước khi làm phim ma.
+| Việc | Công cụ đã chạy thật | Quy tắc bắt buộc |
+|---|---|---|
+| Kịch bản kinh dị | `runs/CP06-horror/scripts/horror_writer.py` (Opus, ~0,09 USD/phim) | Chỉ dùng từ vựng hành động đóng; tối đa 2 cú hù; ghi `api_ledger.json` |
+| Người 3D tả thực | MPFB2 v2.0.18 + gói MakeHuman **CC0** + bpy 4.2, Cycles CPU | MPFB (GPL-3) chỉ là công cụ, tải trên runner, không chép vào repo; gói CC-BY phải ghi công |
+| Dựng shot | `human/horror_shots.py` qua `horror_film.yml` (`RENDER.json`: stills → film) | Luôn chạy `stills` trước; sương bằng mist pass, không volume; 12 fps rồi nội suy 24 |
+| Thoại ma | VieNeu v3 Turbo preset (Phạm Tuyên, Đoan Trang) + hậu kỳ whisper/shaky | Không v2/0.3B (NC), không clone giọng |
+| Nhạc, SFX, dân gian | SuperCollider 3.13 NRT: 180 cue gốc + `horror_score.py` | Nhạc không lấn thoại (≥ 13 dB); im lặng ≤ −40 dBFS trước cú hù; không dùng sample đi kèm bản cài SC |
+| Nhạc AI | Stable Audio 3 Small: **BLOCKED_OWNER_DECISION** (gated HF token + Community License < 1 triệu USD). ACE-Step 1.5, VoxCPM2, MOSS-TTS tiếng Việt: BLOCKED phần cứng runner 7 GB | Không tự đăng ký license hay thêm token thay chủ dự án |

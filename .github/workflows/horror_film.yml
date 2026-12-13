@@ -103,7 +103,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
+        with: { python-version: "3.12" }
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: "hf-vieneu-3.8.7-v3turbo" }
       - name: Cài SuperCollider (GPL-3, công cụ) + VieNeu v3 Turbo (Apache-2.0)

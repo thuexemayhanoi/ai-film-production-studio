@@ -61,3 +61,18 @@ Chi tiết: `runs/CP03-voice-director/REPORT.md`, giấy phép: `voice_director/
 | [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo | **PASS** (không đổi) | Qua skill `vieneu-tts` (`vtts`); không cài bản thứ hai |
 | [rubykachu/agent-real-talk](https://github.com/rubykachu/agent-real-talk/tree/f474d00) | **Tham khảo kiến trúc** | Không có LICENSE: không chép mã/tài liệu, không dùng giọng mẫu |
 | Rhubarb Lip Sync 1.14.0 | **PASS** | Khẩu hình cho `lipsync.json` (MIT) |
+
+## CP06 · Horror (2026-12-13)
+
+Chi tiết: `runs/CP06-horror/SKILL.md`, giấy phép: `runs/CP06-horror/LICENSES_AUDIT.md`.
+
+| Nguồn | CP06 | Cách dùng |
+|---|---|---|
+| [supercollider/supercollider](https://github.com/supercollider/supercollider) 3.13 (apt) | **PASS** | NRT headless (`QT_QPA_PLATFORM=offscreen`); 180 cue/~20 s trên 2 vCPU. Output không chịu GPL |
+| [makehumancommunity/mpfb2](https://github.com/makehumancommunity/mpfb2) v2.0.18 + system assets/dress01 **CC0** | **PASS** | Cài làm extension `bl_ext.user_default.mpfb` trên bpy 4.2; chỉ tải trên runner |
+| [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo 3.8.7 | **PASS** (Actions, pip `--no-deps`) | Preset Phạm Tuyên / Đoan Trang; cấm biến thể 0.3B/LoRA NC |
+| [Stability-AI/stable-audio-3](https://github.com/Stability-AI/stable-audio-3) Small | **BLOCKED_OWNER_DECISION** | Weights gated + Stability Community License; cần chủ dự án đăng ký và cấp `HF_TOKEN` |
+| [ACE-Music/ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5) | BLOCKED phần cứng | MIT; ~10 GB weights > RAM runner |
+| [mirli-ai/soundbox](https://github.com/mirli-ai/soundbox) | Không cài | Chỉ là vỏ app; gọi thư viện gốc đơn giản hơn |
+| [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) VoxCPM2 | BLOCKED phần cứng | Apache-2.0, có tiếng Việt, 2,29B quá nặng cho CPU 7 GB |
+| [OpenMOSS/MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS) | BLOCKED (tiếng Việt) | Bản có tiếng Việt 4,5–8,5B; Nano không có tiếng Việt |
