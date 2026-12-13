@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-CAST = {"chong": "Phạm Tuyên", "ma": "Ngọc Huyền"}  # nam trung niên Bắc / nữ Bắc tự nhiên
+CAST = {"chong": "Phạm Tuyên", "ma": "Đoan Trang"}  # nam trung niên Bắc / nữ Bắc tự nhiên (tránh trùng tên LoRA NC "ngoc-huyen")
 # hậu kỳ (ffmpeg -af) theo cách nói; whisper = thì thầm sát tai, shaky = run giọng
 POST = {
     "normal": "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120",

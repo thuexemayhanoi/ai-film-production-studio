@@ -23,7 +23,7 @@ ap.add_argument("--res", default="960x540"); ap.add_argument("--out", required=T
 a = ap.parse_args()
 OUT = Path(a.out); OUT.mkdir(parents=True, exist_ok=True)
 SP = json.loads(Path(a.screenplay).read_text())
-KNEE = float(os.environ.get("KNEE_SIGN", "1"))      # dấu gập gối (xác định bằng knee.png của chế độ stills)
+KNEE = float(os.environ.get("KNEE_SIGN", "0"))      # gập gối khi đi; 0 = tắt (dấu trục chưa xác minh, tránh gối gập ngược)
 ARM_DOWN = float(os.environ.get("ARM_DOWN", "40"))  # độ hạ tay khỏi tư thế chữ A (probe 3: 60° là quá)
 FPS = a.fps
 R = {"t0": time.time()}
@@ -106,7 +106,7 @@ def recolor(root, keys, rgb, fac):
 
 
 chong = M.make_person("Chong", gender=1.0, age=0.5, asian=0.9, weight=0.45, height=0.55, muscle=0.55, hair=("short02", "short04"),
-                      clothes=("male_casualsuit04", "male_casualsuit"), skin=("middleage_asian_male", "young_asian_male", "asian_male"))
+                      clothes=("male_casualsuit04",), skin=("middleage_asian_male", "young_asian_male", "asian_male"))
 ma = M.make_person("Ma", gender=0.0, age=0.42, asian=0.95, weight=0.4, height=0.45, muscle=0.35, hair=("long01",),
                    clothes=("toigo_shift_dress", "shift_dress"), skin=("young_asian_female", "asian_female"))
 R["equip"] = {"chong": chong["equipped"], "ma": ma["equipped"]}
@@ -264,7 +264,7 @@ CAM.data.sensor_width = 36
 rw, rh = (int(v) for v in a.res.split("x"))
 M.fast_cycles(sc, samples=a.samples, res=(rw, rh))
 sc.cycles.use_light_tree = True
-sc.view_settings.look = "AgX - High Contrast"; sc.view_settings.exposure = 0.4
+sc.view_settings.look = "AgX - High Contrast"; sc.view_settings.exposure = 0.75
 vl = sc.view_layers[0]; vl.use_pass_mist = True
 sc.use_nodes = True; tr = sc.node_tree; tr.nodes.clear()
 rl = tr.nodes.new("CompositorNodeRLayers"); comp = tr.nodes.new("CompositorNodeComposite")
@@ -316,7 +316,7 @@ def plan(sh):
             k = ease((t - 0.5) / 8.0); p = lerp((-2.2, -2.2), (-0.25, 1.0), k)
             s["ch"].update(pos=p, face=(0.55, 1), gait=1.0 if 0.5 < t < 8.5 else 0.0)
             s["cam"] = (lerp((3.1, -3.7, 1.75), (2.6, -3.0, 1.62), ease(u)), (p[0] * 0.8, p[1] * 0.8 + 0.3, 1.15))
-            s["L"]["moon"] = 250
+            s["L"].update(moon=250, fill=3)
         elif sid == "H02":
             s["ch"].update(pos=(-0.5, 2.05), face=(0.15, 1), head=(24, 0, 0), raise_arm=0.25)
             s["cam"] = ((0.6, 1.5, 1.32), (0.0, 2.99, 1.42)); s["L"].update(photo=7.0, moon=200, lamp=26)
@@ -334,12 +334,12 @@ def plan(sh):
             s["ch"].update(pos=FAR, vis=False)
             cp = lerp((-3.3, 1.2, 1.62), (-7.0, 1.2, 1.58), k)
             bob = 0.012 * math.sin(2 * math.pi * 1.6 * t) * (1 - k)
-            s["cam"] = ((cp[0], cp[1] + 0.006 * math.sin(3.1 * t), cp[2] + bob), (-10.0, 1.2, 1.5))
-            s["lamp_on_cam"] = True; s["L"].update(lamp=14, moon=0, flash_cor=flash(t, 4.2, 900) + flash(t, 9.0, 4000))
+            s["cam"] = ((cp[0], cp[1] + 0.006 * math.sin(3.1 * t), cp[2] + bob), (-10.0, 1.2, 1.3))
+            s["lamp_on_cam"] = True; s["L"].update(lamp=14, moon=0, flash_cor=flash(t, 4.2, 90) + flash(t, 9.0, 420))
             if 4.15 <= t < 4.9:
                 s["ma"].update(pos=(-9.5, 1.2), face=(1, 0), vis=True, act="stand_still")
             if t >= 9.0:
-                s["ma"].update(pos=(-7.78, 1.2), face=(1, 0), vis=True, act="head_tilt", head=(0, 0, 26 * ease((t - 9.0) / 0.6)))
+                s["ma"].update(pos=(-8.35, 1.2), face=(1, 0), vis=True, act="head_tilt", head=(0, 0, 26 * ease((t - 9.0) / 0.6)))
         elif sid == "H06":
             s["ch"].update(pos=(-3.45, 1.2), face=(1, -0.3), breathe=0.3)
             s["cam"] = ((-1.25, 0.55, 1.5), (-3.45, 1.2, 1.3)); s["L"].update(lamp=8, moon=120, fill=0.6)
@@ -348,18 +348,18 @@ def plan(sh):
             s["ma"].update(pos=p, face=(1, -0.6), vis=True, act="step_closer")
             s["ch"].update(pos=(0.85, -1.05), face=(-1, 1), raise_arm=0.7, head=(0, -20, 0))
             s["cam"] = (lerp((1.55, -1.95, 0.42), (2.05, -2.45, 0.5), ease(u)), (p[0], p[1], 1.42))
-            s["L"].update(moon=1600, moon_t=(-0.4, 0.2, 1.0), flash_out=flash(t, 6.0, 2500))
+            s["L"].update(moon=4500, fill=6, moon_t=(-0.4, 0.2, 1.0), flash_out=flash(t, 6.0, 2500))
         elif sid == "H08":
             s["ch"].update(pos=FAR, vis=False)
-            s["ma"].update(pos=(0.48, 2.12), face=(-0.1, 1), vis=True, act="stand_still", head=(16, 0, 0))
-            s["cam"] = (lerp((-0.8, 1.3, 1.36), (-0.45, 1.85, 1.4), ease(u)), (0.0, 2.99, 1.45))
-            s["L"].update(photo=0.35, moon=2600, moon_t=(0.0, 2.8, 1.3), lamp=0)
+            s["ma"].update(pos=(0.3, 2.42), face=(-0.3, 1), vis=True, act="stand_still", head=(16, 0, 0))
+            s["cam"] = (lerp((-0.8, 1.3, 1.36), (-0.45, 1.85, 1.4), ease(u)), (0.1, 2.95, 1.38))
+            s["L"].update(photo=0.35, moon=3200, fill=4, moon_t=(0.0, 2.8, 1.3), lamp=0)
         elif sid == "H09":
             fade = 1 - ease((t - 5.0) / 3.5)
             s["ma"].update(pos=(0.3, 2.12), face=(0, 1), vis=True, act="stand_still", head=(20, 0, 0))
             s["ch"].update(pos=(-1.35, 1.25), face=(0.5, 1), vis=t < 8.6, raise_arm=0.2)
             s["cam"] = (lerp((0.0, -0.8, 1.65), (0.25, -3.5, 2.15), ease(u)), (0.0, 2.4, 1.15))
-            s["L"].update(lamp=30 * fade, moon=2000, moon_t=(0.0, 2.6, 1.0), photo=0.3)
+            s["L"].update(lamp=30 * fade, moon=4000, fill=5, moon_t=(0.0, 2.6, 1.0), photo=0.3)
         for e in thunder:
             if sid in ("H01",):
                 s["L"]["flash_out"] += flash(t, e, 1500)
