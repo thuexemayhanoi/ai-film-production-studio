@@ -1,0 +1,1429 @@
+{
+ "title": "Biển Đã Nghe Rồi",
+ "logline": "Một ông lão đánh cá thả con cá vàng mà không đòi gì. Vợ ông thì đòi tất cả. Mỗi lần ông lặng lẽ ra biển xin thêm, biển lại tối thêm một tầng, cho đến khi không còn gì để xin và cũng không còn ai để nghe.",
+ "bible": {
+  "palette": "Mở đầu: xanh ngọc, vàng nhạt bình minh, nâu tre, trắng cát. Leo thang: đỏ son, vàng kim, gấm đỏ đậm ngày càng chói. Biển thì ngược lại, chuyển dần xám đục, nâu bùn, đen dầu, xanh chì của chớp. Kết: về lại nâu tranh, xám tro dịu, một vệt hồng bình minh nhạt. Ánh vàng của cá mờ dần qua từng lần gặp.",
+  "characters": {
+   "fisherman": {
+    "age": 70,
+    "look": "Gầy, lưng hơi còng, da cháy nắng, râu tóc bạc lơ thơ. Nón lá rách vành, áo bà ba nâu vá vai, quần xắn gối, chân trần. Bàn tay to, chai sạn, động tác chậm. Ánh mắt hiền, hay nhìn xuống."
+   },
+   "wife": {
+    "age": 66,
+    "look": "Dáng nhỏ, gò má cao, môi mỏng, mắt sắc. Tóc bạc búi củ hành. Cử chỉ nhanh, hay chống nạnh và chỉ tay.",
+    "states": {
+     "poor": "Áo bà ba nâu sờn vai, khăn rằn cũ, chân đất, ngồi bậc cửa vá lưới.",
+     "rich": "Áo bà ba lụa màu chàm còn nếp gấp, khăn vấn đen, guốc mộc, vòng bạc ở cổ tay.",
+     "noble": "Áo dài gấm đỏ đậm, khăn vấn nhung, trâm vàng, quạt lông, ngồi ghế gỗ chạm.",
+     "queen": "Long bào vàng kim thêu phượng, mũ phượng đính ngọc, móng tay bọc vàng, ngồi ngai cao, ánh nến hắt từ dưới lên."
+    }
+   },
+   "fish": {
+    "look": "Cá vàng dài chừng một gang tay. Vảy ánh kim như đồng mới đúc, vây đuôi mỏng như lụa, phát sáng dịu. Mắt to, đen, sâu, vừa buồn vừa hiền. Ánh sáng quanh mình cá yếu dần sau mỗi lần ông lão đến xin."
+   }
+  },
+  "sets": {
+   "hut": "Chòi tranh vách đất bên cồn cát. Mái lá dừa xơ xác, bậc cửa gỗ mục. Cạnh cửa là cái máng lợn gỗ nứt một đường dọc thân. Lưới phơi trên cọc tre, nồi đất, bếp ba ông táo.",
+   "house": "Nhà ngói ba gian mới, hiên cột gỗ mít, sân gạch đỏ, cổng tre, chum nước, mấy chậu cau cảnh. Vẫn nhìn ra biển.",
+   "mansion": "Dinh thự mái cong lợp ngói âm dương, cột gỗ sơn son, hàng đèn lồng đỏ, sân lát đá, bình phong rồng. Phía sau là chuồng ngựa lợp rơm, tối và ẩm.",
+   "palace": "Cung điện ba tầng mái đao cong vút. Cột son thếp vàng, chạm rồng phượng, bậc đá dài, ngai vàng trên bệ cao. Cờ phướn, lính giáo dàn hàng hai bên, bàn tiệc dài, chiêng đồng. Có bao lơn nhìn ra biển.",
+   "shore": "Bãi cát vàng làng chài miền Trung, ghềnh đá đen, thuyền nan và thuyền thúng úp ngược, cọc tre cắm mép nước. Dấu chân trên cát.",
+   "sea": "Biển rộng, chân trời thấp. Màu biển đổi theo sea_mood: 0 xanh ngọc phẳng như gương; 1 gợn sóng lăn tăn; 2 sóng bạc đầu, bọt trắng; 3 vẩn đục, xám nâu, sủi bọt; 4 đen như dầu, mây chì sà thấp; 5 bão đen, chớp xé trời, mưa ngang."
+  }
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "dur": 14.0,
+   "act": 1,
+   "set": "sea",
+   "time": "dawn",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Biển phẳng như tấm gương xanh ngọc dưới ánh bình minh. Một chiếc thuyền nan nhỏ trôi chậm vào khung hình. Ông lão đứng chèo, nón lá in bóng xuống mặt nước.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "drone",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 3.0,
+     "speaker": "narrator",
+     "text": "Có một ông lão sống bên bờ biển này. Ba mươi ba năm, ông chỉ biết một việc: thả lưới, rồi chờ."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "gulls",
+     "at": 1.5
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S02",
+   "dur": 14.0,
+   "act": 1,
+   "set": "hut",
+   "time": "dawn",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "wife"
+   ],
+   "action": "Căn chòi tranh xiêu vẹo. Bà vợ ngồi bậc cửa vá lưới, cạnh cái máng lợn gỗ nứt dọc thân. Ông lão vác lưới bước ra. Bà không ngẩng lên.",
+   "pose": {
+    "fisherman": "walk",
+    "wife": "sit"
+   },
+   "camera": {
+    "type": "push_in",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "narrator",
+     "text": "Ông có một người vợ, một căn chòi dột, và một cái máng lợn nứt dọc thân."
+    },
+    {
+     "at": 8.0,
+     "speaker": "wife",
+     "text": "Lần này đừng về tay không nữa đấy."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.5
+    },
+    {
+     "type": "waves",
+     "at": 0.0
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S03",
+   "dur": 12.0,
+   "act": 1,
+   "set": "shore",
+   "time": "day",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Ông lão đứng ngập đến gối ở mép nước, kéo lưới lên từng sải. Lưới nặng trĩu, chỉ toàn bùn đen chảy tong tỏng.",
+   "pose": {
+    "fisherman": "pull_net",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "medium",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Mẻ lưới thứ nhất. Chỉ có bùn."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "splash",
+     "at": 4.0
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S04",
+   "dur": 10.0,
+   "act": 1,
+   "set": "shore",
+   "time": "day",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Ông quăng lưới lần nữa rồi kéo lên. Rong rêu xanh sẫm quấn chặt lấy cổ tay ông. Ông gỡ từng sợi, không than một lời.",
+   "pose": {
+    "fisherman": "pull_net",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "close",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Mẻ thứ hai. Rong rêu quấn lấy tay ông."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "at": 1.0
+    },
+    {
+     "type": "waves",
+     "at": 0.0
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S05",
+   "dur": 14.0,
+   "act": 1,
+   "set": "sea",
+   "time": "day",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Ông chèo thuyền ra xa hơn, thả lưới lần ba. Lưới lên nhẹ tênh. Giữa những mắt lưới lóe lên một ánh vàng. Con cá nhảy lên, vảy bắn ánh sáng lên mặt ông.",
+   "pose": {
+    "fisherman": "pull_net",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "push_in",
+    "subject": "fish"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Mẻ thứ ba, lưới nhẹ tênh."
+    },
+    {
+     "at": 6.5,
+     "speaker": "narrator",
+     "text": "Nhưng trong mắt lưới có một thứ ánh sáng ông chưa từng thấy trong đời."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "at": 5.5
+    },
+    {
+     "type": "shimmer",
+     "at": 6.0
+    }
+   ],
+   "music": "wonder"
+  },
+  {
+   "id": "S06",
+   "dur": 18.0,
+   "act": 1,
+   "set": "sea",
+   "time": "day",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Cá vàng nằm trong lòng bàn tay ông, ngóc đầu lên và cất tiếng người. Ông lão sững người, rồi chậm rãi quỳ xuống mạn thuyền, nhẹ nhàng thả cá về nước.",
+   "pose": {
+    "fisherman": "kneel",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "close",
+    "subject": "fish"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "fish",
+     "text": "Ông lão ơi, thả tôi về biển. Ông muốn gì, tôi sẽ đền."
+    },
+    {
+     "at": 7.5,
+     "speaker": "fisherman",
+     "text": "Tôi chẳng cần gì đâu. Về đi."
+    },
+    {
+     "at": 11.5,
+     "speaker": "narrator",
+     "text": "Ông thả nó đi, như thả một hạt nắng."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "shimmer",
+     "at": 1.0
+    },
+    {
+     "type": "splash",
+     "at": 10.5
+    }
+   ],
+   "music": "wonder"
+  },
+  {
+   "id": "S07",
+   "dur": 18.0,
+   "act": 1,
+   "set": "hut",
+   "time": "dusk",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "wife"
+   ],
+   "action": "Trong chòi, ông ngồi bên bếp kể chuyện. Bà vợ đứng bật dậy, chỉ thẳng tay vào cái máng lợn nứt ngoài cửa.",
+   "pose": {
+    "fisherman": "sit",
+    "wife": "point"
+   },
+   "camera": {
+    "type": "medium",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "fisherman",
+     "text": "Hôm nay tôi bắt được một con cá biết nói. Tôi thả nó rồi."
+    },
+    {
+     "at": 6.0,
+     "speaker": "wife",
+     "text": "Thả? Ông không xin lấy một thứ gì à?"
+    },
+    {
+     "at": 9.5,
+     "speaker": "wife",
+     "text": "Ông nhìn cái máng này đi. Nứt toác cả rồi. Ra mà xin cái máng mới!"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.5
+    },
+    {
+     "type": "wind",
+     "at": 12.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S08",
+   "dur": 14.0,
+   "act": 2,
+   "set": "shore",
+   "time": "day",
+   "sea_mood": 1,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Ông lão đứng ở mép nước, tay vân vê vành nón. Mặt biển gợn sóng lăn tăn. Ông ngập ngừng rồi mới gọi.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "ots",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Biển hôm ấy gợn lên, như có ai vừa thở dài."
+    },
+    {
+     "at": 7.0,
+     "speaker": "fisherman",
+     "text": "Cá vàng ơi... vợ tôi muốn một cái máng mới."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 4.0
+    }
+   ],
+   "music": "wonder"
+  },
+  {
+   "id": "S09",
+   "dur": 12.0,
+   "act": 2,
+   "set": "shore",
+   "time": "day",
+   "sea_mood": 1,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Cá vàng ngoi lên giữa những gợn sóng, nhìn ông một lúc lâu rồi lặn xuống. Ông cúi đầu cảm ơn mặt nước.",
+   "pose": {
+    "fisherman": "bow",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "close",
+    "subject": "fish"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "fish",
+     "text": "Về đi, ông lão. Biển đã nghe rồi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "shimmer",
+     "at": 1.0
+    },
+    {
+     "type": "splash",
+     "at": 8.0
+    }
+   ],
+   "music": "wonder"
+  },
+  {
+   "id": "S10",
+   "dur": 16.0,
+   "act": 2,
+   "set": "hut",
+   "time": "dusk",
+   "sea_mood": 1,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "wife"
+   ],
+   "action": "Trước cửa chòi là một cái máng gỗ mới tinh, thơm mùi gỗ. Bà vợ khoanh tay, không thèm nhìn cái máng, quay sang quát ông.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "yell"
+   },
+   "camera": {
+    "type": "medium",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "narrator",
+     "text": "Máng mới. Gỗ thơm, không một vết nứt."
+    },
+    {
+     "at": 5.5,
+     "speaker": "wife",
+     "text": "Một cái máng! Ông chỉ biết xin một cái máng!"
+    },
+    {
+     "at": 9.5,
+     "speaker": "wife",
+     "text": "Đi! Xin cho tôi một ngôi nhà. Nhà ngói, cửa gỗ đàng hoàng."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "footsteps",
+     "at": 0.5
+    },
+    {
+     "type": "wind",
+     "at": 13.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S11",
+   "dur": 14.0,
+   "act": 3,
+   "set": "shore",
+   "time": "day",
+   "sea_mood": 2,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Sóng bạc đầu đánh vào chân ông lão. Ông lùi một bước rồi đứng vững lại để gọi. Cá vàng ngoi lên giữa bọt trắng.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "wide",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Lần này, biển nổi sóng."
+    },
+    {
+     "at": 5.0,
+     "speaker": "fisherman",
+     "text": "Cá vàng ơi, bà ấy chưa vừa lòng. Bà ấy muốn một ngôi nhà."
+    },
+    {
+     "at": 10.5,
+     "speaker": "fish",
+     "text": "Về đi. Biển đã nghe rồi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 1.0
+    },
+    {
+     "type": "shimmer",
+     "at": 10.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S12",
+   "dur": 18.0,
+   "act": 3,
+   "set": "house",
+   "time": "day",
+   "sea_mood": 2,
+   "wife_state": "rich",
+   "actors": [
+    "fisherman",
+    "wife"
+   ],
+   "action": "Căn chòi đã thành nhà ngói ba gian, sân gạch đỏ. Bà vợ mặc áo lụa chàm đứng giữa hiên, ngón tay gõ gõ lên cột gỗ. Ông lão đứng dưới sân, tay vẫn cầm nón.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "stand"
+   },
+   "camera": {
+    "type": "push_in",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Nhà ngói ba gian. Sân gạch. Bà vợ mặc lụa."
+    },
+    {
+     "at": 7.0,
+     "speaker": "wife",
+     "text": "Nhà thì có rồi. Nhưng tôi chán làm vợ một lão đánh cá lắm rồi."
+    },
+    {
+     "at": 12.0,
+     "speaker": "wife",
+     "text": "Tôi muốn làm nhất phẩm phu nhân. Đi đi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "door",
+     "at": 0.5
+    },
+    {
+     "type": "footsteps",
+     "at": 3.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S13",
+   "dur": 14.0,
+   "act": 4,
+   "set": "shore",
+   "time": "day",
+   "sea_mood": 3,
+   "wife_state": "rich",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Nước biển vẩn đục, xám nâu, sủi bọt bẩn. Ông lão đứng rất lâu trước khi lên tiếng. Cá vàng ngoi lên, ánh vảy đã mờ hơn trước.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "medium",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Biển vẩn đục. Ông lão đứng lâu hơn trước khi dám gọi."
+    },
+    {
+     "at": 7.0,
+     "speaker": "fisherman",
+     "text": "Cá vàng ơi... bà ấy muốn làm phu nhân."
+    },
+    {
+     "at": 11.0,
+     "speaker": "fish",
+     "text": "Về đi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 2.0
+    },
+    {
+     "type": "shimmer",
+     "at": 10.5
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S14",
+   "dur": 16.0,
+   "act": 4,
+   "set": "mansion",
+   "time": "day",
+   "sea_mood": 3,
+   "wife_state": "noble",
+   "actors": [
+    "wife",
+    "servants"
+   ],
+   "action": "Dinh thự mái cong, cột son, đèn lồng đỏ. Người hầu khúm núm dâng khay trà. Bà vợ trong áo gấm hất tay, khay đổ xuống nền đá, người hầu cúi rạp.",
+   "pose": {
+    "fisherman": "none",
+    "wife": "yell"
+   },
+   "camera": {
+    "type": "orbit",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Dinh thự mái cong, cột son, đèn lồng đỏ. Người hầu đi không dám thành tiếng."
+    },
+    {
+     "at": 8.5,
+     "speaker": "wife",
+     "text": "Trà nguội thế này mà dám bưng lên à? Lui ra!"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "gong",
+     "at": 0.5
+    },
+    {
+     "type": "footsteps",
+     "at": 3.0
+    }
+   ],
+   "music": "grand"
+  },
+  {
+   "id": "S15",
+   "dur": 16.0,
+   "act": 4,
+   "set": "mansion",
+   "time": "day",
+   "sea_mood": 3,
+   "wife_state": "noble",
+   "actors": [
+    "fisherman",
+    "wife",
+    "servants"
+   ],
+   "action": "Ông lão bước vào sân đá, cúi chào. Bà ngồi trên ghế chạm, phẩy quạt, không nhìn ông. Hai người hầu dẫn ông ra phía sau. Ông mở miệng định nói, rồi thôi.",
+   "pose": {
+    "fisherman": "bow",
+    "wife": "sit"
+   },
+   "camera": {
+    "type": "ots",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "fisherman",
+     "text": "Bà... giờ bà vừa lòng chưa?"
+    },
+    {
+     "at": 5.0,
+     "speaker": "wife",
+     "text": "Ai cho ông đứng đây? Áo ông hôi mùi cá."
+    },
+    {
+     "at": 9.5,
+     "speaker": "wife",
+     "text": "Đưa lão xuống chuồng ngựa."
+    },
+    {
+     "at": 12.5,
+     "speaker": "narrator",
+     "text": "Ông há miệng. Rồi lại thôi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "footsteps",
+     "at": 10.5
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S16",
+   "dur": 12.0,
+   "act": 4,
+   "set": "mansion",
+   "time": "night",
+   "sea_mood": 3,
+   "wife_state": "noble",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Ông lão ngồi trên đống rơm trong chuồng ngựa tối. Xa xa, đèn lồng trên lầu vẫn sáng. Một con ngựa khịt mũi, cúi đầu sát vai ông.",
+   "pose": {
+    "fisherman": "sit",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "medium",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Đêm ấy, ông ngủ cạnh những con ngựa. Chúng không bắt ông đi xin gì cả."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    },
+    {
+     "type": "creak",
+     "at": 6.0
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S17",
+   "dur": 16.0,
+   "act": 4,
+   "set": "mansion",
+   "time": "day",
+   "sea_mood": 3,
+   "wife_state": "noble",
+   "actors": [
+    "fisherman",
+    "wife",
+    "servants"
+   ],
+   "action": "Người hầu dẫn ông lão lên thềm. Bà vợ đứng trên bậc cao, chỉ tay về phía biển, mắt không rời đường chân trời.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "point"
+   },
+   "camera": {
+    "type": "medium",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "narrator",
+     "text": "Được vài tuần, bà lại cho gọi ông lên."
+    },
+    {
+     "at": 5.0,
+     "speaker": "wife",
+     "text": "Phu nhân thì vẫn phải cúi đầu trước người khác. Tôi không cúi nữa."
+    },
+    {
+     "at": 10.5,
+     "speaker": "wife",
+     "text": "Bảo con cá: tôi muốn làm nữ hoàng."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "footsteps",
+     "at": 0.5
+    },
+    {
+     "type": "gong",
+     "at": 14.5
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S18",
+   "dur": 14.0,
+   "act": 5,
+   "set": "shore",
+   "time": "dusk",
+   "sea_mood": 4,
+   "wife_state": "noble",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Biển đen như dầu, mây chì sà thấp. Ông lão bước xuống mép nước, giọng run run, hai tay chắp trước ngực.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "wide",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Biển đen lại. Mặt nước nặng như dầu."
+    },
+    {
+     "at": 6.0,
+     "speaker": "fisherman",
+     "text": "Cá vàng ơi... tôi xin lỗi. Bà ấy muốn làm nữ hoàng."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 1.0
+    },
+    {
+     "type": "thunder",
+     "at": 11.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S19",
+   "dur": 10.0,
+   "act": 5,
+   "set": "shore",
+   "time": "dusk",
+   "sea_mood": 4,
+   "wife_state": "noble",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Cá vàng ngoi lên, ánh sáng quanh mình yếu ớt. Nó nhìn ông rất lâu rồi lặn xuống làn nước đen.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "close",
+    "subject": "fish"
+   },
+   "lines": [
+    {
+     "at": 2.5,
+     "speaker": "fish",
+     "text": "Về đi, ông lão."
+    },
+    {
+     "at": 6.0,
+     "speaker": "narrator",
+     "text": "Nó không nói thêm gì nữa."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "shimmer",
+     "at": 1.5
+    },
+    {
+     "type": "splash",
+     "at": 8.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S20",
+   "dur": 16.0,
+   "act": 5,
+   "set": "palace",
+   "time": "day",
+   "sea_mood": 4,
+   "wife_state": "queen",
+   "actors": [
+    "wife",
+    "guards",
+    "servants"
+   ],
+   "action": "Cung điện mái đao cong vút, cờ phướn bay. Lính giáo dàn hàng, bàn tiệc dài. Bà vợ đội mũ phượng ngồi trên ngai cao, cả triều đình cúi rạp.",
+   "pose": {
+    "fisherman": "none",
+    "wife": "throne"
+   },
+   "camera": {
+    "type": "push_in",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Cung điện. Trống chiêng. Yến tiệc ba ngày không dứt."
+    },
+    {
+     "at": 7.5,
+     "speaker": "narrator",
+     "text": "Bà ngồi trên ngai, và cả triều đình cúi rạp dưới chân."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "gong",
+     "at": 0.5
+    },
+    {
+     "type": "crowd",
+     "at": 3.0
+    },
+    {
+     "type": "footsteps",
+     "at": 9.0
+    }
+   ],
+   "music": "grand"
+  },
+  {
+   "id": "S21",
+   "dur": 14.0,
+   "act": 5,
+   "set": "palace",
+   "time": "day",
+   "sea_mood": 4,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman",
+    "wife",
+    "guards"
+   ],
+   "action": "Ông lão lạc vào sân rồng, ngơ ngác giữa đám đông. Lính dùng cán giáo chặn lối rồi đẩy ông ra cổng. Bà nhìn thấy ông, rồi quay mặt đi.",
+   "pose": {
+    "fisherman": "walk",
+    "wife": "throne"
+   },
+   "camera": {
+    "type": "wide",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "fisherman",
+     "text": "Bà ơi... là tôi đây."
+    },
+    {
+     "at": 5.0,
+     "speaker": "narrator",
+     "text": "Bà nhìn thấy ông. Rồi bà quay mặt đi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "footsteps",
+     "at": 6.0
+    },
+    {
+     "type": "crowd",
+     "at": 8.0
+    },
+    {
+     "type": "door",
+     "at": 11.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S22",
+   "dur": 18.0,
+   "act": 6,
+   "set": "palace",
+   "time": "night",
+   "sea_mood": 4,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman",
+    "wife",
+    "guards"
+   ],
+   "action": "Bà đứng trên bao lơn nhìn biển đen. Lính dẫn ông lão tới, ông quỳ sau lưng bà. Bà chỉ tay ra biển. Ông vừa mở lời thì bà cắt ngang.",
+   "pose": {
+    "fisherman": "kneel",
+    "wife": "point"
+   },
+   "camera": {
+    "type": "ots",
+    "subject": "wife"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "speaker": "wife",
+     "text": "Ngai vàng này cao thật. Nhưng biển vẫn không cúi đầu trước tôi."
+    },
+    {
+     "at": 7.0,
+     "speaker": "wife",
+     "text": "Ông ra bảo con cá: tôi muốn làm bà chúa biển cả. Nó phải hầu tôi."
+    },
+    {
+     "at": 12.5,
+     "speaker": "fisherman",
+     "text": "Bà ơi, biển nó..."
+    },
+    {
+     "at": 14.0,
+     "speaker": "wife",
+     "text": "Đi!"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    },
+    {
+     "type": "thunder",
+     "at": 9.0
+    }
+   ],
+   "music": "tension"
+  },
+  {
+   "id": "S23",
+   "dur": 12.0,
+   "act": 6,
+   "set": "shore",
+   "time": "night",
+   "sea_mood": 5,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Mưa xối ngang, gió quật. Ông lão lom khom bước trên bãi cát, một tay giữ nón, cố đi về phía mép nước.",
+   "pose": {
+    "fisherman": "walk",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "wide",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 3.0,
+     "speaker": "narrator",
+     "text": "Lần cuối cùng ông ra biển, trời và nước đã thành một khối đen."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 0.0
+    },
+    {
+     "type": "thunder",
+     "at": 6.0
+    }
+   ],
+   "music": "storm"
+  },
+  {
+   "id": "S24",
+   "dur": 16.0,
+   "act": 6,
+   "set": "sea",
+   "time": "night",
+   "sea_mood": 5,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Ông đứng trên ghềnh đá, sóng dựng cao hơn đầu người. Ông gào gọi vào bão, rồi khuỵu gối xuống đá ướt.",
+   "pose": {
+    "fisherman": "kneel",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "close",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "fisherman",
+     "text": "Cá vàng ơi!"
+    },
+    {
+     "at": 5.5,
+     "speaker": "fisherman",
+     "text": "Bà ấy muốn làm chúa biển cả... muốn cá phải hầu bà ấy."
+    },
+    {
+     "at": 11.5,
+     "speaker": "fisherman",
+     "text": "Tôi xin cá... tôi xin lỗi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 1.0
+    },
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "rain",
+     "at": 0.0
+    }
+   ],
+   "music": "storm"
+  },
+  {
+   "id": "S25",
+   "dur": 14.0,
+   "act": 6,
+   "set": "sea",
+   "time": "night",
+   "sea_mood": 5,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman",
+    "fish"
+   ],
+   "action": "Giữa hai con sóng đen, một đốm vàng mờ hiện lên. Cá vàng nhìn ông, không nói, rồi quay đầu lặn sâu. Ánh sáng tắt dần trong nước.",
+   "pose": {
+    "fisherman": "kneel",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "push_in",
+    "subject": "fish"
+   },
+   "lines": [
+    {
+     "at": 9.0,
+     "speaker": "narrator",
+     "text": "Lần này, cá vàng không trả lời."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "shimmer",
+     "at": 2.0
+    },
+    {
+     "type": "splash",
+     "at": 7.0
+    },
+    {
+     "type": "thunder",
+     "at": 12.0
+    }
+   ],
+   "music": "silence"
+  },
+  {
+   "id": "S26",
+   "dur": 10.0,
+   "act": 6,
+   "set": "shore",
+   "time": "night",
+   "sea_mood": 4,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Ông lão đứng bất động trên bãi cát. Mưa thưa dần, gió lặng dần, sóng rút xa.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "wide",
+    "subject": "fisherman"
+   },
+   "lines": [
+    {
+     "at": 2.0,
+     "speaker": "narrator",
+     "text": "Ông đứng đó rất lâu. Đến khi bão tự mệt, tự tan."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "music": "silence"
+  },
+  {
+   "id": "S27",
+   "dur": 10.0,
+   "act": 6,
+   "set": "shore",
+   "time": "dawn",
+   "sea_mood": 1,
+   "wife_state": "queen",
+   "actors": [
+    "fisherman"
+   ],
+   "action": "Bình minh xám nhạt. Biển lặng dần. Ông lão đi dọc bãi cát về làng, để lại một hàng dấu chân đơn độc.",
+   "pose": {
+    "fisherman": "walk",
+    "wife": "none"
+   },
+   "camera": {
+    "type": "drone",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 2.5,
+     "speaker": "narrator",
+     "text": "Rồi ông quay về, theo con đường ba mươi ba năm vẫn đi."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "gulls",
+     "at": 5.0
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S28",
+   "dur": 16.0,
+   "act": 6,
+   "set": "hut",
+   "time": "dawn",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "wife"
+   ],
+   "action": "Không còn cung điện. Chỉ còn căn chòi tranh cũ. Bà vợ trong áo bà ba bạc màu ngồi trên bậc cửa, trước cái máng lợn gỗ, giờ đã vỡ hẳn làm đôi. Ông lão dừng lại ở đầu ngõ.",
+   "pose": {
+    "fisherman": "stand",
+    "wife": "sit"
+   },
+   "camera": {
+    "type": "push_in",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 3.0,
+     "speaker": "narrator",
+     "text": "Không còn mái cong, không còn cột son, không còn ai cúi đầu."
+    },
+    {
+     "at": 9.0,
+     "speaker": "narrator",
+     "text": "Chỉ có căn chòi. Và bà, ngồi trước cái máng lợn cũ."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 1.0
+    },
+    {
+     "type": "waves",
+     "at": 0.0
+    }
+   ],
+   "music": "calm"
+  },
+  {
+   "id": "S29",
+   "dur": 14.0,
+   "act": 6,
+   "set": "hut",
+   "time": "dawn",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "wife"
+   ],
+   "action": "Ông lão ngồi xuống cạnh bà. Cả hai cùng nhìn cái máng vỡ. Bàn tay nhăn nheo của bà lần theo vết nứt.",
+   "pose": {
+    "fisherman": "sit",
+    "wife": "sit"
+   },
+   "camera": {
+    "type": "close",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 2.5,
+     "speaker": "fisherman",
+     "text": "Lẽ ra... tôi phải nói từ cái máng đầu tiên."
+    },
+    {
+     "at": 8.5,
+     "speaker": "narrator",
+     "text": "Bà không đáp. Lần đầu tiên, bà cũng im lặng."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "wind",
+     "at": 7.0
+    }
+   ],
+   "music": "silence"
+  },
+  {
+   "id": "S30",
+   "dur": 16.0,
+   "act": 6,
+   "set": "hut",
+   "time": "dawn",
+   "sea_mood": 0,
+   "wife_state": "poor",
+   "actors": [
+    "fisherman",
+    "wife",
+    "fish"
+   ],
+   "action": "Máy quay lùi xa và bay lên. Hai bóng người nhỏ dần bên căn chòi, cái máng vỡ ở giữa. Biển phẳng lặng trở lại. Một vệt vàng thoáng lướt dưới mặt nước rồi tắt.",
+   "pose": {
+    "fisherman": "sit",
+    "wife": "sit"
+   },
+   "camera": {
+    "type": "pull_out",
+    "subject": "set"
+   },
+   "lines": [
+    {
+     "at": 3.0,
+     "speaker": "narrator",
+     "text": "Biển lấy lại tất cả những gì nó đã cho."
+    },
+    {
+     "at": 8.0,
+     "speaker": "narrator",
+     "text": "Chỉ còn vết nứt, thứ đã có ở đó từ trước khi có con cá vàng."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "waves",
+     "at": 0.0
+    },
+    {
+     "type": "gulls",
+     "at": 10.0
+    },
+    {
+     "type": "shimmer",
+     "at": 13.0
+    }
+   ],
+   "music": "calm"
+  }
+ ]
+}

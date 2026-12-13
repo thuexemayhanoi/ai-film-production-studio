@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import * as W from './world.js';
+const q = new URLSearchParams(location.search);
+const w = +(q.get('w') || 1920), h = +(q.get('h') || 1080);
+const film = await (await fetch('./film.json')).json();
+const shot = film.shots.find((s) => s.id === q.get('shot')) || film.shots[0];
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(w, h);
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
+R.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+window.R = R; window.THREE = THREE;
+window.setup = async () => { await W.setup(shot, film); };
+window.renderFrame = (t) => W.renderFrame(t);
+</script></body></html>

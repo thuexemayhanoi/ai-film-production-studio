@@ -1,0 +1,25 @@
+{
+ "calls": [
+  {
+   "step": "screenplay",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "in": 1756,
+   "out": 27404,
+   "usd": 0.5551,
+   "secs": 237.8,
+   "stop": "end_turn"
+  },
+  {
+   "step": "engine",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "in": 17183,
+   "out": 64000,
+   "usd": 1.3487,
+   "secs": 684.2,
+   "stop": "max_tokens"
+  }
+ ],
+ "total_usd": 1.9038
+}

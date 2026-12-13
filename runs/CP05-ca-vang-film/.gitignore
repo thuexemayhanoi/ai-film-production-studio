@@ -1,0 +1,6 @@
+engine/three
+engine/film.json
+out/test/
+out/raw_*.txt
+out/*.log
+out/sheet.jpg
