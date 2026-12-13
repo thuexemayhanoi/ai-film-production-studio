@@ -1,0 +1,70 @@
+name: CP06 Horror · probe (MPFB2 người tả thực + thư viện âm thanh SuperCollider)
+
+# Không gọi API trả phí. Chạy khi sửa runs/CP06-horror/PROBE.json trên nhánh claude/**.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["runs/CP06-horror/PROBE.json"]
+
+permissions:
+  contents: write
+
+env:
+  MPFB_REF: v2.0.18
+  PACK_URL: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+  PACK_URL2: https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+
+jobs:
+  human:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Cache MPFB2 + asset pack (CC0)
+        uses: actions/cache@v4
+        with:
+          path: ~/mh
+          key: mpfb-${{ env.MPFB_REF }}-sysassets-v1
+      - name: Cài bpy 4.2 + MPFB2 + asset CC0
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q bpy==4.2.0
+          mkdir -p ~/mh && cd ~/mh
+          [ -d mpfb2 ] || git clone -q --depth 1 --branch "$MPFB_REF" https://github.com/makehumancommunity/mpfb2.git
+          [ -s sys.zip ] || curl -fsSL -o sys.zip "$PACK_URL" || curl -fsSL -o sys.zip "$PACK_URL2"
+          ls -la ~/mh; (cd mpfb2 && git rev-parse HEAD) | tee ~/mh/mpfb_commit.txt; sha256sum sys.zip | tee ~/mh/pack_sha256.txt
+      - name: Probe người tả thực (Cycles CPU)
+        run: |
+          mkdir -p probe
+          /usr/bin/time -v python3 runs/CP06-horror/human/mpfb_probe.py --mpfb ~/mh/mpfb2/src/mpfb --pack ~/mh/sys.zip --out probe --samples 64 --res 1280x720 2> probe/time.txt | tail -40
+          grep -E "Maximum resident|Elapsed" probe/time.txt || true
+          cp ~/mh/mpfb_commit.txt ~/mh/pack_sha256.txt probe/ ; rm -f probe/probe.blend
+      - name: Đẩy kết quả lên nhánh tạm
+        if: always()
+        run: bash runs/CP04-trailer15/scripts/push_part.sh probe human
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  sound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài SuperCollider (GPL-3, chỉ dùng làm công cụ)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends supercollider-server supercollider-language ffmpeg python3-scipy python3-soundfile >/dev/null
+      - name: Sinh 180 cue + hậu kỳ + QA thư viện
+        run: |
+          t0=$(date +%s)
+          python3 runs/CP06-horror/sound/gen_library.py --out lib
+          t1=$(date +%s)
+          python3 runs/CP06-horror/sound/post_library.py --lib lib | tail -2
+          t2=$(date +%s)
+          echo "{\"render_s\":$((t1-t0)),\"post_s\":$((t2-t1)),\"cpus\":$(nproc)}" | tee lib/timing.json
+          mkdir -p soundout && cp lib/manifest.json lib/qa_library.json lib/timing.json soundout/
+          (cd lib/ogg && sha256sum *.ogg) > soundout/ogg_sha256.txt
+      - name: Đẩy kết quả lên nhánh tạm
+        if: always()
+        run: bash runs/CP04-trailer15/scripts/push_part.sh soundout sound
+        env: { GH_TOKEN: "${{ github.token }}" }
