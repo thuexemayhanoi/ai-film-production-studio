@@ -19,13 +19,20 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       shots: ${{ steps.p.outputs.shots }}
+      src: ${{ steps.p.outputs.src }}
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: echo "shots=$(python3 -c "import json;print(json.dumps([s['id'] for s in json.load(open('$RUN_DIR/out/screenplay.json'))['shots']]))")" >> $GITHUB_OUTPUT
+        run: |
+          # RENDER.json có "reuse_run": dùng lại shot đã render của lần chạy đó, chỉ ghép lại
+          R=$(python3 -c "import json;print(json.load(open('$RUN_DIR/RENDER.json')).get('reuse_run',''))" 2>/dev/null || true)
+          echo "src=${R:-${{ github.run_id }}}" >> $GITHUB_OUTPUT
+          echo "reuse=$R"
+          echo "shots=$(python3 -c "import json;print(json.dumps([s['id'] for s in json.load(open('$RUN_DIR/out/screenplay.json'))['shots']]))")" >> $GITHUB_OUTPUT
 
   render:
     needs: plan
+    if: needs.plan.outputs.src == github.run_id
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -59,10 +66,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   assemble:
-    needs: render
-    if: always()
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 150
+    env:
+      SRC: ${{ needs.plan.outputs.src }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,7 +87,7 @@ jobs:
       - name: Lấy shot từ các nhánh tạm
         run: |
           mkdir -p shots
-          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+          for b in $(git ls-remote --heads origin "work/$SRC/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
             git fetch -q --depth 1 origin "$b" && git --work-tree=shots checkout FETCH_HEAD -- . && git reset -q
           done
           ls shots | wc -l
@@ -90,17 +99,27 @@ jobs:
           bash $RUN_DIR/scripts/assemble_film.sh shots work deliver /tmp/voice/vi.onnx
           echo "{\"assemble_total_s\":$(( $(date +%s)-t0 ))}" > deliver/timing_total_assemble.json
           ls -la deliver
-      - name: Đẩy kết quả lên nhánh renders/${{ github.run_id }}
+      - name: Đẩy kết quả lên nhánh renders/${{ github.run_id }} (MP4 chia phần < 90 MB, đẩy từng phần)
         if: always()
         run: |
           cd deliver
+          if [ -f film.mp4 ]; then
+            ffmpeg -v error -y -i film.mp4 -vf scale=1280:-2 -c:v libx264 -preset medium -crf 26 -c:a aac -b:a 128k -movflags +faststart preview_720p.mp4 || true
+            sha256sum film.mp4 > film.mp4.sha256
+            split -b 90m -d -a 2 film.mp4 film.mp4.part && rm film.mp4
+            for f in preview_720p.mp4; do [ -f "$f" ] && [ $(stat -c%s "$f") -gt 94000000 ] && split -b 90m -d -a 2 "$f" "$f.part" && rm "$f"; done
+            echo "Ghép lại: cat film.mp4.part* > film.mp4 && sha256sum -c film.mp4.sha256" > HOW_TO_JOIN.txt
+          fi
           git init -q && git checkout -q -b renders/${{ github.run_id }}
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "CP05 film run ${{ github.run_id }} from ${{ github.sha }}"
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/renders/${{ github.run_id }}
+          git config http.postBuffer 524288000
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          push() { for k in 1 2 3 4; do git push -q "$URL" HEAD:refs/heads/renders/${{ github.run_id }} && return 0; sleep $((k*10)); done; return 1; }
+          git add $(ls | grep -v -E '\.part[0-9]+$') && git commit -qm "CP05 film run ${{ github.run_id }} (shot từ run $SRC) từ ${{ github.sha }}" && push
+          for f in $(ls | grep -E '\.part[0-9]+$'); do git add "$f" && git commit -qm "part $f" && push; done
       - name: Xoá nhánh tạm của lần chạy này (chỉ khi thành công, để có thể chạy lại job ghép)
         if: success()
         run: |
-          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+          for b in $(git ls-remote --heads origin "work/$SRC/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
             git push -q origin --delete "$b" || true
           done
