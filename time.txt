@@ -1,0 +1,51 @@
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/4.2/scripts/modules/addon_utils.py", line 482, in enable
+    mod.register()
+  File "/home/runner/.config/blender/4.2/scripts/addons/mpfb/__init__.py", line 198, in register
+    from .services import LogService  # This will also cascade import the other services
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/4.2/scripts/addons/mpfb/services/__init__.py", line 11, in <module>
+    from .locationservice import LocationService
+  File "/home/runner/.config/blender/4.2/scripts/addons/mpfb/services/locationservice.py", line 377, in <module>
+    LocationService = _LocationService()  # pylint: disable=C0103
+                      ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.config/blender/4.2/scripts/addons/mpfb/services/locationservice.py", line 29, in __init__
+    self._user_home = bpy.utils.extension_path_user(MPFB_CONTEXTUAL_INFORMATION["__package__"])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/4.2/scripts/modules/bpy/utils/__init__.py", line 814, in extension_path_user
+    repo_module, pkg_idname = _extension_module_name_decompose(package)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/4.2/scripts/modules/addon_utils.py", line 1203, in _extension_module_name_decompose
+    raise ValueError("The \"package\" does not name an extension")
+ValueError: The "package" does not name an extension
+Traceback (most recent call last):
+  File "/home/runner/work/ai-film-production-studio/ai-film-production-studio/runs/CP06-horror/human/mpfb_probe.py", line 41, in <module>
+    HumanService = dyn("mpfb.services.humanservice", "HumanService")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-film-production-studio/ai-film-production-studio/runs/CP06-horror/human/mpfb_probe.py", line 38, in dyn
+    raise ValueError(pkg)
+ValueError: mpfb.services.humanservice
+Command terminated by signal 11
+	Command being timed: "python3 runs/CP06-horror/human/mpfb_probe.py --mpfb /home/runner/mh/mpfb2/src/mpfb --pack /home/runner/mh/sys.zip --out probe --samples 64 --res 1280x720"
+	User time (seconds): 0.28
+	System time (seconds): 0.20
+	Percent of CPU this job got: 28%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 372080
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 23943
+	Voluntary context switches: 114
+	Involuntary context switches: 27
+	Swaps: 0
+	File system inputs: 1648
+	File system outputs: 168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
