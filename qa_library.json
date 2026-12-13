@@ -1,0 +1,14 @@
+{
+ "total": 180,
+ "by_category": {
+  "music_bed": 60,
+  "ambience": 24,
+  "stinger": 22,
+  "riser": 14,
+  "sfx": 42,
+  "folk": 18
+ },
+ "folk_vietnam": 64,
+ "fails": [],
+ "pass": true
+}
