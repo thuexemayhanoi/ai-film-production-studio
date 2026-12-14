@@ -1,0 +1,82 @@
+{
+ "narration": "edge-tts",
+ "voice": "vi-VN-NamMinhNeural (rate -18%, pitch -6Hz)",
+ "narration_s": 7.69,
+ "narration_start_s": 3.0,
+ "duration_s": 38.0,
+ "speech_snr_db": 25.2,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "water_lap",
+   "gain": 0.6
+  },
+  {
+   "t": 1.5,
+   "kind": "wind_reeds",
+   "gain": 0.3
+  },
+  {
+   "t": 9.0,
+   "kind": "danbau",
+   "gain": 0.18
+  },
+  {
+   "t": 11.0,
+   "kind": "water_lap",
+   "gain": 0.55
+  },
+  {
+   "t": 14.5,
+   "kind": "drip",
+   "gain": 0.22
+  },
+  {
+   "t": 17.5,
+   "kind": "guqin",
+   "gain": 0.16
+  },
+  {
+   "t": 20.0,
+   "kind": "water_lap",
+   "gain": 0.45
+  },
+  {
+   "t": 22.5,
+   "kind": "silence",
+   "gain": 0.0
+  },
+  {
+   "t": 24.5,
+   "kind": "drum_low",
+   "gain": 0.55
+  },
+  {
+   "t": 26.0,
+   "kind": "water_lap",
+   "gain": 0.4
+  },
+  {
+   "t": 30.0,
+   "kind": "water_lap",
+   "gain": 0.5
+  },
+  {
+   "t": 32.0,
+   "kind": "drip",
+   "gain": 0.2
+  },
+  {
+   "t": 33.5,
+   "kind": "danbau",
+   "gain": 0.15
+  },
+  {
+   "t": 35.5,
+   "kind": "gong_small",
+   "gain": 0.22
+  }
+ ],
+ "duck_db": 14,
+ "note": "premix chưa master; master −14 LUFS ở bước assemble"
+}
