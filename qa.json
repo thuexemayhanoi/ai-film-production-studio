@@ -1,0 +1,85 @@
+{
+ "file": "deliver/film.mp4",
+ "duration_s": 15.0,
+ "frames": 360,
+ "width": 1920,
+ "height": 1080,
+ "fps": 24.0,
+ "video_codec": "h264",
+ "audio": {
+  "codec": "aac",
+  "sr": "48000",
+  "ch": 2
+ },
+ "lufs_i": -14.0,
+ "true_peak_dbtp": -1.5,
+ "decode_errors": "",
+ "black": [],
+ "freeze": [],
+ "long_silences": [],
+ "size_mb": 17.19,
+ "checks": {
+  "size_1920x1080": true,
+  "dar_16_9": true,
+  "fps_24": true,
+  "duration_14.5_15.5": true,
+  "h264_yuv420p": true,
+  "bt709": true,
+  "audio_present": true,
+  "loudness_-14": true,
+  "true_peak": true,
+  "decode_clean": true,
+  "no_black_gaps": true,
+  "no_freeze_2s": true,
+  "dark_scene_visible": true,
+  "creature_motion_smooth": true,
+  "narration_clear": true
+ },
+ "beats_luma": [
+  {
+   "id": "b1",
+   "kind": "mist_bank",
+   "mean_luma": 202.0,
+   "p5": 137.0,
+   "p95": 228.0,
+   "contrast_std": 26.48
+  },
+  {
+   "id": "b2",
+   "kind": "upstream_wake",
+   "mean_luma": 200.9,
+   "p5": 146.0,
+   "p95": 224.0,
+   "contrast_std": 23.15
+  },
+  {
+   "id": "b3",
+   "kind": "creature_pass",
+   "mean_luma": 185.6,
+   "p5": 119.0,
+   "p95": 216.0,
+   "contrast_std": 28.94
+  },
+  {
+   "id": "b4",
+   "kind": "coda",
+   "mean_luma": 205.0,
+   "p5": 156.0,
+   "p95": 226.0,
+   "contrast_std": 20.42
+  }
+ ],
+ "creature_motion": {
+  "frames": 94,
+  "median_diff": 1.983,
+  "max_diff": 2.22,
+  "spike_ratio": 1.12
+ },
+ "narration": {
+  "speech_band_db": -20.1,
+  "bed_band_db": -34.9,
+  "lift_db": 14.8,
+  "speech_snr_db": 16.5
+ },
+ "pass": true
+}
