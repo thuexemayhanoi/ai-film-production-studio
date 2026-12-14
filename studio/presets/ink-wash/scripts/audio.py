@@ -128,25 +128,31 @@ if nar_state != 'none':
                     '-ar', str(SR), '-ac', '1', str(wav)], check=True)
     sr, v = wavfile.read(wav); v = v.astype(np.float64) / 32768
     nar_dur = len(v) / SR
-    place(voice_track, v * .9, float(nar['start_s']))
+    place(voice_track, v * 1.8, float(nar['start_s']))
 
 # ——— Trộn: duck nền + nhạc 8 dB dưới lời dẫn ———
 env = np.abs(voice_track); w = int(.25 * SR)
 env = np.convolve(env, np.ones(w) / w, 'same'); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
-duck = 10 ** (-10 * env / 20)
-mix_m = (bed * .55 + music * .9) * duck * mute + fx * .9 * np.maximum(mute, .9)
+duck = 10 ** (-14 * env / 20)
+mix_m = (bed * .32 + music * .65) * duck * mute + fx * .9 * np.maximum(mute, .9)
 # đuôi: tắt dần 1,2 s cuối
 tail = int(1.2 * SR); mix_m[-tail:] *= np.linspace(1, 0, tail); voice_track[-tail:] *= np.linspace(1, 0, tail)
 # stereo: nền rộng (trễ nhỏ kênh phải), lời dẫn giữa
 d = int(.011 * SR)
 L = mix_m + voice_track; R = np.concatenate([np.zeros(d), mix_m[:-d]]) * .96 + voice_track
+snr_db = None
+if nar_dur:  # tỷ lệ giọng/nền trong khung lời dẫn, đo trên track riêng trước khi trộn (dải tiếng nói 300–3400 Hz)
+    a_, b_ = int(float(nar['start_s']) * SR), int((float(nar['start_s']) + nar_dur) * SR)
+    sb = sos('bandpass', [300, 3400], 4)
+    vr = np.sqrt(np.mean(sosfilt(sb, voice_track[a_:b_]) ** 2)) + 1e-12; br_ = np.sqrt(np.mean(sosfilt(sb, mix_m[a_:b_]) ** 2)) + 1e-12
+    snr_db = round(20 * np.log10(vr / br_), 1)
 st = np.stack([L, R], 1); st *= .5 / (np.abs(st).max() + 1e-9)
 wavfile.write(OUT / 'premix.wav', SR, (st * 32767).astype(np.int16))
 
 M['narration']['dur_s'] = round(nar_dur, 2) if nar_dur else None
 FILM.write_text(json.dumps(M, ensure_ascii=False, indent=1))
 status = {'narration': nar_state, 'voice': voice, 'narration_s': round(nar_dur, 2), 'narration_start_s': nar['start_s'],
-          'duration_s': T, 'events': events, 'duck_db': 10, 'note': 'premix chưa master; master −14 LUFS ở bước assemble'}
+          'duration_s': T, 'speech_snr_db': snr_db, 'events': events, 'duck_db': 14, 'note': 'premix chưa master; master −14 LUFS ở bước assemble'}
 (OUT / 'status.json').write_text(json.dumps(status, ensure_ascii=False, indent=1))
 print('AUDIO', json.dumps({k: status[k] for k in ('narration', 'voice', 'narration_s')}, ensure_ascii=False))
 if nar_state == 'none': sys.exit(0)

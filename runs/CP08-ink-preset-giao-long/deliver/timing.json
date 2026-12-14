@@ -1,0 +1,18 @@
+{
+ "where": "container cục bộ (GitHub Actions bị chặn vì billing: run 49237881833)",
+ "cpus": 2,
+ "gpu": null,
+ "renderer": "Chromium SwiftShader + engine Shanshui",
+ "frames": 912,
+ "workers": 2,
+ "render_wall_s": 1064,
+ "s_per_frame_per_worker": [
+  1.88,
+  2.33
+ ],
+ "encode_parts_s": 32,
+ "assemble_master_qa_s": 17,
+ "audio_synth_s": 8,
+ "probe_still_s_per_frame_single": 2.7,
+ "ci_estimate": "8 shard × 114 khung × ~2,7 s ≈ 5–6 phút/shard + cài đặt"
+}

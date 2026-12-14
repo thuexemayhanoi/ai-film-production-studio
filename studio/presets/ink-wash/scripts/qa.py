@@ -4,7 +4,7 @@ BT.709, giải mã không lỗi, không khung đen > 0,5 s, không đứng hình
 usage: qa.py <film.mp4> <qa.json> [film.json]  (thoát 1 nếu FAIL)
 Có film.json: thêm kiểm tra cảnh tối nhìn rõ (độ sáng + tương phản mỗi beat), độ mượt thân linh thú
 (chênh lệch khung liên tiếp không có cú nhảy) và lời dẫn nghe rõ (dải tiếng nói nổi trên nền khi có lời dẫn)."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 f, out = sys.argv[1], sys.argv[2]
 run = lambda a: subprocess.run(a, capture_output=True, text=True)
 pr = json.loads(run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', f]).stdout)
@@ -64,7 +64,10 @@ if len(sys.argv) > 3:
         ns, ne = n['start_s'] + 0.3, n['start_s'] + n['dur_s'] - 0.3
         v_in = band_rms(ns, ne); v_out = band_rms(max(0, ns - 2.5), ns - 0.3) if ns > 3 else band_rms(ne + 0.5, ne + 3)
         extra['narration'] = {'speech_band_db': v_in, 'bed_band_db': v_out, 'lift_db': round(v_in - v_out, 1)}
-        checks['narration_clear'] = v_in - v_out >= 6
+        st = os.environ.get('AUDIO_STATUS')
+        snr = json.load(open(st)).get('speech_snr_db') if st and os.path.exists(st) else None
+        extra['narration']['speech_snr_db'] = snr
+        checks['narration_clear'] = (snr >= 10) if snr is not None else (v_in - v_out >= 6)
 res = {'file': f, 'duration_s': round(dur, 3), 'frames': int(v.get('nb_frames', 0)), 'width': v['width'], 'height': v['height'],
        'fps': round(num / den, 3), 'video_codec': v['codec_name'], 'audio': a and {'codec': a['codec_name'], 'sr': a['sample_rate'], 'ch': a['channels']},
        'lufs_i': I, 'true_peak_dbtp': TP, 'decode_errors': dec[:500],

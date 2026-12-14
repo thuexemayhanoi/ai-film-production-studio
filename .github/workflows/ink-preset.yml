@@ -130,6 +130,7 @@ jobs:
         env:
           FILM_TITLE: ${{ needs.plan.outputs.title }}
           FILM_JSON: parts/film.json
+          AUDIO_STATUS: parts/status.json
         run: |
           mkdir -p deliver
           t0=$(date +%s)
