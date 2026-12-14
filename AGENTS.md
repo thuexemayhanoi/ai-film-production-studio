@@ -35,3 +35,9 @@
 | Giao âm thanh | `master.wav`, `dialogue.srt`, `lipsync.json`, `timing.json` | Chỉ giao khi `qa.json` PASS hoặc đã nghe lại các câu bị gắn cờ |
 | Giấy phép giọng | `voice_director/LICENSES.md` | Không giọng VieNeu v2; không clone giọng người thật khi chưa có văn bản đồng ý; mô tả video ghi công VieNeu/Qwen |
 | Tài nguyên | Qwen ~5 GB RAM, RTF ~6 | Không chạy song song với render nặng; model ở cache HF, không vào Git |
+
+## Bổ sung CP04 · Serial Studio
+- Với truyện dài, dùng `serial_studio/skills/novel-to-series/SKILL.md` để chuẩn hóa chapter beats và Bible, rồi `serial_studio/skills/scene-production/SKILL.md` để duyệt góc máy, ánh sáng, nhịp, thoại và điểm cắt. Xem `serial_studio/README.md` để chạy CLI.
+- Giữ ID nhân vật, bối cảnh và chuyển động xuyên tập. Dùng continuity facts và thay trang phục có lý do trong manifest. Nếu dùng Voice Director, giữ khóa giọng của toàn mùa trước khi ghép clip.
+- Render smoke 30–60 giây rồi pilot 3–5 phút. Ghi backend, hash, tốc độ, RSS, chi phí API và mức QA. Duyệt hình và thoại pilot ở cấu hình đích trước khi render phim 30–60 phút.
+- CPU tạo animatic 2D. ComfyUI cục bộ tạo backdrop có cache. Clip 3D, người thật giả lập hoặc có thoại ngoài tiếng Anh đi qua đường MP4 cục bộ đã kiểm quyền, giữ hồ sơ model và nguồn media.

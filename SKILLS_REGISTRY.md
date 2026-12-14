@@ -61,3 +61,12 @@ Chi tiết: `runs/CP03-voice-director/REPORT.md`, giấy phép: `voice_director/
 | [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo | **PASS** (không đổi) | Qua skill `vieneu-tts` (`vtts`); không cài bản thứ hai |
 | [rubykachu/agent-real-talk](https://github.com/rubykachu/agent-real-talk/tree/f474d00) | **Tham khảo kiến trúc** | Không có LICENSE: không chép mã/tài liệu, không dùng giọng mẫu |
 | Rhubarb Lip Sync 1.14.0 | **PASS** | Khẩu hình cho `lipsync.json` (MIT) |
+
+## CP04 · Serial Studio
+
+| Nguồn đã ghim | Skill theo dự án | Phạm vi |
+|---|---|---|
+| [ZenStory `fae8c424`](https://github.com/zenstory-ai/drama-skills/tree/fae8c424cfce276224f8368ae8c311e2225d3546) · MIT | [scene-production](serial_studio/skills/scene-production/SKILL.md) | Duyệt loạt tập, dàn cảnh, vendor-neutral shot, render theo lô, edit và QA điểm cắt |
+| [Dramake `9fb1c7c5`](https://github.com/xixihhhh/ai-short-drama-skill/tree/9fb1c7c54aed3a2c4b681fe91b921e00140e6966) · MIT | [novel-to-series](serial_studio/skills/novel-to-series/SKILL.md) | Chuyển thể chương, Bible, storyboard, duyệt chống sáo mòn và delivery QA |
+
+Bật theo yêu cầu trong project. [Giấy phép và phần loại trừ](serial_studio/LICENSES.md).

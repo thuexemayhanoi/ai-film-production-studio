@@ -1,0 +1,396 @@
+{
+  "baseline": "6e3237f90f149142dfb448b3199de0f82f0b2093",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74",
+    "vcpu_limit": 4,
+    "memory_limit_gib": 16,
+    "gpu": false
+  },
+  "python": "3.12.14",
+  "ffmpeg": "7.1.5-0+deb13u1",
+  "pillow": "13.0.0",
+  "api_usd": 0,
+  "api_vnd": 0,
+  "measurement": "Linux process tree sampled every 0.1 seconds; summing RSS may count shared pages repeatedly.",
+  "runs": [
+    {
+      "label": "Smoke CPU 2 worker",
+      "purpose": "smoke",
+      "backend": "cpu",
+      "jobs": 2,
+      "wall_s": 12.401,
+      "cpu_user_s": 21.417,
+      "cpu_system_s": 3.204,
+      "largest_child_peak_rss_kib": 152548,
+      "shots": 6,
+      "cache_hits": 0,
+      "episodes": [
+        {
+          "sha256": "5b7d436cc55b1b11ee9828e85a098311af60a7d8a90cf695248ee9afeb33b352",
+          "duration_s": 60,
+          "subtitle_cues": 7,
+          "frames": 720,
+          "lufs": -13.6,
+          "true_peak_dbtp": -2.12,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        }
+      ],
+      "sha256": "5b7d436cc55b1b11ee9828e85a098311af60a7d8a90cf695248ee9afeb33b352",
+      "duration_s": 60,
+      "subtitle_cues": 7,
+      "frames": 720,
+      "lufs": -13.6,
+      "true_peak_dbtp": -2.12,
+      "checks": {
+        "h264": true,
+        "yuv420p": true,
+        "bt709": true,
+        "dimensions": true,
+        "frame_count": true,
+        "aac_stereo_48k": true,
+        "duration": true,
+        "subtitle_track": true,
+        "full_decode": true,
+        "loudness": true
+      }
+    },
+    {
+      "label": "Pilot CPU 1 worker, cache rỗng",
+      "purpose": "pilot",
+      "backend": "cpu",
+      "jobs": 1,
+      "wall_s": 77.756,
+      "cpu_user_s": 93.027,
+      "cpu_system_s": 11.57,
+      "largest_child_peak_rss_kib": 153388,
+      "shots": 20,
+      "cache_hits": 0,
+      "episodes": [
+        {
+          "sha256": "488b0a89348dd205521a7d1be7d178708b7b4c1e2a823ca0aed19dff79a60982",
+          "duration_s": 102,
+          "subtitle_cues": 13,
+          "frames": 1224,
+          "lufs": -13.76,
+          "true_peak_dbtp": -2.12,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        },
+        {
+          "sha256": "87ef0fb6fa312ddd6e368d6ea3144e34d72a50440b7539a712f3222d07a03221",
+          "duration_s": 105,
+          "subtitle_cues": 12,
+          "frames": 1260,
+          "lufs": -14.04,
+          "true_peak_dbtp": -2.37,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        }
+      ],
+      "sha256": "52cc05eef03084a6c8ff4a385398faaae5ad90e150751f7dab22495246d67fce",
+      "duration_s": 207,
+      "subtitle_cues": 25,
+      "frames": 2484,
+      "lufs": -13.86,
+      "true_peak_dbtp": -1.84,
+      "checks": {
+        "h264": true,
+        "yuv420p": true,
+        "bt709": true,
+        "dimensions": true,
+        "frame_count": true,
+        "aac_stereo_48k": true,
+        "duration": true,
+        "subtitle_track": true,
+        "full_decode": true,
+        "loudness": true
+      },
+      "measured_peak_rss_mib": 174.2
+    },
+    {
+      "label": "Pilot CPU 2 worker, cache rỗng",
+      "purpose": "pilot",
+      "backend": "cpu",
+      "jobs": 2,
+      "wall_s": 60.123,
+      "cpu_user_s": 95.046,
+      "cpu_system_s": 11.242,
+      "largest_child_peak_rss_kib": 153272,
+      "shots": 20,
+      "cache_hits": 0,
+      "episodes": [
+        {
+          "sha256": "488b0a89348dd205521a7d1be7d178708b7b4c1e2a823ca0aed19dff79a60982",
+          "duration_s": 102,
+          "subtitle_cues": 13,
+          "frames": 1224,
+          "lufs": -13.76,
+          "true_peak_dbtp": -2.12,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        },
+        {
+          "sha256": "87ef0fb6fa312ddd6e368d6ea3144e34d72a50440b7539a712f3222d07a03221",
+          "duration_s": 105,
+          "subtitle_cues": 12,
+          "frames": 1260,
+          "lufs": -14.04,
+          "true_peak_dbtp": -2.37,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        }
+      ],
+      "sha256": "52cc05eef03084a6c8ff4a385398faaae5ad90e150751f7dab22495246d67fce",
+      "duration_s": 207,
+      "subtitle_cues": 25,
+      "frames": 2484,
+      "lufs": -13.86,
+      "true_peak_dbtp": -1.84,
+      "checks": {
+        "h264": true,
+        "yuv420p": true,
+        "bt709": true,
+        "dimensions": true,
+        "frame_count": true,
+        "aac_stereo_48k": true,
+        "duration": true,
+        "subtitle_track": true,
+        "full_decode": true,
+        "loudness": true
+      },
+      "measured_peak_rss_mib": 261.7
+    },
+    {
+      "label": "Pilot CPU 2 worker, dùng cache",
+      "purpose": "pilot",
+      "backend": "cpu",
+      "jobs": 2,
+      "wall_s": 38.459,
+      "cpu_user_s": 43.528,
+      "cpu_system_s": 3.889,
+      "largest_child_peak_rss_kib": 153656,
+      "shots": 20,
+      "cache_hits": 20,
+      "episodes": [
+        {
+          "sha256": "488b0a89348dd205521a7d1be7d178708b7b4c1e2a823ca0aed19dff79a60982",
+          "duration_s": 102,
+          "subtitle_cues": 13,
+          "frames": 1224,
+          "lufs": -13.76,
+          "true_peak_dbtp": -2.12,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        },
+        {
+          "sha256": "87ef0fb6fa312ddd6e368d6ea3144e34d72a50440b7539a712f3222d07a03221",
+          "duration_s": 105,
+          "subtitle_cues": 12,
+          "frames": 1260,
+          "lufs": -14.04,
+          "true_peak_dbtp": -2.37,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true,
+            "loudness": true
+          }
+        }
+      ],
+      "sha256": "52cc05eef03084a6c8ff4a385398faaae5ad90e150751f7dab22495246d67fce",
+      "duration_s": 207,
+      "subtitle_cues": 25,
+      "frames": 2484,
+      "lufs": -13.86,
+      "true_peak_dbtp": -1.84,
+      "checks": {
+        "h264": true,
+        "yuv420p": true,
+        "bt709": true,
+        "dimensions": true,
+        "frame_count": true,
+        "aac_stereo_48k": true,
+        "duration": true,
+        "subtitle_track": true,
+        "full_decode": true,
+        "loudness": true
+      },
+      "measured_peak_rss_mib": 162.6
+    },
+    {
+      "label": "Blender clip smoke 30 giây",
+      "purpose": "smoke",
+      "backend": "clip",
+      "jobs": 1,
+      "wall_s": 3.209,
+      "cpu_user_s": 2.966,
+      "cpu_system_s": 0.524,
+      "largest_child_peak_rss_kib": 93272,
+      "shots": 1,
+      "cache_hits": 1,
+      "episodes": [
+        {
+          "sha256": "2cb1b95fd72be7b743fc1b8338e3380766ed9aa301127073960bd0601b3bdd71",
+          "duration_s": 30,
+          "subtitle_cues": 0,
+          "frames": 240,
+          "lufs": null,
+          "true_peak_dbtp": null,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true
+          }
+        }
+      ],
+      "sha256": "2cb1b95fd72be7b743fc1b8338e3380766ed9aa301127073960bd0601b3bdd71",
+      "duration_s": 30,
+      "subtitle_cues": 0,
+      "frames": 240,
+      "lufs": null,
+      "true_peak_dbtp": null,
+      "checks": {
+        "h264": true,
+        "yuv420p": true,
+        "bt709": true,
+        "dimensions": true,
+        "frame_count": true,
+        "aac_stereo_48k": true,
+        "duration": true,
+        "subtitle_track": true,
+        "full_decode": true
+      }
+    },
+    {
+      "label": "Blender clip lặp, production 30 phút",
+      "purpose": "production",
+      "backend": "clip",
+      "jobs": 1,
+      "wall_s": 154.264,
+      "cpu_user_s": 168.058,
+      "cpu_system_s": 12.537,
+      "largest_child_peak_rss_kib": 97956,
+      "shots": 1,
+      "cache_hits": 0,
+      "episodes": [
+        {
+          "sha256": "884604c3197a1eb5b2da9bc6d3e1a72f1a29b1f03a6ea69213e3767db3ae6d9e",
+          "duration_s": 1800,
+          "subtitle_cues": 0,
+          "frames": 14400,
+          "lufs": null,
+          "true_peak_dbtp": null,
+          "checks": {
+            "h264": true,
+            "yuv420p": true,
+            "bt709": true,
+            "dimensions": true,
+            "frame_count": true,
+            "aac_stereo_48k": true,
+            "duration": true,
+            "subtitle_track": true,
+            "full_decode": true
+          }
+        }
+      ],
+      "sha256": "884604c3197a1eb5b2da9bc6d3e1a72f1a29b1f03a6ea69213e3767db3ae6d9e",
+      "duration_s": 1800,
+      "subtitle_cues": 0,
+      "frames": 14400,
+      "lufs": null,
+      "true_peak_dbtp": null,
+      "checks": {
+        "h264": true,
+        "yuv420p": true,
+        "bt709": true,
+        "dimensions": true,
+        "frame_count": true,
+        "aac_stereo_48k": true,
+        "duration": true,
+        "subtitle_track": true,
+        "full_decode": true
+      }
+    }
+  ],
+  "interruption": {
+    "termination_returncode": -15,
+    "checkpointed_shots": 1,
+    "resumed_cache_hits": 1,
+    "total_shots": 6,
+    "resumed_wall_s": 18.084,
+    "same_master_sha256": true
+  }
+}

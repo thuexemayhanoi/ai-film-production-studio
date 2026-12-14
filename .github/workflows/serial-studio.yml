@@ -1,0 +1,51 @@
+name: Serial Studio offline QA
+on:
+  workflow_dispatch:
+    inputs:
+      purpose:
+        description: "Benchmark chạy trên runner tự quản"
+        type: choice
+        required: true
+        default: smoke
+        options:
+          - smoke
+          - pilot
+          - production
+      project:
+        description: "Đường dẫn JSON trong repo"
+        type: string
+        required: true
+        default: serial_studio/examples/a-lamp-for-low-water.json
+      backend:
+        description: "Backend có phụ thuộc đã cài trên runner"
+        type: choice
+        required: true
+        default: cpu
+        options:
+          - cpu
+          - clip
+permissions:
+  contents: read
+jobs:
+  offline-qa:
+    runs-on: [self-hosted, linux, serial-studio-offline]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Python regression tests
+        run: python3 -m unittest discover -s serial_studio -t .
+      - name: Render and verify MP4
+        env:
+          SERIAL_PURPOSE: ${{ inputs.purpose }}
+          SERIAL_PROJECT: ${{ inputs.project }}
+          SERIAL_BACKEND: ${{ inputs.backend }}
+        run: |
+          ffmpeg -version
+          project="$(python3 -c 'import os; from pathlib import Path; root = Path.cwd().resolve(); path = (root / os.environ["SERIAL_PROJECT"]).resolve(); print(path if path.is_relative_to(root) and path.is_file() else "")')"
+          test -n "$project"
+          output="${RUNNER_TEMP}/serial-studio-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 -m serial_studio render "$project" --purpose "$SERIAL_PURPOSE" \
+            --backend "$SERIAL_BACKEND" --output-dir "$output" --jobs 2
+          cat "$output/qa.json"

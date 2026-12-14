@@ -7,3 +7,7 @@ Repo riêng tư, tài liệu + kiểm thử, không có GitHub Actions. Không c
 - SKILLS_REGISTRY.md: bằng chứng nguồn ghim phiên bản, license và trạng thái.
 - OPTIMIZATION.md: phép đo lặp lại được và phần chưa đo.
 - runs/CP02-runtime-cpu/: kiểm thử runtime thật trên 2 vCPU (RUNTIME_REPORT.md, PRODUCTION_WORKFLOW.md, script cài đặt ghim phiên bản, script test, bằng chứng QA và hash video mẫu).
+
+## Serial Studio · CP04
+
+[Serial Studio](serial_studio/README.md) biên dịch truyện theo chương thành storyboard nhiều tập và render MP4 cục bộ. Dùng pilot **A Lamp for Low Water** để kiểm timeline, continuity, bộ nhớ, cache và đầu ra trước khi chạy phim dài. [QA](serial_studio/QA.md) ghi kết quả theo từng backend.
