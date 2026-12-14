@@ -1,0 +1,188 @@
+{
+ "title": "Giao long sông Hồng",
+ "logline": "Một sớm sương dày ở bãi sông Hồng dưới chân đê, một vệt sóng lặng lẽ ngược dòng, và thứ gì đó rất dài lướt qua dưới mặt nước mà không ai thấy trọn hình hài.",
+ "script": [
+  {
+   "beat_id": "b1",
+   "action": "Bờ sông Hồng chìm trong sương sớm. Lũy tre trên mặt đê chỉ còn là nét mờ, lau sậy tiền cảnh khẽ lay. Mặt nước phẳng, không một bóng thuyền. Khung đứng yên, lời dẫn cất lên chậm rãi."
+  },
+  {
+   "beat_id": "b2",
+   "action": "Sương dạt bớt. Giữa mặt nước trống, một vệt sóng chữ V mảnh như nét bút lặng lẽ chạy ngược dòng. Phía dưới không thấy gì, chỉ có nước gợn đều và lan dần vào bờ."
+  },
+  {
+   "beat_id": "b3",
+   "action": "Cảnh tối lại. Gần chân đê, bóng một thân dài thẫm màu trôi chậm dưới làn nước. Một khoảng lặng hoàn toàn, rồi một dải vảy ngắn chạm mặt nước, ánh lên rồi chìm. Tiếng trống trầm vang một nhịp duy nhất. Không lộ đầu, không lộ toàn thân."
+  },
+  {
+   "beat_id": "b4",
+   "action": "Mặt nước khép lại, những vòng sóng cuối tan vào bờ. Sương phủ dần. Tên phim 'Giao long sông Hồng' hiện ra bằng nét bút lông, một con dấu son đóng xuống góc dưới."
+  }
+ ],
+ "storyboard": [
+  {
+   "beat_id": "b1",
+   "frame": "Toàn cảnh rộng, tầm mắt ngang mặt đê, khung cố định.",
+   "composition": "Hai phần ba trên là giấy dó trống hòa vào sương; lũy tre một dải mảnh ở một phần ba trên bên phải; lau sậy tiền cảnh góc dưới trái; bờ bên kia và làng xa chỉ là một vệt mực rất nhạt sát đường chân trời.",
+   "ink": "Chủ đạo đạm và thanh; lau sậy tiền cảnh dùng nùng; mặt nước để giấy trống với vài nét khô quét ngang."
+  },
+  {
+   "beat_id": "b2",
+   "frame": "Trung cảnh mặt sông, camera trôi rất chậm theo vệt sóng.",
+   "composition": "Mặt nước trống chiếm gần hết khung; vệt sóng chữ V nhỏ đặt lệch phải, mở về phía trái; chân đê là một nét mờ ở mép trên.",
+   "ink": "Vệt sóng bằng nét trọng mảnh, các gợn lan ra bằng thanh; nền giấy để trống, sương bằng mực loãng loang ướt."
+  },
+  {
+   "beat_id": "b3",
+   "frame": "Trung cảnh sát chân đê, camera theo chậm sang trái cùng bóng thân.",
+   "composition": "Bóng thân dài chìm dưới nước kéo chéo một phần ba dưới khung, đầu và đuôi đều ra ngoài mép khung hoặc tan trong nước sâu; dải vảy chỉ một đoạn ngắn chạm mặt nước ở giữa; phần trên vẫn để giấy trống tối nhẹ.",
+   "ink": "Bóng thân bằng mực trọng loang ướt có mép nhòe; dải vảy bằng nét nùng khô xen tiêu mặc ở vài vảy; nước xung quanh nhuộm đạm để cảnh tối hơn mà vẫn đọc rõ."
+  },
+  {
+   "beat_id": "b4",
+   "frame": "Lùi ra toàn cảnh rộng, chậm rãi.",
+   "composition": "Mặt nước yên chiếm phần dưới, giấy trống phía trên giữ cho tên phim viết dọc bên phải; dấu son đỏ nhỏ dưới chân chữ; lau sậy và tre mờ dần vào sương.",
+   "ink": "Chữ tên phim bằng tiêu mặc; vòng sóng cuối bằng thanh; còn lại đạm tan vào giấy; điểm màu duy nhất là son đỏ của con dấu."
+  }
+ ],
+ "setting": {
+  "id": "song_hong_de",
+  "mist": 0.72
+ },
+ "creature": {
+  "id": "giao_long",
+  "depth": 0.66,
+  "length": 0.88,
+  "speed": 0.28,
+  "band": 0.22
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "kind": "mist_bank",
+   "dur_s": 11,
+   "camera_move": "locked",
+   "light": 0.86,
+   "transition_in": "mist"
+  },
+  {
+   "id": "b2",
+   "kind": "upstream_wake",
+   "dur_s": 9,
+   "camera_move": "drift",
+   "light": 0.78,
+   "transition_in": "mist"
+  },
+  {
+   "id": "b3",
+   "kind": "creature_pass",
+   "dur_s": 10,
+   "camera_move": "follow_left",
+   "light": 0.62,
+   "transition_in": "mist"
+  },
+  {
+   "id": "b4",
+   "kind": "coda",
+   "dur_s": 8,
+   "camera_move": "pull_back",
+   "light": 0.82,
+   "transition_in": "mist"
+  }
+ ],
+ "narration": {
+  "text": "Người ven đê vẫn kể, những đêm sương dày, có thứ gì dài hơn con đò lặng lẽ bơi ngược về nguồn.",
+  "start_s": 3,
+  "delivery": "Giọng trầm, chậm, như một người già kể chuyện bên bến; ngắt nhẹ sau 'vẫn kể' và 'sương dày', hạ giọng ở 'ngược về nguồn'."
+ },
+ "sfx": [
+  {
+   "beat_id": "b1",
+   "at_s": 0,
+   "kind": "water_lap",
+   "gain": 0.6
+  },
+  {
+   "beat_id": "b1",
+   "at_s": 1.5,
+   "kind": "wind_reeds",
+   "gain": 0.3
+  },
+  {
+   "beat_id": "b1",
+   "at_s": 9,
+   "kind": "danbau",
+   "gain": 0.18
+  },
+  {
+   "beat_id": "b2",
+   "at_s": 0,
+   "kind": "water_lap",
+   "gain": 0.55
+  },
+  {
+   "beat_id": "b2",
+   "at_s": 3.5,
+   "kind": "drip",
+   "gain": 0.22
+  },
+  {
+   "beat_id": "b2",
+   "at_s": 6.5,
+   "kind": "guqin",
+   "gain": 0.16
+  },
+  {
+   "beat_id": "b3",
+   "at_s": 0,
+   "kind": "water_lap",
+   "gain": 0.45
+  },
+  {
+   "beat_id": "b3",
+   "at_s": 2.5,
+   "kind": "silence",
+   "gain": 0
+  },
+  {
+   "beat_id": "b3",
+   "at_s": 4.5,
+   "kind": "drum_low",
+   "gain": 0.55
+  },
+  {
+   "beat_id": "b3",
+   "at_s": 6,
+   "kind": "water_lap",
+   "gain": 0.4
+  },
+  {
+   "beat_id": "b4",
+   "at_s": 0,
+   "kind": "water_lap",
+   "gain": 0.5
+  },
+  {
+   "beat_id": "b4",
+   "at_s": 2,
+   "kind": "drip",
+   "gain": 0.2
+  },
+  {
+   "beat_id": "b4",
+   "at_s": 3.5,
+   "kind": "danbau",
+   "gain": 0.15
+  },
+  {
+   "beat_id": "b4",
+   "at_s": 5.5,
+   "kind": "gong_small",
+   "gain": 0.22
+  }
+ ],
+ "music": {
+  "mode": "Ngũ cung điệu Nam, nhịp tự do, rất thưa",
+  "notes": "Tiếng nước là nền xuyên suốt. Đàn bầu chỉ vài nốt luyến cuối cảnh mở và một câu ngắn ở cảnh kết; cổ cầm một tiếng gảy đơn khi vệt sóng hiện. Trước khoảnh khắc giao long là khoảng lặng hoàn toàn, sau đó đúng một tiếng trống trầm. Tiếng thanh la nhỏ trùng lúc đóng dấu son. Không có giai điệu dồn dập, không tăng nhịp."
+ }
+}

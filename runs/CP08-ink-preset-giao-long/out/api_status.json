@@ -1,0 +1,12 @@
+{
+ "state": "called",
+ "source": "api",
+ "api_calls": 1,
+ "usd": 0.08,
+ "tokens_in": 3005,
+ "tokens_out": 3399,
+ "secs": 34.0,
+ "model": "claude-opus-5-5",
+ "warnings": [],
+ "at": "2026-12-14T07:42:18Z"
+}

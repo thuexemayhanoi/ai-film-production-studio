@@ -1,0 +1,19 @@
+{
+ "calls": [
+  {
+   "step": "script+storyboard+shot-intent",
+   "model_requested": "claude-opus-5-5",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "in": 3005,
+   "out": 3399,
+   "usd": 0.08,
+   "secs": 34.0,
+   "stop": "end_turn",
+   "request_id": null,
+   "brief_hash": "afc3df5f55dc09f5",
+   "at": "2026-12-14T07:42:18Z"
+  }
+ ],
+ "total_usd": 0.08
+}

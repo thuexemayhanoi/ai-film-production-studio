@@ -1,0 +1,5 @@
+!runtime/
+runtime/film.json
+scripts/node_modules
+scripts/package*.json
+__pycache__/
