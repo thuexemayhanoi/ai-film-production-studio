@@ -27,3 +27,14 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. Giới hạn đo thật: Qwen CPU RTF ~6, RSS ~5 GB; Qwen có thể sinh lan man (đã thêm giới hạn token); Whisper-small nghe sai câu Việt rất ngắn. Chi tiết `runs/CP03-voice-director/REPORT.md`.
 ## Phiên sau
 Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voice_director/README.md`. Giữ `voice_bible.lock.json` của từng bộ phim trong thư mục bộ phim đó và dùng lại cho mọi tập. Không chạy Qwen song song với render nặng trên máy ≤ 6 GB.
+
+# CHECKPOINT · CP06 · Horror Production (2026-12-14)
+## Đã nghiệm thu
+1. Giấy phép (`runs/CP06-horror/LICENSES_AUDIT.md`): SuperCollider, MPFB2 + gói CC0, VieNeu v3 Turbo preset → USE. Stable Audio 3 Small → **BLOCKED_OWNER_DECISION** (weights gated, cần chủ dự án đăng ký Stability Community License + `HF_TOKEN`). ACE-Step 1.5, VoxCPM2, MOSS-TTS tiếng Việt → BLOCKED phần cứng runner 7 GB. Soundbox: không cài (vỏ app).
+2. Thư viện **180 cue gốc** SuperCollider (60 bed, 24 ambience, 36 stinger/riser/hit, 42 SFX, 18 dân gian; 66 cue gắn nhãn Việt): QA 180/180 PASS (Actions run 49116119918 và máy phiên). Render 21 s + hậu kỳ 184–258 s trên 2 vCPU.
+3. `horror_score.py`: chọn nhạc/ambience/SFX theo mood và địa điểm, im lặng trước cú hù, không gian (pan, ITD, xa/gần), duck thích nghi. Trên phim thật: thoại/nền min 13,0 dB, trung vị 14,1 dB; trước cú hù −52,7/−52,1 dBFS; cú hù bật 41,1/39,4 dB → PASS.
+4. Người tả thực MPFB2 v2.0.18 (bpy 4.2, Cycles CPU): kịch bản Opus "Bốn Mươi Chín Ngày" (9 shot, 85 s, 0,0919 USD). Render 9 shot song song trên Actions run 49120030369: 1.020 khung 960x540 @12 fps, 24–48 s/khung, 45–96 phút/job (≈ 600 phút Actions). RSS ≈ 1,8 GB.
+5. Lồng tiếng VieNeu v3 Turbo (Phạm Tuyên, Đoan Trang) + hậu kỳ thì thầm/run giọng: 7 câu, 45 s trên máy phiên. Ghép: nội suy 24 fps, 1080p, grain/vignette, phụ đề, −14 LUFS, BT.709.
+6. Actions **hết hạn mức thanh toán** sau run 49120030369 (job bị từ chối: "recent account payments have failed or your spending limit needs to be increased"). Âm thanh + ghép chạy trên máy phiên (đã mở huggingface.co cho môi trường).
+## Phiên sau
+Duyệt hình bằng `mode: stills` trước mọi render dài. Phim kế tiếp: thêm khẩu hình/chớp mắt (face rig MPFB), gập gối khi đi, giảm s/khung (ít mẫu hơn, bỏ fill thừa) trước khi làm tập dài. Không render khi chưa xử lý hạn mức Actions.

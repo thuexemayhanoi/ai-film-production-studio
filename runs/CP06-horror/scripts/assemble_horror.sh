@@ -14,11 +14,21 @@ for s in json.load(open(sys.argv[1]))["shots"]: print(f"file '{sys.argv[2]}/{s['
 PY
 T() { date +%s; }; t0=$(T)
 DUR=$(python3 -c "import json;print(sum(s['dur'] for s in json.load(open('$FILM'))['shots']))")
+# shot chớp (lightning_flash): phần trước tia chớp gần như đen -> nâng gamma để người xem vẫn thấy hành lang
+LIFT=$(python3 -c "
+import json;t=0;w=[]
+for s in json.load(open('$FILM'))['shots']:
+    if s.get('light')=='lightning_flash': w.append(f\"between(t,{t},{t+s['dur']-2})\")
+    t+=s['dur']
+print('+'.join(w) or '0')")
+TITLE=$(python3 -c "import json;print(json.load(open('$FILM'))['title'].upper())")
 ffmpeg -v error -y -f concat -safe 0 -i "$WORK/list.txt" -c copy "$WORK/pic12.mp4"
 # nội suy chuyển động 12→24 fps ở 540p (rẻ), rồi phóng 1080p + look: tương phản, bóng xanh lạnh, hạt phim, vignette
 ffmpeg -v error -y -i "$WORK/pic12.mp4" -vf "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,\
-scale=1920:1080:flags=lanczos,eq=contrast=1.06:saturation=0.82:gamma=0.97,\
-colorbalance=bs=0.05:bm=0.02:rh=0.03,noise=alls=7:allf=t+u,vignette=angle=PI/4.5,format=yuv420p" \
+scale=1920:1080:flags=lanczos,eq=gamma=1.5:brightness=0.01:enable='$LIFT',eq=contrast=1.06:saturation=0.82:gamma=0.97,\
+colorbalance=bs=0.05:bm=0.02:rh=0.03,noise=alls=7:allf=t+u,vignette=angle=PI/4.5,\
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='$TITLE':fontsize=64:fontcolor=0xE8E2D6:x=(w-tw)/2:y=(h-th)/2-40:\
+alpha='if(lt(t,$DUR-3.2),0,min(1,(t-($DUR-3.2))/1.0))',format=yuv420p" \
   -t "$DUR" -c:v libx264 -preset medium -crf 17 -r 24 "$WORK/picture.mp4"
 python3 "$SK/color.py" "$WORK/picture.mp4" --correct --legalize bt709 --overwrite -o "$WORK/picture_legal.mp4" --json-brief
 t1=$(T)
