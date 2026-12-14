@@ -1,0 +1,303 @@
+[
+ {
+  "t": 0.0,
+  "scene": "H01",
+  "layer": "music",
+  "cue": "BED_LULLABY_GHOST_04",
+  "why": "mood=calm"
+ },
+ {
+  "t": 0.0,
+  "scene": "H01",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_02",
+  "why": "location=indoor"
+ },
+ {
+  "t": 0.5,
+  "scene": "H01",
+  "layer": "sfx",
+  "cue": "SFX_DRIP_01",
+  "why": "event=drip pan=-0.4 dist=near"
+ },
+ {
+  "t": 3.2,
+  "scene": "H01",
+  "layer": "sfx",
+  "cue": "SFX_GECKO_01",
+  "why": "event=gecko pan=0.6 dist=far"
+ },
+ {
+  "t": 7.8,
+  "scene": "H01",
+  "layer": "sfx",
+  "cue": "AMB_RAIN_03",
+  "why": "event=thunder pan=0.0 dist=far"
+ },
+ {
+  "t": 10.0,
+  "scene": "H02",
+  "layer": "music",
+  "cue": "BED_FOLK_DANBAU_08",
+  "why": "mood=unease"
+ },
+ {
+  "t": 10.0,
+  "scene": "H02",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_01",
+  "why": "location=indoor"
+ },
+ {
+  "t": 11.5,
+  "scene": "H02",
+  "layer": "sfx",
+  "cue": "FOLK_CHUONG_02",
+  "why": "event=bell pan=-0.7 dist=far"
+ },
+ {
+  "t": 14.0,
+  "scene": "H02",
+  "layer": "sfx",
+  "cue": "SFX_CLOCK_01",
+  "why": "event=clock pan=0.3 dist=near"
+ },
+ {
+  "t": 18.0,
+  "scene": "H03",
+  "layer": "music",
+  "cue": "BED_FOLK_DANBAU_05",
+  "why": "mood=unease"
+ },
+ {
+  "t": 18.0,
+  "scene": "H03",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_01",
+  "why": "location=indoor"
+ },
+ {
+  "t": 20.0,
+  "scene": "H03",
+  "layer": "sfx",
+  "cue": "SFX_DOOR_CREAK_05",
+  "why": "event=creak pan=0.5 dist=near"
+ },
+ {
+  "t": 24.5,
+  "scene": "H03",
+  "layer": "sfx",
+  "cue": "SFX_OWL_01",
+  "why": "event=owl pan=0.8 dist=far"
+ },
+ {
+  "t": 27.0,
+  "scene": "H04",
+  "layer": "music",
+  "cue": "BED_DREAD_09",
+  "why": "mood=dread"
+ },
+ {
+  "t": 27.0,
+  "scene": "H04",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_03",
+  "why": "location=indoor"
+ },
+ {
+  "t": 28.0,
+  "scene": "H04",
+  "layer": "sfx",
+  "cue": "SFX_BREATH_01",
+  "why": "event=breath pan=-0.6 dist=near"
+ },
+ {
+  "t": 31.5,
+  "scene": "H04",
+  "layer": "sfx",
+  "cue": "SFX_WHISPER_02",
+  "why": "event=whisper pan=-0.8 dist=near"
+ },
+ {
+  "t": 35.0,
+  "scene": "H05",
+  "layer": "music",
+  "cue": "BED_DREAD_11",
+  "why": "mood=dread"
+ },
+ {
+  "t": 35.0,
+  "scene": "H05",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_03",
+  "why": "location=indoor"
+ },
+ {
+  "t": 36.0,
+  "scene": "H05",
+  "layer": "sfx",
+  "cue": "SFX_STEPS_WOOD_01",
+  "why": "event=steps pan=0.0 dist=near"
+ },
+ {
+  "t": 40.2,
+  "scene": "H05",
+  "layer": "sfx",
+  "cue": "SWELL_REVERSE_01",
+  "why": "hút ngược trước hù"
+ },
+ {
+  "t": 40.5,
+  "scene": "H05",
+  "layer": "sfx",
+  "cue": "SFX_BREATH_01",
+  "why": "event=breath pan=0.2 dist=near"
+ },
+ {
+  "t": 44.0,
+  "scene": "H05",
+  "layer": "sfx",
+  "cue": "STING_SCARE_07",
+  "why": "jump scare"
+ },
+ {
+  "t": 44.1,
+  "scene": "H05",
+  "layer": "sfx",
+  "cue": "AMB_RAIN_03",
+  "why": "event=thunder pan=0.3 dist=near"
+ },
+ {
+  "t": 46.0,
+  "scene": "H06",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_04",
+  "why": "location=indoor"
+ },
+ {
+  "t": 49.0,
+  "scene": "H06",
+  "layer": "sfx",
+  "cue": "SFX_DRIP_02",
+  "why": "event=drip pan=-0.3 dist=near"
+ },
+ {
+  "t": 51.0,
+  "scene": "H06",
+  "layer": "sfx",
+  "cue": "RISER_01",
+  "why": "riser trước cảnh terror"
+ },
+ {
+  "t": 52.5,
+  "scene": "H06",
+  "layer": "sfx",
+  "cue": "SFX_DOG_HOWL_02",
+  "why": "event=dog pan=0.9 dist=far"
+ },
+ {
+  "t": 55.0,
+  "scene": "H07",
+  "layer": "music",
+  "cue": "BED_CHASE_03",
+  "why": "mood=terror"
+ },
+ {
+  "t": 55.0,
+  "scene": "H07",
+  "layer": "amb",
+  "cue": "AMB_RAIN_01",
+  "why": "location=indoor"
+ },
+ {
+  "t": 57.0,
+  "scene": "H07",
+  "layer": "sfx",
+  "cue": "SFX_SCRAPE_02",
+  "why": "event=scrape pan=-0.4 dist=near"
+ },
+ {
+  "t": 57.2,
+  "scene": "H07",
+  "layer": "sfx",
+  "cue": "SWELL_REVERSE_03",
+  "why": "hút ngược trước hù"
+ },
+ {
+  "t": 61.0,
+  "scene": "H07",
+  "layer": "sfx",
+  "cue": "STING_SCARE_05",
+  "why": "jump scare"
+ },
+ {
+  "t": 62.5,
+  "scene": "H07",
+  "layer": "sfx",
+  "cue": "HIT_CHIENG_05",
+  "why": "event=gong pan=-0.5 dist=far"
+ },
+ {
+  "t": 65.0,
+  "scene": "H08",
+  "layer": "music",
+  "cue": "BED_DREAD_12",
+  "why": "mood=dread"
+ },
+ {
+  "t": 65.0,
+  "scene": "H08",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_03",
+  "why": "location=indoor"
+ },
+ {
+  "t": 66.0,
+  "scene": "H08",
+  "layer": "sfx",
+  "cue": "FOLK_MO_02",
+  "why": "event=mo pan=-0.2 dist=far"
+ },
+ {
+  "t": 70.0,
+  "scene": "H08",
+  "layer": "sfx",
+  "cue": "FOLK_CHUONG_02",
+  "why": "event=bell pan=-0.6 dist=far"
+ },
+ {
+  "t": 75.0,
+  "scene": "H09",
+  "layer": "music",
+  "cue": "BED_SORROW_NHI_02",
+  "why": "mood=release"
+ },
+ {
+  "t": 75.0,
+  "scene": "H09",
+  "layer": "amb",
+  "cue": "AMB_LAMP_ROOM_03",
+  "why": "location=indoor"
+ },
+ {
+  "t": 76.5,
+  "scene": "H09",
+  "layer": "sfx",
+  "cue": "BED_LULLABY_GHOST_05",
+  "why": "event=ru pan=0.4 dist=far"
+ },
+ {
+  "t": 79.0,
+  "scene": "H09",
+  "layer": "sfx",
+  "cue": "FOLK_DANBAU_05",
+  "why": "event=danbau pan=-0.3 dist=far"
+ },
+ {
+  "t": 83.5,
+  "scene": "H09",
+  "layer": "sfx",
+  "cue": "SFX_GECKO_01",
+  "why": "event=gecko pan=0.7 dist=far"
+ }
+]

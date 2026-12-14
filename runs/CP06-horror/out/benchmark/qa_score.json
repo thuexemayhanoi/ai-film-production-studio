@@ -1,0 +1,30 @@
+{
+ "dialogue_to_bg_db": [
+  21.5,
+  14.1,
+  14.6,
+  13.0,
+  13.0,
+  13.6,
+  15.0
+ ],
+ "dialogue_to_bg_min": 13.0,
+ "dialogue_to_bg_median": 14.1,
+ "pre_scare_bg_dbfs": [
+  -52.7,
+  -52.1
+ ],
+ "scare_jump_db": [
+  41.1,
+  39.4
+ ],
+ "n_cues": 43,
+ "unique_cues": 35,
+ "checks": {
+  "dialogue_clear (min ≥ 8 dB, median ≥ 12 dB)": true,
+  "silence_before_scare (≤ −40 dBFS)": true,
+  "scare_contrast (≥ 20 dB)": true,
+  "no_clip": true
+ },
+ "pass": true
+}

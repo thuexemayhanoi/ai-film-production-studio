@@ -25,9 +25,9 @@ TITLE=$(python3 -c "import json;print(json.load(open('$FILM'))['title'].upper())
 ffmpeg -v error -y -f concat -safe 0 -i "$WORK/list.txt" -c copy "$WORK/pic12.mp4"
 # nội suy chuyển động 12→24 fps ở 540p (rẻ), rồi phóng 1080p + look: tương phản, bóng xanh lạnh, hạt phim, vignette
 ffmpeg -v error -y -i "$WORK/pic12.mp4" -vf "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,\
-scale=1920:1080:flags=lanczos,eq=gamma=1.5:brightness=0.01:enable='$LIFT',eq=contrast=1.06:saturation=0.82:gamma=0.97,\
+scale=1920:1080:flags=lanczos,eq=gamma=1.8:brightness=0.01:enable='$LIFT',eq=gamma=1.6:enable='gte(t,$DUR-3.5)',eq=contrast=1.06:saturation=0.82:gamma=0.97,\
 colorbalance=bs=0.05:bm=0.02:rh=0.03,noise=alls=7:allf=t+u,vignette=angle=PI/4.5,\
-drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='$TITLE':fontsize=64:fontcolor=0xE8E2D6:x=(w-tw)/2:y=(h-th)/2-40:\
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='$TITLE':fontsize=64:fontcolor=0xE8E2D6:x=(w-tw)/2:y=h*0.62:\
 alpha='if(lt(t,$DUR-3.2),0,min(1,(t-($DUR-3.2))/1.0))',format=yuv420p" \
   -t "$DUR" -c:v libx264 -preset medium -crf 17 -r 24 "$WORK/picture.mp4"
 python3 "$SK/color.py" "$WORK/picture.mp4" --correct --legalize bt709 --overwrite -o "$WORK/picture_legal.mp4" --json-brief

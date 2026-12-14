@@ -1,0 +1,65 @@
+[
+ {
+  "shot": "H01",
+  "speaker": "chong",
+  "voice": "Phạm Tuyên",
+  "delivery": "normal",
+  "text": "Em ơi, hôm nay đủ bốn mươi chín ngày rồi.",
+  "start": 5.0,
+  "end": 9.64
+ },
+ {
+  "shot": "H02",
+  "speaker": "chong",
+  "voice": "Phạm Tuyên",
+  "delivery": "whisper",
+  "text": "Em về thì về, đừng để anh đợi.",
+  "start": 13.0,
+  "end": 16.911
+ },
+ {
+  "shot": "H04",
+  "speaker": "ma",
+  "voice": "Đoan Trang",
+  "delivery": "whisper",
+  "text": "Mưa thế này, chắc anh lạnh lắm.",
+  "start": 32.0,
+  "end": 36.391
+ },
+ {
+  "shot": "H05",
+  "speaker": "chong",
+  "voice": "Phạm Tuyên",
+  "delivery": "shaky",
+  "text": "Em đấy à?",
+  "start": 41.5,
+  "end": 43.18
+ },
+ {
+  "shot": "H07",
+  "speaker": "chong",
+  "voice": "Phạm Tuyên",
+  "delivery": "shaky",
+  "text": "Em nhìn anh đi.",
+  "start": 63.0,
+  "end": 65.359
+ },
+ {
+  "shot": "H08",
+  "speaker": "ma",
+  "voice": "Đoan Trang",
+  "delivery": "whisper",
+  "text": "Anh về ăn cơm với mẹ con em nhé.",
+  "start": 69.0,
+  "end": 73.071
+ },
+ {
+  "shot": "H09",
+  "speaker": "chong",
+  "voice": "Phạm Tuyên",
+  "delivery": "whisper",
+  "text": "Hoá ra… người đợi là em.",
+  "start": 80.0,
+  "end": 83.751
+ }
+]

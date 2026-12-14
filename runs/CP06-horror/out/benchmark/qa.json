@@ -1,0 +1,169 @@
+{
+ "file": "film.mp4",
+ "bytes": 29424238,
+ "result": "PASS",
+ "checks": [
+  {
+   "check": "video_stream",
+   "result": "PASS",
+   "value": "h264",
+   "want": "h264"
+  },
+  {
+   "check": "size",
+   "result": "PASS",
+   "value": "1920x1080",
+   "want": "1920x1080"
+  },
+  {
+   "check": "fps",
+   "result": "PASS",
+   "value": 24.0,
+   "want": 24
+  },
+  {
+   "check": "pix_fmt",
+   "result": "PASS",
+   "value": "yuv420p",
+   "want": "yuv420p"
+  },
+  {
+   "check": "bt709_tags",
+   "result": "PASS",
+   "value": {
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_space": "bt709"
+   },
+   "want": "bt709 x3"
+  },
+  {
+   "check": "duration",
+   "result": "PASS",
+   "value": 84.906,
+   "want": 85.0
+  },
+  {
+   "check": "audio_stream",
+   "result": "PASS",
+   "value": "aac 2ch",
+   "want": "aac"
+  },
+  {
+   "check": "audio_not_silent",
+   "result": "PASS",
+   "value": "-14.1 dB",
+   "want": "> -40 dB"
+  },
+  {
+   "check": "loudness",
+   "result": "PASS",
+   "value": -14.0,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "check": "true_peak",
+   "result": "PASS",
+   "value": -0.9,
+   "want": "<= -0.5 dBTP"
+  },
+  {
+   "check": "no_black_gap_over_0.5s",
+   "result": "PASS",
+   "value": [],
+   "want": "none"
+  },
+  {
+   "check": "srt_utf8_nfc",
+   "result": "PASS",
+   "value": "NFC",
+   "want": "NFC"
+  },
+  {
+   "check": "srt_text_matches_script",
+   "result": "PASS",
+   "value": [
+    "Em ơi, hôm nay đủ bốn mươi chín ngày rồi.",
+    "Em về thì về, đừng để anh đợi.",
+    "Mưa thế này, chắc anh lạnh lắm.",
+    "Em đấy à?",
+    "Em nhìn anh đi.",
+    "Anh về ăn cơm với mẹ con em nhé.",
+    "Hoá ra… người đợi là em."
+   ],
+   "want": [
+    "Em ơi, hôm nay đủ bốn mươi chín ngày rồi.",
+    "Em về thì về, đừng để anh đợi.",
+    "Mưa thế này, chắc anh lạnh lắm.",
+    "Em đấy à?",
+    "Em nhìn anh đi.",
+    "Anh về ăn cơm với mẹ con em nhé.",
+    "Hoá ra… người đợi là em."
+   ]
+  },
+  {
+   "check": "vietnamese_diacritics_present",
+   "result": "PASS",
+   "value": "àáéìíôăơưạấắẹếềểốồớờợủừ…",
+   "want": ">= 10 ký tự có dấu"
+  },
+  {
+   "check": "subtitle_pixels_visible",
+   "result": "PASS",
+   "value": [
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0,
+    235.0
+   ],
+   "want": "YMAX >= 200 ở dải phụ đề"
+  }
+ ],
+ "subtitle_frames": [
+  {
+   "cue": 1,
+   "t": 7.32,
+   "png": "sub_01.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 2,
+   "t": 14.96,
+   "png": "sub_02.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 3,
+   "t": 34.2,
+   "png": "sub_03.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 4,
+   "t": 42.34,
+   "png": "sub_04.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 5,
+   "t": 64.18,
+   "png": "sub_05.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 6,
+   "t": 71.04,
+   "png": "sub_06.png",
+   "ymax_band": 235.0
+  },
+  {
+   "cue": 7,
+   "t": 81.88,
+   "png": "sub_07.png",
+   "ymax_band": 235.0
+  }
+ ]
+}
