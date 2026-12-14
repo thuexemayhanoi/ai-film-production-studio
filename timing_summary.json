@@ -1,0 +1,8 @@
+{
+ "shards": 8,
+ "frames": 360,
+ "render_wall_s": 743,
+ "render_cpu_s": 3024,
+ "s_per_frame": 8.4,
+ "cpus": 4
+}
