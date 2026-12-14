@@ -26,18 +26,26 @@ và **Canvas2D làm mờ thân rồng**. Các lớp ảnh tĩnh (trời, bờ xa
 | **Chia khối xen kẽ** 24 khung giữa các runner thay cho dải liền | `render.mjs --blocks`, `ink-preset.yml` | CP09 (dải liền): shard nhanh 212 s, chậm 964 s → tường = shard chậm nhất | 0 |
 | Đọc YUV trên GPU + đẩy khung thô vào FFmpeg (bỏ JPEG) | `render.mjs --yuv` (thử nghiệm, mặc định tắt) | Trong trang tiết kiệm ~0,7 s/khung, nhưng đầu-cuối **không nhanh hơn** trên 2–4 vCPU vì libx264 chạy song song tranh CPU với SwiftShader | — |
 
-Đo GitHub Actions xem `CHECKPOINT.md` mục CP09 (cùng 360 khung: đường chính xác vs cache + khối).
+### Đo trên GitHub Actions (cùng teaser 360 khung, 8 runner × 4 vCPU)
+
+| Run | Đường render | Tường render | CPU tổng | s/khung | Shard nhanh / chậm |
+|---|---|---|---|---|---|
+| 49244728024 (CP09) | chính xác, dải liền | 964 s | 4.476 s | 12,43 | 212 / 964 s |
+| 49248151919 (CP09b) | + cache khí quyển + cửa sổ linh thú | 743 s | 3.024 s | 8,40 | 60 / 743 s (khung có rồng 11–16,5 s) |
+| **49251438459** | + blur thân rồng gộp + khối 24 khung xen kẽ | **124 s** | **665 s** | **1,85** | 46 / 124 s |
+
+→ **×7,8 tường, ×6,7 CPU**; video cuối so với CP09b PSNR 48,2 dB, QA 15/15.
 
 ## 3. Dự toán phim dài (24 fps)
 
 | | 10 phút (14.400 khung) | 20 phút (28.800 khung) |
 |---|---|---|
-| Đường chính xác, CI trung bình 12,4 s/khung | 49,6 giờ-runner | 99 giờ-runner |
-| Cache + cửa sổ linh thú (≈ ×2,8) | ~18 giờ-runner | ~36 giờ-runner |
-| Tường với 20 runner song song (giới hạn job đồng thời của gói Free), khối cân tải | **~55 phút** | **~1 giờ 50** |
+| Đường chính xác, CI 12,4 s/khung | 49,6 giờ-runner | 99 giờ-runner |
+| Đường tối ưu CP09, CI **1,85 s/khung** (đo) | **7,4 giờ-runner** | **14,8 giờ-runner** |
+| Tường với 20 runner (giới hạn job đồng thời gói Free), khối cân tải, + ~3 phút cài đặt/ghép | **~25 phút** | **~48 phút** |
 
 Giới hạn GitHub Actions cần tôn trọng: job ≤ 6 giờ, matrix ≤ 256 job, ~20 job đồng thời (Free); repo public không tính phút.
-Với 20 runner, mỗi runner 720–1.440 khung × ~4,4 s ≈ 53–106 phút, an toàn dưới 6 giờ.
+Với 20 runner, mỗi runner 720–1.440 khung × 1,85 s ≈ 22–44 phút, rất xa giới hạn 6 giờ/job. Lưu ý mạng: một job từng lỗi vì apt mirror trả 403 → workflow nên tự thử lại bước cài đặt.
 
 ## 4. Kế hoạch sản xuất phim dài (theo thứ tự lợi ích/rủi ro)
 
