@@ -11,18 +11,18 @@ on:
         default: "runs/CP09b-ink-teaser15-fast"
   push:
     branches: ["claude/pilot-ink-giao-long"]
-    paths: ["studio/presets/ink-wash/**", "runs/CP09b-ink-teaser15-fast/**", "!runs/CP09b-ink-teaser15-fast/deliver/**", ".github/workflows/ink-preset.yml"]
+    paths: ["studio/presets/ink-wash/**", "runs/CP08-ink-preset-giao-long/**", "!runs/CP08-ink-preset-giao-long/deliver/**", ".github/workflows/ink-preset.yml"]
 
 permissions:
   contents: write
 
 concurrency:
-  group: ink-preset-${{ github.ref }}-${{ inputs.run_dir || 'default' }}
+  group: ink-preset-${{ github.ref }}-${{ inputs.run_dir || 'runs/CP08-ink-preset-giao-long' }}
   cancel-in-progress: true
 
 env:
   PRESET: studio/presets/ink-wash
-  RUN_DIR: ${{ inputs.run_dir || 'runs/CP09b-ink-teaser15-fast' }}
+  RUN_DIR: ${{ inputs.run_dir || 'runs/CP08-ink-preset-giao-long' }}
   SHARDS: "8"
   BLOCK: "24"
 
@@ -40,23 +40,42 @@ jobs:
           python-version: "3.11"
       - name: Cài Python deps, FFmpeg, Piper (giọng dự phòng)
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          bash "$PRESET/scripts/install-ci-deps.sh" ffmpeg
           pip install -q anthropic numpy scipy numba edge-tts "piper-tts>=1.3"
           mkdir -p /tmp/voice && cd /tmp/voice
           B=https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium
           curl -fsSL -o vi.onnx "$B/vi_VN-vais1000-medium.onnx" && curl -fsSL -o vi.onnx.json "$B/vi_VN-vais1000-medium.onnx.json" || true
       - name: Bước mô hình — kịch bản + storyboard + shot manifest (ưu tiên cache)
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ env.RUN_DIR != 'runs/CP08-ink-preset-giao-long' && secrets.ANTHROPIC_API_KEY || '' }}
+          CLAUDE_API_KEY: ${{ env.RUN_DIR != 'runs/CP08-ink-preset-giao-long' && secrets.CLAUDE_API_KEY || '' }}
         run: |
-          python3 $PRESET/scripts/director.py $RUN_DIR
-          cat $RUN_DIR/out/api_status.json
+          python3 "$PRESET/scripts/director.py" "$RUN_DIR"
+          cat "$RUN_DIR/out/api_status.json"
+          if [ "$RUN_DIR" = 'runs/CP08-ink-preset-giao-long' ]; then
+            python3 - "$RUN_DIR/out/api_status.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as status_file:
+              status = json.load(status_file)
+          if status["state"] != "cached" or status["source"] != "api" or status["api_calls"] != 0:
+              sys.exit("CP08 cần manifest gốc đã lưu trong repo.")
+          PY
+          fi
       - name: Âm thanh — nước, đàn bầu/cổ cầm tiết chế, trống, chiêng + lời dẫn tiếng Việt
         env:
           PIPER_MODEL: /tmp/voice/vi.onnx
         run: |
-          mkdir -p plan && cp $RUN_DIR/out/manifest.json plan/film.json
+          mkdir -p plan && cp "$RUN_DIR/out/manifest.json" plan/film.json
+          if [ "$RUN_DIR" = 'runs/CP08-ink-preset-giao-long' ]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("plan/film.json")
+          film = json.loads(path.read_text())
+          film.setdefault("render", {}).setdefault("cache_atmos", {"period": 0.5, "scale": 0.5})
+          path.write_text(json.dumps(film, ensure_ascii=False, indent=1) + "\n")
+          PY
+          fi
           t0=$(date +%s)
           python3 $PRESET/scripts/audio.py plan/film.json plan
           echo "{\"audio_s\":$(( $(date +%s)-t0 ))}" > plan/timing_audio.json
@@ -85,10 +104,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Cài FFmpeg + Playwright Chromium (như CP05)
-        run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          cd $PRESET/scripts && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Cài FFmpeg + Playwright Chromium
+        run: bash "$PRESET/scripts/install-ci-deps.sh" chromium
       - name: Lấy film.json từ plan
         run: |
           git fetch -q --depth 1 origin "work/${{ github.run_id }}/plan"
@@ -123,7 +140,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Cài FFmpeg + numpy
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy
+        run: |
+          bash "$PRESET/scripts/install-ci-deps.sh" ffmpeg
+          pip install -q numpy
       - name: Lấy plan + các phần
         run: |
           mkdir -p parts
