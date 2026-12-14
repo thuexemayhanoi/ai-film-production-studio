@@ -1,0 +1,26 @@
+{
+ "dur_range": [
+  15,
+  15
+ ],
+ "beat_durs": {
+  "mist_bank": 3.5,
+  "upstream_wake": 3.0,
+  "creature_pass": 5.5,
+  "coda": 3.0
+ },
+ "lane_frac": 0.78,
+ "creature_lead_s": 0.2,
+ "creature_tail_s": 0.9,
+ "narration_start_s": 0.7,
+ "title_offset_s": 0.1,
+ "seal_at": 1.6,
+ "lane_start_frac": 0.12,
+ "title_write_s": 1.2,
+ "render": {
+  "cache_atmos": {
+   "period": 0.5,
+   "scale": 0.5
+  }
+ }
+}

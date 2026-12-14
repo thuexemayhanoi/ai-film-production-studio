@@ -1,0 +1,9 @@
+{
+ "state": "cached",
+ "source": "derived",
+ "api_calls": 0,
+ "usd": 0.0,
+ "from_run": "CP08-ink-preset-giao-long",
+ "note": "manifest dẫn xuất từ intent đã lưu (derive.py): không gọi API",
+ "at": "2026-12-14T08:50:46Z"
+}

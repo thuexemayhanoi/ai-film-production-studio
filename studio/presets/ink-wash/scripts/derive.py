@@ -9,6 +9,7 @@ cut = json.loads(cutp.read_text())
 intent = json.loads((src / "out" / "intent.json").read_text())
 src_meta = json.loads((src / "out" / "manifest.json").read_text()).get("_meta", {})
 m, warn = compile_manifest(intent, dur_range=tuple(cut.get("dur_range", [15, 15])), cut=cut)
+if cut.get("render"): m["render"] = cut["render"]   # tuỳ chọn render (vd. cache_atmos) — không đổi nội dung phim
 m["_meta"] = {"source": "derived", "from_run": src.name, "from_brief_hash": src_meta.get("brief_hash"), "cut": cutp.name, "compile_warnings": warn}
 (dst / "out").mkdir(parents=True, exist_ok=True)
 (dst / "out" / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1))

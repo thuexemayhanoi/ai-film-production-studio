@@ -144,6 +144,6 @@ def compile_manifest(d, fps=24, dur_range=(30.0, 45.0), cut=None):
          "setting": {"id": d["setting"]["id"], "mist": cl(d["setting"]["mist"], 0.2, 1.0), "flow": 1, "reeds": 44},
          "creature": creature, "wake": wake, "beats": out_beats,
          "narration": {"text": n["text"].strip(), "start_s": nstart, "position": "top", "delivery": n["delivery"]},
-         "title_card": {"start_s": round((coda or out_beats[-1])["start_s"] + cut.get("title_offset_s", 1.0), 3), "x": 170, "y": 250, "seal_at": cut.get("seal_at", 2.6)},
+         "title_card": {"start_s": round((coda or out_beats[-1])["start_s"] + cut.get("title_offset_s", 1.0), 3), "x": 170, "y": 250, "seal_at": cut.get("seal_at", 2.6), "write_s": cut.get("title_write_s", 1.8)},
          "sfx": sfx, "music": d["music"], "script": d["script"], "storyboard": d["storyboard"]}
     return m, warn

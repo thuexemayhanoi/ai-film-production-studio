@@ -8,6 +8,7 @@ import { clamp, mix } from '../vendor/shanshui/src/engine/rng.js';
 import { createTarget, bindTarget, setUniforms, drawQuad } from '../vendor/shanshui/src/engine/gl.js';
 import { buildSongHongDe, buildSongHongDeFront, buildForeground, SETTING } from './settings/song_hong_de.js';
 import { makeLongChain, paintLongChain } from './creatures/longchain.js';
+import { cacheShaderLayer } from './cache.js';
 
 const SETTINGS = { song_hong_de: { back: buildSongHongDe, front: buildSongHongDeFront, fg: buildForeground, meta: SETTING } };
 const CREATURES = { giao_long: { make: makeLongChain, paint: paintLongChain }, longchain: { make: makeLongChain, paint: paintLongChain } };
@@ -43,15 +44,20 @@ function build(api) {
   if (C) {
     const kind = CREATURES[C.id] || CREATURES.longchain;
     const chain = kind.make({ ...C.motion, t0: C.t0, t1: C.t1 });
-    layers.push(api.canvas((ctx, t) => kind.paint(ctx, chain, t, C.look || {}), { rect: [-1100, 620, 4200, 520], z: 1.7, res: 0.75, name: 'creature', blend: 'normal' }));
+    layers.push(api.canvas((ctx, t) => kind.paint(ctx, chain, t, C.look || {}), { rect: [-1100, 620, 4200, 520], z: 1.7, res: 0.75, name: 'creature', blend: 'normal',
+      // tách lớp chuyển động: ngoài cửa sổ xuất hiện, canvas rỗng → bỏ hẳn (không xoá/vẽ/tải texture 3150×390 mỗi khung)
+      visible: (t) => t > C.t0 - 1.2 && t < C.t1 + 1.2 }));
   }
   layers.push(...S.front(api, FILM).layers);
   // sương sát mặt nước tiền cảnh + màn sương nối cảnh
   layers.push(makeMist(api, { top: 960, bottom: 1240, z: 1.2, lobe: 100, seed: 5, drift: 10, density: 0.55 + 0.4 * (FILM.setting?.mist ?? 0.7), softness: 12, color: S.meta.PAPER }));
   layers.push(...S.fg(api, FILM).layers);
   layers.push(makeMist(api, { top: 120, bottom: 1300, z: 1.04, lobe: 170, rows: 4, seed: 9, drift: 26, density: 1.15, holes: 0.08, softness: 10, shade: 0.04, color: S.meta.PAPER, opacity: (t) => veilAt(t), name: 'veil' }));
+  // tuỳ chọn tăng tốc (film.render.cache_atmos): nướng sương/màn sương theo mốc, trộn chéo — xem cache.js
+  const CA = FILM.render?.cache_atmos;
+  const out = CA ? layers.flatMap((L) => (['mist', 'water-fog', 'veil'].includes(L.name) ? cacheShaderLayer(api, L, CA === true ? {} : CA) : [L])) : layers;
   return {
-    layers,
+    layers: out,
     camera: camAt,
     grade: (t) => {
       const b = beatAt(t), light = b.light ?? 1;
@@ -88,7 +94,7 @@ function overlay(t) {
   }
   const T = FILM.title_card;
   if (T && t >= T.start_s) {
-    const tl = t - T.start_s, p = clamp((tl - 0.3) / 1.8);
+    const tl = t - T.start_s, p = clamp((tl - 0.3) / (T.write_s ?? 1.8));
     c.save(); c.font = 'italic 500 96px "Cormorant Garamond"';
     const w = c.measureText(FILM.title).width, x = T.x ?? 170, y = T.y ?? 250;
     c.beginPath(); c.rect(x - 12, y - 110, (w + 24) * ss(p), 160); c.clip();
