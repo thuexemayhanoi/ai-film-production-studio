@@ -42,6 +42,14 @@ export function makeLongChain(spec = {}) {
   return { chainAt, head, N, seg, t0, t1 };
 }
 
+// canvas phụ dùng lại giữa các khung (lớn dần theo nhu cầu)
+const SCR = [];
+function scratch(i, w, h) {
+  let c = SCR[i];
+  if (!c || c.canvas.width < w || c.canvas.height < h) { const cv = new OffscreenCanvas(Math.max(w, c ? c.canvas.width : 0), Math.max(h, c ? c.canvas.height : 0)); c = SCR[i] = cv.getContext('2d'); }
+  return c;
+}
+
 // Vẽ giao long dưới nước lên một canvas layer (rest-space px).
 // look: { depth 0..1 (sâu = nhạt, mờ), band:[s0,s1] đoạn vảy nổi, scale_px, ink 0..1, width_px }
 export function paintLongChain(ctx, chain, t, look = {}) {
@@ -60,16 +68,24 @@ export function paintLongChain(ctx, chain, t, look = {}) {
   // 1) bóng thân chìm: dải mực loãng, mờ nhòe theo độ sâu
   const up = [], dn = [];
   for (let i = 0; i < N; i++) { const s = i / (N - 1), n = norm(i), w = width(s) / 2; up.push([P[i][0] + n[0] * w, P[i][1] + n[1] * w * 0.55]); dn.push([P[i][0] - n[0] * w, P[i][1] - n[1] * w * 0.55]); }
-  ctx.save();
-  ctx.filter = `blur(${(4 + depth * 10).toFixed(1)}px)`;
-  ctx.fillStyle = `rgba(20,18,16,${(vis * ink * mix(0.66, 0.34, depth)).toFixed(3)})`;
-  ctx.beginPath(); ctx.moveTo(up[0][0], up[0][1]); for (const p of up) ctx.lineTo(p[0], p[1]); for (let i = dn.length - 1; i >= 0; i--) ctx.lineTo(dn[i][0], dn[i][1]); ctx.closePath(); ctx.fill();
-  // lõi sống lưng đậm hơn một chút
-  ctx.filter = `blur(${(2 + depth * 5).toFixed(1)}px)`;
-  ctx.strokeStyle = `rgba(14,12,10,${(vis * ink * mix(0.6, 0.3, depth)).toFixed(3)})`;
-  ctx.lineCap = 'round';
-  for (let i = 1; i < N - 4; i++) { const s = i / (N - 1); ctx.lineWidth = width(s) * 0.28; ctx.beginPath(); ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); ctx.stroke(); }
-  ctx.restore();
+  // Vẽ mờ trên canvas phụ ½ độ phân giải, giới hạn theo bbox thân, chỉ 2 lần blur/khung (trước: 1 + ~51 nét, mỗi nét một blur
+  // → ~10 s/khung trên runner GitHub). Bán kính blur giữ nguyên theo pixel canvas đích.
+  const m = ctx.getTransform(), q = 0.5, rb = 4 + depth * 10, rs = 2 + depth * 5, pad = (rb * 3) / m.a;
+  let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+  for (const p of up.concat(dn)) { bx0 = Math.min(bx0, p[0]); by0 = Math.min(by0, p[1]); bx1 = Math.max(bx1, p[0]); by1 = Math.max(by1, p[1]); }
+  bx0 -= pad; by0 -= pad; bx1 += pad; by1 += pad;
+  const sw = Math.max(1, Math.ceil((bx1 - bx0) * m.a * q)), sh = Math.max(1, Math.ceil((by1 - by0) * m.d * q));
+  const SB = scratch(0, sw, sh), SS = scratch(1, sw, sh);
+  const toS = (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'none'; c.globalAlpha = 1; c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(m.a * q, 0, 0, m.d * q, -bx0 * m.a * q, -by0 * m.d * q); };
+  toS(SB); SB.filter = `blur(${(rb * q).toFixed(2)}px)`;
+  SB.fillStyle = `rgba(20,18,16,${(vis * ink * mix(0.66, 0.34, depth)).toFixed(3)})`;
+  SB.beginPath(); SB.moveTo(up[0][0], up[0][1]); for (const p of up) SB.lineTo(p[0], p[1]); for (let i = dn.length - 1; i >= 0; i--) SB.lineTo(dn[i][0], dn[i][1]); SB.closePath(); SB.fill();
+  // lõi sống lưng đậm hơn một chút: vẽ các nét không lọc, rồi làm mờ MỘT lần khi ghép vào lớp thân
+  toS(SS); SS.strokeStyle = `rgba(14,12,10,${(vis * ink * mix(0.6, 0.3, depth)).toFixed(3)})`; SS.lineCap = 'round';
+  for (let i = 1; i < N - 4; i++) { const s = i / (N - 1); SS.lineWidth = width(s) * 0.28; SS.beginPath(); SS.moveTo(P[i - 1][0], P[i - 1][1]); SS.lineTo(P[i][0], P[i][1]); SS.stroke(); }
+  SB.setTransform(1, 0, 0, 1, 0, 0); SB.filter = `blur(${(rs * q).toFixed(2)}px)`; SB.drawImage(SS.canvas, 0, 0); SB.filter = 'none';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(SB.canvas, 0, 0, sw, sh, bx0 * m.a + m.e, by0 * m.d + m.f, sw / q, sh / q); ctx.restore();
 
   // 2) dải vảy nổi: chỉ một đoạn [s0,s1] chạm mặt nước, độ nổi lượn theo thời gian dọc thân
   const [b0, b1] = look.band ?? [0.22, 0.52];
