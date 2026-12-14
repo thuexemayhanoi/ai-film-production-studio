@@ -1,0 +1,13 @@
+# Kiểm kê nguồn và quyền sử dụng thương mại
+
+| Tài nguyên đã kiểm | Quyền và cách dùng |
+|---|---|
+| [ZenStory tại `fae8c424`](https://github.com/zenstory-ai/drama-skills/tree/fae8c424cfce276224f8368ae8c311e2225d3546) | Cả 12 skill công khai khai báo MIT. Điều khoản cho phép sử dụng, sửa, phân phối và bán phần được cấp phép khi giữ thông báo. [Scene Production](skills/scene-production/SKILL.md) ánh xạ các vai trò hữu ích và gọi lại công cụ đã có. [MIT nguyên văn](skills/scene-production/LICENSE) |
+| [Dramake tại `9fb1c7c5`](https://github.com/xixihhhh/ai-short-drama-skill/tree/9fb1c7c54aed3a2c4b681fe91b921e00140e6966) | MIT cho phần mã và tài liệu của repo, cho phép sử dụng thương mại với điều kiện giữ thông báo. [Novel to Series](skills/novel-to-series/SKILL.md) chuyển thể phần thích nghi tiểu thuyết, Bible, storyboard, anti-slop review và delivery QA. [MIT nguyên văn](skills/novel-to-series/LICENSE) |
+| ZenStory screenshot/logo, mẫu media và overlay Remotion | Không đưa vào. Noto Sans SC và JetBrains Mono được overlay upstream ghi OFL riêng, không dùng trong bản này. Điều khoản engine Remotion và các provider tách khỏi MIT của skill. |
+| [Dramake Last Letter](https://github.com/xixihhhh/ai-short-drama-skill/blob/9fb1c7c54aed3a2c4b681fe91b921e00140e6966/examples/last-letter/README.en.md), cover và fixture edit-handoff | Ba still AI và cover thiếu hồ sơ quyền riêng đủ rõ. Fixture FFmpeg trùng vai trò kiểm thử cục bộ. Không đưa media upstream vào. |
+| Seedance, GPT Image, MiniMax, Wan hosted, ClipForge/HotClip, các installer và marketplace upstream | Không cài adapter, không bật provider. Mã MIT không cấp quyền đối với dịch vụ, model, giọng, hình đầu ra, thương hiệu hay phí dịch vụ. |
+| FFmpeg, FFprobe, Pillow, DejaVu và Flite | Dùng bản hệ thống, không đóng gói binary, model hoặc font. FFmpeg theo LGPL/GPL tùy build. Pillow theo [HPND](https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE). Nguồn, điều kiện font và từng giọng mẫu ở [hồ sơ pilot](examples/LOW-WATER-PROVENANCE.md). |
+| [actions/checkout `11bd7190`](https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/LICENSE) | MIT. Gọi action ghim SHA trên runner tự quản. |
+| ComfyUI, model và clip nguồn cục bộ | Không phân phối bản ComfyUI hay model. [ComfyUI](https://github.com/Comfy-Org/ComfyUI/blob/9088485f9e8b7df968a10e4a5d6b80266285e596/LICENSE) dùng GPL-3.0; từng checkpoint, ảnh tham chiếu, voice, font và clip có quyền độc lập. Backend đối chiếu khai báo thương mại và SHA-256 của tệp được duyệt. |
+| Blender 4.3.2 / Cycles | Dùng bản hệ thống để tạo cảnh 3D procedural gốc cho QA, không phân phối binary. [Giấy phép Blender](https://www.blender.org/about/license/) |

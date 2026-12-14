@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "id": "a-lamp-for-low-water",
+  "title": "A Lamp for Low Water",
+  "genre": "horror",
+  "visual_style": "2d",
+  "language": "en",
+  "rights": {
+    "source": "Original pilot prose, dialogue, cast and production design in LOW-WATER-PROVENANCE.md",
+    "license": "CC0-1.0",
+    "commercial_use": true
+  },
+  "library": {
+    "characters": {
+      "iris": {
+        "name": "Iris",
+        "face": "Round face, copper parted hair, warm medium skin, brass earring on the left.",
+        "voice": "slt",
+        "skin": "#c78868",
+        "hair": "#793b30",
+        "hair_style": "parted",
+        "accessory": "earring",
+        "wardrobes": {
+          "travel-coat": {
+            "description": "Russet wool travel coat brought home from the mainland.",
+            "color": "#9f4536"
+          },
+          "keeper-coat": {
+            "description": "Her mother's mustard storm coat from the watch room.",
+            "color": "#d69f43"
+          }
+        },
+        "default_wardrobe": "travel-coat"
+      },
+      "rowan": {
+        "name": "Rowan",
+        "face": "Long face, deep warm skin, short charcoal hair, square work glasses.",
+        "voice": "rms",
+        "skin": "#8a5343",
+        "hair": "#28242e",
+        "hair_style": "short",
+        "accessory": "glasses",
+        "wardrobes": {
+          "harbor-coat": {
+            "description": "Dark teal harbor work coat.",
+            "color": "#28736e"
+          }
+        },
+        "default_wardrobe": "harbor-coat"
+      }
+    },
+    "locations": {
+      "west-steps": {
+        "name": "West Steps",
+        "type": "shore",
+        "description": "Broken slate steps at the harbor edge. At low tide a second line of dark rocks emerges.",
+        "palette": {
+          "sky": "#12192f",
+          "horizon": "#394f67",
+          "water": "#243f56",
+          "accent": "#c0a37b"
+        }
+      },
+      "south-tower": {
+        "name": "South Tower",
+        "type": "tower",
+        "description": "A decommissioned lighthouse above the headland, on the landward side of the submerged road.",
+        "palette": {
+          "sky": "#17162e",
+          "horizon": "#494369",
+          "water": "#343a54",
+          "accent": "#c99e65"
+        }
+      },
+      "watch-room": {
+        "name": "Watch Room",
+        "type": "interior",
+        "description": "Former keeper's room with a west window, dry hooks above the door and a worn chart bench.",
+        "palette": {
+          "sky": "#242039",
+          "horizon": "#4a4259",
+          "water": "#303d4e",
+          "accent": "#b88a59"
+        }
+      },
+      "stone-stair": {
+        "name": "Stone Stair",
+        "type": "stairwell",
+        "description": "The tight spiral at the tower base. Salt on the steps catches light from the harbor.",
+        "palette": {
+          "sky": "#181b31",
+          "horizon": "#3e4960",
+          "water": "#283649",
+          "accent": "#a77f53"
+        }
+      }
+    },
+    "motions": {
+      "wait": {
+        "kind": "hold",
+        "description": "Stay still through the cut and take in the location."
+      },
+      "listen": {
+        "kind": "listen",
+        "description": "Break eye line, then listen toward the harbor."
+      },
+      "cross": {
+        "kind": "walk",
+        "description": "Walk against the coastal wind at a deliberate pace."
+      },
+      "offer": {
+        "kind": "gesture",
+        "description": "Lift one arm and share the object or the direction of travel."
+      },
+      "take": {
+        "kind": "reach",
+        "description": "Extend the near hand toward the practical light or prop."
+      },
+      "look-back": {
+        "kind": "turn",
+        "description": "Turn from the other character toward the incoming signal."
+      },
+      "startle": {
+        "kind": "recoil",
+        "description": "Recoil briefly at the unexpected bell or tremor."
+      }
+    }
+  },
+  "episodes": [
+    {
+      "id": "ep-01",
+      "title": "The Empty Tower",
+      "chapters": [
+        {
+          "id": "the-return",
+          "title": "The Return",
+          "synopsis": "Iris returns to the coast to lock her mother's decommissioned lighthouse. Rowan meets her at the abandoned west steps. From below the tide a bell strikes where there has been no bell for years.",
+          "beats": [
+            {
+              "id": "west-steps-establish",
+              "duration_s": 8,
+              "location": "west-steps",
+              "cast": [],
+              "motion": "wait",
+              "camera": "wide",
+              "lighting": "twilight",
+              "action": "Low water exposes the first of the West Steps below an empty harbor. Hold for the title.",
+              "dialogue": [],
+              "card": {
+                "title": "A Lamp for Low Water",
+                "subtitle": "Part One | The Empty Tower"
+              }
+            },
+            {
+              "id": "iris-arrives",
+              "duration_s": 10,
+              "location": "west-steps",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "cross",
+              "camera": "tracking",
+              "lighting": "twilight",
+              "action": "Iris stops at the steps in the coat she wore on the crossing. Rowan catches up to her.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "iris",
+                  "text": "I came for the tower key. The council can close it tomorrow.",
+                  "emotion": "calm"
+                },
+                {
+                  "at_s": 6,
+                  "who": "rowan",
+                  "text": "The night ferry is still on the water.",
+                  "emotion": "calm"
+                }
+              ],
+              "expression": {
+                "iris": "determined",
+                "rowan": "worried"
+              }
+            },
+            {
+              "id": "tower-signal",
+              "duration_s": 11,
+              "location": "south-tower",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "listen",
+              "camera": "low",
+              "lighting": "moonlight",
+              "action": "The dark lighthouse crowns the hill. Iris looks downhill as a bell sounds from the tide.",
+              "dialogue": [
+                {
+                  "at_s": 2,
+                  "who": "iris",
+                  "text": "I heard a bell by the steps.",
+                  "emotion": "calm"
+                },
+                {
+                  "at_s": 6,
+                  "who": "rowan",
+                  "text": "That bell came down the night your mother died.",
+                  "emotion": "worried"
+                }
+              ],
+              "expression": {
+                "iris": "surprised",
+                "rowan": "worried"
+              },
+              "sound": "bell",
+              "sound_at_s": 0.5
+            },
+            {
+              "id": "key-returned",
+              "duration_s": 10,
+              "location": "south-tower",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "offer",
+              "camera": "over-shoulder",
+              "lighting": "moonlight",
+              "action": "Rowan holds out the tower key. Iris hesitates before taking it.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "rowan",
+                  "text": "She gave me the key before the power went.",
+                  "emotion": "calm"
+                },
+                {
+                  "at_s": 6,
+                  "who": "iris",
+                  "text": "You could have told me.",
+                  "emotion": "worried"
+                }
+              ],
+              "prop": "key",
+              "expression": {
+                "iris": "worried",
+                "rowan": "soft"
+              },
+              "continuity_requires": {
+                "tower-key": "rowan"
+              },
+              "continuity_updates": {
+                "tower-key": "iris"
+              }
+            },
+            {
+              "id": "bell-under-water",
+              "duration_s": 10,
+              "location": "west-steps",
+              "cast": [],
+              "motion": "wait",
+              "camera": "detail",
+              "lighting": "warning",
+              "action": "Far below the harbor surface, the old bell goes still.",
+              "dialogue": [],
+              "prop": "bell",
+              "sound": "water"
+            }
+          ]
+        },
+        {
+          "id": "the-last-watch",
+          "title": "The Last Watch",
+          "synopsis": "In the watch room Iris puts on her mother's keeper coat. The dead radio suddenly relays the incoming ferry. Rowan produces an unopened note and the two confront the mistake they are about to repeat.",
+          "beats": [
+            {
+              "id": "mother-coat",
+              "duration_s": 11,
+              "location": "watch-room",
+              "cast": [
+                "iris"
+              ],
+              "motion": "take",
+              "camera": "medium",
+              "lighting": "lantern",
+              "action": "Iris puts on her mother's old storm coat from the hook and finds it still fits.",
+              "dialogue": [
+                {
+                  "at_s": 2,
+                  "who": "iris",
+                  "text": "I used to borrow this when she took the night watch.",
+                  "emotion": "soft"
+                }
+              ],
+              "wardrobe_changes": {
+                "iris": {
+                  "wardrobe": "keeper-coat",
+                  "reason": "Iris puts on the dry storm coat before returning to the water."
+                }
+              },
+              "expression": {
+                "iris": "soft"
+              },
+              "continuity_requires": {
+                "tower-key": "iris"
+              }
+            },
+            {
+              "id": "night-ferry-radio",
+              "duration_s": 10,
+              "location": "watch-room",
+              "cast": [
+                "rowan"
+              ],
+              "motion": "take",
+              "camera": "close",
+              "lighting": "lantern",
+              "action": "The dead radio lights. Rowan listens to the ferry call, then turns toward the chart.",
+              "dialogue": [
+                {
+                  "at_s": 2,
+                  "who": "rowan",
+                  "text": "They've lost the channel buoys. They're looking for the old tower.",
+                  "emotion": "worried"
+                }
+              ],
+              "prop": "radio",
+              "expression": {
+                "rowan": "worried"
+              },
+              "sound": "static"
+            },
+            {
+              "id": "keeper-note",
+              "duration_s": 11,
+              "location": "watch-room",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "offer",
+              "camera": "medium",
+              "lighting": "lantern",
+              "action": "Rowan unfolds the keeper's final note and hands it to Iris.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "rowan",
+                  "text": "I found this in her pocket. I should have sent it.",
+                  "emotion": "calm"
+                },
+                {
+                  "at_s": 6,
+                  "who": "iris",
+                  "text": "Let me read it.",
+                  "emotion": "soft"
+                }
+              ],
+              "prop": "letter",
+              "continuity_requires": {
+                "keeper-note": "sealed"
+              },
+              "continuity_updates": {
+                "keeper-note": "with-iris"
+              }
+            },
+            {
+              "id": "read-the-note",
+              "duration_s": 10,
+              "location": "watch-room",
+              "cast": [
+                "iris"
+              ],
+              "motion": "listen",
+              "camera": "close",
+              "lighting": "lantern",
+              "action": "Iris reads aloud, following her mother's pencil line under the last sentence.",
+              "dialogue": [
+                {
+                  "at_s": 2,
+                  "who": "iris",
+                  "text": "At low water, set your lamp on the bottom stair. Wait for the turn.",
+                  "emotion": "determined"
+                }
+              ],
+              "prop": "letter",
+              "expression": {
+                "iris": "determined"
+              },
+              "continuity_requires": {
+                "keeper-note": "with-iris"
+              }
+            },
+            {
+              "id": "the-bell-again",
+              "duration_s": 11,
+              "location": "stone-stair",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "startle",
+              "camera": "push-in",
+              "lighting": "warning",
+              "action": "A second toll cuts through the room. Beyond the stair window the ferry is almost at the rocks.",
+              "dialogue": [
+                {
+                  "at_s": 2,
+                  "who": "rowan",
+                  "text": "They're already outside the harbor mouth.",
+                  "emotion": "worried"
+                },
+                {
+                  "at_s": 6,
+                  "who": "iris",
+                  "text": "Get the lamp. I know the stair.",
+                  "emotion": "determined"
+                }
+              ],
+              "expression": {
+                "iris": "determined",
+                "rowan": "surprised"
+              },
+              "continuity_requires": {
+                "lamp": "watch-room",
+                "ferry": "at-sea"
+              },
+              "continuity_updates": {
+                "lamp": "with-rowan",
+                "ferry": "approaching"
+              },
+              "sound": "bell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ep-02",
+      "title": "Wait for the Turn",
+      "chapters": [
+        {
+          "id": "down-to-the-light",
+          "title": "Down to the Light",
+          "synopsis": "Iris and Rowan take the lamp down the lighthouse stair. Rowan admits why he never returned to the water after the wreck. Iris needs him to face the tide with her now.",
+          "beats": [
+            {
+              "id": "lamp-stair",
+              "duration_s": 8,
+              "location": "stone-stair",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "cross",
+              "camera": "high",
+              "lighting": "lantern",
+              "action": "Iris leads down the stone stair in the mustard storm coat. Rowan carries the unlit spare lantern.",
+              "dialogue": [],
+              "card": {
+                "title": "Wait for the Turn",
+                "subtitle": "Part Two | A Lamp for Low Water"
+              },
+              "continuity_requires": {
+                "lamp": "with-rowan",
+                "ferry": "approaching"
+              }
+            },
+            {
+              "id": "what-came-back",
+              "duration_s": 10,
+              "location": "stone-stair",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "look-back",
+              "camera": "over-shoulder",
+              "lighting": "storm",
+              "action": "Rowan stops one landing above Iris. He talks down to her with his eyes on the window.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "rowan",
+                  "text": "The night we lost her, I saw the light go out three times.",
+                  "emotion": "worried"
+                },
+                {
+                  "at_s": 7,
+                  "who": "iris",
+                  "text": "Look at me, Rowan.",
+                  "emotion": "soft"
+                }
+              ],
+              "expression": {
+                "iris": "soft",
+                "rowan": "worried"
+              }
+            },
+            {
+              "id": "take-the-lantern",
+              "duration_s": 10,
+              "location": "stone-stair",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "offer",
+              "camera": "medium",
+              "lighting": "lantern",
+              "action": "Iris holds out her hand. Rowan gives her the lantern and follows her down.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "iris",
+                  "text": "I'll light it. I need you beside me when the tide comes in.",
+                  "emotion": "determined"
+                },
+                {
+                  "at_s": 7,
+                  "who": "rowan",
+                  "text": "I'm right here.",
+                  "emotion": "soft"
+                }
+              ],
+              "prop": "lantern",
+              "expression": {
+                "iris": "determined",
+                "rowan": "soft"
+              },
+              "continuity_requires": {
+                "lamp": "with-rowan"
+              },
+              "continuity_updates": {
+                "lamp": "with-iris"
+              }
+            },
+            {
+              "id": "third-toll",
+              "duration_s": 9,
+              "location": "west-steps",
+              "cast": [],
+              "motion": "wait",
+              "camera": "detail",
+              "lighting": "warning",
+              "action": "The bell sounds a third time. No boat has turned yet.",
+              "dialogue": [],
+              "prop": "bell"
+            },
+            {
+              "id": "lowest-stair",
+              "duration_s": 11,
+              "location": "west-steps",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "cross",
+              "camera": "pan-right",
+              "lighting": "storm",
+              "action": "They leave the tower and follow the exposed steps down to the furthest dry stone.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "rowan",
+                  "text": "The next wave will cover this one.",
+                  "emotion": "worried"
+                },
+                {
+                  "at_s": 6,
+                  "who": "iris",
+                  "text": "Then we stay for one wave.",
+                  "emotion": "determined"
+                }
+              ],
+              "expression": {
+                "iris": "determined",
+                "rowan": "worried"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hold-the-light",
+          "title": "Hold the Light",
+          "synopsis": "Iris sets the lamp on the lowest stair. The ferry follows its light around the rocks. By dawn the phantom bell is quiet. Iris asks Rowan to help repair the stairs before the next tide.",
+          "beats": [
+            {
+              "id": "set-the-light",
+              "duration_s": 10,
+              "location": "west-steps",
+              "cast": [
+                "iris"
+              ],
+              "motion": "take",
+              "camera": "detail",
+              "lighting": "lantern",
+              "action": "Iris sets the small lantern on the bottom stair and shields the flame from the wind.",
+              "dialogue": [],
+              "prop": "lantern",
+              "expression": {
+                "iris": "determined"
+              },
+              "continuity_requires": {
+                "lamp": "with-iris"
+              },
+              "continuity_updates": {
+                "lamp": "bottom-stair"
+              }
+            },
+            {
+              "id": "wrong-way",
+              "duration_s": 10,
+              "location": "west-steps",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "listen",
+              "camera": "wide",
+              "lighting": "storm",
+              "action": "The dark harbor mouth holds. Iris watches the approaching running light as Rowan keeps her balance.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "rowan",
+                  "text": "I can see their red light. They're still coming straight at us.",
+                  "emotion": "worried"
+                },
+                {
+                  "at_s": 7,
+                  "who": "iris",
+                  "text": "Wait for the turn.",
+                  "emotion": "calm"
+                }
+              ],
+              "expression": {
+                "iris": "determined",
+                "rowan": "worried"
+              }
+            },
+            {
+              "id": "the-ferry-turns",
+              "duration_s": 11,
+              "location": "west-steps",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "look-back",
+              "camera": "pan-left",
+              "lighting": "lantern",
+              "action": "The red running light slides across the water as the ferry turns into the old channel.",
+              "dialogue": [
+                {
+                  "at_s": 2,
+                  "who": "rowan",
+                  "text": "They saw it. They're turning west.",
+                  "emotion": "surprised"
+                },
+                {
+                  "at_s": 7,
+                  "who": "iris",
+                  "text": "She knew they would.",
+                  "emotion": "soft"
+                }
+              ],
+              "expression": {
+                "iris": "soft",
+                "rowan": "surprised"
+              },
+              "continuity_requires": {
+                "lamp": "bottom-stair",
+                "ferry": "approaching"
+              },
+              "continuity_updates": {
+                "ferry": "west-channel"
+              }
+            },
+            {
+              "id": "after-the-tide",
+              "duration_s": 13,
+              "location": "south-tower",
+              "cast": [
+                "iris",
+                "rowan"
+              ],
+              "motion": "offer",
+              "camera": "medium",
+              "lighting": "dawn",
+              "action": "Daylight opens behind the lighthouse. Iris keeps the key in her coat and faces the west steps.",
+              "dialogue": [
+                {
+                  "at_s": 1,
+                  "who": "iris",
+                  "text": "Before the next tide, we should fix that broken step.",
+                  "emotion": "soft"
+                },
+                {
+                  "at_s": 7,
+                  "who": "rowan",
+                  "text": "I'll bring the tools.",
+                  "emotion": "soft"
+                }
+              ],
+              "expression": {
+                "iris": "soft",
+                "rowan": "soft"
+              },
+              "continuity_requires": {
+                "tower-key": "iris",
+                "ferry": "west-channel"
+              }
+            },
+            {
+              "id": "hold-the-harbor",
+              "duration_s": 13,
+              "location": "west-steps",
+              "cast": [],
+              "motion": "wait",
+              "camera": "wide",
+              "lighting": "dawn",
+              "action": "The last tide slips back past the light. Hold the coast at dawn for the end title.",
+              "dialogue": [],
+              "card": {
+                "title": "A Lamp for Low Water",
+                "subtitle": "End of the pilot"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "initial_state": {
+    "tower-key": "rowan",
+    "keeper-note": "sealed",
+    "lamp": "watch-room",
+    "ferry": "at-sea"
+  }
+}

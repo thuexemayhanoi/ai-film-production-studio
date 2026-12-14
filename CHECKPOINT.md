@@ -27,3 +27,9 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. Giới hạn đo thật: Qwen CPU RTF ~6, RSS ~5 GB; Qwen có thể sinh lan man (đã thêm giới hạn token); Whisper-small nghe sai câu Việt rất ngắn. Chi tiết `runs/CP03-voice-director/REPORT.md`.
 ## Phiên sau
 Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voice_director/README.md`. Giữ `voice_bible.lock.json` của từng bộ phim trong thư mục bộ phim đó và dùng lại cho mọi tập. Không chạy Qwen song song với render nặng trên máy ≤ 6 GB.
+
+# CHECKPOINT · CP04 · Serial Studio (2026-12-14)
+
+- Hai skill cục bộ bổ sung chuyển thể và điều phối cảnh theo giấy phép MIT của ZenStory và Dramake. Nguồn, phiên bản và loại trừ ở `serial_studio/LICENSES.md`.
+- Pilot **A Lamp for Low Water**, 207 giây, hai tập và 25 cue. MP4, cache chạy lại, checkpoint khi ngắt và các smoke của pipeline cũ đều có số đo trong `serial_studio/QA.md`.
+- Production chấp nhận 10–60 phút mỗi tập. Tuyến clip đã xuất và giải mã đủ 30 phút từ cảnh lặp Blender. Ảnh ComfyUI thật, GPU, workflow Actions trên runner và QA người thật/khẩu hình ở trạng thái chưa nghiệm thu. Dùng tài liệu Serial Studio và các sheet CP04 để xem phạm vi đã kiểm.
