@@ -1,0 +1,155 @@
+name: CP07 thủy mặc "Giao long sông Hồng" (manifest → render CPU → QA)
+
+# plan: director.py dùng manifest API đã lưu (0 lượt gọi nếu đề bài không đổi); thiếu manifest + có secret thì gọi 1 lượt;
+#       không có key thì dùng manifest mẫu và ghi rõ trạng thái. Sau đó tổng hợp âm thanh + lời dẫn edge-tts.
+# render: 4 shard Chromium headless (SwiftShader) → JPEG → H.264. assemble: ghép, −14 LUFS, BT.709, QA, đẩy renders/<run_id>.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/pilot-ink-giao-long"]
+    paths: ["runs/CP07-ink-giao-long/**", ".github/workflows/cp07-ink.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cp07-ink-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUN_DIR: runs/CP07-ink-giao-long
+  SHARDS: "4"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cài Python deps, FFmpeg, Piper (dự phòng giọng)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q anthropic numpy scipy numba edge-tts piper-tts==1.2.0
+          mkdir -p /tmp/voice && cd /tmp/voice
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium
+          curl -fsSL -o vi.onnx "$B/vi_VN-vais1000-medium.onnx" && curl -fsSL -o vi.onnx.json "$B/vi_VN-vais1000-medium.onnx.json" || true
+      - name: Bước mô hình (kịch bản + storyboard + shot manifest) — ưu tiên cache
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: |
+          cd $RUN_DIR
+          python3 scripts/director.py
+          cat out/api_status.json
+      - name: Âm thanh (nước, đàn bầu, cổ cầm, trống, chiêng) + lời dẫn tiếng Việt
+        env:
+          PIPER_MODEL: /tmp/voice/vi.onnx
+        run: |
+          mkdir -p plan && cp $RUN_DIR/out/manifest.json plan/film.json
+          t0=$(date +%s)
+          python3 $RUN_DIR/scripts/audio.py plan/film.json plan
+          echo "{\"audio_s\":$(( $(date +%s)-t0 ))}" > plan/timing_audio.json
+          cp $RUN_DIR/out/api_status.json plan/api_status_ci.json
+          cp $RUN_DIR/out/api_ledger.json plan/api_ledger.json 2>/dev/null || true
+          cat plan/status.json | head -c 600
+      - id: s
+        run: echo "shards=$(python3 -c "print(list(range(${SHARDS})))")" >> $GITHUB_OUTPUT
+      - name: Gửi plan qua nhánh tạm
+        run: bash runs/CP04-trailer15/scripts/push_part.sh plan plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cài FFmpeg + Playwright Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          cd $RUN_DIR/scripts && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Lấy film.json từ plan
+        run: |
+          git fetch -q --depth 1 origin "work/${{ github.run_id }}/plan"
+          git show FETCH_HEAD:film.json > $RUN_DIR/engine/film.json
+          python3 -c "import json;m=json.load(open('$RUN_DIR/engine/film.json'));print(m['duration_s'],m['narration'].get('dur_s'))"
+      - name: Render shard ${{ matrix.shard }}/${{ env.SHARDS }} (1920×1080, 24 fps)
+        run: |
+          mkdir -p frames out
+          t0=$(date +%s)
+          node $RUN_DIR/scripts/render.mjs $RUN_DIR/engine frames --worker ${{ matrix.shard }} $SHARDS | tee render.log | grep -E "ERR|INFO setup|INFO done|f_0*(0|48)0 " || true
+          if grep -q '^ERR' render.log; then echo "::error::Lỗi render"; grep '^ERR' render.log | head; exit 1; fi
+          n=$(ls frames | wc -l); t1=$(date +%s); first=$(ls frames | head -1 | sed 's/f_0*\([0-9]*\)\.jpg/\1/'); first=${first:-0}
+          test "$n" -gt 0
+          ffmpeg -v error -y -framerate 24 -start_number "$first" -i 'frames/f_%05d.jpg' -frames:v "$n" -c:v libx264 -preset medium -crf 16 \
+            -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 24 out/part_${{ matrix.shard }}.mp4
+          echo "{\"shard\":${{ matrix.shard }},\"frames\":$n,\"first\":$first,\"render_s\":$((t1-t0)),\"s_per_frame\":$(python3 -c "print(round(($t1-$t0)/$n,2))"),\"cpus\":$(nproc)}" | tee out/timing_${{ matrix.shard }}.json
+          cp render.log out/render_${{ matrix.shard }}.log
+      - name: Gửi phần qua nhánh tạm
+        run: bash runs/CP04-trailer15/scripts/push_part.sh out "s${{ matrix.shard }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài FFmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Lấy plan + các phần
+        run: |
+          mkdir -p parts
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git fetch -q --depth 1 origin "$b" && git --work-tree=parts checkout FETCH_HEAD -- . && git reset -q
+          done
+          ls -la parts
+      - name: Ghép, master −14 LUFS, BT.709, QA
+        run: |
+          mkdir -p deliver
+          t0=$(date +%s)
+          bash $RUN_DIR/scripts/assemble.sh parts parts/premix.wav deliver
+          cp parts/timing_*.json parts/status.json parts/api_status_ci.json parts/film.json deliver/ 2>/dev/null || true
+          cp parts/api_ledger.json deliver/ 2>/dev/null || true
+          python3 - <<'EOF'
+          import json, glob
+          t = [json.load(open(f)) for f in sorted(glob.glob('deliver/timing_[0-9]*.json'))]
+          s = {'shards': t, 'render_wall_s': max(x['render_s'] for x in t), 'render_cpu_s': sum(x['render_s'] for x in t),
+               'frames': sum(x['frames'] for x in t)}
+          json.dump(s, open('deliver/timing_summary.json', 'w'), indent=1); print(s)
+          EOF
+          echo "{\"assemble_s\":$(( $(date +%s)-t0 ))}" > deliver/timing_assemble.json
+          ffmpeg -v error -y -i deliver/film.mp4 -vf "select='eq(n\,96)+eq(n\,360)+eq(n\,600)+eq(n\,800)',scale=640:-2,tile=2x2" -frames:v 1 deliver/contact_sheet.jpg || true
+          ls -la deliver
+      - name: Đẩy kết quả lên nhánh renders/${{ github.run_id }}
+        if: always()
+        run: |
+          cd deliver
+          [ -f film.mp4 ] && ffmpeg -v error -y -i film.mp4 -vf scale=1280:-2 -c:v libx264 -preset medium -crf 26 -c:a aac -b:a 128k -movflags +faststart preview_720p.mp4 || true
+          [ -f film.mp4 ] && sha256sum film.mp4 > film.mp4.sha256
+          git init -q && git checkout -q -b renders/${{ github.run_id }}
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.postBuffer 524288000
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "CP07 Giao long sông Hồng · run ${{ github.run_id }} từ ${{ github.sha }}"
+          for k in 1 2 3 4; do git push -q "$URL" HEAD:refs/heads/renders/${{ github.run_id }} && break; sleep $((k*10)); done
+      - name: Xoá nhánh tạm (chỉ khi thành công)
+        if: success()
+        run: |
+          for b in $(git ls-remote --heads origin "work/${{ github.run_id }}/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git push -q origin --delete "$b" || true
+          done

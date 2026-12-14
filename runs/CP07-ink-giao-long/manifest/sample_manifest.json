@@ -1,0 +1,34 @@
+{
+ "title": "Giao long sông Hồng",
+ "logline": "Một buổi sớm mù sương, nước sông Hồng bỗng chảy ngược và một bóng dài lướt qua chân đê.",
+ "duration_s": 40,
+ "narration": {"text": "Người ven đê vẫn kể: hễ nước sông Hồng chảy ngược trong sương sớm, ấy là giao long đang lặng lẽ trở về.", "start_s": 4.0, "delivery": "trầm, chậm, như kể chuyện bên bếp lửa"},
+ "script": [
+  {"beat": "Bờ sông mù sương", "action": "Sương phủ bãi lau; đê và lũy tre được vẽ ra từng nét; mặt nước là giấy trống."},
+  {"beat": "Nước chảy ngược", "action": "Sóng song song và vòng gợn trôi ngược chiều; một lá bèo trôi lên phía thượng nguồn."},
+  {"beat": "Bóng qua chân đê", "action": "Im lặng. Một bóng mực nhạt dài uốn lượn dưới nước, để lại vệt sóng chữ V, rồi tan vào sương."},
+  {"beat": "Nước lặng", "action": "Trở lại khung bờ sông; một vòng gợn cuối cùng; tên phim viết lên giấy, con dấu son."}
+ ],
+ "storyboard": [
+  {"shot_id": "S1", "frame": "Toàn cảnh bờ sông, núi xa nhạt, đê chéo góc dưới phải, lũy tre trên đê.", "composition": "Nửa trên và giữa là sương và nước trống.", "ink": "Núi xa sắc thanh, đê sắc đạm, tre sắc nùng."},
+  {"shot_id": "S2", "frame": "Cận mặt nước, sóng song song trôi phải sang trái, lá bèo nhỏ.", "composition": "Sóng dày ở mép dưới, phía trên trống.", "ink": "Sóng trọng/đạm, vòng gợn khô."},
+  {"shot_id": "S3", "frame": "Chân đê thấp chạy ngang khung, bóng dài lướt dưới nước từ phải sang trái.", "composition": "Đê sẫm ở mép trên, nước chiếm hai phần ba dưới.", "ink": "Bóng rồng sắc đạm loang, sống lưng vài nét nùng."},
+  {"shot_id": "S4", "frame": "Lặp lại khung S1, nước lặng, chữ đề và con dấu.", "composition": "Chữ đề ở khoảng trống trên trái.", "ink": "Nhạt hơn S1, chỉ son ở con dấu."}
+ ],
+ "shots": [
+  {"id": "S1", "kind": "mist_bank", "dur_s": 11, "camera": {"move": "pan_rl", "amount": 0.35}, "mist": 0.75, "ink": 0.6, "flow": 0.2,
+   "elements": ["far_hills", "dyke", "bamboo", "reeds"], "dragon": {"present": false, "depth": 0.5, "speed": 0.3, "length": 0.6}, "transition_in": "none",
+   "sfx": [{"at_s": 0, "kind": "water_lap", "gain": 0.6}, {"at_s": 0.5, "kind": "wind_reeds", "gain": 0.4}, {"at_s": 1.5, "kind": "danbau", "gain": 0.5}, {"at_s": 8.5, "kind": "drip", "gain": 0.5}]},
+  {"id": "S2", "kind": "upstream_ripples", "dur_s": 10, "camera": {"move": "push_in", "amount": 0.3}, "mist": 0.4, "ink": 0.55, "flow": -0.8,
+   "elements": ["ripples", "drifting_leaf"], "dragon": {"present": false, "depth": 0.5, "speed": 0.3, "length": 0.6}, "transition_in": "ink_bloom",
+   "sfx": [{"at_s": 0, "kind": "water_lap", "gain": 0.7}, {"at_s": 2, "kind": "guqin", "gain": 0.45}, {"at_s": 6.5, "kind": "drip", "gain": 0.6}, {"at_s": 8.8, "kind": "silence", "gain": 1}]},
+  {"id": "S3", "kind": "dragon_dyke", "dur_s": 12, "camera": {"move": "locked", "amount": 0.1}, "mist": 0.5, "ink": 0.65, "flow": -0.6,
+   "elements": ["dyke", "reeds", "ripples"], "dragon": {"present": true, "depth": 0.55, "speed": 0.45, "length": 0.75}, "transition_in": "mist",
+   "sfx": [{"at_s": 1.2, "kind": "drum_low", "gain": 0.8}, {"at_s": 1.4, "kind": "water_lap", "gain": 0.8}, {"at_s": 7, "kind": "danbau", "gain": 0.5}]},
+  {"id": "S4", "kind": "coda", "dur_s": 7, "camera": {"move": "pull_back", "amount": 0.2}, "mist": 0.7, "ink": 0.45, "flow": 0.0,
+   "elements": ["far_hills", "dyke", "bamboo", "ripples", "title", "seal"], "dragon": {"present": false, "depth": 0.5, "speed": 0.3, "length": 0.6}, "transition_in": "ink_bloom",
+   "sfx": [{"at_s": 0.5, "kind": "drip", "gain": 0.5}, {"at_s": 3.2, "kind": "gong_small", "gain": 0.5}, {"at_s": 1, "kind": "water_lap", "gain": 0.4}]}
+ ],
+ "red_accent": "Chỉ con dấu son ở cảnh cuối.",
+ "music": {"mode": "ngũ cung Bắc (Do Re Fa Sol La), nốt thưa, luyến bằng bồi âm", "notes": "Nốt đàn bầu ở đầu phim, im lặng trước khi bóng rồng qua, trống trầm khi bóng xuất hiện."}
+}

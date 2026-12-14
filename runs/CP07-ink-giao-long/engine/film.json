@@ -1,0 +1,258 @@
+{
+ "title": "Giao long sông Hồng",
+ "logline": "Một buổi sớm mù sương ven sông Hồng, mặt nước bỗng trôi ngược dòng và một bóng mực dài lặng lẽ lướt qua chân đê, đúng như lời người già vẫn kể.",
+ "duration_s": 38.0,
+ "narration": {
+  "text": "Người già ven sông vẫn dặn con cháu rằng hễ nước quay đầu chảy ngược, ấy là giao long đang lặng lẽ về nguồn.",
+  "start_s": 2.0,
+  "delivery": "Giọng nam trầm, chậm, hơi khàn như kể bên bếp lửa; ngắt nhẹ sau 'chảy ngược', hạ giọng ở 'về nguồn'; không nhấn kịch tính.",
+  "dur_s": null
+ },
+ "script": [
+  {
+   "beat": "Bờ sông mù sương",
+   "action": "Giấy dó trống, mực loang mở ra dãy núi xa nhòe trong sương; nét đê đất kéo ngang, lũy tre và bãi lau được vẽ ra từng nét. Máy lia chậm từ phải sang trái. Lời dẫn cất lên khi khung còn trống và yên."
+  },
+  {
+   "beat": "Nước chảy ngược",
+   "action": "Sương dạt, cận mặt nước: những vệt sóng song song và vòng gợn trôi từ phải sang trái, ngược chiều dòng. Một chiếc lá bèo nhỏ xoay nhẹ rồi trôi ngược. Tiếng giọt nước rơi thưa."
+  },
+  {
+   "beat": "Bóng giao long",
+   "action": "Chân đê thấp, lau rủ. Im lặng gần như tuyệt đối. Một bóng mực nhạt dài, uốn lượn dưới nước, chỉ lộ lưng và vệt sóng chữ V, lướt qua chân đê; không thấy rõ đầu. Một tiếng trống trầm khi bóng đi qua, rồi nước vỗ trở lại."
+  },
+  {
+   "beat": "Kết",
+   "action": "Mực loang đưa về khung bờ sông ban đầu, mặt nước lặng như gương. Tên phim được viết nghiêng lên khoảng giấy trống, con dấu son đóng xuống cùng một tiếng chiêng nhỏ."
+  }
+ ],
+ "storyboard": [
+  {
+   "shot_id": "S1",
+   "frame": "Toàn cảnh bờ sông Hồng sớm mai: núi xa tan trong sương, đê đất chạy ngang một phần ba dưới, lũy tre bên phải, bãi lau mép nước.",
+   "composition": "Đường đê ở một phần ba dưới; nửa trên gần như giấy trống làm trời và sương, khoảng 75% khung để trống; mặt nước trống ở tiền cảnh để đặt dòng đề lời dẫn.",
+   "ink": "Núi xa mực thanh rất nhạt, đê mực nhạt, tre mực nặng với vài nét đặc ở đốt, lau mực đậm nét khô mảnh."
+  },
+  {
+   "shot_id": "S2",
+   "frame": "Cận mặt nước, góc hơi nhìn xuống: sóng song song, vòng gợn và một lá bèo trôi từ phải sang trái.",
+   "composition": "Sóng tập trung một dải chéo giữa khung, hai góc trên trái và dưới phải để trống giấy; lá bèo ở một phần ba phải, khoảng 65% giấy trống.",
+   "ink": "Sóng mực nhạt và thanh, vòng gợn nét mảnh mực nặng, lá bèo một chấm mực đậm duy nhất làm điểm nhìn."
+  },
+  {
+   "shot_id": "S3",
+   "frame": "Chân đê thấp sát mặt nước, vài cụm lau; dưới nước một bóng dài uốn lượn lướt qua để lại vệt sóng chữ V.",
+   "composition": "Bờ đê chiếm dải hẹp trên cùng; mặt nước rộng gần như trống, bóng giao long đi ngang từ phải sang trái ở một phần ba dưới, đầu luôn chìm trong sương, khoảng 70% giấy trống.",
+   "ink": "Bóng rồng mực thanh loang mờ viền, vệt chữ V mực nhạt, lau mực đậm, đê mực nặng; không chỗ nào đặc hơn cụm lau."
+  },
+  {
+   "shot_id": "S4",
+   "frame": "Lặp lại khung bờ sông ban đầu, nước lặng không gợn; tên phim viết nghiêng và con dấu son nhỏ.",
+   "composition": "Như S1 nhưng máy lùi xa hơn, giấy trống khoảng 80%; dòng chữ đề nghiêng ở góc trên phải, con dấu son ngay cuối dòng.",
+   "ink": "Toàn khung nhạt hơn S1 một bậc, chữ đề mực đặc nét bút lông, con dấu là mảng son duy nhất của phim."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "kind": "mist_bank",
+   "dur_s": 11.0,
+   "camera": {
+    "move": "pan_rl",
+    "amount": 0.25
+   },
+   "mist": 0.75,
+   "ink": 0.45,
+   "flow": 0.15,
+   "elements": [
+    "far_hills",
+    "dyke",
+    "bamboo",
+    "reeds"
+   ],
+   "dragon": {
+    "present": false,
+    "depth": 0,
+    "speed": 0,
+    "length": 0
+   },
+   "transition_in": "none",
+   "sfx": [
+    {
+     "at_s": 0,
+     "kind": "water_lap",
+     "gain": 0.3
+    },
+    {
+     "at_s": 1.0,
+     "kind": "wind_reeds",
+     "gain": 0.25
+    },
+    {
+     "at_s": 9.5,
+     "kind": "danbau",
+     "gain": 0.22
+    }
+   ],
+   "start_s": 0.0
+  },
+  {
+   "id": "S2",
+   "kind": "upstream_ripples",
+   "dur_s": 9.0,
+   "camera": {
+    "move": "push_in",
+    "amount": 0.2
+   },
+   "mist": 0.4,
+   "ink": 0.55,
+   "flow": -0.6,
+   "elements": [
+    "ripples",
+    "drifting_leaf"
+   ],
+   "dragon": {
+    "present": false,
+    "depth": 0,
+    "speed": 0,
+    "length": 0
+   },
+   "transition_in": "mist",
+   "sfx": [
+    {
+     "at_s": 0,
+     "kind": "water_lap",
+     "gain": 0.2
+    },
+    {
+     "at_s": 1.5,
+     "kind": "drip",
+     "gain": 0.4
+    },
+    {
+     "at_s": 4.5,
+     "kind": "guqin",
+     "gain": 0.2
+    },
+    {
+     "at_s": 7.0,
+     "kind": "drip",
+     "gain": 0.25
+    }
+   ],
+   "start_s": 11.0
+  },
+  {
+   "id": "S3",
+   "kind": "dragon_dyke",
+   "dur_s": 10.0,
+   "camera": {
+    "move": "locked",
+    "amount": 0
+   },
+   "mist": 0.5,
+   "ink": 0.6,
+   "flow": -0.85,
+   "elements": [
+    "dyke",
+    "reeds",
+    "ripples"
+   ],
+   "dragon": {
+    "present": true,
+    "depth": 0.6,
+    "speed": 0.35,
+    "length": 0.9
+   },
+   "transition_in": "mist",
+   "sfx": [
+    {
+     "at_s": 0,
+     "kind": "silence",
+     "gain": 1
+    },
+    {
+     "at_s": 4.5,
+     "kind": "drum_low",
+     "gain": 0.7
+    },
+    {
+     "at_s": 6.5,
+     "kind": "water_lap",
+     "gain": 0.35
+    },
+    {
+     "at_s": 8.5,
+     "kind": "wind_reeds",
+     "gain": 0.2
+    }
+   ],
+   "start_s": 20.0
+  },
+  {
+   "id": "S4",
+   "kind": "coda",
+   "dur_s": 8.0,
+   "camera": {
+    "move": "pull_back",
+    "amount": 0.2
+   },
+   "mist": 0.65,
+   "ink": 0.4,
+   "flow": 0.0,
+   "elements": [
+    "far_hills",
+    "dyke",
+    "bamboo",
+    "reeds",
+    "title",
+    "seal"
+   ],
+   "dragon": {
+    "present": false,
+    "depth": 0,
+    "speed": 0,
+    "length": 0
+   },
+   "transition_in": "ink_bloom",
+   "sfx": [
+    {
+     "at_s": 0,
+     "kind": "water_lap",
+     "gain": 0.15
+    },
+    {
+     "at_s": 1.5,
+     "kind": "danbau",
+     "gain": 0.25
+    },
+    {
+     "at_s": 5.5,
+     "kind": "gong_small",
+     "gain": 0.3
+    },
+    {
+     "at_s": 7.0,
+     "kind": "silence",
+     "gain": 1
+    }
+   ],
+   "start_s": 30.0
+  }
+ ],
+ "red_accent": "Chỉ một màu son duy nhất: con dấu son vuông nhỏ đóng ở cuối dòng tên phim trong shot kết, cùng ô son tí hon ở đầu mỗi dòng chữ đề phụ đề; ngoài ra toàn phim chỉ có mực đen năm sắc độ trên giấy dó.",
+ "music": {
+  "mode": "Ngũ cung điệu Bắc (cung, thương, giốc, chủy, vũ), nhịp tự do, rất chậm",
+  "notes": "Đàn bầu luyến một nốt dài ở cuối S1 sau lời dẫn; cổ cầm gảy ba nốt thưa giữa S2; S3 bỏ hẳn nhạc, im lặng cho tới tiếng trống trầm duy nhất khi bóng giao long qua chân đê; S4 đàn bầu nhắc lại nốt mở đầu hạ một quãng, tắt dần trước tiếng chiêng nhỏ lúc đóng dấu."
+ },
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "_meta": {
+  "source": "api",
+  "brief_hash": "df4915ec0b6411eb",
+  "model": "claude-opus-5-5",
+  "request_id": null,
+  "normalize_warnings": []
+ }
+}
