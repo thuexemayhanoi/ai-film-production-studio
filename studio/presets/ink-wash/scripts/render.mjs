@@ -1,5 +1,5 @@
 // Preset ink-wash · render khung JPEG bằng Chromium headless + SwiftShader (theo harness CP05/CP07).
-// usage: node render.mjs <presetDir> <film.json> <framesDir> [--worker i n] [--times t1,t2] [--yuv out.mp4]
+// usage: node render.mjs <presetDir> <film.json> <framesDir> [--worker i n [--blocks B]] [--times t1,t2] [--yuv out.mp4]
 // --yuv: đường nhanh — đọc yuv420p trên GPU, đẩy khung thô (POST nhị phân) thẳng vào FFmpeg libx264, không qua JPEG.
 // Phục vụ presetDir làm web root, chép film.json vào runtime/film.json, mở runtime/index.html.
 import { chromium } from 'playwright';
@@ -11,7 +11,10 @@ fs.writeFileSync(path.join(root, 'runtime', 'film.json'), JSON.stringify(film));
 const fps = film.fps || 24, total = Math.round(film.duration_s * fps);
 let frames;
 if (arg('--times')) frames = arg('--times')[0].split(',').map((t) => ({ t: +t, name: `t_${String(t).replace('.', '_')}` }));
-else { const [wi, wn] = arg('--worker') ? arg('--worker').slice(0, 2).map(Number) : [0, 1]; const per = Math.ceil(total / wn), a = wi * per, b = Math.min(total, a + per); frames = []; for (let f = a; f < b; f++) frames.push({ t: f / fps, name: `f_${String(f).padStart(5, '0')}` }); }
+else { const [wi, wn] = arg('--worker') ? arg('--worker').slice(0, 2).map(Number) : [0, 1]; frames = [];
+  const B = arg('--blocks') ? +arg('--blocks')[0] : 0;   // --blocks B: khối B khung xếp xen kẽ cho các worker (cân tải cảnh nặng/nhẹ)
+  if (B > 0) { for (let k = wi; k * B < total; k += wn) for (let f = k * B; f < Math.min(total, (k + 1) * B); f++) frames.push({ t: f / fps, name: `f_${String(f).padStart(5, '0')}` }); }
+  else { const per = Math.ceil(total / wn), a = wi * per, b = Math.min(total, a + per); for (let f = a; f < b; f++) frames.push({ t: f / fps, name: `f_${String(f).padStart(5, '0')}` }); } }
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2' };
 const yuvOut = arg('--yuv') ? path.resolve(arg('--yuv')[0]) : null;
 let enc = null, encDone = null;

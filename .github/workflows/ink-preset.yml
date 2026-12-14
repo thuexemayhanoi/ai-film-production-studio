@@ -24,6 +24,7 @@ env:
   PRESET: studio/presets/ink-wash
   RUN_DIR: ${{ inputs.run_dir || 'runs/CP09b-ink-teaser15-fast' }}
   SHARDS: "8"
+  BLOCK: "24"
 
 jobs:
   plan:
@@ -96,12 +97,16 @@ jobs:
         run: |
           mkdir -p frames out
           t0=$(date +%s)
-          node $PRESET/scripts/render.mjs $PRESET /tmp/film.json frames --worker ${{ matrix.shard }} $SHARDS | tee render.log | grep -E "ERR|INFO setup|INFO done|f_0*(0|48|96)0 " || true
+          node $PRESET/scripts/render.mjs $PRESET /tmp/film.json frames --worker ${{ matrix.shard }} $SHARDS --blocks $BLOCK | tee render.log | grep -E "ERR|INFO setup|INFO done|f_0*(0|48|96)0 " || true
           if grep -q '^ERR' render.log; then echo "::error::Lỗi render"; grep '^ERR' render.log | head; exit 1; fi
           n=$(ls frames | wc -l); t1=$(date +%s); first=$(ls frames | head -1 | sed 's/f_0*\([0-9]*\)\.jpg/\1/'); first=${first:-0}
           test "$n" -gt 0
-          ffmpeg -v error -y -framerate 24 -start_number "$first" -i 'frames/f_%05d.jpg' -frames:v "$n" -c:v libx264 -preset medium -crf 16 \
-            -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 24 out/part_$(printf %02d ${{ matrix.shard }}).mp4
+          # khối BLOCK khung xếp xen kẽ giữa các shard (cân tải): mỗi khối mã hoá thành part_BBBB.mp4, assemble nối theo thứ tự khối
+          for b in $(ls frames | sed 's/f_0*\([0-9]*\)\.jpg/\1/' | awk -v B=$BLOCK '{print int($1/B)}' | sort -un); do
+            a=$((b*BLOCK)); cnt=$(ls frames | awk -F'[_.]' -v a=$a -v z=$((a+BLOCK)) '{n=$2+0; if(n>=a&&n<z)c++} END{print c+0}')
+            ffmpeg -v error -y -framerate 24 -start_number "$a" -i 'frames/f_%05d.jpg' -frames:v "$cnt" -c:v libx264 -preset medium -crf 16 \
+              -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 24 out/part_$(printf %04d $b).mp4
+          done
           echo "{\"shard\":${{ matrix.shard }},\"frames\":$n,\"first\":$first,\"render_s\":$((t1-t0)),\"s_per_frame\":$(python3 -c "print(round(($t1-$t0)/$n,2))"),\"cpus\":$(nproc)}" | tee out/timing_${{ matrix.shard }}.json
       - name: Gửi phần qua nhánh tạm
         run: bash runs/CP04-trailer15/scripts/push_part.sh out "s${{ matrix.shard }}"
