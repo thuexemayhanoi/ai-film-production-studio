@@ -113,7 +113,7 @@ except Exception as e:
     if shutil.which('piper') and model and Path(model).exists():
         try:
             raw = tmp / 'nar.wav'
-            subprocess.run(['piper', '-m', model, '-f', str(raw), '--length_scale', '1.15'], input=nar['text'].encode(), check=True, timeout=300)
+            subprocess.run(['piper', '-m', model, '-f', str(raw), '--length-scale', '1.55', '--sentence-silence', '0.4'], input=nar['text'].encode(), check=True, timeout=300)
             nar_state, voice = 'piper', Path(model).name
         except Exception as e2: print('WARN piper:', str(e2)[:200])
 voice_track = np.zeros(N); nar_dur = 0.0

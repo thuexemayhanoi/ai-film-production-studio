@@ -1,0 +1,36 @@
+{
+ "file": "giao-long-song-hong_1080p24.mp4",
+ "duration_s": 38.0,
+ "frames": 912,
+ "width": 1920,
+ "height": 1080,
+ "fps": 24.0,
+ "video_codec": "h264",
+ "audio": {
+  "codec": "aac",
+  "sr": "48000",
+  "ch": 2
+ },
+ "lufs_i": -14.1,
+ "true_peak_dbtp": -1.4,
+ "decode_errors": "",
+ "black": [],
+ "freeze": [],
+ "long_silences": [],
+ "size_mb": 54.87,
+ "checks": {
+  "size_1920x1080": true,
+  "dar_16_9": true,
+  "fps_24": true,
+  "duration_30_45": true,
+  "h264_yuv420p": true,
+  "bt709": true,
+  "audio_present": true,
+  "loudness_-14": true,
+  "true_peak": true,
+  "decode_clean": true,
+  "no_black_gaps": true,
+  "no_freeze_2s": true
+ },
+ "pass": true
+}

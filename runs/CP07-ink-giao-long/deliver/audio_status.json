@@ -1,0 +1,101 @@
+{
+ "narration": "piper",
+ "voice": "vi.onnx",
+ "narration_s": 7.11,
+ "narration_start_s": 2.0,
+ "duration_s": 38.0,
+ "events": [
+  {
+   "shot": "S1",
+   "t": 0.0,
+   "kind": "water_lap",
+   "gain": 0.3
+  },
+  {
+   "shot": "S1",
+   "t": 1.0,
+   "kind": "wind_reeds",
+   "gain": 0.25
+  },
+  {
+   "shot": "S1",
+   "t": 9.5,
+   "kind": "danbau",
+   "gain": 0.22
+  },
+  {
+   "shot": "S2",
+   "t": 11.0,
+   "kind": "water_lap",
+   "gain": 0.2
+  },
+  {
+   "shot": "S2",
+   "t": 12.5,
+   "kind": "drip",
+   "gain": 0.4
+  },
+  {
+   "shot": "S2",
+   "t": 15.5,
+   "kind": "guqin",
+   "gain": 0.2
+  },
+  {
+   "shot": "S2",
+   "t": 18.0,
+   "kind": "drip",
+   "gain": 0.25
+  },
+  {
+   "shot": "S3",
+   "t": 20.0,
+   "kind": "silence",
+   "gain": 1.0
+  },
+  {
+   "shot": "S3",
+   "t": 24.5,
+   "kind": "drum_low",
+   "gain": 0.7
+  },
+  {
+   "shot": "S3",
+   "t": 26.5,
+   "kind": "water_lap",
+   "gain": 0.35
+  },
+  {
+   "shot": "S3",
+   "t": 28.5,
+   "kind": "wind_reeds",
+   "gain": 0.2
+  },
+  {
+   "shot": "S4",
+   "t": 30.0,
+   "kind": "water_lap",
+   "gain": 0.15
+  },
+  {
+   "shot": "S4",
+   "t": 31.5,
+   "kind": "danbau",
+   "gain": 0.25
+  },
+  {
+   "shot": "S4",
+   "t": 35.5,
+   "kind": "gong_small",
+   "gain": 0.3
+  },
+  {
+   "shot": "S4",
+   "t": 37.0,
+   "kind": "silence",
+   "gain": 1.0
+  }
+ ],
+ "duck_db": 8,
+ "note": "premix chưa master; master −14 LUFS ở bước assemble"
+}

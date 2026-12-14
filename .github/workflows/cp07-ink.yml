@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/pilot-ink-giao-long"]
-    paths: ["runs/CP07-ink-giao-long/**", ".github/workflows/cp07-ink.yml"]
+    paths: ["runs/CP07-ink-giao-long/**", "!runs/CP07-ink-giao-long/deliver/**", ".github/workflows/cp07-ink.yml"]
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
       - name: Cài Python deps, FFmpeg, Piper (dự phòng giọng)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q anthropic numpy scipy numba edge-tts piper-tts==1.2.0
+          pip install -q anthropic numpy scipy numba edge-tts "piper-tts>=1.3"
           mkdir -p /tmp/voice && cd /tmp/voice
           B=https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium
           curl -fsSL -o vi.onnx "$B/vi_VN-vais1000-medium.onnx" && curl -fsSL -o vi.onnx.json "$B/vi_VN-vais1000-medium.onnx.json" || true

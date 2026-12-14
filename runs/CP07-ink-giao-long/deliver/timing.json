@@ -1,0 +1,15 @@
+{
+ "where": "local container (GitHub Actions bị chặn vì billing)",
+ "cpus": 2,
+ "gpu": null,
+ "render_full_s": 339,
+ "render_frames": 912,
+ "workers": 2,
+ "s_per_frame_per_worker": 0.68,
+ "rerender_0_19s_s": 160,
+ "encode_parts_s": 32,
+ "assemble_master_qa_s": 14,
+ "audio_synth_s": 8,
+ "total_wall_first_pass_s": 393,
+ "notes": "render lại 0–19 s để phụ đề khớp lời dẫn Piper 7,11 s"
+}

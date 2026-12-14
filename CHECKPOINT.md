@@ -27,3 +27,13 @@ Mở CONTEXT.md, xem MASTER_MATRIX đúng lane. Không chạy autopilot render b
 5. Giới hạn đo thật: Qwen CPU RTF ~6, RSS ~5 GB; Qwen có thể sinh lan man (đã thêm giới hạn token); Whisper-small nghe sai câu Việt rất ngắn. Chi tiết `runs/CP03-voice-director/REPORT.md`.
 ## Phiên sau
 Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voice_director/README.md`. Giữ `voice_bible.lock.json` của từng bộ phim trong thư mục bộ phim đó và dùng lại cho mọi tập. Không chạy Qwen song song với render nặng trên máy ≤ 6 GB.
+
+# CHECKPOINT · CP07 · Pilot thủy mặc "Giao long sông Hồng" (2026-12-14)
+## Đã nghiệm thu
+1. Nhánh `claude/pilot-ink-giao-long` (tách từ `claude/film-ca-vang-1797151833`), thư mục `runs/CP07-ink-giao-long/`. Tích hợp style #21 Chinese Ink Wash (`ink-wash`) của Lemo-Opuscar 439b98af: chép nguyên mã MIT ink.js/comp.js/land.js/seal.js/core/lib.js + pluck.py, cảnh viết mới trong `engine/film.js` (bờ đê mù sương + lũy tre, sóng song song chảy ngược, bóng giao long qua chân đê, coda đề chữ + dấu son). Ghi công tại `README.md`, `LEMO-LICENSE.txt`, `LEMO-MIT.txt`.
+2. Bước mô hình gom 1 lượt gọi Anthropic API (kịch bản + storyboard + shot manifest, JSON schema, Opus 5.5 effort medium): 3.371 token vào / 4.206 token ra, 0,0976 USD, 41,8 s. Manifest lưu `out/manifest.json` + `out/api_ledger.json`; chạy lại cache theo `brief_hash` → 0 lượt gọi. Không có key → manifest mẫu, trạng thái `missing_key` (đã thử PASS).
+3. Clip 38,0 s, 1920×1080, 16:9, 24 fps, 912 khung, H.264 yuv420p BT.709, AAC 48 kHz stereo, −14,1 LUFS, TP −1,4 dBTP; `scripts/qa.py` PASS 12/12 (không lỗi giải mã, không khung đen, không đứng hình). Âm thanh tổng hợp offline: nước, gió lau, đàn bầu/cổ cầm mô phỏng, trống trầm, chiêng; S3 im lặng thật; lời dẫn tiếng Việt Piper vi_VN-vais1000 (edge-tts bị chặn chứng chỉ proxy ở container).
+4. Render CPU thật: 912 khung / 339 s trên 2 vCPU (0,68 s/khung/worker), ghép + master + QA 46 s. File: `runs/CP07-ink-giao-long/deliver/`.
+5. GitHub Actions `cp07-ink.yml` (plan → 4 shard → assemble → `renders/<run_id>`) đã đẩy và kích hoạt (run 49234468934) nhưng GitHub KHÔNG khởi động job: "recent account payments have failed or your spending limit needs to be increased". Các run CP06/horror từ 13/12 tối cũng lỗi tương tự. Video giao lần này render tại container bằng đúng các script đó, chưa phải từ runner.
+## Phiên sau
+Sửa billing/spending limit của tài khoản GitHub rồi chạy lại run 49234468934 (hoặc workflow_dispatch `cp07-ink.yml`) để có bản render trên runner; kỳ vọng 0 lượt gọi API (cache). Muốn kịch bản khác: sửa `BRIEF.md` hoặc `director.py --force` (tốn 1 lượt). Lời dẫn edge-tts chỉ thử được trên runner.
