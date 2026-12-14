@@ -1,0 +1,305 @@
+{
+ "preset": "ink-wash@1",
+ "title": "Giao long sông Hồng",
+ "logline": "Một sớm sương dày ở bãi sông Hồng dưới chân đê, một vệt sóng lặng lẽ ngược dòng, và thứ gì đó rất dài lướt qua dưới mặt nước mà không ai thấy trọn hình hài.",
+ "duration_s": 15.0,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "setting": {
+  "id": "song_hong_de",
+  "mist": 0.72,
+  "flow": 1,
+  "reeds": 44
+ },
+ "creature": {
+  "id": "giao_long",
+  "present": true,
+  "t0": 6.7,
+  "t1": 12.44,
+  "motion": {
+   "from": [
+    2140,
+    970
+   ],
+   "to": [
+    160,
+    714
+   ],
+   "segments": 56,
+   "length_px": 1516,
+   "sway_px": 46,
+   "sway_period_s": 3.06
+  },
+  "look": {
+   "depth": 0.66,
+   "band": [
+    0.18,
+    0.366
+   ],
+   "scale_px": 20,
+   "ink": 0.95,
+   "width_px": 105,
+   "persp": {
+    "horizon": 506,
+    "near_y": 1016
+   }
+  }
+ },
+ "wake": {
+  "t0": 4.0,
+  "t1": 6.2,
+  "from": [
+   1700,
+   963
+  ],
+  "to": [
+   -300,
+   695
+  ],
+  "strength": 1.0,
+  "length_px": 900
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "kind": "mist_bank",
+   "start_s": 0.0,
+   "dur_s": 3.5,
+   "light": 0.86,
+   "transition_in": "mist",
+   "camera_move": "locked",
+   "camera": {
+    "from": {
+     "x": -160.0,
+     "y": -15.0,
+     "dolly": 0.0,
+     "zoom": 1.0
+    },
+    "to": {
+     "x": -160.0,
+     "y": -15.0,
+     "dolly": 0.0,
+     "zoom": 1.0
+    }
+   }
+  },
+  {
+   "id": "b2",
+   "kind": "upstream_wake",
+   "start_s": 3.5,
+   "dur_s": 3.0,
+   "light": 0.78,
+   "transition_in": "mist",
+   "camera_move": "drift",
+   "camera": {
+    "from": {
+     "x": -100,
+     "y": 65.0,
+     "dolly": 0.1,
+     "zoom": 1.03
+    },
+    "to": {
+     "x": -20,
+     "y": 65.0,
+     "dolly": 0.1,
+     "zoom": 1.03
+    }
+   }
+  },
+  {
+   "id": "b3",
+   "kind": "creature_pass",
+   "start_s": 6.5,
+   "dur_s": 5.5,
+   "light": 0.62,
+   "transition_in": "mist",
+   "camera_move": "follow_left",
+   "camera": {
+    "from": {
+     "x": 440,
+     "y": 115.0,
+     "dolly": 0.15,
+     "zoom": 1.05
+    },
+    "to": {
+     "x": 120,
+     "y": 115.0,
+     "dolly": 0.15,
+     "zoom": 1.05
+    }
+   }
+  },
+  {
+   "id": "b4",
+   "kind": "coda",
+   "start_s": 12.0,
+   "dur_s": 3.0,
+   "light": 0.82,
+   "transition_in": "mist",
+   "camera_move": "pull_back",
+   "camera": {
+    "from": {
+     "x": 40.0,
+     "y": 20.0,
+     "dolly": 0.09,
+     "zoom": 1.03
+    },
+    "to": {
+     "x": 40.0,
+     "y": 20.0,
+     "dolly": 0.0,
+     "zoom": 1.0
+    }
+   }
+  }
+ ],
+ "narration": {
+  "text": "Người ven đê vẫn kể, những đêm sương dày, có thứ gì dài hơn con đò lặng lẽ bơi ngược về nguồn.",
+  "start_s": 0.7,
+  "position": "top",
+  "delivery": "Giọng trầm, chậm, như một người già kể chuyện bên bến; ngắt nhẹ sau 'vẫn kể' và 'sương dày', hạ giọng ở 'ngược về nguồn'.",
+  "dur_s": 7.69
+ },
+ "title_card": {
+  "start_s": 12.1,
+  "x": 170,
+  "y": 250,
+  "seal_at": 1.6,
+  "write_s": 1.2
+ },
+ "sfx": [
+  {
+   "at_s": 0.0,
+   "kind": "water_lap",
+   "gain": 0.6
+  },
+  {
+   "at_s": 0.477,
+   "kind": "wind_reeds",
+   "gain": 0.3
+  },
+  {
+   "at_s": 2.864,
+   "kind": "danbau",
+   "gain": 0.18
+  },
+  {
+   "at_s": 3.5,
+   "kind": "water_lap",
+   "gain": 0.55
+  },
+  {
+   "at_s": 4.667,
+   "kind": "drip",
+   "gain": 0.22
+  },
+  {
+   "at_s": 5.667,
+   "kind": "guqin",
+   "gain": 0.16
+  },
+  {
+   "at_s": 6.5,
+   "kind": "water_lap",
+   "gain": 0.45
+  },
+  {
+   "at_s": 7.875,
+   "kind": "silence",
+   "gain": 0,
+   "until_s": 8.975
+  },
+  {
+   "at_s": 8.975,
+   "kind": "drum_low",
+   "gain": 0.55
+  },
+  {
+   "at_s": 9.8,
+   "kind": "water_lap",
+   "gain": 0.4
+  },
+  {
+   "at_s": 12.0,
+   "kind": "water_lap",
+   "gain": 0.5
+  },
+  {
+   "at_s": 12.75,
+   "kind": "drip",
+   "gain": 0.2
+  },
+  {
+   "at_s": 13.312,
+   "kind": "danbau",
+   "gain": 0.15
+  },
+  {
+   "at_s": 14.062,
+   "kind": "gong_small",
+   "gain": 0.22
+  }
+ ],
+ "music": {
+  "mode": "Ngũ cung điệu Nam, nhịp tự do, rất thưa",
+  "notes": "Tiếng nước là nền xuyên suốt. Đàn bầu chỉ vài nốt luyến cuối cảnh mở và một câu ngắn ở cảnh kết; cổ cầm một tiếng gảy đơn khi vệt sóng hiện. Trước khoảnh khắc giao long là khoảng lặng hoàn toàn, sau đó đúng một tiếng trống trầm. Tiếng thanh la nhỏ trùng lúc đóng dấu son. Không có giai điệu dồn dập, không tăng nhịp."
+ },
+ "script": [
+  {
+   "beat_id": "b1",
+   "action": "Bờ sông Hồng chìm trong sương sớm. Lũy tre trên mặt đê chỉ còn là nét mờ, lau sậy tiền cảnh khẽ lay. Mặt nước phẳng, không một bóng thuyền. Khung đứng yên, lời dẫn cất lên chậm rãi."
+  },
+  {
+   "beat_id": "b2",
+   "action": "Sương dạt bớt. Giữa mặt nước trống, một vệt sóng chữ V mảnh như nét bút lặng lẽ chạy ngược dòng. Phía dưới không thấy gì, chỉ có nước gợn đều và lan dần vào bờ."
+  },
+  {
+   "beat_id": "b3",
+   "action": "Cảnh tối lại. Gần chân đê, bóng một thân dài thẫm màu trôi chậm dưới làn nước. Một khoảng lặng hoàn toàn, rồi một dải vảy ngắn chạm mặt nước, ánh lên rồi chìm. Tiếng trống trầm vang một nhịp duy nhất. Không lộ đầu, không lộ toàn thân."
+  },
+  {
+   "beat_id": "b4",
+   "action": "Mặt nước khép lại, những vòng sóng cuối tan vào bờ. Sương phủ dần. Tên phim 'Giao long sông Hồng' hiện ra bằng nét bút lông, một con dấu son đóng xuống góc dưới."
+  }
+ ],
+ "storyboard": [
+  {
+   "beat_id": "b1",
+   "frame": "Toàn cảnh rộng, tầm mắt ngang mặt đê, khung cố định.",
+   "composition": "Hai phần ba trên là giấy dó trống hòa vào sương; lũy tre một dải mảnh ở một phần ba trên bên phải; lau sậy tiền cảnh góc dưới trái; bờ bên kia và làng xa chỉ là một vệt mực rất nhạt sát đường chân trời.",
+   "ink": "Chủ đạo đạm và thanh; lau sậy tiền cảnh dùng nùng; mặt nước để giấy trống với vài nét khô quét ngang."
+  },
+  {
+   "beat_id": "b2",
+   "frame": "Trung cảnh mặt sông, camera trôi rất chậm theo vệt sóng.",
+   "composition": "Mặt nước trống chiếm gần hết khung; vệt sóng chữ V nhỏ đặt lệch phải, mở về phía trái; chân đê là một nét mờ ở mép trên.",
+   "ink": "Vệt sóng bằng nét trọng mảnh, các gợn lan ra bằng thanh; nền giấy để trống, sương bằng mực loãng loang ướt."
+  },
+  {
+   "beat_id": "b3",
+   "frame": "Trung cảnh sát chân đê, camera theo chậm sang trái cùng bóng thân.",
+   "composition": "Bóng thân dài chìm dưới nước kéo chéo một phần ba dưới khung, đầu và đuôi đều ra ngoài mép khung hoặc tan trong nước sâu; dải vảy chỉ một đoạn ngắn chạm mặt nước ở giữa; phần trên vẫn để giấy trống tối nhẹ.",
+   "ink": "Bóng thân bằng mực trọng loang ướt có mép nhòe; dải vảy bằng nét nùng khô xen tiêu mặc ở vài vảy; nước xung quanh nhuộm đạm để cảnh tối hơn mà vẫn đọc rõ."
+  },
+  {
+   "beat_id": "b4",
+   "frame": "Lùi ra toàn cảnh rộng, chậm rãi.",
+   "composition": "Mặt nước yên chiếm phần dưới, giấy trống phía trên giữ cho tên phim viết dọc bên phải; dấu son đỏ nhỏ dưới chân chữ; lau sậy và tre mờ dần vào sương.",
+   "ink": "Chữ tên phim bằng tiêu mặc; vòng sóng cuối bằng thanh; còn lại đạm tan vào giấy; điểm màu duy nhất là son đỏ của con dấu."
+  }
+ ],
+ "render": {
+  "cache_atmos": {
+   "period": 0.5,
+   "scale": 0.5
+  }
+ },
+ "_meta": {
+  "source": "derived",
+  "from_run": "CP08-ink-preset-giao-long",
+  "from_brief_hash": "afc3df5f55dc09f5",
+  "cut": "cut.json",
+  "compile_warnings": []
+ }
+}
