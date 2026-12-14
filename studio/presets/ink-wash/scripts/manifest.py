@@ -67,20 +67,27 @@ cl = lambda v, a=0.0, b=1.0: max(a, min(b, float(v)))
 snap = lambda s, fps=24: round(round(s * fps) / fps, 4)
 
 
-def compile_manifest(d, fps=24, dur_range=(30.0, 45.0)):
-    """ý đồ (schema trên) → manifest render đầy đủ. Trả (manifest, cảnh báo)."""
-    d = copy.deepcopy(d); warn = []
+def compile_manifest(d, fps=24, dur_range=(30.0, 45.0), cut=None):
+    """ý đồ (schema trên) → manifest render đầy đủ. Trả (manifest, cảnh báo).
+    cut (tuỳ chọn, cho bản cắt ngắn/teaser dùng lại ý đồ cũ, không gọi API): {"beat_durs": {kind: giây},
+    "lane_frac": 0..1 (đoạn đường linh thú), "narration_start_s", "title_offset_s", "seal_at", "creature_lead_s", "creature_tail_s"}"""
+    d = copy.deepcopy(d); warn = []; cut = cut or {}
+    orig_dur = {b["id"]: b["dur_s"] for b in d["beats"]}
+    if cut.get("beat_durs"):
+        for b in d["beats"]:
+            if b["kind"] in cut["beat_durs"]: b["dur_s"] = cut["beat_durs"][b["kind"]]
     S = SETTINGS.get(d["setting"]["id"]) or SETTINGS["song_hong_de"]
     beats = [b for b in d["beats"] if b["kind"] in KINDS]
     if [b["kind"] for b in beats][:1] != ["mist_bank"] or "creature_pass" not in [b["kind"] for b in beats]:
         raise ValueError("cần mở bằng mist_bank và có creature_pass")
-    tot = sum(cl(b["dur_s"], 3, 16) for b in beats)
+    lo_d = 1.5 if cut else 3
+    tot = sum(cl(b["dur_s"], lo_d, 16) for b in beats)
     k = 1.0
     if tot < dur_range[0] or tot > dur_range[1]:
         k = min(max(tot, dur_range[0]), dur_range[1]) / tot; warn.append(f"co giãn thời lượng {tot:.1f}s ×{k:.3f}")
     t = 0.0; out_beats = []
     for b in beats:
-        dur = snap(cl(b["dur_s"], 3, 16) * k, fps)
+        dur = snap(cl(b["dur_s"], lo_d, 16) * k, fps)
         base = S["frames"][b["kind"]]; mf, mt = MOVES.get(b["camera_move"], MOVES["drift"])
         cam = lambda off: {n: round(base[n] + off.get(n, 0.0), 4) for n in base}
         out_beats.append({"id": b["id"], "kind": b["kind"], "start_s": round(t, 4), "dur_s": dur, "light": cl(b["light"], 0.45, 1.0),
@@ -93,10 +100,13 @@ def compile_manifest(d, fps=24, dur_range=(30.0, 45.0)):
     cr = d["creature"]; C = CREATURES[cr["id"]]
     cp = first("creature_pass")
     sp = cl(cr["speed"])
-    pass_dur = cp["dur_s"] * (0.95 - 0.25 * sp)
-    lane = S["creature_lane"]
-    creature = {"id": cr["id"], "present": True, "t0": round(cp["start_s"] + 0.4, 3), "t1": round(cp["start_s"] + 0.4 + pass_dur, 3),
-                "motion": {"from": lane["from"], "to": lane["to"], "segments": C["segments"],
+    lead = cut.get("creature_lead_s", 0.4)
+    pass_dur = cp["dur_s"] * (0.95 - 0.25 * sp) + cut.get("creature_tail_s", 0.0)
+    lane = S["creature_lane"]; lf = cl(cut.get("lane_frac", 1.0), 0.2, 1.0); l0 = cl(cut.get("lane_start_frac", 0.0), 0.0, lf - 0.2)
+    lane_at = lambda f: [round(lane["from"][i] + (lane["to"][i] - lane["from"][i]) * f) for i in (0, 1)]
+    lane_from, lane_to = lane_at(l0), lane_at(lf)
+    creature = {"id": cr["id"], "present": True, "t0": round(cp["start_s"] + lead, 3), "t1": round(cp["start_s"] + lead + pass_dur, 3),
+                "motion": {"from": lane_from, "to": lane_to, "segments": C["segments"],
                            "length_px": round(C["length_px"][0] + (C["length_px"][1] - C["length_px"][0]) * cl(cr["length"])),
                            "sway_px": C["sway_px"], "sway_period_s": round(C["sway_period_s"][0] + (C["sway_period_s"][1] - C["sway_period_s"][0]) * sp, 2)},
                 "look": {"depth": cl(cr["depth"], 0.2, 0.85), "band": [0.18, round(0.3 + 0.3 * cl(cr["band"]), 3)], "scale_px": 20, "ink": 0.95,
@@ -112,7 +122,11 @@ def compile_manifest(d, fps=24, dur_range=(30.0, 45.0)):
     for e in d["sfx"]:
         b = byid.get(e["beat_id"])
         if not b: warn.append(f"sfx bỏ: beat {e['beat_id']} không có"); continue
-        at = round(b["start_s"] + cl(e["at_s"], 0, b["dur_s"]) * (k if k < 1 else 1), 3)
+        if cut:   # bản cắt: co giãn mốc âm thanh theo tỉ lệ beat mới/beat gốc, không để rơi ra sau khung cuối
+            r = b["dur_s"] / max(orig_dur.get(e["beat_id"], b["dur_s"]), 1e-6)
+            at = round(b["start_s"] + cl(e["at_s"] * r, 0, max(b["dur_s"] - 0.4, 0)), 3)
+        else:
+            at = round(b["start_s"] + cl(e["at_s"], 0, b["dur_s"]) * (k if k < 1 else 1), 3)
         it = {"at_s": at, "kind": e["kind"], "gain": cl(e["gain"], 0, 1)}
         if e["kind"] == "silence":
             nxt = [x["at_s"] for x in sfx if x["at_s"] > at]
@@ -125,11 +139,11 @@ def compile_manifest(d, fps=24, dur_range=(30.0, 45.0)):
             it["until_s"] = round(min([it["until_s"]] + nx), 3)
     n = d["narration"]; words = len(n["text"].split())
     if not 8 <= words <= 34: raise ValueError(f"lời dẫn {words} chữ, cần 8–34")
-    nstart = round(cl(n["start_s"], 0.8, T - 6) * (k if k < 1 else 1), 3)
+    nstart = round(cut["narration_start_s"], 3) if "narration_start_s" in cut else round(cl(n["start_s"], 0.8, T - 6) * (k if k < 1 else 1), 3)
     m = {"preset": "ink-wash@1", "title": d["title"].strip(), "logline": d["logline"], "duration_s": T, "fps": fps, "width": 1920, "height": 1080,
          "setting": {"id": d["setting"]["id"], "mist": cl(d["setting"]["mist"], 0.2, 1.0), "flow": 1, "reeds": 44},
          "creature": creature, "wake": wake, "beats": out_beats,
          "narration": {"text": n["text"].strip(), "start_s": nstart, "position": "top", "delivery": n["delivery"]},
-         "title_card": {"start_s": round((coda or out_beats[-1])["start_s"] + 1.0, 3), "x": 170, "y": 250, "seal_at": 2.6},
+         "title_card": {"start_s": round((coda or out_beats[-1])["start_s"] + cut.get("title_offset_s", 1.0), 3), "x": 170, "y": 250, "seal_at": cut.get("seal_at", 2.6)},
          "sfx": sfx, "music": d["music"], "script": d["script"], "storyboard": d["storyboard"]}
     return m, warn

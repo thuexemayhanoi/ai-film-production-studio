@@ -8,10 +8,10 @@ on:
     inputs:
       run_dir:
         description: "Thư mục tập"
-        default: "runs/CP08-ink-preset-giao-long"
+        default: "runs/CP09-ink-teaser15-giao-long"
   push:
     branches: ["claude/pilot-ink-giao-long"]
-    paths: ["studio/presets/ink-wash/**", "runs/CP08-ink-preset-giao-long/**", "!runs/CP08-ink-preset-giao-long/deliver/**", ".github/workflows/ink-preset.yml"]
+    paths: ["studio/presets/ink-wash/**", "runs/CP09-ink-teaser15-giao-long/**", "!runs/CP09-ink-teaser15-giao-long/deliver/**", ".github/workflows/ink-preset.yml"]
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ concurrency:
 
 env:
   PRESET: studio/presets/ink-wash
-  RUN_DIR: ${{ inputs.run_dir || 'runs/CP08-ink-preset-giao-long' }}
+  RUN_DIR: ${{ inputs.run_dir || 'runs/CP09-ink-teaser15-giao-long' }}
   SHARDS: "8"
 
 jobs:

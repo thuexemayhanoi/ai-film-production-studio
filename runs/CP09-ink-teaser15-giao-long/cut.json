@@ -1,0 +1,19 @@
+{
+ "dur_range": [
+  15,
+  15
+ ],
+ "beat_durs": {
+  "mist_bank": 3.75,
+  "upstream_wake": 3.0,
+  "creature_pass": 5.75,
+  "coda": 2.5
+ },
+ "lane_frac": 0.78,
+ "creature_lead_s": 0.2,
+ "creature_tail_s": 0.9,
+ "narration_start_s": 0.7,
+ "title_offset_s": 0.15,
+ "seal_at": 1.3,
+ "lane_start_frac": 0.12
+}

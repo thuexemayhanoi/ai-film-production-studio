@@ -98,14 +98,16 @@ def call_api(key, bh):
 
 
 def main():
+    if "--force" not in sys.argv and MAN.exists() and json.loads(MAN.read_text()).get("_meta", {}).get("source") == "derived":
+        cur = json.loads(MAN.read_text())["_meta"]   # bản cắt dựng lại từ ý đồ API của tập khác: không bao giờ gọi API
+        status(state="cached", source="derived", api_calls=0, usd=0.0, from_run=cur.get("from_run"), note="manifest dẫn xuất từ intent đã lưu (derive.py): không gọi API")
+        return
     bh = brief_hash()
     if "--force" not in sys.argv and MAN.exists():
         cur = json.loads(MAN.read_text()).get("_meta", {})
         if cur.get("source") == "api" and cur.get("brief_hash") == bh:
             status(state="cached", source="api", api_calls=0, usd=0.0, brief_hash=bh, note="manifest API đã lưu, đề bài không đổi: không gọi lại")
             return
-        if cur.get("source") == "api" and INTENT.exists():   # đề bài đổi nhưng còn intent: biên dịch lại không tốn gì nếu chỉ đổi preset
-            pass
     key = (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_API_KEY") or "").strip()
     if not key:
         use_sample("missing_key", bh, "không có ANTHROPIC_API_KEY/CLAUDE_API_KEY: dùng manifest mẫu"); return

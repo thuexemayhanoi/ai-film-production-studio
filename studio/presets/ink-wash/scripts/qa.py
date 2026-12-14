@@ -18,11 +18,15 @@ I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', lo)[-1]); TP = float(re.findall(r'
 bd = run(['ffmpeg', '-hide_banner', '-i', f, '-vf', 'blackdetect=d=0.5:pix_th=0.10', '-an', '-f', 'null', '-']).stderr
 fz = run(['ffmpeg', '-hide_banner', '-i', f, '-vf', 'freezedetect=n=0.0005:d=2', '-an', '-f', 'null', '-']).stderr
 sil = run(['ffmpeg', '-hide_banner', '-i', f, '-map', '0:a', '-af', 'silencedetect=n=-60dB:d=3', '-f', 'null', '-']).stderr
+# khoảng thời lượng: theo manifest (±0,5 s) nếu có film.json, không thì 30–45 s; QA_DUR_MIN/MAX ghi đè
+_M = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
+d_lo, d_hi = (_M['duration_s'] - 0.5, _M['duration_s'] + 0.5) if _M.get('duration_s') else (30.0, 45.0)
+d_lo, d_hi = float(os.environ.get('QA_DUR_MIN', d_lo)), float(os.environ.get('QA_DUR_MAX', d_hi))
 checks = {
     'size_1920x1080': (v['width'], v['height']) == (1920, 1080),
     'dar_16_9': v.get('display_aspect_ratio', '16:9') == '16:9',
     'fps_24': abs(num / den - 24) < 1e-3,
-    'duration_30_45': 30 <= dur <= 45,
+    f'duration_{d_lo:g}_{d_hi:g}': d_lo <= dur <= d_hi,
     'h264_yuv420p': v['codec_name'] == 'h264' and v.get('pix_fmt') == 'yuv420p',
     'bt709': v.get('color_primaries') == 'bt709' and v.get('color_transfer') == 'bt709' and v.get('color_space') == 'bt709',
     'audio_present': a is not None and a['codec_name'] == 'aac' and int(a['sample_rate']) == 48000,
