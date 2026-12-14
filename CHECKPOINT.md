@@ -60,3 +60,13 @@ Sửa billing GitHub → Re-run run 49237881833 hoặc workflow_dispatch `ink-pr
 7. Bảo mật repo Public: quét cây + toàn bộ lịch sử mọi nhánh (sk-ant, ghp_/github_pat_, AKIA, xox, AIza, hf_, khoá riêng, .env/credentials, email/số điện thoại): **không có bí mật**. Key API chỉ qua GitHub Secret/biến môi trường. Lưu ý: 9 commit cũ có email cá nhân trong metadata tác giả (không phải trong tệp) — muốn ẩn thì bật "Keep my email addresses private" trên GitHub; xoá khỏi lịch sử cần viết lại lịch sử, chưa làm.
 ## Phiên sau
 Bản cắt mới không tốn API: `cut.json` + `derive.py` → đổi `RUN_DIR` của `ink-preset.yml`. Phim 10–20 phút: theo `RENDER_SCALING.md` (dự toán đo được: ~7,4 / 14,8 giờ-runner, ~25 / 48 phút tường với 20 runner): chia theo cảnh, cache theo băm, bật `cache_atmos`, tăng SHARDS lên 16–20, thêm thử lại cho bước cài apt.
+
+# CHECKPOINT · CP10 · Giao long sông Hồng 38 giây trên GitHub Actions (2026-12-14)
+
+## Đã nghiệm thu
+
+1. Bản CP08 38 giây đã có [run thành công #49291938072](https://github.com/thuexemayhanoi/ai-film-production-studio/actions/runs/49291938072), [Artifact 1080p và bản xem trước 720p](https://github.com/thuexemayhanoi/ai-film-production-studio/actions/runs/49291938072/artifacts/16754011493) và [MP4 trên nhánh bàn giao](https://github.com/thuexemayhanoi/ai-film-production-studio/blob/renders/49291938072/film.mp4). Đã tải và xác minh SHA-256 `6e2d6073ac694eb6f7a542b3648822bb54ceb0df4b0b56661b3f8fddcf0bf57d`, giải mã toàn bộ phim thành công.
+2. **QA 15/15 PASS.** 38,0 giây, 1920×1080, 24 fps, 912 khung, H.264 BT.709, AAC 48 kHz, −14,2 LUFS, −1,5 dBTP. Cảnh giao long có luma trung bình 182,5 và tỷ lệ đột biến chuyển động 1,25. Bản Actions dùng `vi-VN-NamMinhNeural` với SNR 25,2 dB. Bản CP08 render nội bộ dùng Piper.
+3. **0 lượt gọi API tạo nội dung, 0 USD.** Workflow chọn bản CP08 cho sự kiện push và lấy lại manifest API đã lưu với hash đề bài `afc3df5f55dc09f5`. Bản render bật cache sương đã thử ở CP09. Lời dẫn tổng hợp dài 7,69 giây. Kịch bản, nhịp cảnh và lời văn lấy nguyên từ manifest CP08.
+4. **Render thực trên 8 runner × 4 vCPU.** Shard nhanh nhất 120 giây và shard chậm nhất 208 giây. Tổng thời gian render của các shard 1.355 giây, trung bình 1,49 giây/khung. Workflow từ lúc bắt đầu tới khi hoàn tất mất 7 phút 42 giây. Ghép, master và QA mất 15 giây.
+5. Run [#49291502699](https://github.com/thuexemayhanoi/ai-film-production-studio/actions/runs/49291502699) dừng vì kho Microsoft APT trả HTTP 403 sau ba lần thử. Script `studio/presets/ink-wash/scripts/install-ci-deps.sh` tạm bỏ đúng nguồn đó trong lúc cài trên runner GitHub, khôi phục khi script thoát và giữ tối đa ba lần thử cho các lệnh cài đặt. Run kế tiếp qua bước cài trên cả 8 shard.
