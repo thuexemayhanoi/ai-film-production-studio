@@ -1,0 +1,6 @@
+{
+  "status": "PASS_FIXTURE_ONLY",
+  "cp05_rows": 12,
+  "original_master_matrix": "NOT_MODIFIED",
+  "companion_csv": "assets/MASTER_MATRIX_CP05.csv"
+}

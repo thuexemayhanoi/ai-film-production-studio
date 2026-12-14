@@ -1,0 +1,2 @@
+# Evidence
+Local CPU technical proxy only. Re-run with the pinned CP04 audio script as documented. `qa.json` describes the final MP4; `preflight.json` reports missing Blender and production TTS; `bridge-validation.json` describes data-contract tests, not Blender runtime. The first delivery audio failed its true-peak gate; the final pass uses precompression and conservative headroom. Artistic, actual 3D skin and natural-motion QA are open. No GitHub Actions run or model installation in CP05.

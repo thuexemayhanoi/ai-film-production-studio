@@ -1,0 +1,8 @@
+{
+  "syntax": "PASS",
+  "frames_checked": 720,
+  "mapping": "PASS",
+  "missing_shape_key_rejected": true,
+  "duplicate_ik_target_rejected": true,
+  "blender_runtime": "NOT_RUN"
+}

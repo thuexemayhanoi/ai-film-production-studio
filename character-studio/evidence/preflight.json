@@ -1,0 +1,9 @@
+{
+  "blender_path": null,
+  "ffmpeg_path": "/usr/bin/ffmpeg",
+  "vtts_path": null,
+  "espeak_path": "/usr/bin/espeak",
+  "install_attempted": false,
+  "blender_version": "NOT_AVAILABLE",
+  "status": "BLOCKED_NO_BLENDER"
+}

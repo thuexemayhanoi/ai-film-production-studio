@@ -1,0 +1,33 @@
+{
+  "status": "PASS_PROXY_TECHNICAL_ONLY",
+  "seconds": 30,
+  "frames": 720,
+  "fps": 24,
+  "resolution": [
+    640,
+    360
+  ],
+  "face_channels": 52,
+  "animated_channels": 16,
+  "max_leg_length_error_m": 1.6653345369377348e-16,
+  "max_arm_length_error_m": 1.6653345369377348e-16,
+  "sound_lane": "CP04 procedural score and detector ducking",
+  "ducking_rms_ratio_during_voiced_samples": 0.3667585253715515,
+  "delivery_lufs": -14.58,
+  "delivery_true_peak_dbtp": -2.45,
+  "max_contact_slide_m_per_frame": 0.0,
+  "min_sole_clearance_m": 0.0,
+  "speech_start_s": 11.0,
+  "speech_end_s": 14.867,
+  "speech_engine": "eSpeak Vietnamese placeholder; envelope jaw only, phoneme sync NOT_RUN",
+  "decode": "PASS",
+  "blender": "NOT_AVAILABLE",
+  "skinned_character": "NOT_RUN",
+  "natural_motion_visual": "NOT_RUN",
+  "cinematic_render": "NOT_RUN",
+  "production_tts": "NOT_RUN",
+  "api_usd": 0,
+  "wall_s": 7.534,
+  "peak_rss_kib": 228040,
+  "mp4_sha256": "2ed44e3ec9dacc30429374972de2e04de8811f26217f83968e16b87889631b81"
+}

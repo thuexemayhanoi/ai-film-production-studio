@@ -1,0 +1,16 @@
+{
+  "schema": "cp05.profiles.v1",
+  "status": "DESIGN_PRESETS_NOT_REAL_MESHES",
+  "characters": [
+    {"id":"HUMAN-ADULT-01","type":"human","performance":"cautious, subtle fear, eyes lead head","material":"approved realistic skin, hair and neutral clothing"},
+    {"id":"HUMAN-ELDER-01","type":"human","performance":"slower grounded steps, deliberate gaze","material":"approved age-appropriate skin and hair"},
+    {"id":"SPIRIT-01","type":"fictional spirit","performance":"controlled stillness and slow drift, clearly intentional non-contact","material":"original translucent silhouette with restrained lighting"},
+    {"id":"CREATURE-01","type":"fictional creature","performance":"species-specific gait and balance, no forced human retarget","material":"original skin and silhouette, independently licensed mesh"}
+  ],
+  "motion_presets":["cautious_walk","gaze_then_head_turn","fear_freeze","fear_retreat","breathing_recovery","spirit_drift_design_only","creature_gait_design_only"],
+  "lighting_presets":[
+    {"id":"PRACTICAL_DOOR","key":"motivated warm practical","fill":"subdued cool fill","fog":"light depth only","camera":"slow push; protect eyes and silhouette"},
+    {"id":"MOON_BAMBOO","key":"cool backlight","fill":"readable low fill","fog":"sparse layers","camera":"restrained handheld; no flashing"},
+    {"id":"DARK_INTERIOR","key":"single side practical","fill":"neutral bounce","fog":"none unless needed","camera":"locked frame; no crushed-black faces"}
+  ]
+}

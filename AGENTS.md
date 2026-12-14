@@ -39,3 +39,6 @@
 ## CP04 · Horror Studio (experimental branch)
 - Read `horror-studio/SKILL.md` and `horror-studio/references/INTEGRATION.md` before choosing a horror lane.
 - Existing Voice Director and renderer remain authoritative; do not install optional engines automatically. Run only bounded CPU audio tests, no paid API, no bulk generation before verified CI approval. Never treat an audio-only QA result as full-film PASS. Keep main unchanged until the full 60–120s original film passes visual, motion, speech and licensing gates.
+
+## CP05 · Character Studio (experimental)
+- For character continuity, grounded gait, face coefficients and Blender retargeting, read character-studio/SKILL.md. Preflight Blender/MPFB2 and approved rig before any install or render. Reuse CP03 Voice Director and CP04 audio. Do not claim 52 real blendshapes or phoneme sync from CP05 coefficient proxy. Use vendor skills only opt-in; preserve LICENSE and avoid global installer/MCP. Main remains blocked until actual skinned character and full horror-film QA and CI pass.

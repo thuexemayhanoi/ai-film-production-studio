@@ -1,0 +1,28 @@
+{
+  "schema": "cp05.character.v1",
+  "character_id": "CP05-ACTOR-001",
+  "role": "adult fictional horror protagonist",
+  "identity_lock": {
+    "face_mesh": "REQUIRED_APPROVED_ASSET",
+    "body_mesh": "REQUIRED_APPROVED_ASSET",
+    "rig": "REQUIRED_APPROVED_ASSET",
+    "skin_material": "REQUIRED",
+    "hair": "REQUIRED",
+    "costume": "REQUIRED",
+    "voice_bible": "reuse CP03 approved preset"
+  },
+  "provenance": {
+    "source": "REQUIRED",
+    "license": "REQUIRED",
+    "sha256": "REQUIRED"
+  },
+  "scale_m": 1.75,
+  "motion_profiles": [
+    "cautious_walk",
+    "freeze",
+    "gaze_then_turn",
+    "fear_retreat",
+    "breath_recovery"
+  ],
+  "status": "TEMPLATE_NOT_RENDERED"
+}
