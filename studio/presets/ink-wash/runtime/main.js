@@ -5,6 +5,7 @@ import { Engine } from '../vendor/shanshui/src/engine/engine.js';
 import { makeMist } from '../vendor/shanshui/src/lib/atmos.js';
 import { paintSeal } from '../vendor/shanshui/src/lib/seal.js';
 import { clamp, mix } from '../vendor/shanshui/src/engine/rng.js';
+import { createTarget, bindTarget, setUniforms, drawQuad } from '../vendor/shanshui/src/engine/gl.js';
 import { buildSongHongDe, buildSongHongDeFront, buildForeground, SETTING } from './settings/song_hong_de.js';
 import { makeLongChain, paintLongChain } from './creatures/longchain.js';
 
@@ -109,3 +110,25 @@ window.setup = async () => {
   return { buildMs: Math.round(performance.now() - t0), layers: SCENE.layers.length, info: ENG.info().renderer, duration: FILM.duration_s };
 };
 window.renderFrame = (t) => { ENG.renderSceneFrame(SCENE, t); overlay(t); };
+// Truy cập chỉ-đọc cho công cụ đo hiệu năng (scripts/profile.mjs); không ảnh hưởng render.
+window.__studio = { get eng() { return ENG; }, get scene() { return SCENE; }, overlay: (t) => overlay(t) };
+
+// Đường xuất nhanh (CP09): grade + chữ ghép ngay trên GPU, đọc yuv420p BT.709 bằng shader yuv-pack của Shanshui.
+// Bỏ được bước chụp màn hình + nén JPEG + giải nén ở FFmpeg (~0,6–0,9 s/khung trên CPU). Trả Uint8Array W*H*1.5.
+let FIN = null, OVT = null;
+window.renderFrameYUV = (t) => {
+  const E = ENG, gl = E.gl;
+  E.renderScene(SCENE, t, E.targets.sceneA);
+  if (!FIN) FIN = createTarget(gl, E.pw, E.ph, { float: false });
+  E.postPass(E.targets.sceneA, FIN, E.gradeAt(SCENE, t));
+  overlay(t);
+  if (!OVT) { OVT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, OVT);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
+  gl.bindTexture(gl.TEXTURE_2D, OVT);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, OV);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  bindTarget(gl, FIN); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(E.copy.prog); setUniforms(gl, E.copy, { uDesign: [1920, 1080], uSrc: OVT, uGain: 1 }); drawQuad(gl); gl.disable(gl.BLEND);
+  return E.readYUV(FIN);
+};

@@ -4,6 +4,7 @@
 set -euo pipefail
 PARTS=$1; PREMIX=$2; OUT=$3; mkdir -p "$OUT"
 HERE=$(cd "$(dirname "$0")" && pwd)
+PARTS=$(cd "$PARTS" && pwd)   # đường dẫn tuyệt đối: concat của FFmpeg đọc đường dẫn tương đối theo thư mục của concat.txt
 ls "$PARTS"/part_*.mp4 | sort | sed "s#^#file '#; s#\$#'#" > "$OUT/concat.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$OUT/concat.txt" -c copy "$OUT/video.mp4"
 

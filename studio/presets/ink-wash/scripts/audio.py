@@ -128,13 +128,16 @@ if nar_state != 'none':
                     '-ar', str(SR), '-ac', '1', str(wav)], check=True)
     sr, v = wavfile.read(wav); v = v.astype(np.float64) / 32768
     nar_dur = len(v) / SR
-    place(voice_track, v * 1.8, float(nar['start_s']))
+    # chuẩn hoá giọng theo RMS phần có tiếng (edge-tts và Piper ra mức rất khác nhau): ~−18 dBFS RMS, đỉnh ≤ 0,95
+    act = v[np.abs(v) > 0.05 * (np.abs(v).max() + 1e-9)]
+    v = v * (0.125 / (np.sqrt(np.mean(act ** 2)) + 1e-9)); v *= min(1.0, 0.95 / (np.abs(v).max() + 1e-9))
+    place(voice_track, v, float(nar['start_s']))
 
 # ——— Trộn: duck nền + nhạc 8 dB dưới lời dẫn ———
 env = np.abs(voice_track); w = int(.25 * SR)
 env = np.convolve(env, np.ones(w) / w, 'same'); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
 duck = 10 ** (-14 * env / 20)
-mix_m = (bed * .32 + music * .65) * duck * mute + fx * .9 * np.maximum(mute, .9)
+mix_m = (bed * .32 + music * .65) * duck * mute + fx * .9 * np.maximum(mute, .9) * (.45 + .55 * duck)   # hiệu ứng cũng nhường lời dẫn (~−5 dB)
 # đuôi: tắt dần 1,2 s cuối
 tail = int(1.2 * SR); mix_m[-tail:] *= np.linspace(1, 0, tail); voice_track[-tail:] *= np.linspace(1, 0, tail)
 # stereo: nền rộng (trễ nhỏ kênh phải), lời dẫn giữa

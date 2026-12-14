@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ink-preset-${{ github.ref }}
+  group: ink-preset-${{ github.ref }}-${{ inputs.run_dir || 'default' }}
   cancel-in-progress: true
 
 env:
@@ -87,7 +87,7 @@ jobs:
       - name: Cài FFmpeg + Playwright Chromium (như CP05)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          cd $PRESET/scripts && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+          cd $PRESET/scripts && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: Lấy film.json từ plan
         run: |
           git fetch -q --depth 1 origin "work/${{ github.run_id }}/plan"
@@ -145,7 +145,8 @@ jobs:
           json.dump(s, open('deliver/timing_summary.json', 'w'), indent=1); print(s)
           EOF
           echo "{\"assemble_s\":$(( $(date +%s)-t0 ))}" > deliver/timing_assemble.json
-          [ -f deliver/film.mp4 ] && ffmpeg -v error -y -i deliver/film.mp4 -vf "select='eq(n\,120)+eq(n\,360)+eq(n\,560)+eq(n\,640)+eq(n\,800)+eq(n\,880)',scale=640:-2,tile=3x2" -frames:v 1 deliver/contact_sheet.jpg || true
+          if [ -f deliver/film.mp4 ]; then nf=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 deliver/film.mp4); step=$(( nf / 6 )); \
+            ffmpeg -v error -y -i deliver/film.mp4 -vf "select='not(mod(n+$((step/2))\,$step))',scale=640:-2,tile=3x2" -frames:v 1 deliver/contact_sheet.jpg || true; fi
           [ -f deliver/film.mp4 ] && ffmpeg -v error -y -i deliver/film.mp4 -vf scale=1280:-2 -c:v libx264 -preset medium -crf 26 -c:a aac -b:a 128k -movflags +faststart deliver/preview_720p.mp4 || true
           [ -f deliver/film.mp4 ] && (cd deliver && sha256sum film.mp4 > film.mp4.sha256)
           cat deliver/qa.json || true
