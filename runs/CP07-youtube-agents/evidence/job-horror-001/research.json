@@ -1,0 +1,86 @@
+{
+  "stage": "research",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:56:50+00:00",
+  "status": "PASS",
+  "topic": "giếng làng",
+  "language": "vi",
+  "country": "VN",
+  "keyword": "giếng làng",
+  "search_intent": "entertainment",
+  "related": [
+    {
+      "phrase": "giếng làng",
+      "intent": "informational",
+      "grounded": true
+    },
+    {
+      "phrase": "giếng làng kể chuyện",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "giếng làng konda",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "giếng làng mỹ hội đông",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "giếng làng karaoke",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "giếng làng dâu",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "làng giếng chùa",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "làng giếng chùa tập cuối",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "làng giếng chùa tập 1",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "làng giếng chùa ở đâu",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "cách mở giếng làng konda",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "giếng khơi",
+      "intent": "informational",
+      "grounded": false
+    },
+    {
+      "phrase": "giếng chùa",
+      "intent": "informational",
+      "grounded": false
+    }
+  ],
+  "suggest_source": "cache",
+  "competitors": "BLOCKED: cần YOUTUBE_API_KEY (miễn phí) để xem top video/đối thủ",
+  "quota_used": {},
+  "notes": [
+    "Thứ tự gợi ý là của YouTube, không phải lượng tìm kiếm."
+  ],
+  "elapsed_s": 0.0
+}

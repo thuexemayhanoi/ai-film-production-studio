@@ -1,0 +1,29 @@
+{
+  "stage": "growth",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:58:37+00:00",
+  "status": "PASS",
+  "recommendations": [
+    {
+      "priority": 1,
+      "area": "Đóng gói (từng video)",
+      "evidence": "SAMPLE002 CTR < 2%",
+      "action": "Đổi thumbnail/tiêu đề riêng các video này; giữ nguyên video đang thắng"
+    },
+    {
+      "priority": 1,
+      "area": "Giữ chân",
+      "evidence": "1 video < 30% thời lượng xem",
+      "action": "Đưa tình huống/câu hỏi lên 3 giây đầu; cắt phần giới thiệu; xem điểm rơi bằng retention.py"
+    },
+    {
+      "priority": 3,
+      "area": "Phễu Shorts → video dài",
+      "evidence": "Kênh chỉ có lịch Shorts",
+      "action": "Gắn 'Related video' từ mỗi Short tới 1 video dài; giờ xem Shorts không tính vào 4.000/8.000 giờ YPP"
+    }
+  ],
+  "rules": "Không mua view/sub, không trao đổi tương tác, không bot bình luận (vi phạm chính sách YouTube).",
+  "elapsed_s": 0.0
+}

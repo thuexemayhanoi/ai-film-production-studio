@@ -1,0 +1,97 @@
+{
+  "stage": "monetization",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:58:37+00:00",
+  "status": "PASS",
+  "progress": {
+    "fan_funding": {
+      "eligible": false,
+      "metrics": {
+        "subs": {
+          "have": 820,
+          "need": 500,
+          "pct": 164.0
+        },
+        "uploads_90d": {
+          "have": 24,
+          "need": 3,
+          "pct": 800.0
+        },
+        "watch_hours_365d": {
+          "have": 1250,
+          "need": 3000,
+          "pct": 41.7
+        },
+        "shorts_views_90d": {
+          "have": 1900000,
+          "need": 3000000,
+          "pct": 63.3
+        }
+      }
+    },
+    "ads_revenue": {
+      "eligible": false,
+      "metrics": {
+        "subs": {
+          "have": 820,
+          "need": 1000,
+          "pct": 82.0
+        },
+        "watch_hours_365d": {
+          "have": 1250,
+          "need": 4000,
+          "pct": 31.2
+        },
+        "shorts_views_90d": {
+          "have": 1900000,
+          "need": 10000000,
+          "pct": 19.0
+        }
+      }
+    }
+  },
+  "as_of": "2026-12-15",
+  "thresholds": {
+    "fan_funding": {
+      "subs": 500,
+      "uploads_90d": 3,
+      "watch_hours_365d": 3000,
+      "shorts_views_90d": 3000000
+    },
+    "ads_revenue": {
+      "subs": 1000,
+      "watch_hours_365d": 4000,
+      "shorts_views_90d": 10000000
+    }
+  },
+  "change_note": "Từ 2027-02-01: kênh mới cần 8000 giờ xem hoặc 20,000,000 lượt xem Shorts (90 ngày) để chia sẻ doanh thu quảng cáo",
+  "policy_checklist": [
+    {
+      "item": "Nội dung lặp/hàng loạt",
+      "rule": "Video làm hàng loạt bằng AI phải có giá trị riêng (kịch bản gốc, giọng/nhân vật nhất quán, khác biệt rõ giữa các tập); tránh mẫu lặp chỉ đổi chữ."
+    },
+    {
+      "item": "Khai báo AI",
+      "rule": "Bật 'Altered or synthetic content' khi có người/cảnh tả thực do AI tạo (containsSyntheticMedia)."
+    },
+    {
+      "item": "Made for kids",
+      "rule": "Kênh trẻ em khai báo made_for_kids=true; tắt bình luận/quảng cáo cá nhân hoá; doanh thu thấp hơn là bình thường."
+    },
+    {
+      "item": "Bản quyền",
+      "rule": "Chỉ nhạc/SFX/giọng/hình có giấy phép thương mại (QA Agent kiểm assets_license)."
+    },
+    {
+      "item": "Thân thiện nhà quảng cáo",
+      "rule": "Kinh dị: tránh máu me cận cảnh ở 7 giây đầu và thumbnail; có cảnh báo đầu phim."
+    },
+    {
+      "item": "Tương tác giả",
+      "rule": "Không mua view/sub/like, không sub4sub, không bot bình luận."
+    }
+  ],
+  "source": "youtube.com/yt/partners, support.google.com/youtube/answer/72851, blog.google (thay đổi 2027)",
+  "elapsed_s": 0.0
+}

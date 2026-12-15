@@ -8,3 +8,12 @@ runtime/
 renders/
 *.cache
 __pycache__/
+# CP07 youtube_studio: bí mật và đầu ra
+jobs/
+youtube-reports/
+client_secret*.json
+token_*.json
+tokens.json
+credentials.json
+*.mp4
+*.mov

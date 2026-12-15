@@ -1,0 +1,20 @@
+# CP07: kiểm thử YouTube Agent System. Chỉ chạy tay (tài khoản Actions đang hết hạn mức, xem CP06).
+# Không dùng secret, không gọi API YouTube, không đăng video.
+name: youtube-studio-tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m pip install -r youtube_studio/requirements.txt
+      - run: python youtube_studio/vendor/vendor_skills.py --verify
+      - run: python -m pytest -q youtube_studio/tests

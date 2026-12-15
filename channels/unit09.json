@@ -1,0 +1,37 @@
+{
+  "channel_id": null,
+  "publish_enabled": false,
+  "country": "US",
+  "timezone": "America/New_York",
+  "made_for_kids_default": false,
+  "altered_content_default": true,
+  "default_privacy": "private",
+  "playlists": {},
+  "oauth": "~/.youtube-studio/channels/unit09/ (ngoài repo)",
+  "key": "unit09",
+  "name": "UNIT-09: SURVIVAL LAB",
+  "handle": null,
+  "language": "en",
+  "category_id": "28",
+  "topics": [
+    "3D sci-fi robot",
+    "survival science"
+  ],
+  "style": "3D sci-fi Shorts, khán giả toàn cầu",
+  "upload_slots": {
+    "shorts": [],
+    "long": []
+  },
+  "accent": "#00E5FF",
+  "hashtags": [
+    "#shorts",
+    "#scifi",
+    "#robot"
+  ],
+  "title_templates": [
+    "{hook} #{keyword}"
+  ],
+  "warning_text": null,
+  "notes": "Điền handle khi đã tạo kênh.",
+  "default_intent": "entertainment"
+}

@@ -1,0 +1,38 @@
+{
+  "channel": "bianmakinhdi",
+  "channel_handle": "@bianmakinhdi",
+  "video": ".runtime/e2e/sample/long.mp4",
+  "metadata": {
+    "title": "Bảy Tiếng Gõ Đêm Rằm | Giếng làng",
+    "description": "Chuyện giếng làng bỏ hoang và bảy tiếng gõ mỗi đêm rằm ở xóm Đê.\n\nPhim có yếu tố kinh dị và tâm linh. Không dành cho trẻ em hoặc người nhạy cảm với nội dung kinh dị.\n\nTruyện ma dân gian Việt Nam do kênh tự viết, dựng 3D. Mọi nhân vật và địa danh là hư cấu.\n\n0:00 Tại sao chiếc giếng làng bỏ hoang\n0:24 Người trong làng gọi đó là lời\n0:34 Năm ấy lũ lớn, cả xóm Đê\n1:02 Nhưng điều gì đã khiến cả làng\n1:30 Bảy là số người đã đi qua\n1:51 Và đêm qua, lần đầu tiên sau\n2:10 Nếu muốn nghe phần tiếp theo của\n\nGhi công: Giọng đọc: VieNeu-TTS (Apache-2.0); Font: Inter (OFL)\n\nVideo có sử dụng công cụ AI để tạo hình ảnh/giọng đọc.\n\n#truyenma #kinhdi #bian",
+    "tags": [
+      "giếng làng"
+    ],
+    "categoryId": "24",
+    "privacyStatus": "private",
+    "defaultLanguage": "vi",
+    "defaultAudioLanguage": "vi",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "thumbnail": ".runtime/e2e/job-horror-001/out/thumbnail/thumb-a.jpg",
+  "playlist_id": null,
+  "captions": null,
+  "schedule_local": null,
+  "quota": {
+    "calls": {
+      "videos.insert": 1,
+      "channels.list": 1,
+      "thumbnails.set": 1
+    },
+    "buckets": {
+      "units": 51,
+      "upload": 1,
+      "search": 0
+    },
+    "max_videos_per_day_by_units": 196,
+    "max_uploads_per_day": 100,
+    "source": "developers.google.com/youtube/v3/determine_quota_cost (cập nhật 2026-12-03)",
+    "note": "Project chưa qua audit chỉ upload được video PRIVATE"
+  }
+}

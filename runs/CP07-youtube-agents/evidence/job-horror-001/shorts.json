@@ -1,0 +1,49 @@
+{
+  "stage": "shorts",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:58:37+00:00",
+  "status": "PASS",
+  "errors": [],
+  "shorts": [
+    {
+      "rank": 1,
+      "start": 0.0,
+      "end": 58.5,
+      "duration": 58.5,
+      "first_line": "Tại sao chiếc giếng làng bỏ hoang suốt bốn mươi năm lại có tiếng gõ mỗi đêm rằm?",
+      "last_line": "Không ai nhận chiếc đèn, và cũng không ai dám thổi tắt nó.",
+      "score": 71,
+      "flags": [],
+      "file": "out/shorts/short-01.mp4"
+    },
+    {
+      "rank": 2,
+      "start": 62.0,
+      "end": 118.5,
+      "duration": 56.5,
+      "first_line": "Nhưng điều gì đã khiến cả làng quyết định lấp giếng chỉ sau một đêm?",
+      "last_line": "Và đêm qua, lần đầu tiên sau bốn mươi năm, người ta chỉ đếm được sáu tiếng gõ.",
+      "score": 71,
+      "flags": [],
+      "file": "out/shorts/short-02.mp4"
+    },
+    {
+      "rank": 3,
+      "start": 119.5,
+      "end": 146.0,
+      "duration": 26.5,
+      "first_line": "Vậy người thứ bảy đã đi đâu?",
+      "last_line": "Hẹn gặp lại vào đêm rằm tới, khi tiếng gõ bắt đầu.",
+      "score": 70,
+      "flags": [],
+      "file": "out/shorts/short-03.mp4"
+    }
+  ],
+  "max_seconds": 60,
+  "notes": [
+    "Điểm hook của shorts.py dùng từ điển tiếng Anh: với tiếng Việt chỉ tin phần OPEN/CLOSE",
+    "Mỗi Short cần hook mới ở dòng đầu; dán link video gốc bằng tính năng 'Related video' trong Studio"
+  ],
+  "elapsed_s": 86.7
+}

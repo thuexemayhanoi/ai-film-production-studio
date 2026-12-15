@@ -1,0 +1,34 @@
+{
+  "stage": "qa",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:57:04+00:00",
+  "status": "PASS",
+  "errors": [],
+  "warnings": [],
+  "video": {
+    "duration_s": 150.0,
+    "size_mb": 54.3,
+    "vcodec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": 24.0,
+    "pix_fmt": "yuv420p",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_space": "bt709",
+    "acodec": "aac",
+    "sample_rate": 48000,
+    "lufs": -13.99,
+    "true_peak": -6.87,
+    "lra": 3.1
+  },
+  "video_sha256": "892b9a2f443c6357abedf6f6db66b0438c56831161b95c73a273fbcc8f1b3e43",
+  "licenses": {
+    "assets": 4,
+    "ai_tools": [
+      "VieNeu-TTS v3 Turbo (Apache-2.0)"
+    ]
+  },
+  "elapsed_s": 13.95
+}

@@ -1,0 +1,68 @@
+{
+  "research": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 0.0,
+    "errors": []
+  },
+  "script": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 0.0,
+    "errors": []
+  },
+  "qa": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 13.28,
+    "errors": []
+  },
+  "seo": {
+    "status": "WARN",
+    "cache_hit": false,
+    "elapsed_s": 0.13,
+    "errors": []
+  },
+  "thumbnail": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 6.26,
+    "errors": []
+  },
+  "shorts": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 87.28,
+    "errors": []
+  },
+  "publish": {
+    "status": "DRY_RUN",
+    "cache_hit": false,
+    "elapsed_s": 0.05,
+    "errors": []
+  },
+  "analytics": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 0.03,
+    "errors": []
+  },
+  "growth": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 0.0,
+    "errors": []
+  },
+  "monetization": {
+    "status": "PASS",
+    "cache_hit": false,
+    "elapsed_s": 0.0,
+    "errors": []
+  },
+  "matrix": {
+    "path": "runs/CP07-youtube-agents/evidence/E2E-SAMPLE-MATRIX.xlsx",
+    "added": 1,
+    "updated": 0,
+    "rows": 1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "job_id": "job-horror-001",
+  "stages": {
+    "research": {
+      "status": "PASS",
+      "input_hash": "4914233785712c08",
+      "at": "2026-12-15T02:56:50+00:00"
+    },
+    "script": {
+      "status": "PASS",
+      "input_hash": "53c85c9e89da10cc",
+      "at": "2026-12-15T02:56:50+00:00"
+    },
+    "qa": {
+      "status": "PASS",
+      "input_hash": "8ba1d1439554b9b5",
+      "at": "2026-12-15T02:57:04+00:00"
+    },
+    "seo": {
+      "status": "WARN",
+      "input_hash": "e1dbc75b195f9447",
+      "at": "2026-12-15T02:57:04+00:00"
+    },
+    "thumbnail": {
+      "status": "PASS",
+      "input_hash": "b88581a1540b9421",
+      "at": "2026-12-15T02:57:10+00:00"
+    },
+    "shorts": {
+      "status": "PASS",
+      "input_hash": "a90d1b59b105b18e",
+      "at": "2026-12-15T02:58:37+00:00"
+    },
+    "publish": {
+      "status": "DRY_RUN",
+      "input_hash": "295518b7da415796",
+      "at": "2026-12-15T02:58:37+00:00"
+    },
+    "analytics": {
+      "status": "PASS",
+      "input_hash": "a187b2db37d2d1de",
+      "at": "2026-12-15T02:58:37+00:00"
+    },
+    "growth": {
+      "status": "PASS",
+      "input_hash": "88545aef454e4112",
+      "at": "2026-12-15T02:58:37+00:00"
+    },
+    "monetization": {
+      "status": "PASS",
+      "input_hash": "d523b62b26657971",
+      "at": "2026-12-15T02:58:37+00:00"
+    }
+  },
+  "updated": "2026-12-15T02:58:37+00:00"
+}

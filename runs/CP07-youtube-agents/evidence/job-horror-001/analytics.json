@@ -1,0 +1,116 @@
+{
+  "stage": "analytics",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:58:37+00:00",
+  "status": "PASS",
+  "source": "studio_csv",
+  "totals": {
+    "videos": 3,
+    "views": 5420.0,
+    "watch_hours": 310.5,
+    "subscribers": 41.0,
+    "impressions": 98000.0,
+    "ctr_pct_weighted": 3.47
+  },
+  "top_videos": [
+    {
+      "video_id": "SAMPLE001",
+      "title": "[SAMPLE] Giếng làng đêm rằm",
+      "published": "Dec 1, 2026",
+      "duration_s": 146.0,
+      "views": 3100.0,
+      "watch_hours": 180.2,
+      "subscribers": 30.0,
+      "impressions": 52000.0,
+      "ctr_pct": 5.2,
+      "avd": 210.0,
+      "avp_pct": 42.1
+    },
+    {
+      "video_id": "SAMPLE002",
+      "title": "[SAMPLE] Bảy tiếng gõ",
+      "published": "Dec 3, 2026",
+      "duration_s": 612.0,
+      "views": 1900.0,
+      "watch_hours": 120.5,
+      "subscribers": 11.0,
+      "impressions": 40000.0,
+      "ctr_pct": 1.4,
+      "avd": 116.0,
+      "avp_pct": 19.0
+    },
+    {
+      "video_id": "SAMPLE003",
+      "title": "[SAMPLE] Đèn dầu bên giếng",
+      "published": "Dec 5, 2026",
+      "duration_s": 58.0,
+      "views": 420.0,
+      "watch_hours": 9.8,
+      "subscribers": 0.0,
+      "impressions": 6000.0,
+      "ctr_pct": 2.3,
+      "avd": 40.0,
+      "avp_pct": 69.0
+    }
+  ],
+  "flags": [
+    {
+      "video_id": "SAMPLE002",
+      "title": "[SAMPLE] Bảy tiếng gõ",
+      "flags": [
+        "CTR < 2% với ≥ 1.000 hiển thị: đóng gói (tiêu đề/thumbnail) yếu",
+        "Tỷ lệ xem TB < 30%: hook/nhịp mở đầu yếu"
+      ]
+    }
+  ],
+  "retention": {
+    "points": 51,
+    "axis": "percent",
+    "start": 100.0,
+    "hook_leak": 20.0,
+    "end": 8.0,
+    "cliffs": [
+      {
+        "from": 40.0,
+        "to": 42.0,
+        "lost": 26.2,
+        "at_seconds": 60.0
+      },
+      {
+        "from": 2.0,
+        "to": 4.0,
+        "lost": 9.2,
+        "at_seconds": 3.0
+      },
+      {
+        "from": 74.0,
+        "to": 76.0,
+        "lost": 1.2,
+        "at_seconds": 111.0
+      },
+      {
+        "from": 64.0,
+        "to": 66.0,
+        "lost": 1.2,
+        "at_seconds": 96.0
+      },
+      {
+        "from": 58.0,
+        "to": 60.0,
+        "lost": 1.2,
+        "at_seconds": 87.0
+      }
+    ],
+    "slide_per_unit": 0.908,
+    "slide_unit": "1% of the video (1.5s)",
+    "said": {
+      "40.0": "Không ai nhận chiếc đèn, và cũng không ai dám thổi tắt nó. Nhưng điều gì đã khiến cả làng quyết định lấp giếng chỉ sau một đêm?",
+      "2.0": "Tại sao chiếc giếng làng bỏ hoang suốt bốn mươi năm lại có tiếng gõ mỗi đêm rằm? Ông Tư là người cuối cùng còn nhớ đêm cái giếng bị lấp.",
+      "74.0": "Từ đó đến nay, mỗi đêm rằm, dân làng vẫn thắp bảy nén nhang bên bờ tường. Và đêm qua, lần đầu tiên sau bốn mươi năm, người ta chỉ đếm được s",
+      "64.0": "Bảy là số người đã đi qua đê đêm lũ và không bao giờ trở về. Từ đó đến nay, mỗi đêm rằm, dân làng vẫn thắp bảy nén nhang bên bờ tường.",
+      "58.0": "Trong đó ông viết rằng tiếng gõ luôn đủ bảy lần, không hơn không kém. Bảy là số người đã đi qua đê đêm lũ và không bao giờ trở về."
+    }
+  },
+  "elapsed_s": 0.03
+}

@@ -76,3 +76,16 @@ Chi tiết: `runs/CP06-horror/SKILL.md`, giấy phép: `runs/CP06-horror/LICENSE
 | [mirli-ai/soundbox](https://github.com/mirli-ai/soundbox) | Không cài | Chỉ là vỏ app; gọi thư viện gốc đơn giản hơn |
 | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) VoxCPM2 | BLOCKED phần cứng | Apache-2.0, có tiếng Việt, 2,29B quá nặng cho CPU 7 GB |
 | [OpenMOSS/MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS) | BLOCKED (tiếng Việt) | Bản có tiếng Việt 4,5–8,5B; Nano không có tiếng Việt |
+
+## CP07 · YouTube skills (2026-12-15)
+Chi tiết: `runs/CP07-youtube-agents/REPORT.md`; hash: `youtube_studio/vendor/VENDOR_MANIFEST.json`.
+
+| Nguồn @ SHA | License | CP07 | Cách dùng |
+|---|---|---|---|
+| [ksriramreddy/ultimate-youtube-skill](https://github.com/ksriramreddy/ultimate-youtube-skill/tree/e5f1bf87209c28a5cc1710a21adc91c772f28dc2) | MIT | **PASS · cài** (test 20/20) | API publish/analytics qua `youtube_studio`; token riêng mỗi kênh qua `YT_SKILL_HOME` |
+| [social-media-skills/youtube-skill](https://github.com/social-media-skills/youtube-skill/tree/0ea92bf1ecd0096ac1bcfcb8afad5a0d25aa7748) | MIT, font OFL | **PASS · cài** (bỏ upload WoopSocial) | youtube_pack, thumbnail (Inter cho tiếng Việt), suggest |
+| [utillayer/youtube-agent-skill](https://github.com/utillayer/youtube-agent-skill/tree/e0ac1e7476e71bed780a6e2ae19a929e40146c87) | MIT | **PASS · cài 6 skill đo** (test 42/42) | hookscore, title, retention, shorts, chapters, deadair |
+| [AgriciDaniel/claude-youtube](https://github.com/AgriciDaniel/claude-youtube/tree/6b4b9d94c3b2c0f07058610a7d241fb2cea53c1e) | MIT | PASS · tham khảo | Trùng ultimate |
+| [AgriciDaniel/youtube-scout](https://github.com/AgriciDaniel/youtube-scout/tree/8edb2b66cb2da969d54ece257d0a81047f5f8c8e) | MIT | PASS · tham khảo (test 62/62) | Trùng; dựa yt-dlp |
+| [adityaarsharma/youtube-marketing-skills](https://github.com/adityaarsharma/youtube-marketing-skills/tree/ccf3985b05f5a5b48c1c593658501bce88ed4aa4) | MIT | PASS · tham khảo | Trùng; token lưu cạnh mã |
+| [mateogasme/youtube-studio-mcp](https://github.com/mateogasme/youtube-studio-mcp/tree/e464ef58ea8b721dacf2ad0d719ab3b2e2065994) | MIT | PASS · tham khảo | Trùng; có xoá video/bình luận |

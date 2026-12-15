@@ -46,3 +46,12 @@
 | Thoại ma | VieNeu v3 Turbo preset (Phạm Tuyên, Đoan Trang) + hậu kỳ whisper/shaky | Không v2/0.3B (NC), không clone giọng |
 | Nhạc, SFX, dân gian | SuperCollider 3.13 NRT: 180 cue gốc + `horror_score.py` | Nhạc không lấn thoại (≥ 13 dB); im lặng ≤ −40 dBFS trước cú hù; không dùng sample đi kèm bản cài SC |
 | Nhạc AI | Stable Audio 3 Small: **BLOCKED_OWNER_DECISION** (gated HF token + Community License < 1 triệu USD). ACE-Step 1.5, VoxCPM2, MOSS-TTS tiếng Việt: BLOCKED phần cứng runner 7 GB | Không tự đăng ký license hay thêm token thay chủ dự án |
+
+## Bổ sung CP07 · YouTube Agent System
+Đọc `.claude/skills/youtube-growth-studio/SKILL.md` trước mọi việc liên quan đến kênh YouTube.
+| Việc | Công cụ | Quy tắc bắt buộc |
+|---|---|---|
+| Nghiên cứu, SEO, thumbnail, Shorts, QA | `python3 -m youtube_studio run jobs/<id>` | Từ khoá và tag phải bám nội dung thật; giấy phép NC hoặc không rõ → FAIL |
+| Đăng video | `python3 -m youtube_studio publish jobs/<id>` (dry-run) | Chỉ `--live` khi có token đúng kênh, `channel_id`, `publish_enabled` và `approval.json` của chủ kênh |
+| Số liệu kênh | CSV xuất từ Studio hoặc token đọc | Không có dữ liệu → BLOCKED, không đoán |
+| Skill YouTube bên ngoài | `youtube_studio/vendor/vendor_skills.py` | Chỉ cài qua allowlist + SHA ghim; không chạy installer của repo nguồn; bí mật ở `~/.youtube-studio/` |
