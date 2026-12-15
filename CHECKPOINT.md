@@ -38,3 +38,6 @@ Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voi
 6. Actions **hết hạn mức thanh toán** sau run 49120030369 (job bị từ chối: "recent account payments have failed or your spending limit needs to be increased"). Âm thanh + ghép chạy trên máy phiên (đã mở huggingface.co cho môi trường).
 ## Phiên sau
 Duyệt hình bằng `mode: stills` trước mọi render dài. Phim kế tiếp: thêm khẩu hình/chớp mắt (face rig MPFB), gập gối khi đi, giảm s/khung (ít mẫu hơn, bỏ fill thừa) trước khi làm tập dài. Không render khi chưa xử lý hạn mức Actions.
+
+## YouTube Growth CP01
+Nhánh độc lập từ cfe82dbca523cdca0609276c7af2cfecae9d0306, không thay đổi renderer/Actions. Mở `youtube_growth/README.md` rồi chạy unittest. Fixture MP4 48s + phụ đề Việt + thumbnail + mô phỏng nhiều lớp QA, nghiên cứu, đóng gói, lịch và analytics. PASS chỉ cho kiểm thử cục bộ, BLOCKED cho xác minh nhận diện trong Claude Code và OAuth/quota thực. Không đăng thật.

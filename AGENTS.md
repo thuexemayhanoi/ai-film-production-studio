@@ -46,3 +46,6 @@
 | Thoại ma | VieNeu v3 Turbo preset (Phạm Tuyên, Đoan Trang) + hậu kỳ whisper/shaky | Không v2/0.3B (NC), không clone giọng |
 | Nhạc, SFX, dân gian | SuperCollider 3.13 NRT: 180 cue gốc + `horror_score.py` | Nhạc không lấn thoại (≥ 13 dB); im lặng ≤ −40 dBFS trước cú hù; không dùng sample đi kèm bản cài SC |
 | Nhạc AI | Stable Audio 3 Small: **BLOCKED_OWNER_DECISION** (gated HF token + Community License < 1 triệu USD). ACE-Step 1.5, VoxCPM2, MOSS-TTS tiếng Việt: BLOCKED phần cứng runner 7 GB | Không tự đăng ký license hay thêm token thay chủ dự án |
+
+## YouTube Growth CP01
+Dùng `youtube_growth/README.md` để tạo receipt thử; nội dung/analytics không trộn giữa kênh.

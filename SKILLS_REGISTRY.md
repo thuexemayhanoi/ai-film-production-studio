@@ -76,3 +76,6 @@ Chi tiết: `runs/CP06-horror/SKILL.md`, giấy phép: `runs/CP06-horror/LICENSE
 | [mirli-ai/soundbox](https://github.com/mirli-ai/soundbox) | Không cài | Chỉ là vỏ app; gọi thư viện gốc đơn giản hơn |
 | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) VoxCPM2 | BLOCKED phần cứng | Apache-2.0, có tiếng Việt, 2,29B quá nặng cho CPU 7 GB |
 | [OpenMOSS/MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS) | BLOCKED (tiếng Việt) | Bản có tiếng Việt 4,5–8,5B; Nano không có tiếng Việt |
+
+## YouTube Growth CP01
+`studio-youtube-growth`: project manual skill. Xem `youtube_growth/LICENSE-AUDIT.md` trước khi mở thêm tool.
