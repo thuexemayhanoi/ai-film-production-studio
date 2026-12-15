@@ -1,0 +1,46 @@
+{
+  "channel_id": null,
+  "publish_enabled": false,
+  "country": "VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "made_for_kids_default": false,
+  "altered_content_default": true,
+  "default_privacy": "private",
+  "playlists": {},
+  "oauth": "~/.youtube-studio/channels/bianmakinhdi/ (ngoài repo)",
+  "key": "bianmakinhdi",
+  "name": "Ma & Kinh Dị – Không Nên Xem, Bí Ẩn",
+  "handle": "@bianmakinhdi",
+  "language": "vi",
+  "category_id": "24",
+  "topics": [
+    "phim ma",
+    "kinh dị",
+    "bí ẩn",
+    "dân gian Việt"
+  ],
+  "style": "3D tả thực, điện ảnh, giọng kể VieNeu, nhạc gốc SuperCollider",
+  "upload_slots": {
+    "shorts": [
+      "20:00",
+      "21:30"
+    ],
+    "long": []
+  },
+  "accent": "#C8102E",
+  "hashtags": [
+    "#truyenma",
+    "#kinhdi",
+    "#bian"
+  ],
+  "title_templates": [
+    "{hook} | {keyword}",
+    "{keyword}: {hook}"
+  ],
+  "warning_text": "Phim có yếu tố kinh dị và tâm linh. Không dành cho trẻ em hoặc người nhạy cảm với nội dung kinh dị.",
+  "forbidden_categories": [
+    "1"
+  ],
+  "notes": "Giữ nguyên tên, icon, @handle. Không dùng danh mục 'Phim và hoạt hình'. Series Bí Ẩn Sau Nửa Đêm, Làng Ven Đê.",
+  "default_intent": "entertainment"
+}

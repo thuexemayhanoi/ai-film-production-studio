@@ -1,0 +1,75 @@
+{
+  "stage": "thumbnail",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:57:10+00:00",
+  "status": "PASS",
+  "errors": [],
+  "warnings": [],
+  "options": [
+    {
+      "file": "out/thumbnail/thumb-a.jpg",
+      "w": 1280,
+      "h": 720,
+      "bytes": 146960,
+      "text": "BẢY TIẾNG GÕ",
+      "title_thumb_check": [
+        {
+          "title": "Bảy Tiếng Gõ Đêm Rằm | Giếng làng",
+          "chars": 33,
+          "score": 76,
+          "issues": [
+            [
+              "no-number",
+              "no figure - if there is a real number, name or date for this, use it"
+            ],
+            [
+              "duplicate",
+              "thumbnail repeats the title on bảy, gõ, tiếng - the thumbnail should say what the title does not"
+            ]
+          ],
+          "good": [
+            "33 characters, inside the 60-character desktop cut"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "out/thumbnail/thumb-b.jpg",
+      "w": 1280,
+      "h": 720,
+      "bytes": 124799,
+      "text": "AI ĐANG GÕ?",
+      "title_thumb_check": [
+        {
+          "title": "Bảy Tiếng Gõ Đêm Rằm | Giếng làng",
+          "chars": 33,
+          "score": 76,
+          "issues": [
+            [
+              "no-number",
+              "no figure - if there is a real number, name or date for this, use it"
+            ],
+            [
+              "duplicate",
+              "thumbnail repeats the title on gõ - the thumbnail should say what the title does not"
+            ]
+          ],
+          "good": [
+            "33 characters, inside the 60-character desktop cut"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "out/thumbnail/thumb-c.jpg",
+      "w": 1280,
+      "h": 720,
+      "bytes": 103716,
+      "text": null
+    }
+  ],
+  "preview": "out/thumbnail/preview.png",
+  "pick_rule": "Chủ kênh chọn 1; A/B test bằng 'Test & Compare' trong YouTube Studio",
+  "elapsed_s": 6.15
+}

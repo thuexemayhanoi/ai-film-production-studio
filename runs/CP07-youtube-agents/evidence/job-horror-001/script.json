@@ -1,0 +1,17 @@
+{
+  "stage": "script",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:56:50+00:00",
+  "words": 239,
+  "paragraphs": 4,
+  "sentences": 16,
+  "est_seconds": 146.0,
+  "duration_source": "transcript",
+  "hook": "Tại sao chiếc giếng làng bỏ hoang suốt bốn mươi năm lại có tiếng gõ mỗi đêm rằm?",
+  "hook_words": 18,
+  "errors": [],
+  "warnings": [],
+  "status": "PASS",
+  "elapsed_s": 0.0
+}

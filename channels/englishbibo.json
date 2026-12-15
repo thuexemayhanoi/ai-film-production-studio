@@ -1,0 +1,36 @@
+{
+  "channel_id": null,
+  "publish_enabled": false,
+  "country": "VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "made_for_kids_default": true,
+  "altered_content_default": false,
+  "default_privacy": "private",
+  "playlists": {},
+  "oauth": "~/.youtube-studio/channels/englishbibo/ (ngoài repo)",
+  "key": "englishbibo",
+  "name": "Bi Bô English",
+  "handle": "@englishbibo",
+  "language": "en",
+  "category_id": "27",
+  "topics": [
+    "tiếng Anh cho trẻ 4–9 tuổi",
+    "từ vựng"
+  ],
+  "style": "hoạt hình ngắn, Kokoro TTS",
+  "upload_slots": {
+    "shorts": [],
+    "long": []
+  },
+  "accent": "#2EC4B6",
+  "hashtags": [
+    "#englishforkids",
+    "#learnenglish"
+  ],
+  "title_templates": [
+    "{keyword} | {hook}"
+  ],
+  "warning_text": null,
+  "notes": "Nội dung dành cho trẻ em: made_for_kids=true là khai báo pháp lý (COPPA); bình luận và quảng cáo cá nhân hoá bị tắt.",
+  "default_intent": "informational"
+}

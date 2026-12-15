@@ -1,0 +1,306 @@
+{
+  "schema": "cp07-vendor/1",
+  "installed": [
+    {
+      "name": "ultimate-youtube",
+      "repo": "ksriramreddy/ultimate-youtube-skill",
+      "sha": "e5f1bf87209c28a5cc1710a21adc91c772f28dc2",
+      "license": "MIT",
+      "src": "skills/ultimate-youtube",
+      "extra_root_files": [
+        "LICENSE",
+        "NOTICE.md"
+      ],
+      "role": "Data API/Analytics/Reporting: upload dry-run→confirm, quota, analytics, đối thủ, SEO lint",
+      "patch_skill_md": true,
+      "include": [
+        "SKILL.md",
+        "requirements.txt",
+        "scripts/*.py",
+        "scripts/ytkit/*.py",
+        "workflows/*.md",
+        "references/*.md",
+        "templates/*.md"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "youtube-skill",
+      "repo": "social-media-skills/youtube-skill",
+      "sha": "0ea92bf1ecd0096ac1bcfcb8afad5a0d25aa7748",
+      "license": "MIT (fonts OFL-1.1, YuNet MIT)",
+      "src": "skills/youtube-skill",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Kiểm gói upload theo giới hạn YouTube, chọn khung + render thumbnail, phụ đề sạch",
+      "patch_skill_md": true,
+      "code_patches": [
+        {
+          "file": "scripts/thumbnail.py",
+          "old": "f = font(\"Poppins-ExtraBold.ttf\", size)",
+          "new": "f = font(os.environ.get(\"YT_THUMB_FONT\", \"Poppins-ExtraBold.ttf\"), size, os.environ.get(\"YT_THUMB_FONT_WEIGHT\"))",
+          "why": "Hỗ trợ chữ tiếng Việt trên thumbnail (Inter.ttf OFL có đủ dấu)"
+        }
+      ],
+      "include": [
+        "SKILL.md",
+        "scripts/*.py",
+        "references/youtube-seo.md",
+        "fonts/*",
+        "models/*",
+        "evals/evals.json"
+      ],
+      "exclude": [
+        "scripts/upload_parts.py"
+      ]
+    },
+    {
+      "name": "yt-script",
+      "repo": "utillayer/youtube-agent-skill",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "src": "skills/yt-script",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Công cụ đo không phụ thuộc: hook, title+thumb, retention, Shorts, chapters, dead air",
+      "patch_skill_md": false,
+      "include": [
+        "SKILL.md",
+        "*.py",
+        "*.json"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "yt-package",
+      "repo": "utillayer/youtube-agent-skill",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "src": "skills/yt-package",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Công cụ đo không phụ thuộc: hook, title+thumb, retention, Shorts, chapters, dead air",
+      "patch_skill_md": false,
+      "include": [
+        "SKILL.md",
+        "*.py",
+        "*.json"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "yt-retention",
+      "repo": "utillayer/youtube-agent-skill",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "src": "skills/yt-retention",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Công cụ đo không phụ thuộc: hook, title+thumb, retention, Shorts, chapters, dead air",
+      "patch_skill_md": false,
+      "include": [
+        "SKILL.md",
+        "*.py",
+        "*.json"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "yt-shorts",
+      "repo": "utillayer/youtube-agent-skill",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "src": "skills/yt-shorts",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Công cụ đo không phụ thuộc: hook, title+thumb, retention, Shorts, chapters, dead air",
+      "patch_skill_md": false,
+      "include": [
+        "SKILL.md",
+        "*.py",
+        "*.json"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "yt-chapters",
+      "repo": "utillayer/youtube-agent-skill",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "src": "skills/yt-chapters",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Công cụ đo không phụ thuộc: hook, title+thumb, retention, Shorts, chapters, dead air",
+      "patch_skill_md": false,
+      "include": [
+        "SKILL.md",
+        "*.py",
+        "*.json"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "yt-edit",
+      "repo": "utillayer/youtube-agent-skill",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "src": "skills/yt-edit",
+      "extra_root_files": [
+        "LICENSE"
+      ],
+      "role": "Công cụ đo không phụ thuộc: hook, title+thumb, retention, Shorts, chapters, dead air",
+      "patch_skill_md": false,
+      "include": [
+        "SKILL.md",
+        "*.py",
+        "*.json"
+      ],
+      "exclude": []
+    }
+  ],
+  "not_installed": [
+    {
+      "repo": "AgriciDaniel/claude-youtube",
+      "sha": "6b4b9d94c3b2c0f07058610a7d241fb2cea53c1e",
+      "license": "MIT",
+      "verdict": "PASS · tham khảo, không cài",
+      "why": "Trùng ultimate-youtube (NOTICE của ultimate ghi đã hợp nhất ý tưởng repo này); installer curl|bash vào HOME"
+    },
+    {
+      "repo": "AgriciDaniel/youtube-scout",
+      "sha": "8edb2b66cb2da969d54ece257d0a81047f5f8c8e",
+      "license": "MIT",
+      "verdict": "PASS · tham khảo, không cài",
+      "why": "Trùng yt_competitors/yt_trends; replay hotspot dựa yt-dlp (rủi ro Điều khoản YouTube); test 62/62 PASS"
+    },
+    {
+      "repo": "adityaarsharma/youtube-marketing-skills",
+      "sha": "ccf3985b05f5a5b48c1c593658501bce88ed4aa4",
+      "license": "MIT",
+      "verdict": "PASS · tham khảo, không cài",
+      "why": "Trùng analytics/ghi SEO; server Express cổng 3000, tokens.json lưu cạnh mã nguồn (dễ lộ khi commit), installer curl|bash"
+    },
+    {
+      "repo": "mateogasme/youtube-studio-mcp",
+      "sha": "e464ef58ea8b721dacf2ad0d719ab3b2e2065994",
+      "license": "MIT",
+      "verdict": "PASS · tham khảo, không cài",
+      "why": "Trùng chức năng ultimate (32 tool, có xoá video/bình luận); cần npm build + OAuth; để dành nếu cần MCP cho Claude Desktop"
+    },
+    {
+      "repo": "utillayer/youtube-agent-skill (yt-seo, yt-audit, yt-plan, yt-comment, yt-research, yt-viral)",
+      "sha": "e0ac1e7476e71bed780a6e2ae19a929e40146c87",
+      "license": "MIT",
+      "verdict": "Không cài phần này",
+      "why": "Quy trình Markdown trùng workflows của ultimate-youtube"
+    }
+  ],
+  "files": {
+    ".claude/skills/ultimate-youtube/SKILL.md": "124351420aa1158674d25943733293b12407f444bd14eec2694e95abfb9d5575",
+    ".claude/skills/ultimate-youtube/UPSTREAM_LICENSE": "5aca3bbc47c29cda8de721fef9e354aa0aa70a786422f076c90a876fc1a2babd",
+    ".claude/skills/ultimate-youtube/UPSTREAM_NOTICE.md": "3a9c14e5423f66e89b136d9046861c61edfe9ded8c66d8268e96ced8543f9735",
+    ".claude/skills/ultimate-youtube/references/algorithm.md": "bf033940c256c99e183b6d12f453ad88ec497ef4827d3127eebf4b7f07b0ec7c",
+    ".claude/skills/ultimate-youtube/references/analytics-metrics.md": "54f3e6ba3f0ceb253acc4035fbdeba8ed2e31ce168382975d271b4c3712c0f17",
+    ".claude/skills/ultimate-youtube/references/api-cheatsheet.md": "bbdf86b858e4e369af18a4ca1c333adddab120c953397609979474bf0c87af41",
+    ".claude/skills/ultimate-youtube/references/monetization.md": "acc57601ac884399346b5f88a934a7808b90167143779cd71cd4aff0e4df4a25",
+    ".claude/skills/ultimate-youtube/references/multilingual.md": "543362d2768c6ff608506fedab3bd50b9525484a9620a29428d2e3863016223c",
+    ".claude/skills/ultimate-youtube/references/optional-integrations.md": "fc84cb734f65c9e1b6fd5f536f0e6b985d28d22e78286563f610e2f89df159dd",
+    ".claude/skills/ultimate-youtube/references/outlier-method.md": "9d55a012fc4ab5ec6f6c368a732de1e76bd6ebb5023623f821ee693f2d5cb61d",
+    ".claude/skills/ultimate-youtube/references/packaging.md": "0b3ed3d6c041b16f53e3329ebfd374efa7f7fc81be199bca74c4cdfbdf51ec8a",
+    ".claude/skills/ultimate-youtube/references/retention-and-hooks.md": "0268a3aef476a000f7935be0cad77a469329d50886de938745cdf6cf242d03d6",
+    ".claude/skills/ultimate-youtube/references/seo-geo.md": "0bbc876f00c3e66e95dc89cdf8faeaef2ea1156339dbd76e83ebddfc3ae492a0",
+    ".claude/skills/ultimate-youtube/references/shorts.md": "be1143b9beccf0a2aef214a7e6fc085b24084f9b559290a3af712d46c71e3bbb",
+    ".claude/skills/ultimate-youtube/references/transcripts.md": "da636196fd69ab76d202fc1394d7372729717dd3e5fbec7b7988398167adc7cb",
+    ".claude/skills/ultimate-youtube/requirements.txt": "89aabfcc60fd655a14b09bc742ca7654e6ac2e4467380630becd25291db12e75",
+    ".claude/skills/ultimate-youtube/scripts/yt_analytics.py": "3b0c3f93e1509281048bc9522e6459a5fde2a05e9156ae4f97ebb99d39be73d2",
+    ".claude/skills/ultimate-youtube/scripts/yt_auth.py": "1ac5fa65bcab2753a01f92a63e184a88f7823aa7abcba1d7b7c3afde6a5ae960",
+    ".claude/skills/ultimate-youtube/scripts/yt_comments.py": "d9d5958954116faa445e4e96bd8164221e0498771abd1522ddf7e5da55f3ec29",
+    ".claude/skills/ultimate-youtube/scripts/yt_competitors.py": "03ce4c9f6c6a87d7866aca6489b7f988af8b51b0534d9bb94eb7800413161047",
+    ".claude/skills/ultimate-youtube/scripts/yt_publish.py": "025459b9040403134c45030d5322f0308a75384e65ecaecaeac5bcc32625f214",
+    ".claude/skills/ultimate-youtube/scripts/yt_reporting.py": "1e82c33dc5bf77f4aebc12009c2701a4818cba038a84c2a39f4b623de3fc558f",
+    ".claude/skills/ultimate-youtube/scripts/yt_seo.py": "b2942b1c53e9e32b2528a6f69591c0916b831ab388890d6c2cb8691f7e20984d",
+    ".claude/skills/ultimate-youtube/scripts/yt_transcripts.py": "26449ca87cc418181d7bad1e9ff33f9e274b35c38a9fa4b8836d1d3b10d68db0",
+    ".claude/skills/ultimate-youtube/scripts/yt_trends.py": "f4c5fd59d569471669dc08ac67fa7307e85c788d67cab76e3d3793a88774a3b6",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/__init__.py": "b63813ed7be6cade76c1e23dd96ece515129d08c50f8e5fb9b839b2744a064fe",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/analysis.py": "c6d85b11dd52230fad0562497cf89fd59394dda22ba4762631b2406e0b4a8c3b",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/auth.py": "b82aa0dcd87995956284b4f2b27fb4654e13ae6d3d284f5acb60e658171cf640",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/cli.py": "c6365ca8295122d4304223a6669ad961dfd1c915e70c1a6bd33463af7ad82729",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/client.py": "0ee0b0588c7b124f4851f545fb84094fda4bac6a614491657942d8527e23ea6f",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/config.py": "81ec0abcd0ec66998c7e7b1e508308f86292eaf5110316a7006559af2d704228",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/data.py": "683bb5be4810fbefdcb15e4948283526ee4d6bb817c5cd01c113f2dc31220ef4",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/ids.py": "9f9f01f0fd7c2ed9b09ce9a1041429ab903f1e1713a477bdea7b57e06ba0d4b7",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/quota.py": "30163c1e2ae30a075dd0cc43241d809f2388f0d068c3ebb1f83fd8c2e6037611",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/seo.py": "0bc2a924fa65c6206df6eb14ffb2dea846901b153232e06df1823201cb43dcd4",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/transcript.py": "f81fc2084db0dd67d26cbe12945aacbc4b348cd4a169751b44ff3037a2189799",
+    ".claude/skills/ultimate-youtube/scripts/ytkit/util.py": "a602adb5331ad1bd0587119370de443efb31da6819921e345b248bcc18fffb3a",
+    ".claude/skills/ultimate-youtube/templates/analytics-report.md": "1210075171ee714c6e9bf489b1fd659601e76864865ca601025fa2b63c36b5da",
+    ".claude/skills/ultimate-youtube/templates/audit-report.md": "928c4a22b1c7ca533cccba7959dd2b08b0c8a852c0ccaaf9ecf09d7d31479adc",
+    ".claude/skills/ultimate-youtube/templates/channel-profile.md": "3006491e1bcdc4a8a3f88e11b77b39745c2a5cfabbc6ca16e7d7ad86a1315622",
+    ".claude/skills/ultimate-youtube/templates/competitor-report.md": "238f44c12c27e99b6875ae971435f7e6887dff0d7aa518ea8b14e01d8a81889f",
+    ".claude/skills/ultimate-youtube/templates/content-calendar.md": "6f86b2c913a365f42bd8c206d607303df61762e51b4226cca361ab76076b3f2b",
+    ".claude/skills/ultimate-youtube/templates/daily-brief.md": "e2620222b8702d61fa16dadb4b4057f65a104081e3651c47666733500fe5da0a",
+    ".claude/skills/ultimate-youtube/templates/script.md": "0a558dec243469475388668b09725c7d996393785aa163fade9c93bdb22a89ca",
+    ".claude/skills/ultimate-youtube/templates/strategy-plan.md": "61fa4dfb67e10b4c544bd8d7113201b187eb8eb176e55ba0b7c944b11eeadc95",
+    ".claude/skills/ultimate-youtube/templates/upload-package.md": "baabac466c44c309bfcc96eb4618080f86fa29d83d982aa826435dc98725a6c3",
+    ".claude/skills/ultimate-youtube/templates/video-breakdown.md": "b8cd17f47910afb40057db3c6c6b2216a5be6b215d58eb5fd22cbc9633ae09bc",
+    ".claude/skills/ultimate-youtube/templates/video-ideas.md": "01a2ed28a0b6e11a2f046eb18be16bc8c1865072885ef4f1e7bca1b24206dd40",
+    ".claude/skills/ultimate-youtube/workflows/analytics.md": "467cb531f773da5cb1a7b894a5f3c52c5f589cfcb62b453d6f58e47303b092a0",
+    ".claude/skills/ultimate-youtube/workflows/audience-research.md": "2b13c5a6c33bad97f7e290a025d448adf8a66444f857e736fb930e484861f309",
+    ".claude/skills/ultimate-youtube/workflows/audit.md": "5c133084ea66670694a5fc93111ce31ff1c49bf937319387abb1ca3905ebc684",
+    ".claude/skills/ultimate-youtube/workflows/calendar.md": "2ff08767e5a02d023f9dbc53229583298ee7f29e8c1e8570b03c99455d0b75dc",
+    ".claude/skills/ultimate-youtube/workflows/competitor-intel.md": "0a81c136d09138273172c7fb86658da32fbc403651aadd66331ce834b318180a",
+    ".claude/skills/ultimate-youtube/workflows/onboarding.md": "54f53fc6de0f5c1417f58732662fd55db26660a425c7a370201dd5abbc6d9e1f",
+    ".claude/skills/ultimate-youtube/workflows/packaging.md": "dff1e5948d194e224afd7a82cba9c174b7b9f022f630d0aedd26d9d8e7b148e7",
+    ".claude/skills/ultimate-youtube/workflows/publish.md": "5ff67805531f098e45340829123d1123634a04a41a5ea29b3ac22c8b10eef8f2",
+    ".claude/skills/ultimate-youtube/workflows/routines.md": "9a18a864ee12c684f84b272d69a9ace983a105af7fb599f265a28c99f34f555b",
+    ".claude/skills/ultimate-youtube/workflows/script.md": "5924aa30114bdc936b95ea1f6236c69f34d5ef3579b4b6360fa04c3049b4e662",
+    ".claude/skills/ultimate-youtube/workflows/seo.md": "d9b915bb733d6795a6d5326c5be3ed7f9b0cf2d3a633f85607976368c676d4c1",
+    ".claude/skills/ultimate-youtube/workflows/setup.md": "f809dc036edd4a77ae23cb295fbe7d50e172e7c201f1d2b3220c796197fff703",
+    ".claude/skills/ultimate-youtube/workflows/shorts.md": "dc9f8e544188359b0a42065d59e9dab2388c29d46547adbb70be5ef3b6fe5c7d",
+    ".claude/skills/ultimate-youtube/workflows/strategy.md": "8be4d83c387b1d27286996357b2e954c575971292866b33a0bd9be21352002b7",
+    ".claude/skills/ultimate-youtube/workflows/trends-and-ideas.md": "da329ee699ae393d556b376fe40833a0cee0bc8f4d6b09fbe9a5022bc2972264",
+    ".claude/skills/ultimate-youtube/workflows/video-breakdown.md": "f647195fc7f4046e3afe3e873bc2eacf0bac6ae4e6e6ced319ce7218611bf8bf",
+    ".claude/skills/youtube-skill/SKILL.md": "c0f3011845b9d06bf5c0c8316dccc563885c6ee24c20afe252003f6e59b9ed09",
+    ".claude/skills/youtube-skill/UPSTREAM_LICENSE": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
+    ".claude/skills/youtube-skill/evals/evals.json": "cc28cbd6da4362b3918ea6d805979febd506ba87c12a246b4860950b0bd95513",
+    ".claude/skills/youtube-skill/fonts/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    ".claude/skills/youtube-skill/fonts/OFL-Inter.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    ".claude/skills/youtube-skill/fonts/OFL-Poppins.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    ".claude/skills/youtube-skill/fonts/Poppins-Bold.ttf": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+    ".claude/skills/youtube-skill/fonts/Poppins-ExtraBold.ttf": "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1",
+    ".claude/skills/youtube-skill/models/LICENSE-YuNet.txt": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958",
+    ".claude/skills/youtube-skill/models/face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    ".claude/skills/youtube-skill/references/youtube-seo.md": "e915a68d3ba54450e5addfaa65ef09d45b851620c80af49eb0ba1d5077976e00",
+    ".claude/skills/youtube-skill/scripts/check_setup.py": "8e9e17a0acae799952d11b8555d9622a4fc81e5ca88e8757a92d650ec84aa528",
+    ".claude/skills/youtube-skill/scripts/suggest.py": "e7217aec29855071f8dd570175acc14cfc4aed1385a3ec89254822edcf603b3b",
+    ".claude/skills/youtube-skill/scripts/thumbnail.py": "b4fd551950f024592d4d403d32934ca615f9e960a6d9c497d12b65a1919d772e",
+    ".claude/skills/youtube-skill/scripts/transcribe.py": "44ff85e46f5f6666e4c4c39d7008f3a38387b50516b4c03eb7c23bcadf0e2302",
+    ".claude/skills/youtube-skill/scripts/youtube_pack.py": "217d7fc542b18fdeb58c35a05f7dc5488498838c2123bfeab0b316864d2b549f",
+    ".claude/skills/yt-script/SKILL.md": "ced46a19d07d13545e0c3798830b769461631f9002836bd78280e2506cd6975e",
+    ".claude/skills/yt-script/UPSTREAM_LICENSE": "a706f8db650445e3636dca47f11c22981635903130133bfe5ff51535f51a4a64",
+    ".claude/skills/yt-script/hooks.json": "148c47bb8f54d1ae3cf395e0beb2205087b5294092fead0340f95e954c7fb902",
+    ".claude/skills/yt-script/hookscore.py": "bca38eed1475dd81cffb94f9581767f74d44560fc928674a343ce6c023326f73",
+    ".claude/skills/yt-script/scriptcheck.py": "d7139562032fe2014a9493f859bef24bc5d7a0cfbddd97e4ae1788be9d7cf9bd",
+    ".claude/skills/yt-package/SKILL.md": "e7f5fc2561517e0705de35de83d4fb14099d2cc1d8aab15f442e69006bceb2af",
+    ".claude/skills/yt-package/UPSTREAM_LICENSE": "a706f8db650445e3636dca47f11c22981635903130133bfe5ff51535f51a4a64",
+    ".claude/skills/yt-package/title.py": "e95c56d850028a3c4304dc851153672109f1b97ee87afc73a5e138abababcf69",
+    ".claude/skills/yt-retention/SKILL.md": "3cd2cbf08784d8b15c92a4fe25e11edd8a2ed6814dba61aacf84d2fb265fafd0",
+    ".claude/skills/yt-retention/UPSTREAM_LICENSE": "a706f8db650445e3636dca47f11c22981635903130133bfe5ff51535f51a4a64",
+    ".claude/skills/yt-retention/retention.py": "15df74ec8dcc63ce57d1a6e02e7d3d168868a514b94df1244db1f120e015982a",
+    ".claude/skills/yt-shorts/SKILL.md": "45dd940307a7a491ecaaf5ce84572cfc391bef2d3a38791deeb75bf50eb94edf",
+    ".claude/skills/yt-shorts/UPSTREAM_LICENSE": "a706f8db650445e3636dca47f11c22981635903130133bfe5ff51535f51a4a64",
+    ".claude/skills/yt-shorts/shorts.py": "dd8371bcb681fdfe818e42b29d242bff793387048d5d0cb2f0fe65b4111e1651",
+    ".claude/skills/yt-chapters/SKILL.md": "0aafecdd21c3192e167d954b7e0cb5ec589be3b2f299f535af673bf143cbc255",
+    ".claude/skills/yt-chapters/UPSTREAM_LICENSE": "a706f8db650445e3636dca47f11c22981635903130133bfe5ff51535f51a4a64",
+    ".claude/skills/yt-chapters/chapters.py": "0af6fec2b10fc6a56e7c1255365091b25e1e969863f4b237fe998b4d50f6bf47",
+    ".claude/skills/yt-edit/SKILL.md": "3381a15a9d820f0a33f849385d4be4a0a862676c1936df412bf617ce573efb1a",
+    ".claude/skills/yt-edit/UPSTREAM_LICENSE": "a706f8db650445e3636dca47f11c22981635903130133bfe5ff51535f51a4a64",
+    ".claude/skills/yt-edit/deadair.py": "99b3cf9b621fdf01880ea4de247259d9efbe7b03814504a50874fd860bcb99b0"
+  }
+}

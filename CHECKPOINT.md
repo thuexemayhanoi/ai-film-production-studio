@@ -38,3 +38,13 @@ Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voi
 6. Actions **hết hạn mức thanh toán** sau run 49120030369 (job bị từ chối: "recent account payments have failed or your spending limit needs to be increased"). Âm thanh + ghép chạy trên máy phiên (đã mở huggingface.co cho môi trường).
 ## Phiên sau
 Duyệt hình bằng `mode: stills` trước mọi render dài. Phim kế tiếp: thêm khẩu hình/chớp mắt (face rig MPFB), gập gối khi đi, giảm s/khung (ít mẫu hơn, bỏ fill thừa) trước khi làm tập dài. Không render khi chưa xử lý hạn mức Actions.
+
+# CHECKPOINT · CP07 · YouTube Agent System (2026-12-15)
+## Đã nghiệm thu
+1. Sao lưu: nhánh `backup/pre-cp07-youtube` → cfe82db (đã push). Nhánh `cp07-youtube-agent-system`. Không sửa tệp nào của CP01–CP06.
+2. Kiểm 7 repo YouTube (đều MIT, không có mã độc). Cài project-local 3 nguồn không trùng chức năng: ultimate-youtube, youtube-skill (bỏ upload WoopSocial) và 6 skill đo của utillayer. 4 repo còn lại giữ làm tham khảo. Test gốc: ultimate 20/20, utillayer 42/42, scout 62/62. `vendor_skills.py --verify`: 100/100 hash khớp.
+3. `youtube_studio/`: 10 agent và CLI; channel guard; 9 cấu hình kênh. pytest 18/18 PASS (249 s). E2E dữ liệu mẫu trên kênh bianmakinhdi: 10/10 stage chạy (seo WARN, publish DRY_RUN), 107,6 s; chạy lại 0,6 s nhờ cache.
+4. YOUTUBE-GROWTH-MASTER-MATRIX.xlsx chưa có dòng dữ liệu (chưa video thật nào chạy qua). Dòng mẫu nằm ở `runs/CP07-youtube-agents/evidence/E2E-SAMPLE-MATRIX.xlsx`.
+5. OAuth: BLOCKED cho cả 9 kênh, vì chưa có client_secret/token và chưa có channel_id. Quota (tài liệu Google ngày 2026-12-03): 10.000 đơn vị/ngày; upload và search mỗi loại 100 lượt/ngày; project chưa audit chỉ upload PRIVATE. Chưa đăng video nào.
+## Phiên sau
+Đọc `.claude/skills/youtube-growth-studio/SKILL.md` và `runs/CP07-youtube-agents/REPORT.md`. Chủ kênh tự đăng nhập OAuth (`python3 -m youtube_studio auth <kênh> [--write]`), điền `channel_id` rồi bật `publish_enabled`. Video thật đầu tiên đi theo `new → run → publish` (dry-run) → chủ kênh ký `approval.json` → `publish --live --confirm-channel @handle`.

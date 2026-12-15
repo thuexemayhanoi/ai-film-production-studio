@@ -1,0 +1,62 @@
+{
+  "stage": "seo",
+  "job_id": "job-horror-001",
+  "channel": "bianmakinhdi",
+  "at": "2026-12-15T02:57:04+00:00",
+  "status": "WARN",
+  "errors": [],
+  "warnings": [
+    "Tên chương lấy 7 từ đầu của đoạn: biên tập lại trước khi đăng"
+  ],
+  "keyword": "giếng làng",
+  "title": "Bảy Tiếng Gõ Đêm Rằm | Giếng làng",
+  "title_variants": [
+    "Bảy Tiếng Gõ Đêm Rằm | Giếng làng",
+    "Giếng làng: Bảy Tiếng Gõ Đêm Rằm"
+  ],
+  "description": "Chuyện giếng làng bỏ hoang và bảy tiếng gõ mỗi đêm rằm ở xóm Đê.\n\nPhim có yếu tố kinh dị và tâm linh. Không dành cho trẻ em hoặc người nhạy cảm với nội dung kinh dị.\n\nTruyện ma dân gian Việt Nam do kênh tự viết, dựng 3D. Mọi nhân vật và địa danh là hư cấu.\n\n0:00 Tại sao chiếc giếng làng bỏ hoang\n0:24 Người trong làng gọi đó là lời\n0:34 Năm ấy lũ lớn, cả xóm Đê\n1:02 Nhưng điều gì đã khiến cả làng\n1:30 Bảy là số người đã đi qua\n1:51 Và đêm qua, lần đầu tiên sau\n2:10 Nếu muốn nghe phần tiếp theo của\n\nGhi công: Giọng đọc: VieNeu-TTS (Apache-2.0); Font: Inter (OFL)\n\nVideo có sử dụng công cụ AI để tạo hình ảnh/giọng đọc.\n\n#truyenma #kinhdi #bian",
+  "tags": [
+    "giếng làng"
+  ],
+  "hashtags": [
+    "#truyenma",
+    "#kinhdi",
+    "#bian"
+  ],
+  "chapters": [
+    [
+      "0:00",
+      "Tại sao chiếc giếng làng bỏ hoang"
+    ],
+    [
+      "0:24",
+      "Người trong làng gọi đó là lời"
+    ],
+    [
+      "0:34",
+      "Năm ấy lũ lớn, cả xóm Đê"
+    ],
+    [
+      "1:02",
+      "Nhưng điều gì đã khiến cả làng"
+    ],
+    [
+      "1:30",
+      "Bảy là số người đã đi qua"
+    ],
+    [
+      "1:51",
+      "Và đêm qua, lần đầu tiên sau"
+    ],
+    [
+      "2:10",
+      "Nếu muốn nghe phần tiếp theo của"
+    ]
+  ],
+  "category_id": "24",
+  "default_language": "vi",
+  "lint_score": 100,
+  "slug": "bay-tieng-go-dem-ram-gieng-lang",
+  "upload_json": "out/seo/upload.json",
+  "elapsed_s": 0.13
+}

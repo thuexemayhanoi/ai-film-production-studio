@@ -1,0 +1,104 @@
+{
+  "ffmpeg": true,
+  "ffprobe": true,
+  "tools": {
+    "hookscore": true,
+    "scriptcheck": true,
+    "title": true,
+    "retention": true,
+    "shorts": true,
+    "chapters": true,
+    "deadair": true,
+    "pack": true,
+    "thumbnail": true,
+    "suggest": true,
+    "yt_seo": true,
+    "yt_publish": true,
+    "yt_auth": true,
+    "yt_analytics": true,
+    "yt_reporting": true,
+    "yt_trends": true
+  },
+  "PIL": true,
+  "openpyxl": true,
+  "cv2": true,
+  "googleapiclient": true,
+  "google_auth_oauthlib": true,
+  "vendor_verify": {
+    "files": 100,
+    "mismatch": []
+  },
+  "oauth": {
+    "bianmakinhdi": {
+      "secrets_dir": "/root/.youtube-studio/channels/bianmakinhdi",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "englishbibo": {
+      "secrets_dir": "/root/.youtube-studio/channels/englishbibo",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "hoat-hinh-co-tich": {
+      "secrets_dir": "/root/.youtube-studio/channels/hoat-hinh-co-tich",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "khoa-hoc-giao-duc": {
+      "secrets_dir": "/root/.youtube-studio/channels/khoa-hoc-giao-duc",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "lich-su-van-hoa-du-lich": {
+      "secrets_dir": "/root/.youtube-studio/channels/lich-su-van-hoa-du-lich",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "phimtruyen2d3d": {
+      "secrets_dir": "/root/.youtube-studio/channels/phimtruyen2d3d",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "than-thoai-linh-thu": {
+      "secrets_dir": "/root/.youtube-studio/channels/than-thoai-linh-thu",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "thuexemay": {
+      "secrets_dir": "/root/.youtube-studio/channels/thuexemay",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    },
+    "unit09": {
+      "secrets_dir": "/root/.youtube-studio/channels/unit09",
+      "exists": false,
+      "client_secret": false,
+      "read_token": false,
+      "write_token": false
+    }
+  },
+  "quota_facts": {
+    "source": "developers.google.com/youtube/v3/determine_quota_cost (cập nhật 2026-12-03)",
+    "daily_units": 10000,
+    "search_calls_per_day": 100,
+    "upload_calls_per_day": 100,
+    "reset": "00:00 giờ Thái Bình Dương",
+    "unaudited_project": "Project chưa qua audit chỉ upload được video PRIVATE"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "channel_id": null,
+  "publish_enabled": false,
+  "country": "VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "made_for_kids_default": false,
+  "altered_content_default": false,
+  "default_privacy": "private",
+  "playlists": {},
+  "oauth": "~/.youtube-studio/channels/thuexemay/ (ngoài repo)",
+  "key": "thuexemay",
+  "name": "Cho Thuê Xe Máy Nguyễn Tú",
+  "handle": null,
+  "language": "vi",
+  "category_id": "2",
+  "topics": [
+    "thuê xe máy Hà Nội",
+    "du lịch Hà Nội bằng xe máy",
+    "luật giao thông"
+  ],
+  "style": "video thật + đồ hoạ, hướng dẫn, review xe",
+  "upload_slots": {
+    "shorts": [],
+    "long": []
+  },
+  "accent": "#0057B8",
+  "hashtags": [
+    "#thuexemay",
+    "#hanoi",
+    "#xemay"
+  ],
+  "title_templates": [
+    "{keyword} – {hook}",
+    "{hook} | {keyword}"
+  ],
+  "warning_text": null,
+  "business": {
+    "site": "https://thuexemaynguyentu.com",
+    "price_source": "API thuexemaynguyentu.com hoặc bảng giá đã duyệt"
+  },
+  "notes": "Giá/NAP chỉ lấy từ nguồn đã duyệt của doanh nghiệp; không bịa giá, đánh giá, số liệu.",
+  "default_intent": "informational"
+}

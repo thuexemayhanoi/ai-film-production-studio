@@ -1,0 +1,41 @@
+{
+  "channel_id": null,
+  "publish_enabled": false,
+  "country": "VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "made_for_kids_default": false,
+  "altered_content_default": true,
+  "default_privacy": "private",
+  "playlists": {},
+  "oauth": "~/.youtube-studio/channels/phimtruyen2d3d/ (ngoài repo)",
+  "key": "phimtruyen2d3d",
+  "name": "Phim Truyện 2D & 3D",
+  "handle": "@phimtruyen2d3d",
+  "language": "vi",
+  "category_id": "24",
+  "topics": [
+    "truyện cười dân gian",
+    "truyện cổ tích",
+    "hoạt hình 2D/3D"
+  ],
+  "style": "3D/2D kể chuyện dân gian, khán giả thiếu niên và người lớn",
+  "upload_slots": {
+    "shorts": [
+      "12:00"
+    ],
+    "long": []
+  },
+  "accent": "#FFD43B",
+  "hashtags": [
+    "#truyencuoi",
+    "#truyendangian",
+    "#hoathinh3d"
+  ],
+  "title_templates": [
+    "{keyword} | {hook}",
+    "{hook} – {keyword}"
+  ],
+  "warning_text": null,
+  "notes": "Chủ kênh đã tự SEO kênh; đăng Shorts 1/ngày 12:00, bỏ qua clip đã có trên kênh.",
+  "default_intent": "entertainment"
+}

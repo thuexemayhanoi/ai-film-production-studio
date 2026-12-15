@@ -1,0 +1,33 @@
+{
+  "channel_id": null,
+  "publish_enabled": false,
+  "country": "VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "made_for_kids_default": false,
+  "altered_content_default": true,
+  "default_privacy": "private",
+  "playlists": {},
+  "oauth": "~/.youtube-studio/channels/than-thoai-linh-thu/ (ngoài repo)",
+  "key": "than-thoai-linh-thu",
+  "name": "Thần thoại & Linh thú (mẫu – chưa gắn kênh)",
+  "handle": null,
+  "language": "vi",
+  "category_id": "24",
+  "topics": [
+    "thần thoại",
+    "linh thú"
+  ],
+  "style": "theo lane CP02 (Manim/HyperFrames/Remotion)",
+  "upload_slots": {
+    "shorts": [],
+    "long": []
+  },
+  "accent": "#FFFFFF",
+  "hashtags": [],
+  "title_templates": [
+    "{keyword} | {hook}"
+  ],
+  "warning_text": null,
+  "notes": "Mẫu cấu hình. Đổi name/handle/channel_id khi gắn kênh thật.",
+  "default_intent": "entertainment"
+}
