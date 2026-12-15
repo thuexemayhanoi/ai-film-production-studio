@@ -18,4 +18,4 @@
 
 ### Không đổi
 - Toàn bộ pipeline phim CP01–CP06, MASTER_MATRIX.xlsx, voice_director/, workflow cũ.
-- Bản sao lưu trước nâng cấp: tag `backup/pre-cp07-youtube` → cfe82db.
+- Bản sao lưu trước nâng cấp: nhánh `backup/pre-cp07-youtube` → cfe82db.
