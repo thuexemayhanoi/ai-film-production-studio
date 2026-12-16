@@ -1,0 +1,11 @@
+{
+ "B02_L01": {
+  "key": "9a72c7803565ed135702b6c1e3f4dbbe0fbd9d280975cc9144e5196230915967",
+  "wav": "runs/VS04c-film-b20/audio/B02_L01.wav",
+  "dur_s": 2.12,
+  "voice": "Trúc Ly",
+  "seed": 18464,
+  "speaker": "MAI",
+  "text": "Hôm nay con đi chợ thay mẹ."
+ }
+}

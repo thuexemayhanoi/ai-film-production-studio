@@ -1,0 +1,35 @@
+{
+ "B01": {
+  "hash": "3224dc6822ef6a9be16103bc8d0ee7ad4edff27a17f2d0ecd933c048904ebc6b",
+  "frames": [
+   0,
+   120
+  ],
+  "status": "done",
+  "seconds": 17.4,
+  "dir": "runs/VS04c-film-b20/render_preview/hd_B01_0",
+  "rendered_at": "2026-12-16T07:07:40+00:00"
+ },
+ "B02": {
+  "hash": "bb4f6f232eebe205040cdd2418d11fd89cec9a8b3ac6a7df3db850989713e3a0",
+  "frames": [
+   120,
+   288
+  ],
+  "status": "done",
+  "seconds": 19.0,
+  "dir": "runs/VS04c-film-b20/render_preview/hd_B02_120",
+  "rendered_at": "2026-12-16T07:08:28+00:00"
+ },
+ "B03": {
+  "hash": "d92551f353b496af4df46ea337fff00e1e4b804ad1b6fba59d569aacf66556e0",
+  "frames": [
+   288,
+   480
+  ],
+  "status": "done",
+  "seconds": 18.1,
+  "dir": "runs/VS04c-film-b20/render_preview/hd_B03_288",
+  "rendered_at": "2026-12-16T07:06:49+00:00"
+ }
+}

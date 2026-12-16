@@ -1,0 +1,150 @@
+{
+ "mp4": "/home/user/ai-film-production-studio/runs/VS04c-film-b20/out_preview/BAIDAU_B20_V1.mp4",
+ "ok": true,
+ "checks": [
+  {
+   "check": "codec",
+   "result": "PASS",
+   "value": "h264",
+   "want": "h264"
+  },
+  {
+   "check": "size",
+   "result": "PASS",
+   "value": "960x540",
+   "want": "960x540"
+  },
+  {
+   "check": "fps",
+   "result": "PASS",
+   "value": 24.0,
+   "want": 24
+  },
+  {
+   "check": "frames",
+   "result": "PASS",
+   "value": 480,
+   "want": 480
+  },
+  {
+   "check": "pix_fmt",
+   "result": "PASS",
+   "value": "yuv420p",
+   "want": "yuv420p"
+  },
+  {
+   "check": "bt709",
+   "result": "PASS",
+   "value": {
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   },
+   "want": "bt709 ×3"
+  },
+  {
+   "check": "audio",
+   "result": "PASS",
+   "value": "aac 48000 Hz 2ch",
+   "want": "aac 48000 Hz 2ch"
+  },
+  {
+   "check": "av_duration",
+   "result": "PASS",
+   "value": {
+    "video": 20.0,
+    "audio": 20.0
+   },
+   "want": "≤ 1,5 khung"
+  },
+  {
+   "check": "loudness",
+   "result": "PASS",
+   "value": -14.1,
+   "want": "-14.0 ± 0,5 LUFS"
+  },
+  {
+   "check": "true_peak",
+   "result": "PASS",
+   "value": -3.8,
+   "want": "≤ -1.5 dBTP"
+  },
+  {
+   "check": "no_black",
+   "result": "PASS",
+   "value": [],
+   "want": "không đoạn đen ≥ 0,25 s"
+  },
+  {
+   "check": "sync_foley",
+   "result": "PASS",
+   "value": {
+    "max_offset_frames": 1.4,
+    "measured": 16,
+    "masked_frames": [
+     36,
+     109,
+     143,
+     381
+    ],
+    "dense_frames": [
+     323,
+     338,
+     353,
+     368,
+     383,
+     398,
+     403,
+     406,
+     409,
+     412,
+     413,
+     415,
+     418,
+     421,
+     424,
+     427,
+     428,
+     430
+    ],
+    "offsets": [
+     0.0,
+     0.0,
+     -1.4,
+     0.0,
+     0.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.9,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "want": "≤ 2 khung; cue bị che ≤ 20 %"
+  },
+  {
+   "check": "sync_sub_B02_L01",
+   "result": "PASS",
+   "value": 0.0,
+   "want": "phụ đề lệch thoại ≤ 2 khung"
+  },
+  {
+   "check": "srt_nfc",
+   "result": "PASS",
+   "value": 60,
+   "want": "NFC, khớp kịch bản"
+  },
+  {
+   "check": "frames_film",
+   "result": "PASS",
+   "value": 480,
+   "want": 480
+  }
+ ]
+}

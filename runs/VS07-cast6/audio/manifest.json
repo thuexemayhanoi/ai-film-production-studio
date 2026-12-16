@@ -1,0 +1,56 @@
+{
+ "T4": {
+  "key": "16fe6ca581c24b302dbbaf725ddaa49d4896b2c088b0a4a655c6c13c915dd674",
+  "wav": "runs/VS07-cast6/audio/T4.wav",
+  "dur_s": 2.42,
+  "voice": "Hải Đăng",
+  "seed": 48204,
+  "speaker": "ANH_TRE",
+  "text": "Cháu chào chú, cháu mới về làng."
+ },
+ "T2": {
+  "key": "7736a21aefbdd9f8fc570de00a82699360e20fcbe43871e2e912ea48177b8a36",
+  "wav": "runs/VS07-cast6/audio/T2.wav",
+  "dur_s": 2.5,
+  "voice": "Phạm Tuyên",
+  "seed": 36968,
+  "speaker": "CHU_TRUNG",
+  "text": "Cầm lấy, để chú xem lại cái cổng."
+ },
+ "T3": {
+  "key": "a7acb77d95f426a6918df6f5885288c65ec9ed0da9ee5ddfce8c5dce370b9a81",
+  "wav": "runs/VS07-cast6/audio/T3.wav",
+  "dur_s": 2.4,
+  "voice": "Đoan Trang",
+  "seed": 2853,
+  "speaker": "CO_TRUNG",
+  "text": "Hai người có nghe thấy tiếng gì không?"
+ },
+ "T1": {
+  "key": "d383f5170ca7f9335604ed1b987c420ab1346fa318fe28c2a3a728328e436647",
+  "wav": "runs/VS07-cast6/audio/T1.wav",
+  "dur_s": 2.92,
+  "voice": "Thiền Tâm Đức",
+  "seed": 91232,
+  "speaker": "ONG_LAO",
+  "text": "Trời sắp tối rồi, về đi thôi."
+ },
+ "T5": {
+  "key": "bffa7e11550f32343ae5f462182938c02f3dcde10fc355ec90831fe41f1e63b7",
+  "wav": "runs/VS07-cast6/audio/T5.wav",
+  "dur_s": 1.84,
+  "voice": "Trúc Ly",
+  "seed": 18464,
+  "speaker": "MAI",
+  "text": "Mọi người vào nhà đi ạ."
+ },
+ "T6": {
+  "key": "0f0432283117577e1facab84c0e2ca736a0a932aecb97294d052a7c7eb26b104",
+  "wav": "runs/VS07-cast6/audio/T6.wav",
+  "dur_s": 2.04,
+  "voice": "Ngọc Huyền",
+  "seed": 49089,
+  "speaker": "MẸ",
+  "text": "Đóng cổng lại, con."
+ }
+}

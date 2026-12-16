@@ -1,0 +1,32 @@
+{
+ "schema": "studio.cast/1",
+ "id": "CO_TRUNG",
+ "name": "Người phụ nữ trung niên",
+ "age_group": "middle_aged",
+ "sex": "female",
+ "height_m": 1.55,
+ "build": "average",
+ "posture": {
+  "stoop_deg": 3
+ },
+ "skin": "#bd8a66",
+ "lips": "#8e5446",
+ "hair": {
+  "color": "#1e1814",
+  "style": "low_bun"
+ },
+ "outfit": {
+  "shirt": {
+   "style": "ao_ba_ba",
+   "color": "#6b4a3a"
+  },
+  "trousers": {
+   "color": "#1a1a1a"
+  },
+  "footwear": {
+   "style": "sandal",
+   "color": "#3a2c22"
+  }
+ },
+ "note": "Nhân vật hư cấu dùng chung: người phụ nữ trung niên trong làng."
+}

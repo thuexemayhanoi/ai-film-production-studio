@@ -1,0 +1,8 @@
+{
+ "MAI": {"lang": "vi", "gender": "female", "age": "young", "region": "north", "role": "lead", "voice": "Trúc Ly"},
+ "MẸ": {"lang": "vi", "gender": "female", "age": "adult", "region": "north", "role": "support", "voice": "Ngọc Huyền"},
+ "ONG_LAO": {"lang": "vi", "gender": "male", "age": "senior", "region": "north", "role": "support", "voice": "Thiền Tâm Đức"},
+ "CHU_TRUNG": {"lang": "vi", "gender": "male", "age": "adult", "region": "north", "role": "support", "voice": "Phạm Tuyên"},
+ "CO_TRUNG": {"lang": "vi", "gender": "female", "age": "adult", "region": "north", "role": "support", "voice": "Đoan Trang"},
+ "ANH_TRE": {"lang": "vi", "gender": "male", "age": "young", "region": "north", "role": "lead", "voice": "Hải Đăng"}
+}

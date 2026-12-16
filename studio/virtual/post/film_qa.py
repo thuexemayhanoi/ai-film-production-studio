@@ -46,23 +46,51 @@ def main():
         wav = Path(a.out).with_name('qa_audio.wav')
         run(['ffmpeg', '-y', '-v', 'error', '-i', a.mp4, '-ac', '1', '-ar', '48000', str(wav)])
         with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768
-        hp = np.diff(x, prepend=0)  # nhấn quá độ (bước chân, then cửa)
+        # chỉ đo dải 60–1800 Hz (bước chân, then cửa); dế/chim 3–6 kHz không được che onset
+        tt = np.arange(-63, 64); lp = np.sinc(2 * 1800 / 48000 * tt) * np.hanning(len(tt)); lp /= lp.sum()
+        xb = np.convolve(x, lp, mode='same')
+        hp = np.diff(xb, prepend=0)  # nhấn quá độ
         hop = 48000 // 240  # lưới 1/240 s
         e = np.array([np.sqrt(np.mean(hp[i:i + hop] ** 2)) for i in range(0, len(hp) - hop, hop)])
-        offs = []
-        for f in [c['frame'] for c in C['footfalls']] + [d['frame'] for d in C['door'] if d['kind'].startswith('latch')]:
+        offs, masked = [], []
+        talk = []  # khoảng có thoại: onset thoại trùng dải tần bước chân → không đo được, tính là bị che
+        if a.sound:
+            S0 = json.loads(Path(a.sound).read_text(encoding='utf-8'))
+            for d in S0.get('dialogue', []):
+                wp = Path(d['wav']) if Path(d['wav']).is_absolute() else Path(a.sound).parent / d['wav']
+                try:
+                    with wave.open(str(wp)) as w_: dd = w_.getnframes() / w_.getframerate()
+                except Exception: continue
+                t0 = float(d['start_s']) + float(d.get('delay_s', 0)); talk.append((t0 - 0.05, t0 + dd + 0.05))
+        allf = sorted([c['frame'] for c in C['footfalls']] + [d['frame'] for d in C['door'] if d['kind'].startswith('latch')])
+        dense = []  # cue cách cue trước < 8 khung: cửa sổ ±4 khung không tách được onset → đo theo cue đầu nhóm
+        for idx_, f in enumerate(allf):
+            if idx_ and f - allf[idx_ - 1] < 8:
+                dense.append(f); continue
             t = (f - off) / fps; i0, i1 = int((t - 4 / fps) * 240), int((t + 4 / fps) * 240)
+            if any(a_ <= t <= b_ for a_, b_ in talk):
+                masked.append(f); continue
             seg = e[max(0, i0):i1]
             if len(seg) == 0: continue
             base = np.median(e[max(0, i0 - 240):max(1, i0)]) if i0 > 0 else 0
+            # tiếng bị che (thoại/hiệu ứng to hơn đang kêu ngay trước cue): không đo được onset → ghi riêng, không tính là đạt
+            pre = e[max(0, i0):max(0, i0) + 8]
+            if len(pre) and seg.max() < 1.5 * max(base, pre.max()):
+                masked.append(f); continue
             k = int(np.argmax(seg > base + 0.5 * (seg.max() - base))) + max(0, i0)
             offs.append(round((k / 240 - t) * fps, 2))
         mx = max((abs(o) for o in offs), default=None)
-        row('sync_foley', mx is not None and mx <= 2, {'max_offset_frames': mx, 'offsets': offs}, '≤ 2 khung')
+        okm = len(masked) <= max(1, (len(offs) + len(masked)) // 5)  # che quá 20 % cue → mix sai, coi là lỗi
+        row('sync_foley', mx is not None and mx <= 2 and okm,
+            {'max_offset_frames': mx, 'measured': len(offs), 'masked_frames': masked, 'dense_frames': dense, 'offsets': offs},
+            '≤ 2 khung; cue bị che ≤ 20 %')
     if a.sound:
         S = json.loads(Path(a.sound).read_text(encoding='utf-8'))
         for d in S.get('dialogue', []):
-            sub = next((s for s in E.get('subtitles', [])), None)
+            subs = E.get('subtitles', [])
+            sub = next((s for s in subs if d.get('line_id') and s.get('line_id') == d.get('line_id')), None)
+            if sub is None and subs:  # EDL cũ không có line_id: lấy phụ đề gần nhất
+                sub = min(subs, key=lambda s: abs(s['start_f'] - E['frames'][0] - d['start_s'] * fps))
             if sub:
                 off = abs(sub['start_f'] - E['frames'][0] - d['start_s'] * fps)
                 row(f"sync_sub_{d['line_id']}", off <= 2, round(off, 2), 'phụ đề lệch thoại ≤ 2 khung')

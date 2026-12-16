@@ -1,0 +1,33 @@
+{
+ "schema": "studio.cast/1",
+ "id": "CHU_TRUNG",
+ "name": "Người đàn ông trung niên",
+ "age_group": "middle_aged",
+ "sex": "male",
+ "height_m": 1.68,
+ "build": "stocky",
+ "posture": {
+  "stoop_deg": 2
+ },
+ "skin": "#a9714f",
+ "lips": "#80493c",
+ "hair": {
+  "color": "#1a1512",
+  "style": "short_crop"
+ },
+ "facial_hair": "mustache",
+ "outfit": {
+  "shirt": {
+   "style": "ao_coc",
+   "color": "#4a4436"
+  },
+  "trousers": {
+   "color": "#2a2824"
+  },
+  "footwear": {
+   "style": "sandal",
+   "color": "#3a2c22"
+  }
+ },
+ "note": "Nhân vật hư cấu dùng chung: thợ sửa nhà / người làng trung niên."
+}

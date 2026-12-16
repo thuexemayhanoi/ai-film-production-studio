@@ -1,0 +1,440 @@
+{
+ "schema": "studio.performance/1",
+ "film_id": "CAST6_TEST",
+ "set_id": "STUDIO-01",
+ "set_version": "1.0.1",
+ "scene_id": "CAST6",
+ "performance_id": "CAST6_P01",
+ "fps": 24,
+ "film_frames": [
+  0,
+  600
+ ],
+ "seed": 1642,
+ "lighting": "day_morning",
+ "cast": {
+  "ANH_TRE": {
+   "profile": "studio/virtual/cast/ANH_TRE.json"
+  },
+  "CHU_TRUNG": {
+   "profile": "studio/virtual/cast/CHU_TRUNG.json"
+  },
+  "CO_TRUNG": {
+   "profile": "studio/virtual/cast/CO_TRUNG.json"
+  },
+  "ONG_LAO": {
+   "profile": "studio/virtual/cast/ONG_LAO.json"
+  },
+  "MAI": {
+   "profile": "studio/virtual/cast/MAI.json"
+  },
+  "ME": {
+   "profile": "studio/virtual/cast/ME.json"
+  }
+ },
+ "props": [
+  {
+   "id": "GACH_01",
+   "type": "gach_rong",
+   "kind": "gach_rong",
+   "seed": 3,
+   "note": "Gạch rỗng dùng thử trao tay."
+  }
+ ],
+ "marks": {
+  "a": [
+   -0.6,
+   14.6,
+   0.0
+  ],
+  "co": [
+   0.95,
+   14.05,
+   0.0
+  ]
+ },
+ "start": {
+  "ANH_TRE": {
+   "pos": [
+    -2.1,
+    13.1,
+    0.0
+   ],
+   "heading": -45.0
+  },
+  "CHU_TRUNG": {
+   "pos": [
+    0.5,
+    15.2,
+    0.0
+   ],
+   "heading": 118.6,
+   "right_hand": "GACH_01"
+  },
+  "CO_TRUNG": {
+   "pos": [
+    3.6,
+    13.3,
+    0.0
+   ],
+   "heading": 90,
+   "visible": false
+  },
+  "ONG_LAO": {
+   "pos": [
+    -1.3,
+    16.2,
+    0.0
+   ],
+   "heading": -133.7,
+   "visible": false
+  },
+  "MAI": {
+   "pos": [
+    1.5,
+    16.3,
+    0.0
+   ],
+   "heading": 166.3,
+   "visible": false
+  },
+  "ME": {
+   "pos": [
+    2.3,
+    15.6,
+    0.0
+   ],
+   "heading": 138.9,
+   "visible": false
+  },
+  "DOOR_01": {
+   "open_deg": 0,
+   "latched": false
+  },
+  "LAMP_01": {
+   "lit": false,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "GACH_01": {
+   "attached_to": "CHU_TRUNG.right_hand"
+  }
+ },
+ "events": [
+  {
+   "frames": [
+    0,
+    62
+   ],
+   "actor": "ANH_TRE",
+   "action": "walk_to",
+   "target": "MARK.a"
+  },
+  {
+   "frames": [
+    62,
+    84
+   ],
+   "actor": "ANH_TRE",
+   "action": "turn_to",
+   "heading": -61.4
+  },
+  {
+   "frames": [
+    20,
+    120
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "CHU_TRUNG"
+  },
+  {
+   "frames": [
+    0,
+    264
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "ANH_TRE"
+  },
+  {
+   "frames": [
+    150,
+    180
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "give",
+   "prop": "GACH_01",
+   "to": "ANH_TRE",
+   "hand": "right"
+  },
+  {
+   "frames": [
+    154,
+    182
+   ],
+   "actor": "ANH_TRE",
+   "action": "receive",
+   "prop": "GACH_01",
+   "from": "CHU_TRUNG",
+   "hand": "right"
+  },
+  {
+   "frames": [
+    120,
+    300
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "CHU_TRUNG"
+  },
+  {
+   "frames": [
+    250,
+    251
+   ],
+   "actor": "CO_TRUNG",
+   "action": "appear"
+  },
+  {
+   "frames": [
+    252,
+    318
+   ],
+   "actor": "CO_TRUNG",
+   "action": "walk_to",
+   "target": "MARK.co"
+  },
+  {
+   "frames": [
+    318,
+    340
+   ],
+   "actor": "CO_TRUNG",
+   "action": "turn_to",
+   "heading": 70.5
+  },
+  {
+   "frames": [
+    320,
+    410
+   ],
+   "actor": "CO_TRUNG",
+   "action": "emote",
+   "expr": "fear",
+   "amount": 0.85
+  },
+  {
+   "frames": [
+    300,
+    420
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "CO_TRUNG"
+  },
+  {
+   "frames": [
+    300,
+    420
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "CO_TRUNG"
+  },
+  {
+   "frames": [
+    330,
+    420
+   ],
+   "actor": "CO_TRUNG",
+   "action": "look_at",
+   "target": "ANH_TRE"
+  },
+  {
+   "frames": [
+    400,
+    401
+   ],
+   "actor": "ONG_LAO",
+   "action": "appear"
+  },
+  {
+   "frames": [
+    400,
+    401
+   ],
+   "actor": "MAI",
+   "action": "appear"
+  },
+  {
+   "frames": [
+    400,
+    401
+   ],
+   "actor": "ME",
+   "action": "appear"
+  },
+  {
+   "frames": [
+    420,
+    600
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "ONG_LAO"
+  },
+  {
+   "frames": [
+    420,
+    480
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "ONG_LAO"
+  },
+  {
+   "frames": [
+    420,
+    480
+   ],
+   "actor": "CO_TRUNG",
+   "action": "look_at",
+   "target": "ONG_LAO"
+  },
+  {
+   "frames": [
+    402,
+    600
+   ],
+   "actor": "ONG_LAO",
+   "action": "look_at",
+   "target": "ANH_TRE"
+  },
+  {
+   "frames": [
+    480,
+    600
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "MAI"
+  },
+  {
+   "frames": [
+    480,
+    600
+   ],
+   "actor": "CO_TRUNG",
+   "action": "look_at",
+   "target": "MAI"
+  },
+  {
+   "frames": [
+    402,
+    530
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "ONG_LAO"
+  },
+  {
+   "frames": [
+    530,
+    600
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "ME"
+  },
+  {
+   "frames": [
+    402,
+    600
+   ],
+   "actor": "ME",
+   "action": "look_at",
+   "target": "MAI"
+  },
+  {
+   "frames": [
+    420,
+    520
+   ],
+   "actor": "ONG_LAO",
+   "action": "emote",
+   "expr": "calm",
+   "amount": 0.7
+  },
+  {
+   "frames": [
+    72,
+    131
+   ],
+   "actor": "ANH_TRE",
+   "action": "say",
+   "line_id": "T4",
+   "text": "Cháu chào chú, cháu mới về làng."
+  },
+  {
+   "frames": [
+    192,
+    252
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "say",
+   "line_id": "T2",
+   "text": "Cầm lấy, để chú xem lại cái cổng."
+  },
+  {
+   "frames": [
+    336,
+    394
+   ],
+   "actor": "CO_TRUNG",
+   "action": "say",
+   "line_id": "T3",
+   "text": "Hai người có nghe thấy tiếng gì không?"
+  },
+  {
+   "frames": [
+    424,
+    495
+   ],
+   "actor": "ONG_LAO",
+   "action": "say",
+   "line_id": "T1",
+   "text": "Trời sắp tối rồi, về đi thôi."
+  },
+  {
+   "frames": [
+    484,
+    529
+   ],
+   "actor": "MAI",
+   "action": "say",
+   "line_id": "T5",
+   "text": "Mọi người vào nhà đi ạ."
+  },
+  {
+   "frames": [
+    536,
+    585
+   ],
+   "actor": "ME",
+   "action": "say",
+   "line_id": "T6",
+   "text": "Đóng cổng lại, con."
+  }
+ ],
+ "expect_end": {
+  "GACH_01": {
+   "attached_to": "ANH_TRE.right_hand"
+  },
+  "ANH_TRE": {
+   "anchor": "MARK.a"
+  },
+  "CO_TRUNG": {
+   "anchor": "MARK.co"
+  }
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "schema": "studio.performance/1",
+ "film_id": "BAIDAU_A60",
+ "set_id": "STUDIO-01",
+ "set_version": "1.0.1",
+ "scene_id": "A60",
+ "performance_id": "A60_P01",
+ "fps": 24,
+ "film_frames": [
+  0,
+  1440
+ ],
+ "seed": 1642,
+ "lighting": "night_oil_lamp",
+ "cast": {
+  "MAI": {
+   "profile": "films/BAIDAU_A60/cast/MAI.json"
+  },
+  "ME": {
+   "profile": "films/BAIDAU_A60/cast/ME.json"
+  }
+ },
+ "start": {
+  "MAI": {
+   "anchor": "GATE_01.outside",
+   "heading": 0,
+   "right_hand": "LAMP_01",
+   "left_hand": null
+  },
+  "ME": {
+   "anchor": "YARD_GATE_01.outside",
+   "heading": 0,
+   "visible": false
+  },
+  "DOOR_01": {
+   "open_deg": 0,
+   "latched": true
+  },
+  "LAMP_01": {
+   "lit": true,
+   "attached_to": "MAI.right_hand"
+  }
+ },
+ "world_events": [
+  {
+   "frames": [
+    1328,
+    1352
+   ],
+   "object": "CHAIR_01",
+   "kind": "shift",
+   "delta": [
+    0.045,
+    -0.03
+   ],
+   "dheading": 5,
+   "note": "Chủ ý kịch bản A08: ghế mây tự dịch rất nhẹ trước câu thoại ngoài hình — không phải lỗi vật lý."
+  }
+ ],
+ "events": [
+  {
+   "frames": [
+    0,
+    300
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "LANE_01.yard_gate_front",
+   "via": [
+    "GATE_01.inside",
+    "LANE_01.mid"
+   ]
+  },
+  {
+   "frames": [
+    312,
+    440
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.outside",
+   "via": [
+    "YARD_GATE_01.inside"
+   ]
+  },
+  {
+   "frames": [
+    352,
+    440
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "DOOR_01.threshold"
+  },
+  {
+   "frames": [
+    456,
+    486
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.reach"
+  },
+  {
+   "frames": [
+    486,
+    528
+   ],
+   "actor": "MAI",
+   "action": "unlatch",
+   "target": "DOOR_01",
+   "hand": "left"
+  },
+  {
+   "frames": [
+    528,
+    576
+   ],
+   "actor": "MAI",
+   "action": "push_open",
+   "target": "DOOR_01",
+   "hand": "left",
+   "end_deg": 85
+  },
+  {
+   "frames": [
+    576,
+    696
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "TABLE_01.stand",
+   "via": [
+    "DOOR_01.threshold"
+   ]
+  },
+  {
+   "frames": [
+    696,
+    756
+   ],
+   "actor": "MAI",
+   "action": "place",
+   "prop": "LAMP_01",
+   "target": "TABLE_01.top_lamp",
+   "hand": "right"
+  },
+  {
+   "frames": [
+    756,
+    816
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01"
+  },
+  {
+   "frames": [
+    816,
+    856
+   ],
+   "actor": "MAI",
+   "action": "turn_to",
+   "target": "CHAIR_01"
+  },
+  {
+   "frames": [
+    816,
+    1030
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01"
+  },
+  {
+   "frames": [
+    842,
+    846
+   ],
+   "actor": "MAI",
+   "action": "blink"
+  },
+  {
+   "frames": [
+    934,
+    938
+   ],
+   "actor": "MAI",
+   "action": "blink"
+  },
+  {
+   "frames": [
+    1030,
+    1084
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "DOOR_01.outside"
+  },
+  {
+   "frames": [
+    1084,
+    1124
+   ],
+   "actor": "MAI",
+   "action": "turn_to",
+   "target": "DOOR_01.inside"
+  },
+  {
+   "frames": [
+    1050,
+    1054
+   ],
+   "actor": "MAI",
+   "action": "blink"
+  },
+  {
+   "frames": [
+    990,
+    991
+   ],
+   "actor": "ME",
+   "action": "appear"
+  },
+  {
+   "frames": [
+    992,
+    1104
+   ],
+   "actor": "ME",
+   "action": "walk_to",
+   "target": "YARD_GATE_01.mother_mark"
+  },
+  {
+   "frames": [
+    1104,
+    1130
+   ],
+   "actor": "ME",
+   "action": "turn_to",
+   "heading": 0
+  },
+  {
+   "frames": [
+    1130,
+    1440
+   ],
+   "actor": "ME",
+   "action": "look_at",
+   "target": "DOOR_01.threshold"
+  },
+  {
+   "frames": [
+    1140,
+    1272
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.inside"
+  },
+  {
+   "frames": [
+    1124,
+    1300
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "YARD_GATE_01.mother_mark"
+  },
+  {
+   "frames": [
+    1300,
+    1394
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "YARD_GATE_01.mother_mark"
+  },
+  {
+   "frames": [
+    1396,
+    1440
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01"
+  },
+  {
+   "frames": [
+    1404,
+    1408
+   ],
+   "actor": "MAI",
+   "action": "blink"
+  }
+ ],
+ "expect_end": {
+  "DOOR_01": {
+   "latched": false,
+   "open_deg": 85
+  },
+  "LAMP_01": {
+   "lit": true,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "MAI": {
+   "right_hand": null,
+   "left_hand": null,
+   "anchor": "DOOR_01.inside"
+  },
+  "ME": {
+   "anchor": "YARD_GATE_01.mother_mark"
+  }
+ }
+}

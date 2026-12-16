@@ -1,0 +1,14 @@
+{
+ "quality": "final",
+ "steps": {
+  "voice": 0.5,
+  "plan": 0.03,
+  "cues": 1.88,
+  "render": 689.64,
+  "assemble": 66.51,
+  "qa": 28.47,
+  "contact": 6.86
+ },
+ "total_s": 793.89,
+ "written_at": "2026-12-16T07:05:17+00:00"
+}

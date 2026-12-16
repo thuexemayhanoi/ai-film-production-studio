@@ -1,0 +1,240 @@
+{
+ "schema": "studio.performance/1",
+ "film_id": "BAIDAU_B20",
+ "set_id": "STUDIO-01",
+ "set_version": "1.0.1",
+ "scene_id": "B20",
+ "performance_id": "B20_P01",
+ "fps": 24,
+ "film_frames": [
+  0,
+  480
+ ],
+ "seed": 1642,
+ "lighting": "day_morning",
+ "cast": {
+  "MAI": {
+   "profile": "films/BAIDAU_B20/cast/MAI.json"
+  },
+  "ME": {
+   "profile": "films/BAIDAU_B20/cast/ME.json"
+  }
+ },
+ "props": [
+  {
+   "id": "NON_01",
+   "type": "non_la",
+   "kind": "non_la",
+   "seed": 11,
+   "note": "Đạo cụ riêng phim B: nón lá mẹ trao."
+  }
+ ],
+ "start": {
+  "MAI": {
+   "pos": [
+    0.55,
+    18.85,
+    0.15
+   ],
+   "heading": 180,
+   "right_hand": null,
+   "left_hand": null
+  },
+  "ME": {
+   "pos": [
+    0.62,
+    14.55,
+    0.0
+   ],
+   "heading": 0,
+   "right_hand": "NON_01"
+  },
+  "DOOR_01": {
+   "open_deg": 0,
+   "latched": true
+  },
+  "LAMP_01": {
+   "lit": false,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "NON_01": {
+   "attached_to": "ME.right_hand"
+  }
+ },
+ "events": [
+  {
+   "frames": [
+    6,
+    36
+   ],
+   "actor": "MAI",
+   "action": "unlatch",
+   "target": "DOOR_01",
+   "hand": "left"
+  },
+  {
+   "frames": [
+    40,
+    92
+   ],
+   "actor": "MAI",
+   "action": "pull_open",
+   "target": "DOOR_01",
+   "hand": "left",
+   "end_deg": 85
+  },
+  {
+   "frames": [
+    20,
+    100
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "DOOR_01.threshold"
+  },
+  {
+   "frames": [
+    100,
+    190
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "via": [
+    "DOOR_01.inside",
+    "DOOR_01.threshold",
+    "DOOR_01.outside"
+   ],
+   "target": "MARK.meet"
+  },
+  {
+   "frames": [
+    150,
+    300
+   ],
+   "actor": "ME",
+   "action": "look_at",
+   "target": "MAI"
+  },
+  {
+   "frames": [
+    190,
+    214
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "ME"
+  },
+  {
+   "frames": [
+    196,
+    226
+   ],
+   "actor": "ME",
+   "action": "give",
+   "prop": "NON_01",
+   "to": "MAI",
+   "hand": "right"
+  },
+  {
+   "frames": [
+    200,
+    228
+   ],
+   "actor": "MAI",
+   "action": "receive",
+   "prop": "NON_01",
+   "from": "ME",
+   "hand": "right"
+  },
+  {
+   "frames": [
+    214,
+    296
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "ME"
+  },
+  {
+   "frames": [
+    296,
+    476
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "MARK.lane",
+   "via": [
+    "YARD_GATE_01.inside",
+    "YARD_GATE_01.outside"
+   ]
+  },
+  {
+   "frames": [
+    306,
+    400
+   ],
+   "actor": "ME",
+   "action": "walk_to",
+   "target": "DOOR_01.outside"
+  },
+  {
+   "frames": [
+    400,
+    430
+   ],
+   "actor": "ME",
+   "action": "turn_to",
+   "heading": 180
+  },
+  {
+   "frames": [
+    430,
+    480
+   ],
+   "actor": "ME",
+   "action": "look_at",
+   "target": "YARD_GATE_01.outside"
+  },
+  {
+   "frames": [
+    236,
+    287
+   ],
+   "actor": "MAI",
+   "action": "say",
+   "line_id": "B02_L01",
+   "text": "Hôm nay con đi chợ thay mẹ."
+  }
+ ],
+ "expect_end": {
+  "DOOR_01": {
+   "latched": false,
+   "open_deg": 85
+  },
+  "LAMP_01": {
+   "lit": false,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "NON_01": {
+   "attached_to": "MAI.right_hand"
+  },
+  "MAI": {
+   "anchor": "MARK.lane"
+  },
+  "ME": {
+   "anchor": "DOOR_01.outside"
+  }
+ },
+ "marks": {
+  "meet": [
+   0.15,
+   15.35,
+   0.0
+  ],
+  "lane": [
+   0.0,
+   9.0,
+   0.0
+  ]
+ }
+}

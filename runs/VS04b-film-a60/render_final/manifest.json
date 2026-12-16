@@ -1,0 +1,112 @@
+{
+ "A01": {
+  "hash": "c451817b2c09ab8793b32d154220ca5a02dcfe3b5f5ebe935fd60ba92c643ea6",
+  "frames": [
+   0,
+   144
+  ],
+  "status": "done",
+  "seconds": 43.9,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A01_0",
+  "rendered_at": "2026-12-16T06:52:49+00:00"
+ },
+ "A02": {
+  "hash": "f5f16a62d83799dc9b1ca45a9bb156024d20dc9c80059c02822b9fb44cf79111",
+  "frames": [
+   144,
+   312
+  ],
+  "status": "done",
+  "seconds": 41.9,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A02_144",
+  "rendered_at": "2026-12-16T06:53:31+00:00"
+ },
+ "A03": {
+  "hash": "caab079e5de528f76e9610e4af129ebcd93d43af7c48e027df7e447124dd78fe",
+  "frames": [
+   312,
+   456
+  ],
+  "status": "done",
+  "seconds": 44.9,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A03_312",
+  "rendered_at": "2026-12-16T06:54:16+00:00"
+ },
+ "A04": {
+  "hash": "09af06ef6a26f698ba349d6b90f19be62bac1e6f29e396f4d2056f8224c5fc4d",
+  "frames": [
+   456,
+   816
+  ],
+  "status": "done",
+  "seconds": 120.1,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A04_456",
+  "rendered_at": "2026-12-16T06:56:16+00:00"
+ },
+ "A05": {
+  "hash": "76d53f087c49771a5e54720a5368b06644004bd4f0d1fff6dd6a88f45c16b351",
+  "frames": [
+   816,
+   984
+  ],
+  "status": "done",
+  "seconds": 55.0,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A05_816",
+  "rendered_at": "2026-12-16T06:57:11+00:00"
+ },
+ "A06": {
+  "hash": "b5103d9ba2f0468967d58ac68a08a79c206b1a43177814c07a504c1bc4b2bded",
+  "frames": [
+   984,
+   1128
+  ],
+  "status": "done",
+  "seconds": 42.8,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A06_984",
+  "rendered_at": "2026-12-16T06:57:54+00:00"
+ },
+ "A07": {
+  "hash": "f778890fa6ac718a3f8d3b4c4989d9b453396b7e20e9674795b6daa54c4a34e5",
+  "frames": [
+   1128,
+   1296
+  ],
+  "status": "done",
+  "seconds": 67.8,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A07_1128",
+  "rendered_at": "2026-12-16T06:59:02+00:00"
+ },
+ "A08": {
+  "hash": "11f6abb150326a8a234c9d869829a6f826237ac740607343a23b353aeecdebed",
+  "frames": [
+   1296,
+   1440
+  ],
+  "status": "done",
+  "seconds": 59.3,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A08_1296",
+  "rendered_at": "2026-12-16T07:00:01+00:00"
+ },
+ "A04_INSIDE": {
+  "hash": "7762db5f53214d09fa822a4cab3ecb524a92bb6f873f65767e119d40e338a148",
+  "frames": [
+   456,
+   816
+  ],
+  "status": "done",
+  "seconds": 123.2,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A04_INSIDE_456",
+  "rendered_at": "2026-12-16T07:02:04+00:00"
+ },
+ "A04_SIDE": {
+  "hash": "de707d21920460a20bcd0cf18cafe02b0e4a1accc52f5bef45366bc79bea58f5",
+  "frames": [
+   456,
+   816
+  ],
+  "status": "done",
+  "seconds": 90.6,
+  "dir": "runs/VS04b-film-a60/render_final/hd_A04_SIDE_456",
+  "rendered_at": "2026-12-16T07:03:35+00:00"
+ }
+}

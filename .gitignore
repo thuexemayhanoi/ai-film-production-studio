@@ -27,3 +27,11 @@ runs/VS*/out/
 
 # Dữ liệu sản xuất nội bộ (kịch bản đề tài, bản thử, phim) — repo công khai, không bao giờ vào Git
 private/
+
+# film.py: khung render, chuỗi ảnh dựng, ảnh tạm — chỉ giữ JSON/ảnh QA nhỏ
+runs/VS*/render_*/**/*.png
+runs/VS*/render_*/versions/
+runs/VS*/out_*/seq/
+runs/VS*/out_*/_contact/
+runs/VS*/_split3_at/
+runs/VS*/**/_tp_check.m4a

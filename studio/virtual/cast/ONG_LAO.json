@@ -1,0 +1,38 @@
+{
+ "schema": "studio.cast/1",
+ "id": "ONG_LAO",
+ "name": "Ông lão",
+ "age_group": "elder",
+ "sex": "male",
+ "height_m": 1.6,
+ "build": "slim",
+ "posture": {
+  "stoop_deg": 10
+ },
+ "skin": "#a87656",
+ "lips": "#7a4a3e",
+ "hair": {
+  "color": "#2a2622",
+  "style": "receding",
+  "grey": 0.8
+ },
+ "facial_hair": "beard_long_grey",
+ "headwear": {
+  "style": "khan_xep",
+  "color": "#1c1a18"
+ },
+ "outfit": {
+  "shirt": {
+   "style": "ao_dai_nam",
+   "color": "#2b2622"
+  },
+  "trousers": {
+   "color": "#d9d2c2"
+  },
+  "footwear": {
+   "style": "sandal",
+   "color": "#2e241c"
+  }
+ },
+ "note": "Nhân vật hư cấu dùng chung: ông lão trong làng, áo dài the đen, khăn xếp, râu bạc."
+}

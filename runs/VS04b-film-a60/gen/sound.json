@@ -1,0 +1,126 @@
+{
+ "id": "BAIDAU_A60_V1",
+ "fps": 24,
+ "duration_s": 60.0,
+ "cues": "cues.json",
+ "cue_frame_offset": 0,
+ "ambience": [
+  {
+   "type": "night_village",
+   "gain_keys": [
+    [
+     0,
+     -1
+    ],
+    [
+     19,
+     -2
+    ],
+    [
+     20.5,
+     -5
+    ],
+    [
+     41,
+     -5
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     47,
+     -1
+    ],
+    [
+     54,
+     -4
+    ],
+    [
+     60,
+     -4
+    ]
+   ]
+  }
+ ],
+ "footstep_db": -14,
+ "latch_db": -11,
+ "creak_db": -15,
+ "lamp_db": -12,
+ "world_db": -9,
+ "footstep_db_by_actor": {
+  "ME": -10
+ },
+ "sfx": [
+  {
+   "type": "bamboo_creak",
+   "dur": 1.2,
+   "db": -25,
+   "pan": -0.45,
+   "t": 2.5833
+  },
+  {
+   "type": "bamboo_creak",
+   "dur": 1.0,
+   "db": -29,
+   "pan": -0.2,
+   "lowpass_hz": 2500,
+   "t": 42.1667
+  },
+  {
+   "type": "pole_creak",
+   "dur": 4.6,
+   "db": -37,
+   "pan": -0.1,
+   "lowpass_hz": 2800,
+   "t": 41.3333
+  },
+  {
+   "type": "silence_duck",
+   "dur": 0.9,
+   "db": -6,
+   "t": 55.8333
+  }
+ ],
+ "dialogue_bus": {
+  "threshold_db": -18,
+  "ratio": 3,
+  "attack_ms": 3,
+  "release_ms": 160,
+  "makeup_db": 4,
+  "lookahead_ms": 3
+ },
+ "dialogue": [
+  {
+   "line_id": "A03_L01",
+   "actor": null,
+   "wav": "../audio/A03_L01.wav",
+   "start_s": 14.5833,
+   "space": "house_far"
+  },
+  {
+   "line_id": "A05_L01",
+   "actor": "MAI",
+   "wav": "../audio/A05_L01.wav",
+   "start_s": 36.5833,
+   "space": "on_screen"
+  },
+  {
+   "line_id": "A06_L01",
+   "actor": "ME",
+   "wav": "../audio/A06_L01.wav",
+   "start_s": 41.6667,
+   "space": "yard_far",
+   "pan": -0.15
+  },
+  {
+   "line_id": "A08_L01",
+   "actor": null,
+   "wav": "../audio/A08_L01.wav",
+   "start_s": 56.75,
+   "space": "near_cam",
+   "gain_db": -7,
+   "pan": -0.35
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Bộ đạo cụ phim</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+</head><body><script type="module">
+// Trang thử: dựng mọi kind trong props.js thành một hàng, ánh sáng ngày + đêm, trả PNG.
+import * as THREE from 'three';
+import { PROP_KINDS, buildFilmProp, propStats } from '../world/props.js';
+window.gallery = async function ({ width = 1600, height = 600, night = false, state = {} } = {}) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(night ? '#0b0d14' : '#9fb3c8');
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshStandardMaterial({ color: '#6b5a48', roughness: 0.95 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const sun = new THREE.DirectionalLight(night ? '#7d8fb8' : '#fff1dc', night ? 0.25 : 2.2);
+  sun.position.set(2, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 3, bottom: -3 });
+  scene.add(sun, new THREE.HemisphereLight(night ? '#1c2233' : '#cfe0ff', '#3a2e24', night ? 0.25 : 0.8));
+  const out = [];
+  PROP_KINDS.forEach((kind, i) => {
+    const P = buildFilmProp({ id: `T_${i}`, kind, seed: 7 + i, state: state[kind] });
+    if (P.setState && state[kind]) P.setState(state[kind]);
+    const box = new THREE.Box3().setFromObject(P.group);
+    P.group.position.x = (i - (PROP_KINDS.length - 1) / 2) * 0.55;
+    if (kind === 'gay_tre') P.group.rotation.z = -1.2; // nằm nghiêng cho vừa khung
+    scene.add(P.group);
+    const s = propStats(P.group);
+    out.push({ kind, triangles: s.triangles, meshes: s.meshes, size: box.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3)),
+      grip: P.grip.toArray().map((v) => +v.toFixed(3)) });
+  });
+  const cam = new THREE.PerspectiveCamera(30, width / height, 0.05, 50);
+  cam.position.set(0, 1.25, 3.6); cam.lookAt(0, 0.12, 0);
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  r.setSize(width, height); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(r.domElement); r.render(scene, cam);
+  return { png: r.domElement.toDataURL('image/png'), props: out };
+};
+window.galleryReady = true;
+</script></body></html>

@@ -56,10 +56,12 @@ ACTIONS: dict[str, tuple[str, ...]] = {
     'appear': (),
     'disappear': (),
     'pull_open': ('target', 'hand', 'end_deg'),
+    'emote': ('expr',),
 }
 WORLD_EVENT_KINDS = ('shift',)
 ACTION_LIST = ', '.join(sorted(ACTIONS))
-OVERLAP_OK = frozenset({'look_at', 'say', 'blink', 'gesture', 'appear', 'disappear'})
+OVERLAP_OK = frozenset({'look_at', 'say', 'blink', 'gesture', 'appear', 'disappear', 'emote'})
+EXPRESSIONS = ('neutral', 'fear', 'sad', 'angry', 'surprise', 'suspicious', 'calm')
 HANDS = ('left', 'right')
 DOOR_ACTIONS = ('unlatch', 'latch', 'push_open', 'pull_open', 'close')
 OPEN_ACTIONS = ('push_open', 'pull_open')
@@ -281,6 +283,12 @@ class _Checker:
         self.film_props = [q for q in fprops if isinstance(q, dict) and isinstance(q.get('id'), str)]
         merged = dict(self.set)
         merged['props'] = list(self.set.get('props') or []) + self.film_props
+        # Dấu đứng của phim (perf.marks: {"ten": [x, y, z]}) → anchor "MARK.ten"; không đổi set đã khóa
+        mk = self.perf.get('marks') if isinstance(self.perf.get('marks'), dict) else {}
+        self.marks = {k: [float(c) for c in v] for k, v in mk.items()
+                      if isinstance(k, str) and isinstance(v, list) and len(v) == 3 and all(_is_num(c) for c in v)}
+        if self.marks:
+            merged['objects'] = list(self.set.get('objects') or []) + [{'id': 'MARK', 'type': 'film_marks', 'anchors': self.marks}]
         self.idx = SetIndex(merged)
         self.film_id = self._s(self.perf.get('film_id'))
         self.scene_id = self._s(self.perf.get('scene_id'))
@@ -360,6 +368,7 @@ class _Checker:
         self.check_cast_start()
         self.check_events()
         self.check_world_events()
+        self.check_prop_states()
         if self.duration is not None:
             self.simulate()
         self.check_expect_end()
@@ -405,6 +414,32 @@ class _Checker:
             self.world_events.append({'frames_local': list(fr), 'frame_film': [self._ff(fr[0]), self._ff(fr[1])],
                                       'object': obj, 'kind': kind, 'delta': [float(dl[0]), float(dl[1])],
                                       'dheading': float(dh), 'intentional': True, 'note': w.get('note', '')})
+
+    # -------------------------------------------------------------- trạng thái đạo cụ (quạt xoè, nến tắt...)
+    def check_prop_states(self) -> None:
+        '''prop_states: [{"frames":[a,b],"prop":"QUAT_01","state":{"open":1}}] — số được nội suy mượt, giá trị khác đổi ở giữa khoảng.'''
+        self.prop_states: list[dict] = []
+        ps = self.perf.get('prop_states')
+        if ps is None:
+            return
+        if not isinstance(ps, list):
+            self.err('BAD_TYPE', 'prop_states phải là mảng.', 'Ví dụ: [{"frames":[40,52],"prop":"QUAT_01","state":{"open":1}}]', 'prop_states')
+            return
+        for i, w in enumerate(ps):
+            fr = w.get('frames') if isinstance(w, dict) else None
+            ok = isinstance(fr, list) and len(fr) == 2 and all(_is_int(x) for x in fr) and 0 <= fr[0] < fr[1] and \
+                (self.duration is None or fr[1] <= self.duration)
+            if not ok:
+                self.err('EVENT_FRAMES_INVALID', f'prop_states[{i}] frames {_dump(fr)} không hợp lệ.', 'Dùng [đầu, cuối) cục bộ trong thời lượng.', 'prop_states')
+                continue
+            pid, st = w.get('prop'), w.get('state')
+            if pid not in self.idx.props:
+                self.err('UNKNOWN_PROP', f'prop_states[{i}]: đạo cụ {pid!r} không có trong set/props của phim.', 'Khai báo trong perf.props.', 'prop_states', fr[0])
+                continue
+            if not isinstance(st, dict) or not st:
+                self.err('BAD_TYPE', f'prop_states[{i}].state phải là object khác rỗng.', 'Ví dụ {"open": 1}.', 'prop_states', fr[0])
+                continue
+            self.prop_states.append({'frames_local': list(fr), 'frame_film': [self._ff(fr[0]), self._ff(fr[1])], 'prop': pid, 'state': dict(st)})
 
     # -------------------------------------------------------------- 1. schema
     def check_header(self) -> None:
@@ -768,6 +803,9 @@ class _Checker:
                 problems.append(('UNKNOWN_OBJECT', f'ghế {t!r} không có trong set.', 'Dùng ID ghế, ví dụ CHAIR_01.'))
             elif not str(self.idx.objects[t].get('type', '')).startswith('chair'):
                 problems.append(('BAD_TARGET', f'{t} không phải ghế.', 'Dùng đối tượng có type chair_*.'))
+        elif action == 'emote' and (ev.get('expr') not in EXPRESSIONS or not (ev.get('amount') is None or (_is_num(ev.get('amount')) and 0 <= ev['amount'] <= 1))):
+            problems.append(('BAD_PARAM', f'emote: expr {ev.get("expr")!r} / amount {ev.get("amount")!r} không hợp lệ.',
+                             f'expr ∈ {", ".join(EXPRESSIONS)}; amount 0..1 (mặc định 1).'))
         elif action == 'gesture' and not isinstance(ev.get('name'), str):
             problems.append(('BAD_TYPE', 'gesture.name phải là chuỗi.', 'Ví dụ name: nod.'))
         for code, msg, fix in problems:
@@ -1341,6 +1379,8 @@ class _Checker:
             'door_states': self.door_keys,
             'world_events': copy.deepcopy(getattr(self, 'world_events', [])),
             'film_props': copy.deepcopy(self.film_props),
+            'prop_states': copy.deepcopy(getattr(self, 'prop_states', [])),
+            'marks': copy.deepcopy(self.marks),
             'cameras': self.cams,
             'edit_camera': p.get('edit_camera'),
             'end_state': self.r.end_state,

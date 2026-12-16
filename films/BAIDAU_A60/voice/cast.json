@@ -1,0 +1,4 @@
+{
+ "MAI": {"lang": "vi", "gender": "female", "age": "young", "region": "north", "role": "lead", "voice": "Trúc Ly"},
+ "MẸ": {"lang": "vi", "gender": "female", "age": "adult", "region": "north", "role": "support"}
+}

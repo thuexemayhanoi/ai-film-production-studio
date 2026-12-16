@@ -1,0 +1,58 @@
+{
+ "schema": "studio.edl/1",
+ "edit_id": "BAIDAU_B20_V1",
+ "film_id": "BAIDAU_B20",
+ "fps": 24,
+ "frames": [
+  0,
+  480
+ ],
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "pix_fmt": "yuv420p",
+  "color": "bt709",
+  "audio_rate": 48000,
+  "lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "segments": [
+  {
+   "cam": "B01",
+   "shot": "runs/VS04c-film-b20/gen/shots/B01.json",
+   "frames": [
+    0,
+    120
+   ],
+   "why": "Từ trong nhà nhìn ra: Mai nhấc then, kéo cửa, nắng sớm tràn vào; đèn tắt trên bàn, ghế ở chỗ cũ"
+  },
+  {
+   "cam": "B02",
+   "shot": "runs/VS04c-film-b20/gen/shots/B02.json",
+   "frames": [
+    120,
+    288
+   ],
+   "why": "Máy lùi từ hiên ra sân (phía tây, tránh người mẹ), kết ở cảnh hai người: mẹ trao nón, Mai nhận và nói"
+  },
+  {
+   "cam": "B03",
+   "shot": "runs/VS04c-film-b20/gen/shots/B03.json",
+   "frames": [
+    288,
+    480
+   ],
+   "why": "Góc ngang từ giếng: Mai cầm nón qua cổng sân ra lối làng (ngược hướng phim A); mẹ đứng ở hiên"
+  }
+ ],
+ "subtitles": [
+  {
+   "start_f": 236,
+   "end_f": 293,
+   "line_id": "B02_L01",
+   "text": "Hôm nay con đi chợ thay mẹ."
+  }
+ ],
+ "sound": "runs/VS04c-film-b20/gen/sound.json"
+}

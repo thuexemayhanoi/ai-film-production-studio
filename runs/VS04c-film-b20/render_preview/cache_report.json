@@ -1,0 +1,14 @@
+{
+ "quality": "preview",
+ "width": 960,
+ "height": 540,
+ "written_at": "2026-12-16T07:08:28+00:00",
+ "shots": [
+  {
+   "shot": "B02",
+   "action": "rendered",
+   "hash": "bb4f6f232eebe205040cdd2418d11fd89cec9a8b3ac6a7df3db850989713e3a0",
+   "seconds": 19.0
+  }
+ ]
+}

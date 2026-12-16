@@ -33,7 +33,8 @@ window.stage = {
     document.body.appendChild(renderer.domElement);
     camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 220);
     const lp = world.applyLighting(lighting);
-    renderer.toneMappingExposure = lp?.exposure ?? 1;
+    world._baseExposure = lp?.exposure ?? 1;
+    renderer.toneMappingExposure = world._baseExposure;
     shotCache = shot;
     if (shot && shot.actors && shot.actors.length) {
       const mod = await import('../actors/actors.js');
@@ -53,8 +54,10 @@ window.stage = {
     if (state.lighting && state.lighting !== world._lightingName) {
       const lp = world.applyLighting(state.lighting);
       world._lightingName = state.lighting;
-      renderer.toneMappingExposure = lp?.exposure ?? 1;
+      world._baseExposure = lp?.exposure ?? 1;
     }
+    // shot.exposure_scale: chỉnh phơi sáng từng cảnh (ví dụ cận mặt sát đèn dầu) mà không đổi set đã khóa
+    renderer.toneMappingExposure = (world._baseExposure ?? 1) * (Number(state.exposure_scale) > 0 ? Number(state.exposure_scale) : 1);
     world.setDoor(state.door.open_deg, state.door.latched, state.door.lift);
     if (state.lamp) {
       world.setLampLit(state.lamp.lit);
@@ -63,6 +66,8 @@ window.stage = {
     if (actors) actors.apply(state);
     world.update(state.frame);
     world.setLampFrame(state.frame);
+    // shot.practical_scale: "chặn/giảm" đèn thực tế khi máy cận sát nguồn sáng (như người quay dùng flag/dimmer)
+    if (Number(state.practical_scale) > 0 && world.lampApi && world.lampApi.light) world.lampApi.light.intensity *= Number(state.practical_scale);
     applyCamera(camera, state.camera, renderer);
     if (fill) { fill.position.copy(camera.position); fill.position.y += 0.25; }
     renderer.render(world.scene, camera);
@@ -70,6 +75,8 @@ window.stage = {
   },
   async renderShotFrame(frame, shot = shotCache) {
     const st = evalShot(shot, frame, world);
+    if (shot && shot.exposure_scale) st.exposure_scale = shot.exposure_scale;
+    if (shot && shot.practical_scale) st.practical_scale = shot.practical_scale;
     if (actors) actors.solve(st, frame);
     await this.applyFrame(st);
     return { frame, camera: st.camera.pos_data, door: st.door, lamp: st.lamp ? st.lamp.at : null, actors: st.actorsDebug || null };

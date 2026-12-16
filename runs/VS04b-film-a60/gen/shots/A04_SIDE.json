@@ -1,0 +1,80 @@
+{
+ "schema": "studio.shot/1",
+ "set_path": "sets/STUDIO-01/set.json",
+ "fps": 24,
+ "frames": [
+  456,
+  816
+ ],
+ "lighting": "night_oil_lamp",
+ "performance": "/runs/VS04b-film-a60/gen/performance.compiled.json",
+ "perf_frame0": 456,
+ "actors": [
+  "MAI",
+  "ME"
+ ],
+ "cast_dir": "/films/BAIDAU_A60/cast",
+ "lipsync": "/runs/VS04b-film-a60/gen/lipsync.json",
+ "shot_id": "A04_SIDE",
+ "camera": {
+  "name": "A04_SIDE",
+  "keys": [
+   {
+    "f": 456,
+    "pos": [
+     -3.0,
+     16.8,
+     1.5
+    ],
+    "look": [
+     0.05,
+     17.6,
+     1.25
+    ],
+    "focal_mm": 40
+   },
+   {
+    "f": 516,
+    "pos": [
+     -2.9,
+     16.85,
+     1.5
+    ],
+    "look": [
+     0.1,
+     17.85,
+     1.2
+    ],
+    "focal_mm": 45
+   },
+   {
+    "f": 586,
+    "pos": [
+     -2.8,
+     16.95,
+     1.5
+    ],
+    "look": [
+     0.0,
+     18.3,
+     1.2
+    ],
+    "focal_mm": 42
+   },
+   {
+    "f": 816,
+    "pos": [
+     -2.8,
+     16.95,
+     1.5
+    ],
+    "look": [
+     0.0,
+     18.4,
+     1.2
+    ],
+    "focal_mm": 42
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{"schema":"studio.cast/1","id":"ME","name":"Mẹ","age_group":"older_adult","sex":"female",
+ "height_m":1.52,"build":"average","posture":{"stoop_deg":6},
+ "skin":"#b98563","lips":"#8a5446",
+ "hair":{"color":"#3a3632","style":"low_bun"},
+ "outfit":{"shirt":{"style":"ao_ba_ba","color":"#2e3a5c"},"trousers":{"color":"#1a1a1a"},
+           "footwear":{"style":"sandal","color":"#3a2c22"},"scarf":{"color":"#8a7f6a","style":"head_wrap"}},
+ "accessories":["carrying_pole"],
+ "note":"Nhân vật hư cấu. Áo chàm, khăn bạc màu, đòn gánh vai phải."}

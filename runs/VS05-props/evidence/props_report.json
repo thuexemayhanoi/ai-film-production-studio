@@ -1,0 +1,125 @@
+{
+ "props": [
+  {
+   "kind": "non_la",
+   "triangles": 1740,
+   "meshes": 19,
+   "size": [
+    0.406,
+    0.17,
+    0.406
+   ],
+   "grip": [
+    0.19,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "quat_nan",
+   "triangles": 264,
+   "meshes": 16,
+   "size": [
+    0.011,
+    0.27,
+    0.007
+   ],
+   "grip": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  {
+   "kind": "gach_rong",
+   "triangles": 164,
+   "meshes": 1,
+   "size": [
+    0.22,
+    0.06,
+    0.105
+   ],
+   "grip": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  {
+   "kind": "nen",
+   "triangles": 628,
+   "meshes": 4,
+   "size": [
+    0.08,
+    0.161,
+    0.08
+   ],
+   "grip": [
+    0,
+    0.01,
+    0
+   ]
+  },
+  {
+   "kind": "khan_tang",
+   "triangles": 1696,
+   "meshes": 1,
+   "size": [
+    0.3,
+    0.017,
+    0.2
+   ],
+   "grip": [
+    0.1,
+    0.005,
+    0
+   ]
+  },
+  {
+   "kind": "bat_huong",
+   "triangles": 644,
+   "meshes": 5,
+   "size": [
+    0.132,
+    0.182,
+    0.132
+   ],
+   "grip": [
+    0.065,
+    0.06,
+    0
+   ]
+  },
+  {
+   "kind": "gay_tre",
+   "triangles": 608,
+   "meshes": 7,
+   "size": [
+    0.034,
+    1.1,
+    0.034
+   ],
+   "grip": [
+    0,
+    0.95,
+    0
+   ]
+  },
+  {
+   "kind": "guong_dong",
+   "triangles": 1032,
+   "meshes": 4,
+   "size": [
+    0.172,
+    0.172,
+    0.016
+   ],
+   "grip": [
+    0,
+    0.02,
+    -0.01
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,1074 @@
+{
+ "schema": "studio.performance.compiled/1",
+ "source_schema": "studio.performance/1",
+ "ok": true,
+ "film_id": "CAST6_TEST",
+ "scene_id": "CAST6",
+ "performance_id": "CAST6_P01",
+ "set_id": "STUDIO-01",
+ "set_version": "1.0.1",
+ "set_sha256": "6d29f80b2e9e629b9d3dcbeb5dc6bd323bd718c31cfc24705b65f3116ca60e4f",
+ "fps": 24,
+ "seed": 1642,
+ "film_frames": [
+  0,
+  600
+ ],
+ "duration_frames": 600,
+ "lighting": "day_morning",
+ "lighting_preset": {
+  "sky_top": "#8fb6d8",
+  "sky_horizon": "#e8dcc4",
+  "fog": {
+   "color": "#d8d4c6",
+   "near": 20,
+   "far": 90
+  },
+  "sun": {
+   "dir_heading": 120,
+   "elevation": 24,
+   "color": "#ffe2b8",
+   "intensity": 2.6
+  },
+  "ambient": {
+   "color": "#c7cfd8",
+   "intensity": 0.55
+  },
+  "exposure": 1.0
+ },
+ "cast": {
+  "ANH_TRE": {
+   "profile": "studio/virtual/cast/ANH_TRE.json"
+  },
+  "CHU_TRUNG": {
+   "profile": "studio/virtual/cast/CHU_TRUNG.json"
+  },
+  "CO_TRUNG": {
+   "profile": "studio/virtual/cast/CO_TRUNG.json"
+  },
+  "ONG_LAO": {
+   "profile": "studio/virtual/cast/ONG_LAO.json"
+  },
+  "MAI": {
+   "profile": "studio/virtual/cast/MAI.json"
+  },
+  "ME": {
+   "profile": "studio/virtual/cast/ME.json"
+  }
+ },
+ "conventions": {
+  "frame_range": "[đầu, cuối): đầu tính, cuối không tính",
+  "coords": "hệ set: X đông, Y bắc, Z lên; đổi three.js (x, y, z) → (x, z, -y) chỉ trong world/loader",
+  "effects_at": "khung cuối của hành động",
+  "door_pass_min_deg": 60.0
+ },
+ "start_state": {
+  "ANH_TRE": {
+   "anchor": null,
+   "pos": [
+    -2.1,
+    13.1,
+    0.0
+   ],
+   "heading": -45.0,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "CHU_TRUNG": {
+   "anchor": null,
+   "pos": [
+    0.5,
+    15.2,
+    0.0
+   ],
+   "heading": 118.6,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": "GACH_01",
+   "sitting": false
+  },
+  "CO_TRUNG": {
+   "anchor": null,
+   "pos": [
+    3.6,
+    13.3,
+    0.0
+   ],
+   "heading": 90.0,
+   "visible": false,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "ONG_LAO": {
+   "anchor": null,
+   "pos": [
+    -1.3,
+    16.2,
+    0.0
+   ],
+   "heading": -133.7,
+   "visible": false,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "MAI": {
+   "anchor": null,
+   "pos": [
+    1.5,
+    16.3,
+    0.0
+   ],
+   "heading": 166.3,
+   "visible": false,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "ME": {
+   "anchor": null,
+   "pos": [
+    2.3,
+    15.6,
+    0.0
+   ],
+   "heading": 138.9,
+   "visible": false,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "DOOR_01": {
+   "open_deg": 0.0,
+   "latched": false
+  },
+  "LAMP_01": {
+   "lit": false,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "GACH_01": {
+   "lit": false,
+   "attached_to": "CHU_TRUNG.right_hand"
+  }
+ },
+ "events": [
+  {
+   "frames": [
+    0,
+    62
+   ],
+   "actor": "ANH_TRE",
+   "action": "walk_to",
+   "target": "MARK.a",
+   "index": 0,
+   "frames_local": [
+    0,
+    62
+   ],
+   "frames_film": [
+    0,
+    62
+   ],
+   "via": [],
+   "path": [
+    [
+     -2.1,
+     13.1,
+     0.0
+    ],
+    [
+     -0.6,
+     14.6,
+     0.0
+    ]
+   ],
+   "target_pos": [
+    -0.6,
+    14.6,
+    0.0
+   ],
+   "length_m": 2.121
+  },
+  {
+   "frames": [
+    0,
+    264
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "ANH_TRE",
+   "index": 3,
+   "frames_local": [
+    0,
+    264
+   ],
+   "frames_film": [
+    0,
+    264
+   ]
+  },
+  {
+   "frames": [
+    20,
+    120
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "CHU_TRUNG",
+   "index": 2,
+   "frames_local": [
+    20,
+    120
+   ],
+   "frames_film": [
+    20,
+    120
+   ]
+  },
+  {
+   "frames": [
+    62,
+    84
+   ],
+   "actor": "ANH_TRE",
+   "action": "turn_to",
+   "heading": -61.4,
+   "index": 1,
+   "frames_local": [
+    62,
+    84
+   ],
+   "frames_film": [
+    62,
+    84
+   ],
+   "heading_resolved": -61.4
+  },
+  {
+   "frames": [
+    72,
+    131
+   ],
+   "actor": "ANH_TRE",
+   "action": "say",
+   "line_id": "T4",
+   "text": "Cháu chào chú, cháu mới về làng.",
+   "index": 27,
+   "frames_local": [
+    72,
+    131
+   ],
+   "frames_film": [
+    72,
+    131
+   ]
+  },
+  {
+   "frames": [
+    120,
+    300
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "CHU_TRUNG",
+   "index": 6,
+   "frames_local": [
+    120,
+    300
+   ],
+   "frames_film": [
+    120,
+    300
+   ]
+  },
+  {
+   "frames": [
+    150,
+    180
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "give",
+   "prop": "GACH_01",
+   "to": "ANH_TRE",
+   "hand": "right",
+   "index": 4,
+   "frames_local": [
+    150,
+    180
+   ],
+   "frames_film": [
+    150,
+    180
+   ],
+   "paired_receive": 5
+  },
+  {
+   "frames": [
+    154,
+    182
+   ],
+   "actor": "ANH_TRE",
+   "action": "receive",
+   "prop": "GACH_01",
+   "from": "CHU_TRUNG",
+   "hand": "right",
+   "index": 5,
+   "frames_local": [
+    154,
+    182
+   ],
+   "frames_film": [
+    154,
+    182
+   ]
+  },
+  {
+   "frames": [
+    192,
+    252
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "say",
+   "line_id": "T2",
+   "text": "Cầm lấy, để chú xem lại cái cổng.",
+   "index": 28,
+   "frames_local": [
+    192,
+    252
+   ],
+   "frames_film": [
+    192,
+    252
+   ]
+  },
+  {
+   "frames": [
+    250,
+    251
+   ],
+   "actor": "CO_TRUNG",
+   "action": "appear",
+   "index": 7,
+   "frames_local": [
+    250,
+    251
+   ],
+   "frames_film": [
+    250,
+    251
+   ]
+  },
+  {
+   "frames": [
+    252,
+    318
+   ],
+   "actor": "CO_TRUNG",
+   "action": "walk_to",
+   "target": "MARK.co",
+   "index": 8,
+   "frames_local": [
+    252,
+    318
+   ],
+   "frames_film": [
+    252,
+    318
+   ],
+   "via": [],
+   "path": [
+    [
+     3.6,
+     13.3,
+     0.0
+    ],
+    [
+     0.95,
+     14.05,
+     0.0
+    ]
+   ],
+   "target_pos": [
+    0.95,
+    14.05,
+    0.0
+   ],
+   "length_m": 2.754
+  },
+  {
+   "frames": [
+    300,
+    420
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "CO_TRUNG",
+   "index": 11,
+   "frames_local": [
+    300,
+    420
+   ],
+   "frames_film": [
+    300,
+    420
+   ]
+  },
+  {
+   "frames": [
+    300,
+    420
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "CO_TRUNG",
+   "index": 12,
+   "frames_local": [
+    300,
+    420
+   ],
+   "frames_film": [
+    300,
+    420
+   ]
+  },
+  {
+   "frames": [
+    318,
+    340
+   ],
+   "actor": "CO_TRUNG",
+   "action": "turn_to",
+   "heading": 70.5,
+   "index": 9,
+   "frames_local": [
+    318,
+    340
+   ],
+   "frames_film": [
+    318,
+    340
+   ],
+   "heading_resolved": 70.5
+  },
+  {
+   "frames": [
+    320,
+    410
+   ],
+   "actor": "CO_TRUNG",
+   "action": "emote",
+   "expr": "fear",
+   "amount": 0.85,
+   "index": 10,
+   "frames_local": [
+    320,
+    410
+   ],
+   "frames_film": [
+    320,
+    410
+   ]
+  },
+  {
+   "frames": [
+    330,
+    420
+   ],
+   "actor": "CO_TRUNG",
+   "action": "look_at",
+   "target": "ANH_TRE",
+   "index": 13,
+   "frames_local": [
+    330,
+    420
+   ],
+   "frames_film": [
+    330,
+    420
+   ]
+  },
+  {
+   "frames": [
+    336,
+    394
+   ],
+   "actor": "CO_TRUNG",
+   "action": "say",
+   "line_id": "T3",
+   "text": "Hai người có nghe thấy tiếng gì không?",
+   "index": 29,
+   "frames_local": [
+    336,
+    394
+   ],
+   "frames_film": [
+    336,
+    394
+   ]
+  },
+  {
+   "frames": [
+    400,
+    401
+   ],
+   "actor": "ONG_LAO",
+   "action": "appear",
+   "index": 14,
+   "frames_local": [
+    400,
+    401
+   ],
+   "frames_film": [
+    400,
+    401
+   ]
+  },
+  {
+   "frames": [
+    400,
+    401
+   ],
+   "actor": "MAI",
+   "action": "appear",
+   "index": 15,
+   "frames_local": [
+    400,
+    401
+   ],
+   "frames_film": [
+    400,
+    401
+   ]
+  },
+  {
+   "frames": [
+    400,
+    401
+   ],
+   "actor": "ME",
+   "action": "appear",
+   "index": 16,
+   "frames_local": [
+    400,
+    401
+   ],
+   "frames_film": [
+    400,
+    401
+   ]
+  },
+  {
+   "frames": [
+    402,
+    530
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "ONG_LAO",
+   "index": 23,
+   "frames_local": [
+    402,
+    530
+   ],
+   "frames_film": [
+    402,
+    530
+   ]
+  },
+  {
+   "frames": [
+    402,
+    600
+   ],
+   "actor": "ONG_LAO",
+   "action": "look_at",
+   "target": "ANH_TRE",
+   "index": 20,
+   "frames_local": [
+    402,
+    600
+   ],
+   "frames_film": [
+    402,
+    600
+   ]
+  },
+  {
+   "frames": [
+    402,
+    600
+   ],
+   "actor": "ME",
+   "action": "look_at",
+   "target": "MAI",
+   "index": 25,
+   "frames_local": [
+    402,
+    600
+   ],
+   "frames_film": [
+    402,
+    600
+   ]
+  },
+  {
+   "frames": [
+    420,
+    480
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "ONG_LAO",
+   "index": 18,
+   "frames_local": [
+    420,
+    480
+   ],
+   "frames_film": [
+    420,
+    480
+   ]
+  },
+  {
+   "frames": [
+    420,
+    480
+   ],
+   "actor": "CO_TRUNG",
+   "action": "look_at",
+   "target": "ONG_LAO",
+   "index": 19,
+   "frames_local": [
+    420,
+    480
+   ],
+   "frames_film": [
+    420,
+    480
+   ]
+  },
+  {
+   "frames": [
+    420,
+    520
+   ],
+   "actor": "ONG_LAO",
+   "action": "emote",
+   "expr": "calm",
+   "amount": 0.7,
+   "index": 26,
+   "frames_local": [
+    420,
+    520
+   ],
+   "frames_film": [
+    420,
+    520
+   ]
+  },
+  {
+   "frames": [
+    420,
+    600
+   ],
+   "actor": "ANH_TRE",
+   "action": "look_at",
+   "target": "ONG_LAO",
+   "index": 17,
+   "frames_local": [
+    420,
+    600
+   ],
+   "frames_film": [
+    420,
+    600
+   ]
+  },
+  {
+   "frames": [
+    424,
+    495
+   ],
+   "actor": "ONG_LAO",
+   "action": "say",
+   "line_id": "T1",
+   "text": "Trời sắp tối rồi, về đi thôi.",
+   "index": 30,
+   "frames_local": [
+    424,
+    495
+   ],
+   "frames_film": [
+    424,
+    495
+   ]
+  },
+  {
+   "frames": [
+    480,
+    600
+   ],
+   "actor": "CHU_TRUNG",
+   "action": "look_at",
+   "target": "MAI",
+   "index": 21,
+   "frames_local": [
+    480,
+    600
+   ],
+   "frames_film": [
+    480,
+    600
+   ]
+  },
+  {
+   "frames": [
+    480,
+    600
+   ],
+   "actor": "CO_TRUNG",
+   "action": "look_at",
+   "target": "MAI",
+   "index": 22,
+   "frames_local": [
+    480,
+    600
+   ],
+   "frames_film": [
+    480,
+    600
+   ]
+  },
+  {
+   "frames": [
+    484,
+    529
+   ],
+   "actor": "MAI",
+   "action": "say",
+   "line_id": "T5",
+   "text": "Mọi người vào nhà đi ạ.",
+   "index": 31,
+   "frames_local": [
+    484,
+    529
+   ],
+   "frames_film": [
+    484,
+    529
+   ]
+  },
+  {
+   "frames": [
+    530,
+    600
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "ME",
+   "index": 24,
+   "frames_local": [
+    530,
+    600
+   ],
+   "frames_film": [
+    530,
+    600
+   ]
+  },
+  {
+   "frames": [
+    536,
+    585
+   ],
+   "actor": "ME",
+   "action": "say",
+   "line_id": "T6",
+   "text": "Đóng cổng lại, con.",
+   "index": 32,
+   "frames_local": [
+    536,
+    585
+   ],
+   "frames_film": [
+    536,
+    585
+   ]
+  }
+ ],
+ "attachments": [
+  {
+   "prop": "GACH_01",
+   "owner": "CHU_TRUNG.right_hand",
+   "from_frame_local": 0,
+   "to_frame_local": 180,
+   "from_frame_film": 0,
+   "to_frame_film": 180
+  },
+  {
+   "prop": "GACH_01",
+   "owner": "ANH_TRE.right_hand",
+   "from_frame_local": 180,
+   "to_frame_local": 600,
+   "from_frame_film": 180,
+   "to_frame_film": 600
+  },
+  {
+   "prop": "LAMP_01",
+   "owner": "TABLE_01.top_lamp",
+   "from_frame_local": 0,
+   "to_frame_local": 600,
+   "from_frame_film": 0,
+   "to_frame_film": 600
+  }
+ ],
+ "door_states": {
+  "DOOR_01": [
+   {
+    "frame_local": 0,
+    "frame_film": 0,
+    "open_deg": 0.0,
+    "latched": false,
+    "cause": "start",
+    "event": null
+   }
+  ]
+ },
+ "world_events": [],
+ "film_props": [
+  {
+   "id": "GACH_01",
+   "type": "gach_rong",
+   "kind": "gach_rong",
+   "seed": 3,
+   "note": "Gạch rỗng dùng thử trao tay."
+  }
+ ],
+ "prop_states": [],
+ "marks": {
+  "a": [
+   -0.6,
+   14.6,
+   0.0
+  ],
+  "co": [
+   0.95,
+   14.05,
+   0.0
+  ]
+ },
+ "cameras": {},
+ "edit_camera": null,
+ "end_state": {
+  "ANH_TRE": {
+   "anchor": "MARK.a",
+   "pos": [
+    -0.6,
+    14.6,
+    0.0
+   ],
+   "heading": -61.4,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": "GACH_01",
+   "sitting": false
+  },
+  "CHU_TRUNG": {
+   "anchor": null,
+   "pos": [
+    0.5,
+    15.2,
+    0.0
+   ],
+   "heading": 118.6,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "CO_TRUNG": {
+   "anchor": "MARK.co",
+   "pos": [
+    0.95,
+    14.05,
+    0.0
+   ],
+   "heading": 70.5,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "ONG_LAO": {
+   "anchor": null,
+   "pos": [
+    -1.3,
+    16.2,
+    0.0
+   ],
+   "heading": -133.7,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "MAI": {
+   "anchor": null,
+   "pos": [
+    1.5,
+    16.3,
+    0.0
+   ],
+   "heading": 166.3,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "ME": {
+   "anchor": null,
+   "pos": [
+    2.3,
+    15.6,
+    0.0
+   ],
+   "heading": 138.9,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "DOOR_01": {
+   "open_deg": 0.0,
+   "latched": false
+  },
+  "LAMP_01": {
+   "lit": false,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "GACH_01": {
+   "lit": false,
+   "attached_to": "ANH_TRE.right_hand"
+  }
+ },
+ "timeline": [
+  {
+   "frame_local": 62,
+   "frame_film": 62,
+   "object": "ANH_TRE",
+   "change": {
+    "anchor": "MARK.a",
+    "pos": [
+     -0.6,
+     14.6,
+     0.0
+    ],
+    "heading": -45.0
+   },
+   "event": 0,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 84,
+   "frame_film": 84,
+   "object": "ANH_TRE",
+   "change": {
+    "heading": -61.4
+   },
+   "event": 1,
+   "action": "turn_to"
+  },
+  {
+   "frame_local": 180,
+   "frame_film": 180,
+   "object": "GACH_01",
+   "change": {
+    "attached_to": "ANH_TRE.right_hand"
+   },
+   "event": 4,
+   "action": "give"
+  },
+  {
+   "frame_local": 251,
+   "frame_film": 251,
+   "object": "CO_TRUNG",
+   "change": {
+    "visible": true
+   },
+   "event": 7,
+   "action": "appear"
+  },
+  {
+   "frame_local": 318,
+   "frame_film": 318,
+   "object": "CO_TRUNG",
+   "change": {
+    "anchor": "MARK.co",
+    "pos": [
+     0.95,
+     14.05,
+     0.0
+    ],
+    "heading": 74.197
+   },
+   "event": 8,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 340,
+   "frame_film": 340,
+   "object": "CO_TRUNG",
+   "change": {
+    "heading": 70.5
+   },
+   "event": 9,
+   "action": "turn_to"
+  },
+  {
+   "frame_local": 401,
+   "frame_film": 401,
+   "object": "ONG_LAO",
+   "change": {
+    "visible": true
+   },
+   "event": 14,
+   "action": "appear"
+  },
+  {
+   "frame_local": 401,
+   "frame_film": 401,
+   "object": "MAI",
+   "change": {
+    "visible": true
+   },
+   "event": 15,
+   "action": "appear"
+  },
+  {
+   "frame_local": 401,
+   "frame_film": 401,
+   "object": "ME",
+   "change": {
+    "visible": true
+   },
+   "event": 16,
+   "action": "appear"
+  }
+ ],
+ "warnings": [
+  {
+   "code": "CAMERA_NONE",
+   "film_id": "CAST6_TEST",
+   "scene_id": "CAST6",
+   "performance_id": "CAST6_P01",
+   "frame_local": null,
+   "frame_film": null,
+   "object": "cameras",
+   "message": "Lần diễn không khai báo cameras.",
+   "fix": "Thêm cameras và edit_camera."
+  }
+ ]
+}

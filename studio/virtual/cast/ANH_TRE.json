@@ -1,0 +1,32 @@
+{
+ "schema": "studio.cast/1",
+ "id": "ANH_TRE",
+ "name": "Chàng trai trẻ",
+ "age_group": "young_adult",
+ "sex": "male",
+ "height_m": 1.7,
+ "build": "slim",
+ "posture": {
+  "stoop_deg": 0
+ },
+ "skin": "#b47e5a",
+ "lips": "#87503f",
+ "hair": {
+  "color": "#110d0b",
+  "style": "short_crop"
+ },
+ "facial_hair": "none",
+ "outfit": {
+  "shirt": {
+   "style": "ao_coc",
+   "color": "#d8d0bd"
+  },
+  "trousers": {
+   "color": "#3a3a3a"
+  },
+  "footwear": {
+   "style": "barefoot"
+  }
+ },
+ "note": "Nhân vật hư cấu dùng chung: chàng trai trẻ, người kể chuyện / người đi tìm."
+}

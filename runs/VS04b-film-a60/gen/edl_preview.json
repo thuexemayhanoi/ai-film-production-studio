@@ -1,0 +1,121 @@
+{
+ "schema": "studio.edl/1",
+ "edit_id": "BAIDAU_A60_V1",
+ "film_id": "BAIDAU_A60",
+ "fps": 24,
+ "frames": [
+  0,
+  1440
+ ],
+ "format": {
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "pix_fmt": "yuv420p",
+  "color": "bt709",
+  "audio_rate": 48000,
+  "lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "segments": [
+  {
+   "cam": "A01",
+   "shot": "runs/VS04b-film-a60/gen/shots/A01.json",
+   "frames": [
+    0,
+    144
+   ],
+   "why": "Toàn cảnh từ sau cổng làng; Mai cầm đèn đi vào đường gạch"
+  },
+  {
+   "cam": "A02",
+   "shot": "runs/VS04b-film-a60/gen/shots/A02.json",
+   "frames": [
+    144,
+    312
+   ],
+   "why": "Máy đi song song phía trong thành giếng, thấy Mai cầm đèn về cổng sân"
+  },
+  {
+   "cam": "A03",
+   "shot": "runs/VS04b-film-a60/gen/shots/A03.json",
+   "frames": [
+    312,
+    456
+   ],
+   "why": "Qua vai Mai tiến sát cửa đóng; giọng mẹ từ trong nhà"
+  },
+  {
+   "cam": "A04",
+   "shot": "runs/VS04b-film-a60/gen/shots/A04.json",
+   "frames": [
+    456,
+    816
+   ],
+   "why": "Máy theo liên tục 15 s: nhấc chốt, đẩy cửa, vào nhà, đặt đèn, nhìn ghế trống"
+  },
+  {
+   "cam": "A05",
+   "shot": "runs/VS04b-film-a60/gen/shots/A05.json",
+   "frames": [
+    816,
+    984
+   ],
+   "why": "Trung cận nghiêng mặt Mai, làn sáng đèn trên bàn; chớp mắt, hỏi, chờ"
+  },
+  {
+   "cam": "A06",
+   "shot": "runs/VS04b-film-a60/gen/shots/A06.json",
+   "frames": [
+    984,
+    1128
+   ],
+   "why": "Tiếng gọi từ cổng sân; Mai nhìn ra cửa trước khi quay người"
+  },
+  {
+   "cam": "A07",
+   "shot": "runs/VS04b-film-a60/gen/shots/A07.json",
+   "frames": [
+    1128,
+    1296
+   ],
+   "why": "Từ trong nhà qua cánh cửa mở: mẹ ở cổng sân với quang gánh; Mai bước về hiên, đèn vẫn trên bàn"
+  },
+  {
+   "cam": "A08",
+   "shot": "runs/VS04b-film-a60/gen/shots/A08.json",
+   "frames": [
+    1296,
+    1440
+   ],
+   "why": "Máy thấp sau ghế mây (ghế tiền cảnh trái), Mai ở cửa, sân tối phía sau; ghế dịch nhẹ; giọng mẹ sát máy"
+  }
+ ],
+ "subtitles": [
+  {
+   "start_f": 350,
+   "end_f": 414,
+   "line_id": "A03_L01",
+   "text": "Nhấc chốt lên rồi đẩy, con."
+  },
+  {
+   "start_f": 878,
+   "end_f": 927,
+   "line_id": "A05_L01",
+   "text": "Mẹ ngồi đâu đấy ạ?"
+  },
+  {
+   "start_f": 1000,
+   "end_f": 1062,
+   "line_id": "A06_L01",
+   "text": "Mai ơi, ra đỡ mẹ với!"
+  },
+  {
+   "start_f": 1362,
+   "end_f": 1411,
+   "line_id": "A08_L01",
+   "text": "Đừng cho bà ấy vào."
+  }
+ ],
+ "sound": "runs/VS04b-film-a60/gen/sound.json"
+}

@@ -1,0 +1,1086 @@
+{
+ "schema": "studio.performance.compiled/1",
+ "source_schema": "studio.performance/1",
+ "ok": true,
+ "film_id": "BAIDAU_A60",
+ "scene_id": "A60",
+ "performance_id": "A60_P01",
+ "set_id": "STUDIO-01",
+ "set_version": "1.0.1",
+ "set_sha256": "6d29f80b2e9e629b9d3dcbeb5dc6bd323bd718c31cfc24705b65f3116ca60e4f",
+ "fps": 24,
+ "seed": 1642,
+ "film_frames": [
+  0,
+  1440
+ ],
+ "duration_frames": 1440,
+ "lighting": "night_oil_lamp",
+ "lighting_preset": {
+  "sky_top": "#0b1424",
+  "sky_horizon": "#24324a",
+  "fog": {
+   "color": "#1a2333",
+   "near": 12,
+   "far": 55
+  },
+  "moon": {
+   "dir_heading": 210,
+   "elevation": 38,
+   "color": "#a9bde0",
+   "intensity": 1.7
+  },
+  "ambient": {
+   "color": "#7489ad",
+   "intensity": 0.9
+  },
+  "exposure": 1.5
+ },
+ "cast": {
+  "MAI": {
+   "profile": "films/BAIDAU_A60/cast/MAI.json"
+  },
+  "ME": {
+   "profile": "films/BAIDAU_A60/cast/ME.json"
+  }
+ },
+ "conventions": {
+  "frame_range": "[đầu, cuối): đầu tính, cuối không tính",
+  "coords": "hệ set: X đông, Y bắc, Z lên; đổi three.js (x, y, z) → (x, z, -y) chỉ trong world/loader",
+  "effects_at": "khung cuối của hành động",
+  "door_pass_min_deg": 60.0
+ },
+ "start_state": {
+  "MAI": {
+   "anchor": "GATE_01.outside",
+   "pos": [
+    0.0,
+    -2.0,
+    0.0
+   ],
+   "heading": 0.0,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": "LAMP_01",
+   "sitting": false
+  },
+  "ME": {
+   "anchor": "YARD_GATE_01.outside",
+   "pos": [
+    0.0,
+    11.2,
+    0.0
+   ],
+   "heading": 0.0,
+   "visible": false,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "DOOR_01": {
+   "open_deg": 0.0,
+   "latched": true
+  },
+  "LAMP_01": {
+   "lit": true,
+   "attached_to": "MAI.right_hand"
+  }
+ },
+ "events": [
+  {
+   "frames": [
+    0,
+    300
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "LANE_01.yard_gate_front",
+   "via": [
+    "GATE_01.inside",
+    "LANE_01.mid"
+   ],
+   "index": 0,
+   "frames_local": [
+    0,
+    300
+   ],
+   "frames_film": [
+    0,
+    300
+   ],
+   "path": [
+    [
+     0.0,
+     -2.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.6,
+     0.0
+    ],
+    [
+     0.0,
+     6.0,
+     0.0
+    ],
+    [
+     0.0,
+     11.2,
+     0.0
+    ]
+   ],
+   "target_pos": [
+    0.0,
+    11.2,
+    0.0
+   ],
+   "length_m": 13.2
+  },
+  {
+   "frames": [
+    312,
+    440
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.outside",
+   "via": [
+    "YARD_GATE_01.inside"
+   ],
+   "index": 1,
+   "frames_local": [
+    312,
+    440
+   ],
+   "frames_film": [
+    312,
+    440
+   ],
+   "path": [
+    [
+     0.0,
+     11.2,
+     0.0
+    ],
+    [
+     0.0,
+     12.8,
+     0.0
+    ],
+    [
+     0.0,
+     17.25,
+     0.15
+    ]
+   ],
+   "target_pos": [
+    0.0,
+    17.25,
+    0.15
+   ],
+   "length_m": 6.05
+  },
+  {
+   "frames": [
+    352,
+    440
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "DOOR_01.threshold",
+   "index": 2,
+   "frames_local": [
+    352,
+    440
+   ],
+   "frames_film": [
+    352,
+    440
+   ],
+   "target_pos": [
+    0.0,
+    18.0,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    456,
+    486
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.reach",
+   "index": 3,
+   "frames_local": [
+    456,
+    486
+   ],
+   "frames_film": [
+    456,
+    486
+   ],
+   "via": [],
+   "path": [
+    [
+     0.0,
+     17.25,
+     0.15
+    ],
+    [
+     0.1,
+     17.58,
+     0.15
+    ]
+   ],
+   "target_pos": [
+    0.1,
+    17.58,
+    0.15
+   ],
+   "length_m": 0.345
+  },
+  {
+   "frames": [
+    486,
+    528
+   ],
+   "actor": "MAI",
+   "action": "unlatch",
+   "target": "DOOR_01",
+   "hand": "left",
+   "index": 4,
+   "frames_local": [
+    486,
+    528
+   ],
+   "frames_film": [
+    486,
+    528
+   ],
+   "target_pos": [
+    0.0,
+    18.0,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    528,
+    576
+   ],
+   "actor": "MAI",
+   "action": "push_open",
+   "target": "DOOR_01",
+   "hand": "left",
+   "end_deg": 85,
+   "index": 5,
+   "frames_local": [
+    528,
+    576
+   ],
+   "frames_film": [
+    528,
+    576
+   ],
+   "target_pos": [
+    0.0,
+    18.0,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    576,
+    696
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "TABLE_01.stand",
+   "via": [
+    "DOOR_01.threshold"
+   ],
+   "index": 6,
+   "frames_local": [
+    576,
+    696
+   ],
+   "frames_film": [
+    576,
+    696
+   ],
+   "path": [
+    [
+     0.1,
+     17.58,
+     0.15
+    ],
+    [
+     0.0,
+     18.0,
+     0.15
+    ],
+    [
+     0.85,
+     19.85,
+     0.15
+    ]
+   ],
+   "target_pos": [
+    0.85,
+    19.85,
+    0.15
+   ],
+   "length_m": 2.468
+  },
+  {
+   "frames": [
+    696,
+    756
+   ],
+   "actor": "MAI",
+   "action": "place",
+   "prop": "LAMP_01",
+   "target": "TABLE_01.top_lamp",
+   "hand": "right",
+   "index": 7,
+   "frames_local": [
+    696,
+    756
+   ],
+   "frames_film": [
+    696,
+    756
+   ],
+   "target_pos": [
+    1.1,
+    20.32,
+    0.95
+   ]
+  },
+  {
+   "frames": [
+    756,
+    816
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01",
+   "index": 8,
+   "frames_local": [
+    756,
+    816
+   ],
+   "frames_film": [
+    756,
+    816
+   ],
+   "target_pos": [
+    -1.5,
+    21.5,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    816,
+    856
+   ],
+   "actor": "MAI",
+   "action": "turn_to",
+   "target": "CHAIR_01",
+   "index": 9,
+   "frames_local": [
+    816,
+    856
+   ],
+   "frames_film": [
+    816,
+    856
+   ],
+   "heading_resolved": 54.926,
+   "target_pos": [
+    -1.5,
+    21.5,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    816,
+    1030
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01",
+   "index": 10,
+   "frames_local": [
+    816,
+    1030
+   ],
+   "frames_film": [
+    816,
+    1030
+   ],
+   "target_pos": [
+    -1.5,
+    21.5,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    842,
+    846
+   ],
+   "actor": "MAI",
+   "action": "blink",
+   "index": 11,
+   "frames_local": [
+    842,
+    846
+   ],
+   "frames_film": [
+    842,
+    846
+   ]
+  },
+  {
+   "frames": [
+    878,
+    921
+   ],
+   "actor": "MAI",
+   "action": "say",
+   "line_id": "A05_L01",
+   "text": "Mẹ ngồi đâu đấy ạ?",
+   "index": 25,
+   "frames_local": [
+    878,
+    921
+   ],
+   "frames_film": [
+    878,
+    921
+   ]
+  },
+  {
+   "frames": [
+    934,
+    938
+   ],
+   "actor": "MAI",
+   "action": "blink",
+   "index": 12,
+   "frames_local": [
+    934,
+    938
+   ],
+   "frames_film": [
+    934,
+    938
+   ]
+  },
+  {
+   "frames": [
+    990,
+    991
+   ],
+   "actor": "ME",
+   "action": "appear",
+   "index": 16,
+   "frames_local": [
+    990,
+    991
+   ],
+   "frames_film": [
+    990,
+    991
+   ]
+  },
+  {
+   "frames": [
+    992,
+    1104
+   ],
+   "actor": "ME",
+   "action": "walk_to",
+   "target": "YARD_GATE_01.mother_mark",
+   "index": 17,
+   "frames_local": [
+    992,
+    1104
+   ],
+   "frames_film": [
+    992,
+    1104
+   ],
+   "via": [],
+   "path": [
+    [
+     0.0,
+     11.2,
+     0.0
+    ],
+    [
+     0.3,
+     12.6,
+     0.0
+    ]
+   ],
+   "target_pos": [
+    0.3,
+    12.6,
+    0.0
+   ],
+   "length_m": 1.432
+  },
+  {
+   "frames": [
+    1000,
+    1056
+   ],
+   "actor": "ME",
+   "action": "say",
+   "line_id": "A06_L01",
+   "text": "Mai ơi, ra đỡ mẹ với!",
+   "index": 26,
+   "frames_local": [
+    1000,
+    1056
+   ],
+   "frames_film": [
+    1000,
+    1056
+   ]
+  },
+  {
+   "frames": [
+    1030,
+    1084
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "DOOR_01.outside",
+   "index": 13,
+   "frames_local": [
+    1030,
+    1084
+   ],
+   "frames_film": [
+    1030,
+    1084
+   ],
+   "target_pos": [
+    0.0,
+    17.25,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    1050,
+    1054
+   ],
+   "actor": "MAI",
+   "action": "blink",
+   "index": 15,
+   "frames_local": [
+    1050,
+    1054
+   ],
+   "frames_film": [
+    1050,
+    1054
+   ]
+  },
+  {
+   "frames": [
+    1084,
+    1124
+   ],
+   "actor": "MAI",
+   "action": "turn_to",
+   "target": "DOOR_01.inside",
+   "index": 14,
+   "frames_local": [
+    1084,
+    1124
+   ],
+   "frames_film": [
+    1084,
+    1124
+   ],
+   "heading_resolved": 141.009,
+   "target_pos": [
+    0.0,
+    18.8,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    1104,
+    1130
+   ],
+   "actor": "ME",
+   "action": "turn_to",
+   "heading": 0,
+   "index": 18,
+   "frames_local": [
+    1104,
+    1130
+   ],
+   "frames_film": [
+    1104,
+    1130
+   ],
+   "heading_resolved": 0
+  },
+  {
+   "frames": [
+    1124,
+    1300
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "YARD_GATE_01.mother_mark",
+   "index": 21,
+   "frames_local": [
+    1124,
+    1300
+   ],
+   "frames_film": [
+    1124,
+    1300
+   ],
+   "target_pos": [
+    0.3,
+    12.6,
+    0.0
+   ]
+  },
+  {
+   "frames": [
+    1130,
+    1440
+   ],
+   "actor": "ME",
+   "action": "look_at",
+   "target": "DOOR_01.threshold",
+   "index": 19,
+   "frames_local": [
+    1130,
+    1440
+   ],
+   "frames_film": [
+    1130,
+    1440
+   ],
+   "target_pos": [
+    0.0,
+    18.0,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    1140,
+    1272
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.inside",
+   "index": 20,
+   "frames_local": [
+    1140,
+    1272
+   ],
+   "frames_film": [
+    1140,
+    1272
+   ],
+   "via": [],
+   "path": [
+    [
+     0.85,
+     19.85,
+     0.15
+    ],
+    [
+     0.0,
+     18.8,
+     0.15
+    ]
+   ],
+   "target_pos": [
+    0.0,
+    18.8,
+    0.15
+   ],
+   "length_m": 1.351
+  },
+  {
+   "frames": [
+    1300,
+    1394
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "YARD_GATE_01.mother_mark",
+   "index": 22,
+   "frames_local": [
+    1300,
+    1394
+   ],
+   "frames_film": [
+    1300,
+    1394
+   ],
+   "target_pos": [
+    0.3,
+    12.6,
+    0.0
+   ]
+  },
+  {
+   "frames": [
+    1396,
+    1440
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01",
+   "index": 23,
+   "frames_local": [
+    1396,
+    1440
+   ],
+   "frames_film": [
+    1396,
+    1440
+   ],
+   "target_pos": [
+    -1.5,
+    21.5,
+    0.15
+   ]
+  },
+  {
+   "frames": [
+    1404,
+    1408
+   ],
+   "actor": "MAI",
+   "action": "blink",
+   "index": 24,
+   "frames_local": [
+    1404,
+    1408
+   ],
+   "frames_film": [
+    1404,
+    1408
+   ]
+  }
+ ],
+ "attachments": [
+  {
+   "prop": "LAMP_01",
+   "owner": "MAI.right_hand",
+   "from_frame_local": 0,
+   "to_frame_local": 756,
+   "from_frame_film": 0,
+   "to_frame_film": 756
+  },
+  {
+   "prop": "LAMP_01",
+   "owner": "TABLE_01.top_lamp",
+   "from_frame_local": 756,
+   "to_frame_local": 1440,
+   "from_frame_film": 756,
+   "to_frame_film": 1440
+  }
+ ],
+ "door_states": {
+  "DOOR_01": [
+   {
+    "frame_local": 0,
+    "frame_film": 0,
+    "open_deg": 0.0,
+    "latched": true,
+    "cause": "start",
+    "event": null
+   },
+   {
+    "frame_local": 528,
+    "frame_film": 528,
+    "open_deg": 0.0,
+    "latched": false,
+    "cause": "unlatch",
+    "event": 4
+   },
+   {
+    "frame_local": 528,
+    "frame_film": 528,
+    "open_deg": 0.0,
+    "latched": false,
+    "cause": "push_open:start",
+    "event": 5
+   },
+   {
+    "frame_local": 576,
+    "frame_film": 576,
+    "open_deg": 85.0,
+    "latched": false,
+    "cause": "push_open",
+    "event": 5
+   }
+  ]
+ },
+ "world_events": [
+  {
+   "frames_local": [
+    1328,
+    1352
+   ],
+   "frame_film": [
+    1328,
+    1352
+   ],
+   "object": "CHAIR_01",
+   "kind": "shift",
+   "delta": [
+    0.045,
+    -0.03
+   ],
+   "dheading": 5.0,
+   "intentional": true,
+   "note": "Chủ ý kịch bản A08: ghế mây tự dịch rất nhẹ trước câu thoại ngoài hình — không phải lỗi vật lý."
+  }
+ ],
+ "film_props": [],
+ "prop_states": [],
+ "cameras": {},
+ "edit_camera": null,
+ "end_state": {
+  "MAI": {
+   "anchor": "DOOR_01.inside",
+   "pos": [
+    0.0,
+    18.8,
+    0.15
+   ],
+   "heading": 141.009,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "ME": {
+   "anchor": "YARD_GATE_01.mother_mark",
+   "pos": [
+    0.3,
+    12.6,
+    0.0
+   ],
+   "heading": 0.0,
+   "visible": true,
+   "left_hand": null,
+   "right_hand": null,
+   "sitting": false
+  },
+  "DOOR_01": {
+   "open_deg": 85.0,
+   "latched": false
+  },
+  "LAMP_01": {
+   "lit": true,
+   "attached_to": "TABLE_01.top_lamp"
+  }
+ },
+ "timeline": [
+  {
+   "frame_local": 300,
+   "frame_film": 300,
+   "object": "MAI",
+   "change": {
+    "anchor": "LANE_01.yard_gate_front",
+    "pos": [
+     0.0,
+     11.2,
+     0.0
+    ],
+    "heading": -0.0
+   },
+   "event": 0,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 440,
+   "frame_film": 440,
+   "object": "MAI",
+   "change": {
+    "anchor": "DOOR_01.outside",
+    "pos": [
+     0.0,
+     17.25,
+     0.15
+    ],
+    "heading": -0.0
+   },
+   "event": 1,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 486,
+   "frame_film": 486,
+   "object": "MAI",
+   "change": {
+    "anchor": "DOOR_01.reach",
+    "pos": [
+     0.1,
+     17.58,
+     0.15
+    ],
+    "heading": -16.858
+   },
+   "event": 3,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 528,
+   "frame_film": 528,
+   "object": "DOOR_01",
+   "change": {
+    "open_deg": 0.0,
+    "latched": false
+   },
+   "event": 4,
+   "action": "unlatch"
+  },
+  {
+   "frame_local": 576,
+   "frame_film": 576,
+   "object": "DOOR_01",
+   "change": {
+    "open_deg": 85.0,
+    "latched": false
+   },
+   "event": 5,
+   "action": "push_open"
+  },
+  {
+   "frame_local": 696,
+   "frame_film": 696,
+   "object": "MAI",
+   "change": {
+    "anchor": "TABLE_01.stand",
+    "pos": [
+     0.85,
+     19.85,
+     0.15
+    ],
+    "heading": -24.677
+   },
+   "event": 6,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 756,
+   "frame_film": 756,
+   "object": "LAMP_01",
+   "change": {
+    "attached_to": "TABLE_01.top_lamp"
+   },
+   "event": 7,
+   "action": "place"
+  },
+  {
+   "frame_local": 856,
+   "frame_film": 856,
+   "object": "MAI",
+   "change": {
+    "heading": 54.926
+   },
+   "event": 9,
+   "action": "turn_to"
+  },
+  {
+   "frame_local": 991,
+   "frame_film": 991,
+   "object": "ME",
+   "change": {
+    "visible": true
+   },
+   "event": 16,
+   "action": "appear"
+  },
+  {
+   "frame_local": 1104,
+   "frame_film": 1104,
+   "object": "ME",
+   "change": {
+    "anchor": "YARD_GATE_01.mother_mark",
+    "pos": [
+     0.3,
+     12.6,
+     0.0
+    ],
+    "heading": -12.095
+   },
+   "event": 17,
+   "action": "walk_to"
+  },
+  {
+   "frame_local": 1124,
+   "frame_film": 1124,
+   "object": "MAI",
+   "change": {
+    "heading": 141.009
+   },
+   "event": 14,
+   "action": "turn_to"
+  },
+  {
+   "frame_local": 1130,
+   "frame_film": 1130,
+   "object": "ME",
+   "change": {
+    "heading": 0.0
+   },
+   "event": 18,
+   "action": "turn_to"
+  },
+  {
+   "frame_local": 1272,
+   "frame_film": 1272,
+   "object": "MAI",
+   "change": {
+    "anchor": "DOOR_01.inside",
+    "pos": [
+     0.0,
+     18.8,
+     0.15
+    ],
+    "heading": 141.009
+   },
+   "event": 20,
+   "action": "walk_to"
+  }
+ ],
+ "warnings": [
+  {
+   "code": "CAMERA_NONE",
+   "film_id": "BAIDAU_A60",
+   "scene_id": "A60",
+   "performance_id": "A60_P01",
+   "frame_local": null,
+   "frame_film": null,
+   "object": "cameras",
+   "message": "Lần diễn không khai báo cameras.",
+   "fix": "Thêm cameras và edit_camera."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "studio.shot/1",
+ "set_path": "sets/STUDIO-01/set.json",
+ "fps": 24,
+ "frames": [
+  0,
+  144
+ ],
+ "lighting": "night_oil_lamp",
+ "performance": "/runs/VS04b-film-a60/gen/performance.compiled.json",
+ "perf_frame0": 0,
+ "actors": [
+  "MAI",
+  "ME"
+ ],
+ "cast_dir": "/films/BAIDAU_A60/cast",
+ "lipsync": "/runs/VS04b-film-a60/gen/lipsync.json",
+ "shot_id": "A01",
+ "camera": {
+  "name": "A01",
+  "keys": [
+   {
+    "f": 0,
+    "pos": [
+     0.7,
+     -8.6,
+     1.75
+    ],
+    "look": [
+     0,
+     2.0,
+     1.4
+    ],
+    "focal_mm": 26,
+    "hold": true
+   },
+   {
+    "f": 144,
+    "pos": [
+     0.55,
+     -7.4,
+     1.7
+    ],
+    "look": [
+     0,
+     5.0,
+     1.3
+    ],
+    "focal_mm": 28
+   }
+  ]
+ }
+}

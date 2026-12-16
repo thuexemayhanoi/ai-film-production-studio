@@ -1,0 +1,79 @@
+{
+ "id": "CAST6_TEST_V1",
+ "fps": 24,
+ "duration_s": 25.0,
+ "cue_frame_offset": 0,
+ "ambience": [
+  {
+   "type": "morning_village",
+   "gain_keys": [
+    [
+     0,
+     3
+    ],
+    [
+     25,
+     3
+    ]
+   ]
+  }
+ ],
+ "footstep_db": -14,
+ "latch_db": -11,
+ "creak_db": -15,
+ "lamp_db": -12,
+ "world_db": -9,
+ "dialogue_bus": {
+  "threshold_db": -18,
+  "ratio": 3,
+  "attack_ms": 3,
+  "release_ms": 160,
+  "makeup_db": 4,
+  "lookahead_ms": 3
+ },
+ "sfx": [],
+ "dialogue": [
+  {
+   "line_id": "T4",
+   "actor": "ANH_TRE",
+   "wav": "../audio/T4.wav",
+   "start_s": 3.0,
+   "space": "on_screen"
+  },
+  {
+   "line_id": "T2",
+   "actor": "CHU_TRUNG",
+   "wav": "../audio/T2.wav",
+   "start_s": 8.0,
+   "space": "on_screen"
+  },
+  {
+   "line_id": "T3",
+   "actor": "CO_TRUNG",
+   "wav": "../audio/T3.wav",
+   "start_s": 14.0,
+   "space": "on_screen"
+  },
+  {
+   "line_id": "T1",
+   "actor": "ONG_LAO",
+   "wav": "../audio/T1.wav",
+   "start_s": 17.6667,
+   "space": "on_screen"
+  },
+  {
+   "line_id": "T5",
+   "actor": "MAI",
+   "wav": "../audio/T5.wav",
+   "start_s": 20.1667,
+   "space": "on_screen"
+  },
+  {
+   "line_id": "T6",
+   "actor": "ME",
+   "wav": "../audio/T6.wav",
+   "start_s": 22.3333,
+   "space": "on_screen"
+  }
+ ]
+}

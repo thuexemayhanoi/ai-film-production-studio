@@ -1,0 +1,89 @@
+{
+ "id": "BAIDAU_B20_V1",
+ "fps": 24,
+ "duration_s": 20.0,
+ "cues": "cues.json",
+ "cue_frame_offset": 0,
+ "ambience": [
+  {
+   "type": "morning_village",
+   "gain_keys": [
+    [
+     0,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     20,
+     4
+    ]
+   ]
+  },
+  {
+   "type": "interior_still",
+   "gain_keys": [
+    [
+     0,
+     -2
+    ],
+    [
+     4,
+     -12
+    ],
+    [
+     20,
+     -20
+    ]
+   ]
+  }
+ ],
+ "footstep_db": -14,
+ "latch_db": -11,
+ "creak_db": -15,
+ "lamp_db": -12,
+ "world_db": -9,
+ "footstep_db_by_actor": {
+  "ME": -15
+ },
+ "dialogue_bus": {
+  "threshold_db": -18,
+  "ratio": 3,
+  "attack_ms": 3,
+  "release_ms": 160,
+  "makeup_db": 4,
+  "lookahead_ms": 3
+ },
+ "sfx": [
+  {
+   "type": "rooster",
+   "db": -26,
+   "pan": -0.5,
+   "lowpass_hz": 5000,
+   "t": 1.25
+  },
+  {
+   "type": "cloth_rustle",
+   "db": -24,
+   "pan": 0.1,
+   "t": 8.8333
+  },
+  {
+   "type": "rooster",
+   "db": -22,
+   "pan": 0.6,
+   "t": 15.5
+  }
+ ],
+ "dialogue": [
+  {
+   "line_id": "B02_L01",
+   "actor": "MAI",
+   "wav": "../audio/B02_L01.wav",
+   "start_s": 9.8333,
+   "space": "on_screen"
+  }
+ ]
+}

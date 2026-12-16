@@ -1,0 +1,38 @@
+{
+ "A03_L01": {
+  "key": "9fa3fcbf46a352b629c43dae965d28f42008cd71e70649f5f45677682380f01b",
+  "wav": "runs/VS04b-film-a60/audio/A03_L01.wav",
+  "dur_s": 2.4,
+  "voice": "Ngọc Huyền",
+  "seed": 49089,
+  "speaker": "MẸ",
+  "text": "Nhấc chốt lên rồi đẩy, con."
+ },
+ "A05_L01": {
+  "key": "d8d5b73f5b0b428b1bea487120c247e088ee20e8334f8f5f8c668830ae05fa9d",
+  "wav": "runs/VS04b-film-a60/audio/A05_L01.wav",
+  "dur_s": 1.76,
+  "voice": "Trúc Ly",
+  "seed": 18464,
+  "speaker": "MAI",
+  "text": "Mẹ ngồi đâu đấy ạ?"
+ },
+ "A06_L01": {
+  "key": "5f88570c1d24b42c45119855caaf500de2ab7e32f5f9bdcfa808429a2a08d4d7",
+  "wav": "runs/VS04b-film-a60/audio/A06_L01.wav",
+  "dur_s": 2.3,
+  "voice": "Ngọc Huyền",
+  "seed": 49089,
+  "speaker": "MẸ",
+  "text": "Mai ơi, ra đỡ mẹ với!"
+ },
+ "A08_L01": {
+  "key": "911fff0cde6bb790f382df17ce7512eaa018f3c919e765313a8fe31981a254ca",
+  "wav": "runs/VS04b-film-a60/audio/A08_L01.wav",
+  "dur_s": 1.78,
+  "voice": "Ngọc Huyền",
+  "seed": 49089,
+  "speaker": "MẸ",
+  "text": "Đừng cho bà ấy vào."
+ }
+}

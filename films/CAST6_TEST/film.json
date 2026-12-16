@@ -1,0 +1,306 @@
+{
+ "schema": "studio.film/1",
+ "film_id": "CAST6_TEST",
+ "title": "Thử dàn 6 diễn viên",
+ "run_dir": "runs/VS07-cast6",
+ "set_path": "sets/STUDIO-01/set.json",
+ "set_version": "1.0.1",
+ "fps": 24,
+ "frames": [
+  0,
+  600
+ ],
+ "lighting": "day_morning",
+ "performance": "films/CAST6_TEST/performances/CAST6.json",
+ "cast_dir": "studio/virtual/cast",
+ "actors": [
+  "ANH_TRE",
+  "CHU_TRUNG",
+  "CO_TRUNG",
+  "ONG_LAO",
+  "MAI",
+  "ME"
+ ],
+ "voice_bible": "studio/virtual/cast/voice/voice_bible.lock.json",
+ "lines": [
+  {
+   "id": "T4",
+   "speaker": "ANH_TRE",
+   "actor": "ANH_TRE",
+   "text": "Cháu chào chú, cháu mới về làng.",
+   "frame": 72,
+   "space": "on_screen",
+   "subtitle": true
+  },
+  {
+   "id": "T2",
+   "speaker": "CHU_TRUNG",
+   "actor": "CHU_TRUNG",
+   "text": "Cầm lấy, để chú xem lại cái cổng.",
+   "frame": 192,
+   "space": "on_screen",
+   "subtitle": true
+  },
+  {
+   "id": "T3",
+   "speaker": "CO_TRUNG",
+   "actor": "CO_TRUNG",
+   "text": "Hai người có nghe thấy tiếng gì không?",
+   "frame": 336,
+   "space": "on_screen",
+   "subtitle": true
+  },
+  {
+   "id": "T1",
+   "speaker": "ONG_LAO",
+   "actor": "ONG_LAO",
+   "text": "Trời sắp tối rồi, về đi thôi.",
+   "frame": 424,
+   "space": "on_screen",
+   "subtitle": true
+  },
+  {
+   "id": "T5",
+   "speaker": "MAI",
+   "actor": "MAI",
+   "text": "Mọi người vào nhà đi ạ.",
+   "frame": 484,
+   "space": "on_screen",
+   "subtitle": true
+  },
+  {
+   "id": "T6",
+   "speaker": "MẸ",
+   "actor": "ME",
+   "text": "Đóng cổng lại, con.",
+   "frame": 536,
+   "space": "on_screen",
+   "subtitle": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "frames": [
+    0,
+    120
+   ],
+   "why": "1 người: chàng trai đi tới dấu, quay về phía người đối diện, nói — kiểm bước, ánh mắt, khẩu hình",
+   "camera": {
+    "name": "C1",
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       0.2,
+       12.6,
+       1.6
+      ],
+      "look": [
+       -1.3,
+       13.8,
+       1.45
+      ],
+      "focal_mm": 32
+     },
+     {
+      "f": 70,
+      "pos": [
+       0.85,
+       13.75,
+       1.58
+      ],
+      "look": [
+       -0.6,
+       14.6,
+       1.52
+      ],
+      "focal_mm": 45
+     },
+     {
+      "f": 120,
+      "pos": [
+       0.85,
+       13.75,
+       1.58
+      ],
+      "look": [
+       -0.6,
+       14.6,
+       1.52
+      ],
+      "focal_mm": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "frames": [
+    120,
+    264
+   ],
+   "why": "2 người: trao viên gạch tay-tay, nhìn nhau, thoại người trao — kiểm tiếp xúc và ánh mắt",
+   "camera": {
+    "name": "C2",
+    "keys": [
+     {
+      "f": 120,
+      "pos": [
+       -0.6,
+       12.7,
+       1.45
+      ],
+      "look": [
+       0.0,
+       14.95,
+       1.3
+      ],
+      "focal_mm": 34,
+      "hold": true
+     },
+     {
+      "f": 264,
+      "pos": [
+       -0.5,
+       12.8,
+       1.45
+      ],
+      "look": [
+       0.0,
+       14.95,
+       1.25
+      ],
+      "focal_mm": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "frames": [
+    264,
+    408
+   ],
+   "why": "3 người: người phụ nữ bước vào, sợ hãi hỏi; hai người kia quay nhìn — kiểm biểu cảm sợ và va chạm khi đứng gần",
+   "camera": {
+    "name": "C3",
+    "keys": [
+     {
+      "f": 264,
+      "pos": [
+       0.6,
+       11.9,
+       1.6
+      ],
+      "look": [
+       0.4,
+       14.5,
+       1.3
+      ],
+      "focal_mm": 28,
+      "hold": true
+     },
+     {
+      "f": 408,
+      "pos": [
+       0.5,
+       12.1,
+       1.6
+      ],
+      "look": [
+       0.2,
+       14.6,
+       1.3
+      ],
+      "focal_mm": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "frames": [
+    408,
+    600
+   ],
+   "why": "6 người cùng cảnh: ông lão, Mai, mẹ xuất hiện trước hiên; lần lượt nói, cả nhóm nhìn theo người nói",
+   "camera": {
+    "name": "C4",
+    "keys": [
+     {
+      "f": 408,
+      "pos": [
+       0.4,
+       11.2,
+       2.05
+      ],
+      "look": [
+       0.4,
+       15.0,
+       1.15
+      ],
+      "focal_mm": 24,
+      "hold": true
+     },
+     {
+      "f": 600,
+      "pos": [
+       0.3,
+       11.5,
+       1.95
+      ],
+      "look": [
+       0.4,
+       15.1,
+       1.2
+      ],
+      "focal_mm": 26
+     }
+    ]
+   }
+  }
+ ],
+ "coverage": [],
+ "sound": {
+  "ambience": [
+   {
+    "type": "morning_village",
+    "gain_keys": [
+     [
+      0,
+      3
+     ],
+     [
+      25,
+      3
+     ]
+    ]
+   }
+  ],
+  "footstep_db": -14,
+  "latch_db": -11,
+  "creak_db": -15,
+  "lamp_db": -12,
+  "world_db": -9,
+  "dialogue_bus": {
+   "threshold_db": -18,
+   "ratio": 3,
+   "attack_ms": 3,
+   "release_ms": 160,
+   "makeup_db": 4,
+   "lookahead_ms": 3
+  },
+  "sfx": []
+ },
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "preview": {
+  "width": 960,
+  "height": 540
+ }
+}

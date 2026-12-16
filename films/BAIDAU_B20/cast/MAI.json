@@ -1,0 +1,9 @@
+{"schema":"studio.cast/1","id":"MAI","name":"Mai","age_group":"adult","sex":"female",
+ "height_m":1.58,"build":"slim","posture":{"stoop_deg":0},
+ "skin":"#c9936c","lips":"#9a5a4a",
+ "hair":{"color":"#1b1410","style":"low_bun"},
+ "outfit":{"shirt":{"style":"ao_ba_ba","color":"#5a3a26"},"trousers":{"color":"#1d1a1a"},
+           "footwear":{"style":"sandal","color":"#3b2a1e"},"scarf":null},
+ "accessories":[],
+ "default_props":{"right_hand":"LAMP_01"},
+ "note":"Nhân vật hư cấu. Áo nâu sẫm, búi tóc thấp, đèn dầu tay phải. Không mô phỏng người thật."}

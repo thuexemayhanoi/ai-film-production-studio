@@ -1,0 +1,8 @@
+2026-12-16T07:08:09+00:00
+Phim BAIDAU_B20 — "Gánh hàng sớm"
+  cảnh: 3 (+0 coverage)
+  thời lượng: 20.00 s (480 khung @ 24 fps)
+  thoại: 1 (1 khớp khẩu hình, 1 có phụ đề); bỏ 0 sự kiện say cũ
+  cảnh báo (1):
+    - performance: {'code': 'CAMERA_NONE', 'film_id': 'BAIDAU_B20', 'scene_id': 'B20', 'performance_id': 'B20_P01', 'frame_local': None, 'frame_film': None, 'object': 'cameras', 'message': 'Lần diễn không khai báo cameras.', 'fix': 'Thêm cameras và edit_camera.'}
+  đã ghi: runs/VS04c-film-b20/gen/

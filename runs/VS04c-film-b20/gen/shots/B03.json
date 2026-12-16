@@ -1,0 +1,67 @@
+{
+ "schema": "studio.shot/1",
+ "set_path": "sets/STUDIO-01/set.json",
+ "fps": 24,
+ "frames": [
+  288,
+  480
+ ],
+ "lighting": "day_morning",
+ "performance": "/runs/VS04c-film-b20/gen/performance.compiled.json",
+ "perf_frame0": 288,
+ "actors": [
+  "MAI",
+  "ME"
+ ],
+ "cast_dir": "/films/BAIDAU_B20/cast",
+ "lipsync": "/runs/VS04c-film-b20/gen/lipsync.json",
+ "shot_id": "B03",
+ "camera": {
+  "name": "B03",
+  "keys": [
+   {
+    "f": 288,
+    "pos": [
+     2.35,
+     8.4,
+     1.45
+    ],
+    "look": [
+     0.0,
+     12.6,
+     1.3
+    ],
+    "focal_mm": 28,
+    "hold": true
+   },
+   {
+    "f": 380,
+    "pos": [
+     2.35,
+     8.4,
+     1.45
+    ],
+    "look": [
+     0.0,
+     11.0,
+     1.25
+    ],
+    "focal_mm": 28
+   },
+   {
+    "f": 480,
+    "pos": [
+     2.3,
+     8.3,
+     1.45
+    ],
+    "look": [
+     0.0,
+     8.9,
+     1.2
+    ],
+    "focal_mm": 30
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+2026-12-16T06:52:03+00:00
+Phim BAIDAU_A60 — "Tiếng mẹ ngoài sân"
+  cảnh: 8 (+2 coverage)
+  thời lượng: 60.00 s (1440 khung @ 24 fps)
+  thoại: 4 (2 khớp khẩu hình, 4 có phụ đề); bỏ 0 sự kiện say cũ
+  cảnh báo (1):
+    - performance: {'code': 'CAMERA_NONE', 'film_id': 'BAIDAU_A60', 'scene_id': 'A60', 'performance_id': 'A60_P01', 'frame_local': None, 'frame_film': None, 'object': 'cameras', 'message': 'Lần diễn không khai báo cameras.', 'fix': 'Thêm cameras và edit_camera.'}
+  đã ghi: runs/VS04b-film-a60/gen/

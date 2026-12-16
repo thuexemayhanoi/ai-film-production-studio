@@ -57,20 +57,40 @@ def main():
         return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r.stderr)[-1])
 
     I0, P0 = meter(mix)
-    gain = L - I0
-    m = {'input_i': I0, 'input_tp': P0, 'gain_db': round(gain, 2), 'limiter': False}
+    m = {'input_i': I0, 'input_tp': P0, 'limiter': False}
     src = mix
-    for it in range(3):  # khuếch đại tuyến tính; chỉ giới hạn đỉnh khi vượt TP (lặp để bù phần mất do limiter)
-        chain = f'volume={gain:.3f}dB'
-        if P0 + gain > TP - 0.2:
-            # giới hạn ở 192 kHz (≈ true peak, chừa 1 dB cho AAC)
-            chain += f',aresample=192000,alimiter=limit={10 ** ((TP - 1.0) / 20):.4f}:attack=1:release=50:level=disabled'
-            m['limiter'] = True
-        sh(['ffmpeg', '-y', '-hide_banner', '-nostdin', '-i', str(src), '-af', chain + ',aresample=48000', '-c:a', 'pcm_s16le', str(master)])
-        I1, P1 = meter(master)
-        m.update(output_i=I1, output_tp=P1, passes=it + 1)
-        if abs(I1 - L) <= 0.2 and P1 <= TP: break
-        gain += L - I1
+
+    def aac_tp(path):  # đỉnh thật SAU khi mã hoá AAC 192k (cùng tham số với bước ghép mp4)
+        tmp = out / '_tp_check.m4a'
+        sh(['ffmpeg', '-y', '-hide_banner', '-nostdin', '-v', 'error', '-i', str(path), '-c:a', 'aac', '-b:a', '192k', str(tmp)])
+        v = meter(tmp)
+        tmp.unlink(missing_ok=True)
+        return v
+
+    # Vòng kín: khuếch đại tuyến tính + limiter 192 kHz; trần limiter hạ dần nếu AAC vượt đỉnh
+    # (phim kinh dị có nền rất nhỏ và thoại nổi → dải động rộng, AAC dễ vượt 1–1,5 dB).
+    ceil = TP - 1.0
+    MAX_EXTRA_DB = 6.0  # limiter ép quá mức này là méo nghe rõ → dừng, báo sửa mix
+    gain = L - I0
+    for outer in range(4):
+        for it in range(8):
+            chain = f'volume={gain:.3f}dB'
+            if P0 + gain > ceil - 0.2:
+                chain += f',aresample=192000,alimiter=limit={10 ** (ceil / 20):.4f}:attack=1:release=50:level=disabled'
+                m['limiter'] = True
+            sh(['ffmpeg', '-y', '-hide_banner', '-nostdin', '-i', str(src), '-af', chain + ',aresample=48000', '-c:a', 'pcm_s16le', str(master)])
+            I1, P1 = meter(master)
+            m.update(output_i=I1, output_tp=P1, gain_db=round(gain, 2), passes=m.get('passes', 0) + 1)
+            if abs(I1 - L) <= 0.2 and P1 <= TP: break
+            gain += (L - I1)
+            if gain - (L - I0) > MAX_EXTRA_DB:
+                raise SystemExit(f'Mix có dải động quá rộng: để đạt {L} LUFS phải khuếch đại thêm {gain - (L - I0):.1f} dB '
+                                 f'qua limiter (giới hạn {MAX_EXTRA_DB} dB). Sửa mix: tăng nền/foley hoặc giảm đỉnh thoại '
+                                 f'(input I {I0} LUFS, TP {P0} dBTP).')
+        Ia, Pa = aac_tp(master)
+        m.update(aac_i=Ia, aac_tp=Pa, limiter_ceiling_db=round(ceil, 2))
+        if Pa <= TP - 0.1 and abs(Ia - L) <= 0.4: break
+        if Pa > TP - 0.1: ceil -= (Pa - (TP - 0.1)) + 0.2
     # 3) phụ đề SRT (chữ kịch bản, NFC)
     import unicodedata
     srt = out / 'subtitles.srt'

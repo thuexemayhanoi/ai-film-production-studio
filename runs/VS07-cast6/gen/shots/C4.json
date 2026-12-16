@@ -1,0 +1,57 @@
+{
+ "schema": "studio.shot/1",
+ "set_path": "sets/STUDIO-01/set.json",
+ "fps": 24,
+ "frames": [
+  408,
+  600
+ ],
+ "lighting": "day_morning",
+ "performance": "/runs/VS07-cast6/gen/performance.compiled.json",
+ "perf_frame0": 408,
+ "actors": [
+  "ANH_TRE",
+  "CHU_TRUNG",
+  "CO_TRUNG",
+  "ONG_LAO",
+  "MAI",
+  "ME"
+ ],
+ "cast_dir": "/studio/virtual/cast",
+ "lipsync": "/runs/VS07-cast6/gen/lipsync.json",
+ "shot_id": "C4",
+ "camera": {
+  "name": "C4",
+  "keys": [
+   {
+    "f": 408,
+    "pos": [
+     0.4,
+     11.2,
+     2.05
+    ],
+    "look": [
+     0.4,
+     15.0,
+     1.15
+    ],
+    "focal_mm": 24,
+    "hold": true
+   },
+   {
+    "f": 600,
+    "pos": [
+     0.3,
+     11.5,
+     1.95
+    ],
+    "look": [
+     0.4,
+     15.1,
+     1.2
+    ],
+    "focal_mm": 26
+   }
+  ]
+ }
+}

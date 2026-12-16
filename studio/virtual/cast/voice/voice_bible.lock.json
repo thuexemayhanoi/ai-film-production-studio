@@ -1,0 +1,89 @@
+{
+ "schema": "vd-voice-bible-v1",
+ "characters": {
+  "MẸ": {
+   "engine": "vieneu",
+   "voice": "Ngọc Huyền",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 49089,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Hì hì hì!",
+   "profile_sha": "c752d7f4cfd9e3035cb2285266f10b8a62db9c70fa6493586e74829115a785b5",
+   "locked_at": "2026-12-16 06:18"
+  },
+  "MAI": {
+   "engine": "vieneu",
+   "voice": "Trúc Ly",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 18464,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Hì hì hì!",
+   "profile_sha": "8b498e3dca43b5765c47183e84a3766b06177d9c1ddb7a7ccb2221b768f7a2a8",
+   "locked_at": "2026-12-16 06:18"
+  },
+  "ONG_LAO": {
+   "engine": "vieneu",
+   "voice": "Thiền Tâm Đức",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 91232,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Ha ha ha!",
+   "profile_sha": "f7723a031e40b1ead9877e02a916e70bd0321036c41598af70c7a2b735a402ad",
+   "locked_at": "2026-12-16 06:56"
+  },
+  "CHU_TRUNG": {
+   "engine": "vieneu",
+   "voice": "Phạm Tuyên",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 36968,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Ha ha ha!",
+   "profile_sha": "37b2038f94bdfb3dc288b4aa0f672932403b4b280e77faf7cfe3d83648fafda3",
+   "locked_at": "2026-12-16 06:56"
+  },
+  "CO_TRUNG": {
+   "engine": "vieneu",
+   "voice": "Đoan Trang",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 2853,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Hì hì hì!",
+   "profile_sha": "b9b7350dbc7a63b4ada2473b99fad14211c08d1143f444ab55e5c539c10a6a03",
+   "locked_at": "2026-12-16 06:56"
+  },
+  "ANH_TRE": {
+   "engine": "vieneu",
+   "voice": "Hải Đăng",
+   "lang": "vi",
+   "model": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "model_rev": "b5daee790b",
+   "seed": 48204,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "gain": 0.0,
+   "laugh": "Ha ha ha!",
+   "profile_sha": "a291a17a50ff7cb6f0431e6c1e541c40d876188d537639830c38d182720019d9",
+   "locked_at": "2026-12-16 06:56"
+  }
+ }
+}

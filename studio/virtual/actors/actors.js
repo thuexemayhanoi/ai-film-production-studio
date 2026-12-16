@@ -13,7 +13,7 @@ const TOE_OUT = 4;         // độ xoay mũi chân ra ngoài
 const DIM_KEYS = ['height', 'eyeHeight', 'shoulderHeight', 'hipHeight', 'thigh', 'shin', 'ankleHeight',
   'footLen', 'upperArm', 'forearm', 'handLen', 'hipHalfWidth', 'shoulderHalfWidth'];
 const LOWER_ACTS = ['walk_to', 'turn_to', 'sit', 'stand_up'];
-const DOOR_ACTS = ['unlatch', 'latch', 'push_open', 'close'];
+const DOOR_ACTS = ['unlatch', 'latch', 'push_open', 'pull_open', 'close'];
 
 // ---- tiện ích số học ----
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -142,6 +142,8 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
   function safeAnchor(name) {
     if (anchorCache.has(name)) return anchorCache.get(name);
     let p = null;
+    const mk = /^MARK\.(.+)$/.exec(String(name));
+    if (mk && perf.marks && Array.isArray(perf.marks[mk[1]])) { p = perf.marks[mk[1]].map(Number); anchorCache.set(name, p); return p; }
     try {
       const q = world.anchor(name);
       if (Array.isArray(q) && q.length >= 3) p = [+q[0], +q[1], +q[2]];
@@ -219,7 +221,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
       const nx = { ...cur };
       if (e.action === 'unlatch') { nx.latched = false; nx.lift = 1; }
       else if (e.action === 'latch') { nx.latched = true; nx.lift = 0; }
-      else if (e.action === 'push_open') nx.open_deg = isNum(e.end_deg) ? +e.end_deg : 90;
+      else if (e.action === 'push_open' || e.action === 'pull_open') nx.open_deg = isNum(e.end_deg) ? +e.end_deg : 90;
       else nx.open_deg = 0;
       e._after = nx;
       cur = nx;
@@ -235,7 +237,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     switch (e.action) {
       case 'unlatch': return { open_deg: B.open_deg, latched: true, lift: lerp(B.lift, 1, ease((u - 0.4) / 0.3)) };
       case 'latch': return { open_deg: B.open_deg, latched: false, lift: lerp(B.lift, 0, ease((u - 0.4) / 0.3)) };
-      case 'push_open': return { open_deg: lerp(B.open_deg, Af.open_deg, smoother(u)), latched: B.latched, lift: B.lift };
+      case 'push_open': case 'pull_open': return { open_deg: lerp(B.open_deg, Af.open_deg, smoother(u)), latched: B.latched, lift: B.lift };
       default: return { open_deg: lerp(B.open_deg, 0, smoother(u)), latched: B.latched, lift: B.lift };
     }
   }
@@ -288,6 +290,52 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     return lampOwnerRaw(t);
   }
   for (const own of [lampStart.attached_to, ...lampAtt.map((x) => x.owner)]) if (own && !parseHandOwner(own)) safeAnchor(String(own));
+
+  // ---- đạo cụ phim chung (perf.film_props có kind, dựng bằng world/props.js) ----
+  // Chủ sở hữu theo attachments giống đèn; trạng thái (quạt xoè, nến tắt) theo perf.prop_states.
+  const gprops = [];
+  {
+    const defs = (Array.isArray(perf.film_props) ? perf.film_props : []).filter((p) => p && p.kind && p.id !== lampId);
+    if (defs.length) {
+      const { buildFilmProp } = await import('../world/props.js');
+      const pstates = Array.isArray(perf.prop_states) ? perf.prop_states : [];
+      for (const d of defs) {
+        let P;
+        try { P = buildFilmProp(d); } catch (err) { console.warn(`[actors] đạo cụ ${d.id}: ${err.message}`); continue; }
+        const st = start[d.id] || {};
+        const s0 = { ...(d.state || {}), ...(st.state || {}) };
+        if (P.setState) P.setState(s0);
+        world.scene.add(P.group);
+        if (world.objects && !world.objects.has(d.id)) world.objects.set(d.id, P.group);
+        const att = attachments.filter((x) => x && x.prop === d.id && x.owner).map((x) => ({
+          owner: String(x.owner), from: Number(x.from_frame_local) || 0,
+          to: x.to_frame_local == null ? Infinity : Number(x.to_frame_local),
+        })).sort((p, q) => p.from - q.from);
+        const owner0 = st.attached_to ? String(st.attached_to) : (d.default_location ? String(d.default_location) : null);
+        const pos0 = Array.isArray(st.pos) ? st.pos : (Array.isArray(d.pos) ? d.pos : null);
+        const states = pstates.filter((x) => x && x.prop === d.id && Array.isArray(x.frames_local))
+          .map((x) => ({ a: +x.frames_local[0], b: +x.frames_local[1], to: x.state || {} })).sort((p, q) => p.a - q.a);
+        const g = { id: d.id, P, att, owner0, pos0, s0, states, overrides: [], heading: isNum(st.heading) ? +st.heading : (isNum(d.heading) ? +d.heading : 0) };
+        gprops.push(g);
+        for (const own of [owner0, ...att.map((x) => x.owner)]) if (own && !parseHandOwner(own)) safeAnchor(own);
+      }
+    }
+  }
+  const gpropById = new Map(gprops.map((g) => [g.id, g]));
+  function gOwnerRaw(g, t) { let own = g.owner0; for (const x of g.att) { if (x.from <= t) own = x.owner; else break; } return own; }
+  function gOwner(g, t) { for (const o of g.overrides) if (o.a <= t && t < o.b) return o.owner; return gOwnerRaw(g, t); }
+  const gGrip = (g) => fromThree(g.P.grip);
+  function gStateAt(g, t) {
+    let cur = { ...g.s0 };
+    for (const k of g.states) {
+      if (t < k.a) break;
+      const u = t >= k.b ? 1 : smoother((t - k.a) / Math.max(1, k.b - k.a));
+      const nx = { ...cur };
+      for (const [key, v] of Object.entries(k.to)) nx[key] = (typeof v === 'number' && typeof cur[key] === 'number') ? lerp(cur[key], v, u) : (u >= 0.5 ? v : cur[key]);
+      cur = nx;
+    }
+    return cur;
+  }
 
   // ---- tay đang cầm đồ (mọi đạo cụ) ----
   const holdIv = new Map();
@@ -510,14 +558,16 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
         const a0 = Math.floor(a), b0 = Math.ceil(b), pts = [];
         for (let f = a0; f < b0; f++) pts.push(doorPoint('latch', doorAt(f)));
         tasks[hand].push({ kind: 'latch', act, a, b, end: b, a0, pts, endPos: pts[pts.length - 1], palm: 'down', reach: true });
-      } else if (act === 'push_open' || act === 'close') {
+      } else if (act === 'push_open' || act === 'close' || act === 'pull_open') {
         if (!hasDoorApi) { console.warn('[actors] world thiếu doorPushWorld — bỏ qua tay ' + act); continue; }
+        // kéo cửa (đứng phía cánh mở về): tay nắm then/tay nắm trên mép cánh và đi theo cánh
+        const pk = act === 'pull_open' ? 'latch' : 'push';
         const hand = normHand(e.hand, holding(A.id, 'R', a) ? 'L' : 'R');
         const maxR = A.dims.upperArm + A.dims.forearm - 0.03;
         const a0 = Math.floor(a), b0 = Math.ceil(b), pts = [];
         let rel = b;
         for (let f = a0; f < b0; f++) {
-          const p = doorPoint('push', doorAt(f));
+          const p = doorPoint(pk, doorAt(f));
           pts.push(p);
           if (f > a0 && dist3(shoulderPos(A, lowerAt(A, f), hand), p) > maxR) { rel = f; break; }
         }
@@ -526,25 +576,28 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
         const ie = clamp(Math.ceil(rel) - 1 - a0, 0, pts.length - 1);
         tasks[hand].push({ kind: 'push', act, a, b, end: rel, a0, pts, endPos: pts[ie], appr, palm: 'forward', reach: true });
       } else if (act === 'place') {
-        const isLamp = e.prop === lampId || e.target === lampId || (!e.prop && parseHandOwner(lampOwnerRaw(a)) && parseHandOwner(lampOwnerRaw(a)).actor === A.id);
+        const gp = gpropById.get(e.prop);
+        const isLamp = !gp && (e.prop === lampId || e.target === lampId || (!e.prop && parseHandOwner(lampOwnerRaw(a)) && parseHandOwner(lampOwnerRaw(a)).actor === A.id));
         const hand = normHand(e.hand, heldHand(A.id, a) || 'R');
         let anc = null;
-        const ownAfter = isLamp ? lampOwnerRaw(b + 0.01) : null;
+        const ownAfter = isLamp ? lampOwnerRaw(b + 0.01) : gp ? gOwnerRaw(gp, b + 0.01) : null;
         if (ownAfter && !parseHandOwner(ownAfter)) anc = safeAnchor(ownAfter);
         if (!anc) anc = resolvePoint(e.target_pos, e.target);
-        const P = anc ? (isLamp ? add3(anc, lampGrip) : [anc[0], anc[1], anc[2] + 0.03]) : null;
+        const P = anc ? (isLamp ? add3(anc, lampGrip) : gp ? add3(anc, gGrip(gp)) : [anc[0], anc[1], anc[2] + 0.03]) : null;
         tasks[hand].push({ kind: 'place', act, a, b, end: b, A: P, endPos: P, palm: 'down', reach: true });
       } else if (act === 'pick') {
-        const isLamp = e.prop === lampId || e.target === lampId;
+        const gp = gpropById.get(e.prop);
+        const isLamp = !gp && (e.prop === lampId || e.target === lampId);
         const hand = normHand(e.hand, heldHand(A.id, b + 0.01) || 'R');
         let anc = null;
-        const ownBefore = isLamp ? lampOwnerRaw(a - 0.5) : null;
+        const ownBefore = isLamp ? lampOwnerRaw(a - 0.5) : gp ? gOwnerRaw(gp, a - 0.5) : null;
         const beforeIsAnchor = ownBefore && !parseHandOwner(ownBefore);
         if (beforeIsAnchor) anc = safeAnchor(ownBefore);
         if (!anc) anc = resolvePoint(e.target_pos, e.target);
-        const P = anc ? (isLamp ? add3(anc, lampGrip) : [anc[0], anc[1], anc[2] + 0.03]) : null;
+        const P = anc ? (isLamp ? add3(anc, lampGrip) : gp ? add3(anc, gGrip(gp)) : [anc[0], anc[1], anc[2] + 0.03]) : null;
         tasks[hand].push({ kind: 'pick', act, a, b, end: b, A: P, endPos: null, palm: 'down', reach: true });
         if (isLamp && beforeIsAnchor) lampOverrides.push({ a, b: a + 0.3 * (b - a), owner: ownBefore });
+        if (gp && beforeIsAnchor) gp.overrides.push({ a, b: a + 0.3 * (b - a), owner: ownBefore });
       } else if (act === 'give' || act === 'receive') {
         const hand = normHand(e.hand, heldHand(A.id, a) || 'R');
         tasks[hand].push({ kind: 'reach', act, a, b, end: b, T: resolvePoint(e.target_pos, e.target, 1.0), endPos: null, palm: 'in', reach: false });
@@ -732,6 +785,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     fps, duration_frames: dur, frame_offset: P0 - F0,
     door: doorEvs.map((e) => ({ action: e.action, actor: e.actor, frames: [e._a, e._b], before: { ...e._before }, after: { ...e._after } })),
     lamp: { id: lampId, start_owner: lampStart.attached_to || null, attachments: lampAtt, overrides: lampOverrides },
+    props: gprops.map((g) => ({ id: g.id, kind: g.P.kind, start_owner: g.owner0, attachments: g.att, overrides: g.overrides, states: g.states })),
     actors: {},
   };
   for (const A of actors) {
@@ -745,6 +799,21 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
       footsteps, blinks: A.blinks.slice(),
       handTasks: ['L', 'R'].flatMap((h) => A.tasks[h].map((k) => ({ hand: h, kind: k.kind, action: k.act, frames: [k.a, k.end] }))),
     };
+  }
+
+  // ---- biểu cảm (emote): đường bao vào/ra 8 khung, nhiều biểu cảm chồng thì trộn ----
+  function faceAt(A, t) {
+    const blend = {};
+    let best = null, bw = 0;
+    for (const e of A.evs) {
+      if (e.action !== 'emote' || t < e._a || t >= e._b + 8) continue;
+      const env = Math.min(smoother((t - e._a) / 8), 1 - smoother((t - e._b) / 8));
+      const w = clamp01(env) * (isNum(e.amount) ? +e.amount : 1);
+      if (w <= 0) continue;
+      blend[e.expr] = Math.max(blend[e.expr] || 0, w);
+      if (w > bw) { bw = w; best = e.expr; }
+    }
+    return best ? { expr: best, amount: bw, blend } : undefined;
   }
 
   // ---- giải từng khung ----
@@ -764,6 +833,17 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     let lampPos = null;
     if (own && !ho) { const ap = anchorCache.has(own) ? anchorCache.get(own) : safeAnchor(own); lampPos = ap ? toThree(ap) : null; }
     state.lamp = { lit: lampLit, at: own, pos: lampPos };
+    const gHands = [];
+    state.props = {};
+    for (const g of gprops) {
+      const gown = gOwner(g, lf), gho = parseHandOwner(gown);
+      let gpos = null;
+      if (gown && !gho) { const ap = anchorCache.has(gown) ? anchorCache.get(gown) : safeAnchor(gown); gpos = ap ? toThree(ap) : null; }
+      else if (!gown && g.pos0) { const x = +g.pos0[0], y = +g.pos0[1]; gpos = toThree([x, y, isNum(g.pos0[2]) ? +g.pos0[2] : floorZ(x, y)]); }
+      const gst = gStateAt(g, lf);
+      state.props[g.id] = { at: gown, pos: gpos, state: gst };
+      if (gho && actorById.has(gho.actor)) gHands.push({ id: g.id, ...gho });
+    }
 
     const lows = new Map();
     for (const A of actors) lows.set(A.id, lowerAt(A, lf));
@@ -788,6 +868,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
         head: { yaw: headYaw, pitch: headPitch },
         eyes: { blink: blinkVal(A, fi), yaw: eyeYaw, pitch: eyePitch },
         mouth: { open: A.mouthO[fi] || 0, wide: A.mouthW[fi] || 0 },
+        face: faceAt(A, lf),
         breath,
         pole: A.hasPole ? { swing: low.legPhase * walkK } : undefined,
       };
@@ -800,11 +881,11 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
         stance: { L: fL.s < 0, R: fR.s < 0 }, feet: { L: pose.feet.L.pos, R: pose.feet.R.pos },
         handTarget: { L: targets[A.id].L, R: targets[A.id].R }, action: action || 'idle',
         // contact: tay đang chạm vật (then, cửa, bàn) hoặc đang xách đèn → QA đo sai số ≤ 1 cm
-        contact: { L: !!hL && (hL.reachW >= 0.999 || (ho && ho.actor === A.id && ho.hand === 'L')), R: !!hR && (hR.reachW >= 0.999 || (ho && ho.actor === A.id && ho.hand === 'R')) },
+        contact: { L: !!hL && (hL.reachW >= 0.999 || (ho && ho.actor === A.id && ho.hand === 'L') || gHands.some((q) => q.actor === A.id && q.hand === 'L')), R: !!hR && (hR.reachW >= 0.999 || (ho && ho.actor === A.id && ho.hand === 'R') || gHands.some((q) => q.actor === A.id && q.hand === 'R')) },
       };
     }
-    state.actorsDebug = { lf, actors: dbgActors, door: state.door, lamp_owner: own };
-    cache.set(lf, { poses, targets, lampHand: ho && actorById.has(ho.actor) ? ho : null });
+    state.actorsDebug = { lf, actors: dbgActors, door: state.door, lamp_owner: own, props: state.props };
+    cache.set(lf, { poses, targets, lampHand: ho && actorById.has(ho.actor) ? ho : null, gHands });
     while (cache.size > 6) cache.delete(cache.keys().next().value);
     return state;
   }
@@ -816,6 +897,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     if (!entry) throw new Error(`apply: không có tư thế đã giải cho khung cục bộ ${dbg.lf}`);
     const errOf = (g, tg) => (g && tg ? Math.round(dist3(g, tg) * 10000) / 100 : null);
     applyWorldEvents(dbg.lf, dbg);
+    const grips = new Map();
     for (const [id, body] of bodies) {
       const pose = entry.poses[id];
       if (!pose) continue;
@@ -826,6 +908,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
       let m = null;
       try { m = typeof body.measure === 'function' ? body.measure() : null; }
       catch (err) { console.warn(`[actors] measure() của ${id} lỗi: ${err.message}`); }
+      if (m) grips.set(id, m);
       const tg = entry.targets[id] || { L: null, R: null };
       if (dbg.actors[id]) {
         dbg.actors[id].fk = {
@@ -847,6 +930,32 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     if (!entry.lampHand && world.lamp && state.lamp && state.lamp.pos instanceof THREE.Vector3) {
       world.lamp.position.copy(state.lamp.pos);
       world.lamp.rotation.set(0, 0, 0);
+    }
+    // đạo cụ chung: trong tay → theo grip đo được + hướng thân; trên anchor → đặt đáy lên anchor
+    for (const g of gprops) {
+      const ps = state.props && state.props[g.id];
+      if (!ps) continue;
+      if (g.P.setState) g.P.setState(ps.state);
+      const hh = (entry.gHands || []).find((q) => q.id === g.id);
+      const grp = g.P.group;
+      if (hh) {
+        const gm = grips.get(hh.actor);
+        const gw = gm ? (hh.hand === 'L' ? gm.gripL : gm.gripR) : null;
+        const pose = entry.poses[hh.actor];
+        const hr = g.P.holdRot || { x: 0, y: 0, z: 0 };
+        grp.rotation.set(hr.x || 0, (pose ? pose.pelvis.heading * D2R : 0) + (hr.y || 0), hr.z || 0);
+        if (gw) {
+          const off = g.P.grip.clone().applyEuler(grp.rotation);
+          grp.position.copy(toThree(gw)).sub(off);
+        }
+        const Av = actorById.get(hh.actor);
+        grp.visible = Av ? visibleAt(Av, dbg.lf) : true;
+        ps.pos = grp.position.clone();
+      } else if (ps.pos instanceof THREE.Vector3) {
+        grp.position.copy(ps.pos);
+        grp.rotation.set(0, g.heading * D2R, 0);
+        grp.visible = true;
+      }
     }
     return state;
   }
