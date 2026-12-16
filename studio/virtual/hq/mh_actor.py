@@ -591,6 +591,60 @@ def link_mouth_keys(body):
     print(f"[mouth] {body.name}: {n} driver răng/lưỡi theo thân")
 
 
+def faceless_smooth(body, rig, iters=70):
+    """Ma không mặt (lô 9: vẫn thấy mũi, miệng, mí như mặt nạ thạch cao; biểu cảm sợ làm méo hình):
+    làm mượt mạnh vùng mặt trước trên lưới đã áp shape key, cộng cùng độ dịch vào mọi key, rồi tắt key biểu cảm."""
+    kb = body.data.shape_keys.key_blocks
+    eye = rig.matrix_world @ rig.data.bones["eye.L"].head_local
+    eyer = rig.matrix_world @ rig.data.bones["eye.R"].head_local
+    cx, ey = (eye.x + eyer.x) / 2, (eye.y + eyer.y) / 2
+    vis = [m.show_viewport for m in body.modifiers]
+    for m in body.modifiers: m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    ev = body.evaluated_get(dg).to_mesh(); P = [v.co.copy() for v in ev.vertices]
+    body.evaluated_get(dg).to_mesh_clear()
+    for m, sv in zip(body.modifiers, vis): m.show_viewport = sv
+    if len(P) != len(body.data.vertices):
+        print("[faceless] lệch số đỉnh, bỏ qua"); return
+    def wgt(p):
+        if p.y > ey + 0.012: return 0.0
+        dz = p.z - (eye.z - 0.035)
+        r = ((p.x - cx) / 0.066) ** 2 + (dz / 0.085) ** 2
+        return max(0.0, min(1.0, (1.0 - r) * 3.0))
+    W = [wgt(p) for p in P]
+    idx = [i for i, w in enumerate(W) if w > 0]
+    nb = {i: set() for i in idx}
+    for e in body.data.edges:
+        a, b = e.vertices
+        if a in nb: nb[a].add(b)
+        if b in nb: nb[b].add(a)
+    Q = [p.copy() for p in P]
+    for _ in range(iters):
+        new = {}
+        for i in idx:
+            if nb[i]:
+                avg = sum((Q[j] for j in nb[i]), Vector()) / len(nb[i])
+                new[i] = Q[i].lerp(avg, 0.6 * W[i])
+        for i, q in new.items(): Q[i] = q
+    # tắt key biểu cảm TRƯỚC, đo lại lưới (không còn mí nhắm/môi khép), rồi cộng độ dịch tới hình đã làm mượt:
+    # thử 1 tắt key sau khi cộng -> mí và môi mở lại thành hốc đỏ
+    n = 0
+    for k in kb:
+        if k.name[:1].islower() or k.name.startswith("viseme"):
+            k.mute = True; n += 1
+    for m in body.modifiers: m.show_viewport = False
+    dg.update(); ev = body.evaluated_get(dg).to_mesh(); P0 = [v.co.copy() for v in ev.vertices]
+    body.evaluated_get(dg).to_mesh_clear()
+    for m, sv in zip(body.modifiers, vis): m.show_viewport = sv
+    for k in kb:
+        for i in idx:
+            k.data[i].co += Q[i] - P0[i]
+    for o in bpy.data.objects:  # không mặt: không răng, lưỡi
+        if o.parent == rig and o.type == "MESH" and any(t in o.name.lower() for t in ("teeth", "tongue")):
+            o.hide_render = True; o.hide_viewport = True
+    print(f"[faceless] {body.name}: làm phẳng {len(idx)} đỉnh mặt, tắt {n} key biểu cảm")
+
+
 def add_khan_van(aid, rig):
     """Khăn vấn (khăn xếp quấn quanh đầu kiểu cô dâu xưa): vòng xuyến dẹt, vân xoắn chéo, gắn xương đầu."""
     hb = rig.data.bones["head"]
@@ -730,6 +784,7 @@ def apply_fx(aid, rig, body, spec):
         for k in ("eyeBlinkLeft", "eyeBlinkRight", "mouthClose", "mouthPressLeft", "mouthPressRight"):
             if k in kb:
                 kb[k].value = 1.0; kb[k].slider_max = max(kb[k].slider_max, 1.0)
+        faceless_smooth(body, rig)
     if fx.get("eye") == "white":
         spec_hsv = [0.5, 0.0, 1.6]
         eye_tone(dict(spec, eye_hsv=spec_hsv))
@@ -753,6 +808,21 @@ def apply_fx(aid, rig, body, spec):
                 a = round(a * 0.5, 3)  # vải đặc hơn da: không lộ chân/thân bên trong áo
             _tint_material(m, rgb=fx.get("skin_tint") if is_skin else fx.get("cloth_tint"),
                            alpha=a, emit=fx.get("emit"), black=fx.get("shadow", False))
+    if fx.get("wet"):  # chết đuối: mọi bề mặt ướt — nhám thấp, vải sẫm lại, tóc sợi bóng bết
+        for o in [o for o in bpy.data.objects if o.name.startswith(aid + ".") and o.type in ("MESH", "CURVES")]:
+            for sl in o.material_slots:
+                m = sl.material
+                if not m or not m.use_nodes: continue
+                for n in m.node_tree.nodes:
+                    if n.type == "BSDF_PRINCIPLED":
+                        n.inputs["Roughness"].default_value = 0.12 if o != body else 0.22
+                        bc = n.inputs["Base Color"]
+                        if not bc.is_linked and o != body:
+                            bc.default_value = tuple(c * 0.65 for c in bc.default_value[:3]) + (1,)
+                    elif n.type == "BSDF_HAIR_PRINCIPLED":
+                        n.inputs["Roughness"].default_value = 0.22
+                    elif n.type == "GROUP" and "Roughness" in n.inputs:
+                        n.inputs["Roughness"].default_value = 0.25
     rig["hq_fx"] = json.dumps(fx)
     print(f"[fx] {aid}: {fx}")
 
@@ -938,7 +1008,8 @@ def build(aid, spec):
     apply_fx(aid, rig, body, spec)
     darken_socks(spec)
     fx = spec.get("fx") or {}
-    if spec["macro"]["gender"] > 0.5 and spec["macro"]["age"] >= 0.45 and not fx.get("faceless") and not fx.get("alpha"):
+    if spec["macro"]["gender"] > 0.5 and spec["macro"]["age"] >= 0.45 and not fx.get("faceless") and not fx.get("alpha") \
+            and not fx.get("shadow"):  # lô 9: bóng đen D09 có vệt sáng ở cằm = lớp chân râu shader
         fh = spec.get("facial_hair", "stubble")
         # vòng 5: chân râu shader chỉ còn là bóng mờ dưới sợi thật (shader mạnh trông như vết bầm — Vision lô 4)
         add_stubble(body, rig, 0.3 if fh and os.environ.get("HQ_FACIAL_HAIR", "1") != "0" else 0.8)

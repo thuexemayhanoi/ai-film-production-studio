@@ -1585,7 +1585,7 @@
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.5,
-    "proportions": 0.5
+    "proportions": 0.2
    },
    "skin": "young_asian_male",
    "eyes": "high-poly",
@@ -1640,8 +1640,10 @@
     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": -0.635,
     "eyes/l-eye-eyefold-concave|l-eye-eyefold-convex": 0.729,
     "eyes/r-eye-eyefold-concave|r-eye-eyefold-convex": 0.729,
-    "head/head-fat-decr|head-fat-incr": -0.3,
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
+    "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
+    "head/head-scale-vert-decr|head-scale-vert-incr": 0.2,
+    "head/head-scale-depth-decr|head-scale-depth-incr": 0.2,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6,
     "breast/breast-point-decr|breast-point-incr": -1.0,
     "breast/nipple-point-decr|nipple-point-incr": -1.0
@@ -1668,7 +1670,7 @@
     "muscle": 0.5,
     "weight": 0.5,
     "height": 0.5,
-    "proportions": 0.5
+    "proportions": 0.2
    },
    "skin": "young_asian_male",
    "eyes": "high-poly",
@@ -1722,6 +1724,9 @@
     "nose/nose-width2-decr|nose-width2-incr": -0.266,
     "mouth/mouth-dimples-in|mouth-dimples-out": -0.148,
     "nose/nose-greek-decr|nose-greek-incr": -0.628,
+    "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
+    "head/head-scale-vert-decr|head-scale-vert-incr": 0.2,
+    "head/head-scale-depth-decr|head-scale-depth-incr": 0.2,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6,
     "breast/breast-point-decr|breast-point-incr": -1.0,
     "breast/nipple-point-decr|nipple-point-incr": -1.0
@@ -1750,7 +1755,7 @@
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.5,
-    "proportions": 0.5
+    "proportions": 0.2
    },
    "skin": "young_asian_female",
    "eyes": "high-poly",
@@ -1801,8 +1806,10 @@
     "ears/r-ear-shape-square|r-ear-shape-round": -0.604,
     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": 0.247,
     "chin/chin-prognathism-decr|chin-prognathism-incr": 1.0,
-    "head/head-fat-decr|head-fat-incr": -0.3,
-    "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
+    "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
+    "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
+    "head/head-scale-vert-decr|head-scale-vert-incr": 0.2,
+    "head/head-scale-depth-decr|head-scale-depth-incr": 0.2
    },
    "outfit": {
     "shirt": {
@@ -1826,7 +1833,7 @@
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.5,
-    "proportions": 0.5
+    "proportions": 0.2
    },
    "skin": "young_asian_female",
    "eyes": "high-poly",
@@ -1848,7 +1855,7 @@
     "ears/l-ear-scale-decr|l-ear-scale-incr": -0.028,
     "ears/r-ear-scale-decr|r-ear-scale-incr": -0.028,
     "nose/nose-width1-decr|nose-width1-incr": 0.233,
-    "head/head-scale-horiz-decr|head-scale-horiz-incr": -1.0,
+    "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
     "mouth/mouth-dimples-in|mouth-dimples-out": -0.577,
     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.055,
     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": -0.62,
@@ -1878,12 +1885,12 @@
     "eyes/r-eye-corner2-down|r-eye-corner2-up": 0.524,
     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.588,
     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.588,
-    "head/head-scale-depth-decr|head-scale-depth-incr": -1.0,
+    "head/head-scale-depth-decr|head-scale-depth-incr": 0.2,
     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": 0.242,
     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": 0.242,
     "nose/nose-trans-in|nose-trans-out": -0.401,
-    "head/head-fat-decr|head-fat-incr": -0.3,
-    "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
+    "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
+    "head/head-scale-vert-decr|head-scale-vert-incr": 0.2
    },
    "outfit": {
     "shirt": {
@@ -3457,7 +3464,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.46,
    "eyelashes": "eyelashes02",
-   "hair": "bob01",
+   "hair": "ponytail01",
    "hair_tint": [
     0.409,
     0.408,
@@ -3541,7 +3548,7 @@
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.5,
-    "proportions": 0.5
+    "proportions": 0.2
    },
    "skin": "young_asian_female",
    "eyes": "high-poly",
@@ -3549,7 +3556,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.18,
    "eyelashes": "eyelashes02",
-   "hair": "bob02",
+   "hair": "long01",
    "hair_tint": [
     0.035,
     0.028,
@@ -3565,7 +3572,7 @@
     "cheek/r-cheek-inner-decr|r-cheek-inner-incr": 0.819,
     "ears/l-ear-scale-decr|l-ear-scale-incr": 0.099,
     "ears/r-ear-scale-decr|r-ear-scale-incr": 0.099,
-    "head/head-scale-vert-decr|head-scale-vert-incr": -1.0,
+    "head/head-scale-vert-decr|head-scale-vert-incr": 0.2,
     "forehead/forehead-nubian-decr|forehead-nubian-incr": -0.332,
     "nose/nose-width1-decr|nose-width1-incr": -0.069,
     "eyes/l-eye-trans-down|l-eye-trans-up": -0.23,
@@ -3597,13 +3604,14 @@
     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": 0.139,
     "mouth/mouth-dimples-in|mouth-dimples-out": -0.212,
     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": 0.86,
-    "head/head-fat-decr|head-fat-incr": -0.3,
-    "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
+    "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
+    "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
+    "head/head-scale-depth-decr|head-scale-depth-incr": 0.2
    },
    "outfit": {
     "shirt": {
      "style": "ao_dai_rong",
-     "color": "#dcd8cf",
+     "color": "#b9bcb2",
      "hem": "knee",
      "sleeve": "short",
      "buttons": false
@@ -3613,19 +3621,20 @@
     }
    },
    "fx": {
-    "alpha": 0.35,
+    "alpha": 0.3,
     "skin_tint": [
-     0.6,
-     0.66,
-     0.7
+     0.55,
+     0.65,
+     0.66
     ],
     "eye": "black",
     "emit": [
      0.5,
      0.6,
      0.75,
-     0.08
-    ]
+     0.06
+    ],
+    "wet": true
    },
    "facial_hair": "none"
   },

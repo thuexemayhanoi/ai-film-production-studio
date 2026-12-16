@@ -128,10 +128,12 @@ LOOK = {
                 fx=dict(alpha=0.18, skin_tint=[0.7, 0.7, 0.72], emit=[0.8, 0.5, 0.45, 0.06])),
     "D05": dict(hair="short04", brow="eyebrow004", shirt=("#e1ddd2", "calf", "long"), trousers=("#e1ddd2", "long"), hair_grey=0.95,
                 fx=dict(alpha=0.3, skin_tint=[0.65, 0.68, 0.7], emit=[0.6, 0.7, 0.85, 0.1])),
-    "D06": dict(hair="bob01", brow="eyebrow002", shirt=("#2e2924", "hip", "long"), trousers=("#151412", "long"), hair_grey=0.9,
+    "D06": dict(hair="ponytail01",  # lô 9: bob nấm che 70% mặt, không hợp bà cụ -> búi
+                brow="eyebrow002", shirt=("#2e2924", "hip", "long"), trousers=("#151412", "long"), hair_grey=0.9,
                 fx=dict(alpha=0.3, skin_tint=[0.6, 0.62, 0.64], eye="white")),
-    "D07": dict(hair="bob02", brow="eyebrow010", shirt=("#dcd8cf", "knee", "short"), trousers=None,
-                fx=dict(alpha=0.35, skin_tint=[0.6, 0.66, 0.7], eye="black", emit=[0.5, 0.6, 0.75, 0.08])),
+    # lô 9: chết đuối mà tóc khô bồng, áo khô -> tóc dài bết, mọi vật liệu ướt (fx wet), da tái xanh
+    "D07": dict(hair="long01", brow="eyebrow010", shirt=("#b9bcb2", "knee", "short"), trousers=None,
+                fx=dict(alpha=0.3, skin_tint=[0.55, 0.65, 0.66], eye="black", emit=[0.5, 0.6, 0.75, 0.06], wet=True)),
     "D08": dict(hair="long01", brow="eyebrow011", shirt=("#bdbab2", "ankle", "long"), trousers=None,
                 fx=dict(faceless=True, skin_tint=[0.72, 0.72, 0.72])),
     "D09": dict(hair=None, brow="eyebrow001", shirt=("#050505", "ankle", "long"), trousers=None, fx=dict(shadow=True)),
@@ -324,6 +326,13 @@ def hq_spec(row, look):
         spec["hair"] = look["hair"]
         spec["hair_tint"] = [round(b + (0.45 - b) * g, 3) for b in base]
     spec["modifiers"] = dict(face_modifiers(cid, sex=sex, y=y, build=build), **look.get("extra_mods", {}))
+    if y < 12:
+        # lô 9: bé 7 tuổi đọc ra thiếu niên (đầu nhỏ, chân dài, có eo) -> đầu to hơn, tỉ lệ thường không lý tưởng hoá
+        spec["macro"]["proportions"] = 0.2
+        spec["modifiers"].pop("head/head-fat-decr|head-fat-incr", None)
+        spec["modifiers"].update({"head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
+                                  "head/head-scale-vert-decr|head-scale-vert-incr": 0.2,
+                                  "head/head-scale-depth-decr|head-scale-depth-incr": 0.2})
     if sex == "M" and y < 30:
         # nam trẻ/thiếu niên dáng gầy: lưới MH để ngực nhô, áo đẩy theo pháp tuyến thành dáng ngực nữ (lỗi B05 vòng 5)
         spec["modifiers"].update({"torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6,

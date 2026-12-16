@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 10, QA_FAILED 40
+Trạng thái: PLANNED 5, QA_FAILED 45
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -65,11 +65,11 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 | [D02](profiles/D02.md) | `D02` | Ma nữ tóc dài | F | 25 | slim | hồn ma tóc phủ mặt | Đoan Trang -2.0 | QA_FAILED |
 | [D03](profiles/D03.md) | `D03` | Ma nữ áo đỏ | F | 24 | slim | oán hồn áo đỏ | Ngọc Trân -1.5 | QA_FAILED |
 | [D04](profiles/D04.md) | `D04` | Hồn ma cô dâu | F | 21 | slim | cô dâu chết trước ngày cưới | Trúc Ly -0.5 | QA_FAILED |
-| [D05](profiles/D05.md) | `D05` | Hồn ma ông lão | M | 80 | frail | hồn ông cụ về nhà cũ | Thiền Tâm Đức -2.0 | PLANNED |
-| [D06](profiles/D06.md) | `D06` | Hồn ma bà lão | F | 82 | frail | hồn bà cụ ngồi đầu giường | Kim Thanh -2.0 | PLANNED |
-| [D07](profiles/D07.md) | `D07` | Bóng ma trẻ em | F | 7 | slim | hồn bé gái chết đuối | Quỳnh Anh -1.0 | PLANNED |
-| [D08](profiles/D08.md) | `D08` | Ma không mặt | F | 30 | slim | thực thể không mặt | Mỹ Duyên -3.0 | PLANNED |
-| [D09](profiles/D09.md) | `D09` | Bóng đen hình người | M | 35 | slim | bóng đen đứng cuối hành lang | Minh Đức -4.0 | PLANNED |
+| [D05](profiles/D05.md) | `D05` | Hồn ma ông lão | M | 80 | frail | hồn ông cụ về nhà cũ | Thiền Tâm Đức -2.0 | QA_FAILED |
+| [D06](profiles/D06.md) | `D06` | Hồn ma bà lão | F | 82 | frail | hồn bà cụ ngồi đầu giường | Kim Thanh -2.0 | QA_FAILED |
+| [D07](profiles/D07.md) | `D07` | Bóng ma trẻ em | F | 7 | slim | hồn bé gái chết đuối | Quỳnh Anh -1.0 | QA_FAILED |
+| [D08](profiles/D08.md) | `D08` | Ma không mặt | F | 30 | slim | thực thể không mặt | Mỹ Duyên -3.0 | QA_FAILED |
+| [D09](profiles/D09.md) | `D09` | Bóng đen hình người | M | 35 | slim | bóng đen đứng cuối hành lang | Minh Đức -4.0 | QA_FAILED |
 | [D10](profiles/D10.md) | `D10` | Vong hồn bên sông | F | 28 | slim | vong người chết đuối | Ngọc Linh -2.0 | PLANNED |
 | [D11](profiles/D11.md) | `D11` | Hồn ma cổ trang | M | 40 | average | vong quan lại thời phong kiến (hư cấu) | Đức Trí -2.5 | PLANNED |
 | [D12](profiles/D12.md) | `D12` | Người bị nhập | F | 30 | slim | người phụ nữ bị vong nhập | Thùy Dung -2.0 | PLANNED |

@@ -88,6 +88,8 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 
    Lô 8 (C10, D01–D04) QA_FAILED (1–6). Sửa sau lô 8: ma trong suốt giữ răng/lưỡi (trước đây ẩn -> khoang miệng phẳng); D02 "tóc phủ mặt" dùng `braid01`; D04 cô dâu: búi + **khăn vấn** thủ tục (`add_khan_van`) + áo dài đỏ thẫm.
 
+   Lô 9 (D05–D09) QA_FAILED (2–5). Sửa sau lô 9: ma không mặt D08 làm phẳng vùng mặt trên lưới shape key (`faceless_smooth`, tắt key biểu cảm, ẩn răng/lưỡi); D07 chết đuối: tóc dài bết + `fx.wet` (mọi vật liệu ướt); trẻ dưới 12 đầu to hơn, tỉ lệ không lý tưởng hoá; D06 bà cụ búi tóc; bóng đen D09 bỏ lớp chân râu (vệt sáng ở cằm).
+
    Đã thử nhưng bỏ: lớp phủ bóng giác mạc (làm tròng nâu ngả xanh xám).
    Bẫy hệ hạt đã gặp:
    - phải cấu hình đủ thông số trước khi gắn vào modifier;
