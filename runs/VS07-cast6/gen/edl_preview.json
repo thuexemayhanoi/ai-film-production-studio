@@ -1,0 +1,97 @@
+{
+ "schema": "studio.edl/1",
+ "edit_id": "CAST6_TEST_V1",
+ "film_id": "CAST6_TEST",
+ "fps": 24,
+ "frames": [
+  0,
+  600
+ ],
+ "format": {
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "pix_fmt": "yuv420p",
+  "color": "bt709",
+  "audio_rate": 48000,
+  "lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "segments": [
+  {
+   "cam": "C1",
+   "shot": "runs/VS07-cast6/gen/shots/C1.json",
+   "frames": [
+    0,
+    120
+   ],
+   "why": "1 người: chàng trai đi tới dấu, quay về phía người đối diện, nói — kiểm bước, ánh mắt, khẩu hình"
+  },
+  {
+   "cam": "C2",
+   "shot": "runs/VS07-cast6/gen/shots/C2.json",
+   "frames": [
+    120,
+    264
+   ],
+   "why": "2 người: trao viên gạch tay-tay, nhìn nhau, thoại người trao — kiểm tiếp xúc và ánh mắt"
+  },
+  {
+   "cam": "C3",
+   "shot": "runs/VS07-cast6/gen/shots/C3.json",
+   "frames": [
+    264,
+    408
+   ],
+   "why": "3 người: người phụ nữ bước vào, sợ hãi hỏi; hai người kia quay nhìn — kiểm biểu cảm sợ và va chạm khi đứng gần"
+  },
+  {
+   "cam": "C4",
+   "shot": "runs/VS07-cast6/gen/shots/C4.json",
+   "frames": [
+    408,
+    600
+   ],
+   "why": "6 người cùng cảnh: ông lão, Mai, mẹ xuất hiện trước hiên; lần lượt nói, cả nhóm nhìn theo người nói"
+  }
+ ],
+ "subtitles": [
+  {
+   "start_f": 72,
+   "end_f": 137,
+   "line_id": "T4",
+   "text": "Cháu chào chú, cháu mới về làng."
+  },
+  {
+   "start_f": 192,
+   "end_f": 258,
+   "line_id": "T2",
+   "text": "Cầm lấy, để chú xem lại cái cổng."
+  },
+  {
+   "start_f": 336,
+   "end_f": 400,
+   "line_id": "T3",
+   "text": "Hai người có nghe thấy tiếng gì không?"
+  },
+  {
+   "start_f": 424,
+   "end_f": 501,
+   "line_id": "T1",
+   "text": "Trời sắp tối rồi, về đi thôi."
+  },
+  {
+   "start_f": 484,
+   "end_f": 535,
+   "line_id": "T5",
+   "text": "Mọi người vào nhà đi ạ."
+  },
+  {
+   "start_f": 536,
+   "end_f": 591,
+   "line_id": "T6",
+   "text": "Đóng cổng lại, con."
+  }
+ ],
+ "sound": "runs/VS07-cast6/gen/sound.json"
+}

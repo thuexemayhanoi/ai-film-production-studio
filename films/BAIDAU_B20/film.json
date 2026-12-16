@@ -3,7 +3,7 @@
  "film_id": "BAIDAU_B20",
  "title": "Gánh hàng sớm",
  "run_dir": "runs/VS04c-film-b20",
- "set_path": "sets/STUDIO-01/set.json",
+ "set_path": "sets/STUDIO-01/versions/1.0.1/set.json",
  "set_version": "1.0.1",
  "fps": 24,
  "frames": [

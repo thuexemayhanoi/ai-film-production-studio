@@ -2,6 +2,7 @@
  "id": "CAST6_TEST_V1",
  "fps": 24,
  "duration_s": 25.0,
+ "cues": "cues.json",
  "cue_frame_offset": 0,
  "ambience": [
   {
@@ -9,16 +10,16 @@
    "gain_keys": [
     [
      0,
-     3
+     1
     ],
     [
      25,
-     3
+     1
     ]
    ]
   }
  ],
- "footstep_db": -14,
+ "footstep_db": -10,
  "latch_db": -11,
  "creak_db": -15,
  "lamp_db": -12,

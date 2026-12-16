@@ -59,6 +59,7 @@ export async function buildWorld(set, opts = {}) {
   lightRig.name = 'LIGHT_RIG';
   scene.add(lightRig);
   let skyMesh = null;
+  const fx = { flickers: [], lightning: null, frame: -1 };
   const applyLighting = (name) => {
     const p = set.lighting_presets[name];
     if (!p) throw new Error(`Không có preset ánh sáng ${name}`);
@@ -80,14 +81,77 @@ export async function buildWorld(set, opts = {}) {
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;
     lightRig.add(key, key.target);
-    lightRig.add(new THREE.HemisphereLight(p.ambient.color, isNight ? '#1a1610' : '#6b5a44', p.ambient.intensity));
+    const hemi = new THREE.HemisphereLight(p.ambient.color, p.ambient.ground || (isNight ? '#1a1610' : '#6b5a44'), p.ambient.intensity);
+    lightRig.add(hemi);
+    // Bộ công cụ ánh sáng kinh dị (tùy chọn, mọi thứ là hàm thuần của frame → render tất định):
+    //  fog.type "exp2" + density; extra_lights (point/spot, flicker); lightning (chớp theo seed).
+    if (p.fog.type === 'exp2') scene.fog = new THREE.FogExp2(p.fog.color, p.fog.density ?? 0.04);
+    fx.flickers = []; fx.lightning = null; fx.key = key; fx.hemi = hemi; fx.sky = skyMesh;
+    fx.keyBase = key.intensity; fx.hemiBase = hemi.intensity;
+    for (const L of p.extra_lights || []) {
+      const pos = toThree(L.pos);
+      let light;
+      if (L.type === 'spot') {
+        light = new THREE.SpotLight(L.color || '#ffffff', L.intensity ?? 1, L.distance ?? 12, THREE.MathUtils.degToRad(L.angle_deg ?? 30), L.penumbra ?? 0.5, L.decay ?? 2);
+        light.target.position.copy(toThree(L.target || [L.pos[0], L.pos[1], 0]));
+        lightRig.add(light.target);
+      } else {
+        light = new THREE.PointLight(L.color || '#ffb060', L.intensity ?? 1, L.distance ?? 8, L.decay ?? 2);
+      }
+      light.name = L.id || 'FX_LIGHT';
+      light.position.copy(pos);
+      light.castShadow = !!L.cast_shadow;
+      if (light.castShadow) { light.shadow.mapSize.set(1024, 1024); light.shadow.bias = -0.002; }
+      lightRig.add(light);
+      if (L.flicker) fx.flickers.push({ light, base: light.intensity, amp: L.flicker.amp ?? 0.25, hz: L.flicker.hz ?? 7, seed: hash(L.flicker.seed ?? L.id ?? 'f') % 1000 });
+    }
+    if (p.lightning) {
+      const lt = p.lightning, r = rng('lightning:' + (lt.seed ?? name));
+      const fps = 24, every = Math.max(1, (lt.mean_interval_s ?? 9) * fps), flashes = [];
+      for (let f = Math.round(every * (0.3 + 0.7 * r())); f < 24 * 600; f += Math.round(every * (0.5 + r()))) flashes.push([f, 1 + Math.floor(r() * 3), 0.6 + 0.4 * r()]);
+      const flash = new THREE.DirectionalLight(lt.color || '#c9d8ff', 0);
+      flash.position.copy(dirFrom(lt.dir_heading ?? 200, lt.elevation ?? 55).multiplyScalar(40)).add(toThree([0, 12, 0]));
+      flash.target.position.copy(toThree([0, 12, 0]));
+      lightRig.add(flash, flash.target);
+      fx.lightning = { flashes, flash, peak: lt.intensity ?? 6, sky_boost: lt.sky_boost ?? 0.5 };
+    }
     world._lightingName = name;
-    house.lamp.setLit(isNight);
+    house.lamp.setLit(p.lamp_lit ?? isNight);
+    fx.frame = -1;
     return { exposure: p.exposure ?? 1, night: isNight };
+  };
+  // Cường độ hiệu ứng tại frame (dùng chung cho viewer/render và cho QA đọc lại).
+  const fxAt = (frame) => {
+    const out = { flicker: [], flash: 0 };
+    for (const F of fx.flickers) {
+      const t = frame / 24, s = F.seed;
+      // tổng sin không thông ước + "giật" ngắn tất định → lửa/đèn chập chờn, không có đồng hồ thực
+      const n = 0.55 * Math.sin(t * F.hz * 2.1 + s) + 0.3 * Math.sin(t * F.hz * 5.3 + s * 1.7) + 0.15 * Math.sin(t * F.hz * 11.7 + s * 2.3);
+      const dip = (hash(F.seed + ':' + Math.floor(frame / 3)) % 17 === 0) ? -0.6 : 0;
+      out.flicker.push(Math.max(0, 1 + F.amp * n + F.amp * dip));
+    }
+    if (fx.lightning) {
+      for (const [f0, dur, k] of fx.lightning.flashes) {
+        if (frame >= f0 && frame < f0 + dur + 4) { const d = frame - f0; out.flash = Math.max(out.flash, k * (d < dur ? 1 : Math.pow(0.35, d - dur + 1))); }
+        if (f0 > frame) break;
+      }
+    }
+    return out;
+  };
+  const applyFx = (frame) => {
+    const v = fxAt(frame);
+    fx.flickers.forEach((F, i) => { F.light.intensity = F.base * v.flicker[i]; });
+    if (fx.lightning) {
+      fx.lightning.flash.intensity = fx.lightning.peak * v.flash;
+      if (fx.hemi) fx.hemi.intensity = fx.hemiBase * (1 + 2.5 * v.flash);
+      if (fx.sky && fx.sky.material.uniforms) fx.sky.material.uniforms.glow.value = 0.35 + fx.lightning.sky_boost * v.flash * 4;
+    }
+    return v;
   };
 
   const animated = village.animated || [];
   const update = (frame) => {
+    if (fx.flickers.length || fx.lightning) applyFx(frame);
     // Tre lay theo frame (tất định, không đồng hồ thực).
     for (const a of animated) {
       const t = frame / 24;
@@ -113,7 +177,7 @@ export async function buildWorld(set, opts = {}) {
     setDoor, doorState: () => ({ ...doorState }),
     doorLeaf: house.door.leaf, latchBar: house.door.latchBar,
     doorLatchWorld: () => house.door.latchWorld(), doorPushWorld: () => house.door.pushWorld(),
-    applyLighting, lamp: house.lamp.group, lampApi: house.lamp,
+    applyLighting, fxAt, lamp: house.lamp.group, lampApi: house.lamp,
     setLampFrame: (f) => house.lamp.setFrame(f), setLampLit: (b) => house.lamp.setLit(b),
     update, stats, _lightingName: null,
   };

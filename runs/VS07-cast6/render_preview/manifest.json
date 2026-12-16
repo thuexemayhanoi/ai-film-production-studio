@@ -1,0 +1,46 @@
+{
+ "C1": {
+  "hash": "c244f136f0ec1e3936f69212f3c25923aee02f3036aa90fdd862d7563011792c",
+  "frames": [
+   0,
+   120
+  ],
+  "status": "done",
+  "seconds": 10.8,
+  "dir": "runs/VS07-cast6/render_preview/hd_C1_0",
+  "rendered_at": "2026-12-16T07:18:00+00:00"
+ },
+ "C2": {
+  "hash": "e1d58d3c8cbcb877ca9848a7365e0e469ead3d37ea3a8980a4c49191e6302db7",
+  "frames": [
+   120,
+   264
+  ],
+  "status": "done",
+  "seconds": 17.7,
+  "dir": "runs/VS07-cast6/render_preview/hd_C2_120",
+  "rendered_at": "2026-12-16T07:18:18+00:00"
+ },
+ "C3": {
+  "hash": "8cd0c033772f535adfab52f90203105466be69349ce8dd48c899d4d6e62db965",
+  "frames": [
+   264,
+   408
+  ],
+  "status": "done",
+  "seconds": 15.9,
+  "dir": "runs/VS07-cast6/render_preview/hd_C3_264",
+  "rendered_at": "2026-12-16T07:18:33+00:00"
+ },
+ "C4": {
+  "hash": "89b2d67523e653c3f14cc86fe77b654631e61a1b3c8b3403a13642045b92e54d",
+  "frames": [
+   408,
+   600
+  ],
+  "status": "done",
+  "seconds": 22.5,
+  "dir": "runs/VS07-cast6/render_preview/hd_C4_408",
+  "rendered_at": "2026-12-16T07:18:56+00:00"
+ }
+}

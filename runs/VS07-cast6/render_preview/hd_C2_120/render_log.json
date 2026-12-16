@@ -1,0 +1,60 @@
+{
+  "shot_id": "C2",
+  "mode": "shot",
+  "status": "ok",
+  "error": null,
+  "shot_path": "runs/VS07-cast6/gen/shots/C2.json",
+  "shot_sha256": "73016c0d44198dffbe438754fc3bf83964a78b51fc1ebe5acb4b8bb78ab4f58b",
+  "set_path": "sets/STUDIO-01/versions/1.0.1/set.json",
+  "set_sha256": "6d29f80b2e9e629b9d3dcbeb5dc6bd323bd718c31cfc24705b65f3116ca60e4f",
+  "params": {
+    "width": 960,
+    "height": 540,
+    "quality": "low",
+    "fps": 24,
+    "step": 1,
+    "start": 120,
+    "end": 264,
+    "jobs": 3,
+    "resume": false,
+    "video": null,
+    "lighting": "day_morning"
+  },
+  "timing": {
+    "startup_s": [
+      0.795,
+      0.795,
+      0.776
+    ],
+    "startup_max_s": 0.795,
+    "avg_frame_s": 0.345,
+    "wall_per_frame_s": 0.121,
+    "total_s": 17.47,
+    "render_wall_s": 17.47
+  },
+  "memory": {
+    "node_rss_peak_mb": 167.1,
+    "browser_main_rss_peak_mb": null,
+    "browser_tree_rss_peak_mb": null,
+    "ps_available": null
+  },
+  "frames": {
+    "requested": 144,
+    "rendered": 144,
+    "skipped": 0
+  },
+  "stats": {
+    "triangles": 80272,
+    "meshes": 1036
+  },
+  "versions": {
+    "three": "0.170.0",
+    "chromium": "158.0.8127.88",
+    "playwright": "1.63.0",
+    "node": "v22.23.5",
+    "platform": "linux-x64"
+  },
+  "video": null,
+  "started_at": "2026-12-16T07:18:00.546Z",
+  "finished_at": "2026-12-16T07:18:18.015Z"
+}

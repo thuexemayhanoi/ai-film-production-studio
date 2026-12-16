@@ -1,6 +1,6 @@
 {
  "schema": "studio.shot/1",
- "set_path": "sets/STUDIO-01/set.json",
+ "set_path": "sets/STUDIO-01/versions/1.0.1/set.json",
  "fps": 24,
  "frames": [
   408,
@@ -26,31 +26,31 @@
    {
     "f": 408,
     "pos": [
-     0.4,
-     11.2,
-     2.05
+     0.3,
+     12.6,
+     2.5
     ],
     "look": [
-     0.4,
-     15.0,
-     1.15
+     0.3,
+     15.3,
+     1.25
     ],
-    "focal_mm": 24,
+    "focal_mm": 20,
     "hold": true
    },
    {
     "f": 600,
     "pos": [
      0.3,
-     11.5,
-     1.95
+     12.7,
+     2.45
     ],
     "look": [
-     0.4,
-     15.1,
-     1.2
+     0.3,
+     15.35,
+     1.28
     ],
-    "focal_mm": 26
+    "focal_mm": 21
    }
   ]
  }

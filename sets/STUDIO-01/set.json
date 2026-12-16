@@ -1,7 +1,7 @@
 {
   "schema": "studio.set/1",
   "set_id": "STUDIO-01",
-  "set_version": "1.0.1",
+  "set_version": "1.1.0",
   "name": "Làng Bãi Dâu",
   "description": "Làng Bắc Bộ hư cấu ven đê. Tuyến quay đầu: cổng làng → đường gạch → giếng, cây đa → cổng sân → sân gạch → nhà ba gian.",
   "conventions": {
@@ -68,7 +68,11 @@
     "night_oil_lamp": {"sky_top": "#0b1424", "sky_horizon": "#24324a", "fog": {"color": "#1a2333", "near": 12, "far": 55},
       "moon": {"dir_heading": 210, "elevation": 38, "color": "#a9bde0", "intensity": 1.7}, "ambient": {"color": "#7489ad", "intensity": 0.9}, "exposure": 1.5},
     "day_morning": {"sky_top": "#8fb6d8", "sky_horizon": "#e8dcc4", "fog": {"color": "#d8d4c6", "near": 20, "far": 90},
-      "sun": {"dir_heading": 120, "elevation": 24, "color": "#ffe2b8", "intensity": 2.6}, "ambient": {"color": "#c7cfd8", "intensity": 0.55}, "exposure": 1.0}
+      "sun": {"dir_heading": 120, "elevation": 24, "color": "#ffe2b8", "intensity": 2.6}, "ambient": {"color": "#c7cfd8", "intensity": 0.55}, "exposure": 1.0},
+    "night_moonless_horror": {"sky_top": "#03060c", "sky_horizon": "#0d1420", "fog": {"type": "exp2", "color": "#0b111b", "density": 0.055}, "moon": {"dir_heading": 350, "elevation": 14, "color": "#8ea3c8", "intensity": 0.55}, "ambient": {"color": "#2c3a55", "ground": "#0a0806", "intensity": 0.32}, "exposure": 1.75, "lamp_lit": false, "note": "Folk horror đêm không trăng: trăng thấp sau nhà làm viền lạnh, sương dày, không đèn dầu mặc định"},
+    "night_storm": {"sky_top": "#05080e", "sky_horizon": "#141b26", "fog": {"type": "exp2", "color": "#10161f", "density": 0.045}, "moon": {"dir_heading": 200, "elevation": 40, "color": "#9fb2d4", "intensity": 0.35}, "ambient": {"color": "#33405a", "ground": "#0b0a08", "intensity": 0.3}, "exposure": 1.7, "lamp_lit": false, "lightning": {"seed": "storm-1", "mean_interval_s": 7, "intensity": 7, "color": "#cfdcff", "dir_heading": 210, "elevation": 60, "sky_boost": 0.6}, "note": "Chớp tất định theo lightning.seed; đổi seed cho mỗi phim"},
+    "dusk_folk": {"sky_top": "#3f4f6a", "sky_horizon": "#d98a4e", "fog": {"color": "#8c7a68", "near": 10, "far": 60}, "sun": {"dir_heading": 265, "elevation": 6, "color": "#ffab6b", "intensity": 2.1}, "ambient": {"color": "#7d86a0", "ground": "#3b2a1c", "intensity": 0.4}, "exposure": 1.15, "lamp_lit": false, "note": "Photorealistic Folk Horror chạng vạng: mặt trời thấp hướng tây, bóng dài, ám cam"},
+    "night_cinematic_dark": {"sky_top": "#020509", "sky_horizon": "#0b1a22", "fog": {"type": "exp2", "color": "#08141a", "density": 0.04}, "moon": {"dir_heading": 160, "elevation": 30, "color": "#7fb4c4", "intensity": 0.9}, "ambient": {"color": "#1f3540", "ground": "#0a0706", "intensity": 0.28}, "exposure": 1.6, "lamp_lit": true, "extra_lights": [{"id": "FX_PORCH_SPILL", "type": "point", "pos": [0.0, 17.3, 2.2], "color": "#ff9a4a", "intensity": 1.6, "distance": 7, "decay": 2, "flicker": {"amp": 0.18, "hz": 6, "seed": "porch"}}], "note": "Cinematic Dark 3D (YQ): trăng xanh lạnh + đốm cam ở hiên chập chờn, tương phản cao"}
   },
   "walk": {"eye_height": 1.6, "radius": 0.28, "step_height": 0.2, "spawn": {"pos": [0, -4.0, 0], "heading": 0},
     "safe_points": [{"id": "SAFE_GATE", "pos": [0, -2.0, 0], "heading": 0}, {"id": "SAFE_YARD", "pos": [0, 14.5, 0], "heading": 0}, {"id": "SAFE_HOUSE", "pos": [0, 20.5, 0.15], "heading": 180}]},
@@ -79,5 +83,5 @@
     {"id": "DOOR_01", "label": "Cửa nhà", "view": {"pos": [0, 16.4, 1.6], "heading": 0}},
     {"id": "HOUSE_01", "label": "Trong nhà", "view": {"pos": [0.4, 22.6, 1.75], "heading": 180}}
   ],
-  "changelog": [{"version": "1.0.1", "date": "2026-12-16", "changes": ["TABLE_01.stand dời (1.25,19.72)→(0.85,19.85): cũ chồng cột HOUSE_01/col_1.35_19.6 (QA VS03 body_clearance)", "thêm DOOR_01.reach (0.1,17.58): chỗ đứng trong tầm tay để nhấc then/đẩy cửa"]}]
+  "changelog": [{"version": "1.0.1", "date": "2026-12-16", "changes": ["TABLE_01.stand dời (1.25,19.72)→(0.85,19.85): cũ chồng cột HOUSE_01/col_1.35_19.6 (QA VS03 body_clearance)", "thêm DOOR_01.reach (0.1,17.58): chỗ đứng trong tầm tay để nhấc then/đẩy cửa"]}, {"version": "1.1.0", "date": "2026-12-16", "changes": ["thêm 4 preset ánh sáng kinh dị: night_moonless_horror, night_storm (chớp tất định), dusk_folk, night_cinematic_dark", "preset hỗ trợ fog.type exp2, ambient.ground, lamp_lit, extra_lights (point/spot, flicker), lightning", "không đổi hình học; bản 1.0.1 lưu tại versions/1.0.1/set.json cho phim A/B/CAST6"]}]
 }

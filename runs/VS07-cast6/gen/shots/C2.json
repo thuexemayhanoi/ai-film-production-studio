@@ -1,6 +1,6 @@
 {
  "schema": "studio.shot/1",
- "set_path": "sets/STUDIO-01/set.json",
+ "set_path": "sets/STUDIO-01/versions/1.0.1/set.json",
  "fps": 24,
  "frames": [
   120,

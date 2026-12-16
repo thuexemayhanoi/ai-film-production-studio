@@ -1,4 +1,4 @@
-2026-12-16T06:59:14+00:00
+2026-12-16T07:17:47+00:00
 Phim CAST6_TEST — "Thử dàn 6 diễn viên"
   cảnh: 4 (+0 coverage)
   thời lượng: 25.00 s (600 khung @ 24 fps)
