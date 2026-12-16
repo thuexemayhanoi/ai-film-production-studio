@@ -4432,7 +4432,7 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 19:47",
+    "when": "2026-12-16 21:55",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 4,
@@ -4441,7 +4441,7 @@
      "toc": 3,
      "trang_phuc": 4,
      "bieu_cam": 5,
-     "khau_hinh": 4,
+     "khau_hinh": 5,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 6,
@@ -4449,23 +4449,23 @@
      "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Mặt tròn phúng phính, má xệ, cằm đôi, trông như em bé hoặc người lớn béo, không khớp cậu bé 7 tuổi dáng slim và nghịch ngợm",
-     "Đỉnh đầu có búi tóc lởm chởm dựng ngược, rõ là lỗi hair particle",
-     "Tóc dạng mũ trùm, viền chân tóc trán cứng như vẽ",
-     "Thân áo có hai gò ngực nhô lên, dùng mesh cơ thể nữ cho bé trai",
-     "Cổ áo phồng thành ống tròn dày như phao, không giống vải",
-     "Da mịn như nhựa, không có lỗ chân lông hay đỏ hồng tự nhiên của trẻ con",
-     "Mắt đục, phẳng, thiếu độ ẩm và phản chiếu",
-     "Khẩu hình 'a' nhỏ và tròn, chỉ lộ vài răng cửa trên, môi dày cứng",
+     "Mặt tròn phúng phính kiểu người lớn béo, không ra cậu bé 7 tuổi nghịch ngợm; mặt béo không khớp thân slim",
+     "Áo tạo dáng ngực nữ rõ ở ô body_day và body_side, sai giới tính",
+     "Cổ áo phồng như phao, vai áo bong bóng trong các ô cận mặt",
+     "Đỉnh đầu có sợi tóc trắng xám lổn nhổn, tóc mỏng lộ da đầu, chân tóc trán dạng sương mờ giả",
+     "Da mịn như nhựa, thiếu lỗ chân lông và độ đỏ tự nhiên ở môi, mũi",
+     "Mắt xám đục, không có độ ướt hay phản chiếu, nhìn vô hồn kiểu búp bê",
+     "Răng lộ đều tăm tắp khi sợ, trông như răng giả",
+     "Tỉ lệ thân dài, đầu nhỏ so với trẻ 7 tuổi, nhìn như thiếu niên",
      "Tay A-pose cứng, ngón xòe đều"
     ],
     "fixes": [
-     "Giảm độ béo mặt và má, thu gọn cằm, kéo dài nhẹ mặt cho đúng 7 tuổi",
-     "Chải lại hair particle ở đỉnh đầu, thêm clump và độ rối tự nhiên",
-     "Làm phẳng ngực mesh nam trẻ em, chạy lại cloth sim cổ áo",
-     "Thêm SSS, roughness map và micro-normal cho da",
-     "Thêm lớp cornea có độ bóng ướt",
-     "Mở rộng hàm và lưỡi cho viseme 'a'"
+     "Giảm độ phúng phính má và hàm, tăng tỉ lệ đầu so với thân (khoảng 1/6), rút ngắn chân",
+     "Bỏ shape ngực trên áo, dùng áo bà ba nam thẳng phom",
+     "Sửa cổ áo, giảm độ dày và độ phồng vai",
+     "Dọn sợi tóc trắng ở đỉnh, tăng mật độ tóc và thêm tóc tơ ở chân tóc",
+     "Thêm SSS map, roughness biến thiên, vết bẩn và rám nắng cho đứa trẻ nông thôn",
+     "Tăng specular và wetness cho giác mạc, thêm caruncle ướt"
     ],
     "fails": [
      "khuon_mat",
@@ -4508,6 +4508,18 @@
     ],
     [
      "2026-12-16 19:47",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 21:47",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 21:48",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 21:55",
      "QA_FAILED"
     ]
    ]
@@ -4623,16 +4635,16 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 19:47",
+    "when": "2026-12-16 21:55",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 4,
      "da_vat_lieu": 4,
      "mat": 4,
-     "toc": 3,
-     "trang_phuc": 4,
+     "toc": 4,
+     "trang_phuc": 5,
      "bieu_cam": 5,
-     "khau_hinh": 4,
+     "khau_hinh": 5,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 5,
@@ -4640,21 +4652,23 @@
      "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Nón lá lơ lửng trên đầu, có khe hở với tóc, không có quai, không đè lên tóc",
-     "Nón là hình nón hình học trơn, vân tròn đều gây moiré, không thấy lá và nan tre",
-     "Mặt trông già hơn 9 tuổi, nét hơi nữ tính, thiếu vẻ rám nắng của trẻ chăn trâu",
-     "Da quá trắng và sạch so với nghề chăn trâu",
-     "Áo xanh có gò ngực nhô, viền gấu áo cứng",
-     "Ô 3/4 bị nón che gần hết, không đánh giá được tóc",
-     "Ban đêm mặt trên của nón đen kịt, mặt dưới cam gắt, trông như vật thể dán vào",
-     "Cổ áo phồng dạng ống"
+     "Mặt dài, nét thanh, giống nữ thiếu niên hơn là cậu bé chăn trâu 9 tuổi",
+     "Nón lá nổi lơ lửng trên đầu, không có quai, không đè lên tóc",
+     "Vân nón lá có sọc moiré đều tăm tắp như vật thể CG, không có gân tre và độ cũ",
+     "Nón lá che gần hết ô face_34, không kiểm tra được tóc",
+     "Áo xanh vẫn có dáng ngực nữ ở ô body_day và body_side",
+     "Áo quá sạch, phẳng, không phù hợp nghề chăn trâu",
+     "Da quá sáng và sạch so với trẻ dãi nắng ngoài đồng",
+     "Ô đêm: nón đen thui, mặt dưới nón vẫn sáng cam, thiếu bóng đổ của vành nón",
+     "Mắt và răng có cùng lỗi template với B01"
     ],
     "fixes": [
-     "Hạ nón xuống ôm đầu, thêm quai, nén tóc bên dưới",
-     "Làm texture lá nón có nan, độ trong mờ và vết bẩn",
-     "Tô da sạm nắng, thêm bùn và vết xước",
-     "Bỏ gò ngực mesh, rách nhẹ và bạc màu áo",
-     "Thêm fill ánh sáng nhẹ trên nón ban đêm"
+     "Làm đầy má, mũi ngắn hơn, hàm trẻ con và nam tính hơn",
+     "Thêm quai nón và hạ nón để ôm sát đầu, có collision với tóc",
+     "Thay texture nón bằng lá thật, có gân, ố vàng và sờn mép",
+     "Áo nâu hoặc cũ bạc màu, có vết bùn, xắn ống quần",
+     "Cho da rám nắng, thêm vết bẩn ở chân và tay",
+     "Kiểm tra bóng vành nón dưới đèn dầu"
     ],
     "fails": [
      "khuon_mat",
@@ -4697,6 +4711,18 @@
     ],
     [
      "2026-12-16 19:47",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 21:47",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 21:49",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 21:55",
      "QA_FAILED"
     ]
    ]
@@ -4805,37 +4831,36 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 19:47",
+    "when": "2026-12-16 21:55",
     "scores": {
      "khuon_mat": 5,
-     "hinh_the": 5,
+     "hinh_the": 4,
      "da_vat_lieu": 5,
      "mat": 4,
-     "toc": 3,
+     "toc": 5,
      "trang_phuc": 4,
-     "bieu_cam": 5,
-     "khau_hinh": 4,
+     "bieu_cam": 6,
+     "khau_hinh": 5,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 5
+     "kha_nang_kinh_di": 6
     },
     "defects": [
-     "Tóc nhìn trực diện như mũ dán sát sọ, giống bé trai; chỉ góc nghiêng mới thấy đuôi ngựa, lệch hình dung",
-     "Ô 3/4 tóc bóng cứng như helmet, chân tóc thái dương cắt thẳng",
-     "Mặt tương đối đúng tuổi, có tàn nhang, nhưng da vẫn nhựa",
-     "Áo hồng có gò ngực, không hợp bé 6 tuổi",
-     "Cổ áo phồng dày như phao",
-     "Fear chỉ lộ hàng răng dưới và đỉnh răng, ban đêm răng xám đen",
-     "Mắt thiếu bóng ướt, viền mắt cứng",
-     "Tay cứng, ngón xòe"
+     "Khuôn mặt trẻ con nhất trong lô, nhưng thân quá cao và chân dài, trông như 9-10 tuổi chứ không phải 6 tuổi",
+     "Áo hồng phồng ở ngực và bụng, gấu áo có nếp gãy cứng như nhựa",
+     "Đuôi ngựa chỉ thấy ở ô body_side, gần như vô hình ở ô chính diện và 3/4; tóc bết như mũ cao su",
+     "Có artifact xám bạc ở mép tóc bên phải đầu",
+     "Mắt to, sợ hãi trợn tròn kiểu búp bê; đẹp cho kinh dị nhưng thiếu ướt",
+     "Răng ô đêm xám xanh, trông như răng chết",
+     "Da khá ổn nhưng vẫn mịn quá"
     ],
     "fixes": [
-     "Thêm tóc mái hoặc tóc con trước trán, làm đuôi ngựa thấy được từ chính diện",
-     "Giảm độ bóng tóc, thêm sợi lòa xòa",
-     "Làm phẳng ngực, may áo rộng kiểu trẻ quê",
-     "Sửa shader răng và độ sáng khoang miệng ban đêm"
+     "Giảm chiều cao, tăng tỉ lệ đầu, rút ngắn chi cho đúng 6 tuổi",
+     "Dùng áo trẻ em suông, bỏ shape ngực",
+     "Thêm tóc lòa xòa, tóc con, kiểm tra hiển thị đuôi ngựa ở chính diện",
+     "Sửa material răng dưới đèn ấm"
     ],
     "fails": [
      "khuon_mat",
@@ -4878,6 +4903,18 @@
     ],
     [
      "2026-12-16 19:47",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 21:47",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 21:51",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 21:55",
      "QA_FAILED"
     ]
    ]
@@ -4989,36 +5026,35 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 19:47",
+    "when": "2026-12-16 21:55",
     "scores": {
      "khuon_mat": 4,
-     "hinh_the": 4,
+     "hinh_the": 5,
      "da_vat_lieu": 4,
      "mat": 4,
-     "toc": 5,
+     "toc": 3,
      "trang_phuc": 5,
      "bieu_cam": 5,
-     "khau_hinh": 4,
+     "khau_hinh": 5,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 6,
+     "anh_sang_ngay_dem": 5,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 6
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Mặt và thân trông như thiếu nữ 14-16 tuổi, không phải bé 10 tuổi",
-     "Tỷ lệ cơ thể dài và người lớn, chân dài",
-     "Mặt gần như trùng B01, B03 về mắt, mũi, miệng",
-     "Tóc dày như khối, đường ngôi và đỉnh đầu bóng nhựa",
-     "Áo trắng có gò ngực và túi giả phẳng",
-     "Ban đêm hốc mắt tối sâu, có hiệu ứng rợn (điểm cộng) nhưng da vẫn nhựa",
-     "Khẩu hình 'a' cứng, môi không co giãn"
+     "Tóc là khối mũ bảo hiểm dày cộm, ở ô body_day trông như đội mũ len đen",
+     "Ô face_34 lộ rõ khối tóc dạng mesh có viền trắng răng cưa",
+     "Mặt trông như thiếu nữ 14-16 tuổi, không phải 10 tuổi",
+     "Áo dài tay trắng như cardigan thành thị, kém hợp chị cả nông thôn",
+     "Phần đuôi tóc ở ô body_side lòi ra rời rạc phía sau",
+     "Da trắng bệt, ô đêm trông như búp bê sáp",
+     "Tay A-pose cứng"
     ],
     "fixes": [
-     "Thu nhỏ đầu và thân, rút ngắn chân, làm mặt trẻ hơn",
-     "Tách sợi tóc, thêm tóc con và độ rối",
-     "Đổi áo bà ba cũ, sờn vai do bế em",
-     "Khai thác mạnh tạo hình tóc dài che mặt cho cảnh ma"
+     "Thay tóc bằng hair curves mỏng, tết hoặc buộc gọn, giảm volume 50%",
+     "Làm tròn mặt, mắt to hơn, giảm chiều cao để ra tuổi 10",
+     "Áo bà ba cũ, quần đen ống rộng"
     ],
     "fails": [
      "khuon_mat",
@@ -5061,6 +5097,18 @@
     ],
     [
      "2026-12-16 19:47",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 21:47",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 21:52",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 21:55",
      "QA_FAILED"
     ]
    ]
@@ -5173,36 +5221,35 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 19:47",
+    "when": "2026-12-16 21:55",
     "scores": {
-     "khuon_mat": 4,
+     "khuon_mat": 5,
      "hinh_the": 5,
-     "da_vat_lieu": 4,
+     "da_vat_lieu": 5,
      "mat": 4,
-     "toc": 3,
+     "toc": 4,
      "trang_phuc": 5,
      "bieu_cam": 5,
-     "khau_hinh": 4,
+     "khau_hinh": 5,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 4
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Tóc vuốt ngược, hai mảng mái hai bên rủ thẳng như tấm, đầu tóc cắt phẳng cứng (thấy rõ ở 3/4)",
-     "Chân tóc trán hình góc vuông nhân tạo",
-     "Mặt phúng phính, nét hơi nữ, chưa ra học sinh nam 15 tuổi gầy",
-     "Áo trắng có gò ngực rõ ở góc nghiêng, sai giới",
-     "Tai có chấm lạ như khuyên tai",
-     "Da nhựa, mặt đều màu",
-     "Tay A-pose cứng"
+     "Nét mặt hơi nữ tính, trông như người phụ nữ 20-25 tuổi hơn là nam sinh 15 tuổi",
+     "Mái lệch dạng một khối cứng, có sợi trắng lỗi ở đỉnh đầu, phía sau ngắn cụt",
+     "Áo trắng vẫn có dáng ngực nữ ở ô body_side",
+     "Thiếu đồng phục học sinh lớp 9 (áo sơ mi, khăn quàng, quần âu)",
+     "Mắt vô hồn, thiếu ướt",
+     "Răng khi sợ giống template của mọi diễn viên khác"
     ],
     "fixes": [
-     "Làm lại tóc kiểu đầu học sinh cắt ngắn, tách sợi",
-     "Gọt gò má, hốc má, cằm vuông hơn, thêm mụn tuổi dậy thì",
-     "Dùng mesh thân nam, áo sơ mi trắng học sinh có cổ, sơ vin",
-     "Xóa artifact ở tai"
+     "Làm hàm vuông hơn, gồ mày nhẹ, cổ có yết hầu, vai rộng hơn",
+     "Thay tóc bằng kiểu cắt học sinh ngắn gọn, nhiều sợi",
+     "Mặc sơ mi trắng cổ đức, quần âu xanh, dép quai hậu",
+     "Bỏ shape ngực trên áo"
     ],
     "fails": [
      "khuon_mat",
@@ -5245,6 +5292,18 @@
     ],
     [
      "2026-12-16 19:47",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 21:47",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 21:54",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 21:55",
      "QA_FAILED"
     ]
    ]
