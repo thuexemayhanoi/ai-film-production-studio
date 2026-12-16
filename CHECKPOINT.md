@@ -53,3 +53,15 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Kiến trúc: `studio/virtual/docs/AR
 Lần diễn QA cho Mẹ (đòn gánh). VS04 còn: phim A 60 s (A01–A08, dùng lại đúng chuỗi VS04a cho từng cảnh) và phim B 20 s; khẩu hình theo âm vị thay cho RMS; khóa voice bible qua `voice_director/vd.py`. VS05–VS07; CLI mục 16 (doctor/tour/plan/preview/render/qa/package).
 ## Phiên sau
 Chạy `node studio/virtual/tests/viewer_walk_test.mjs` trước khi sửa engine. Render dài: `still` trước, rồi `shot --jobs 3 --resume`. Phim có thoại: làm theo `runs/VS04a-a04-slice/README.md` (thoại → compile → lipsync → cue → render theo EDL → assemble → film_qa). Nếu Opus API làm trợ lý: effort medium, `--max-tokens 128000`, chia module < 600 dòng.
+
+# CHECKPOINT · CP08 · Thư viện 50 diễn viên 3D HQ (đang chạy, 2026-12-16)
+Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_library/` (đọc `CAST_BIBLE.md`, `LICENSE_REGISTER.md`, `ANIMATION_LIBRARY.md`).
+## Đã có
+1. `build_registry.py` → `CAST_REGISTRY.json` (50 diễn viên A20/B6/C10/D14, ID phim cũ giữ: ANH_TRE, MAI, CHU_TRUNG, CO_TRUNG, ME, ONG_LAO; spec HQ của MAI/ME/ONG_LAO/CHU_TRUNG khoá vì phim HQ đang dùng) và đồng bộ `studio/virtual/hq/cast_hq.json`. Mặt riêng = 24 modifier MakeHuman tất định theo ID + lớp tuổi/giới/dáng; giọng VieNeu v3 preset + cao độ + seed khoá theo người.
+2. Dựng HQ `studio/virtual/hq/mh_actor.py` (MakeHuman/MPFB CC0): áo bà ba/áo dài rộng/vạt váy sinh từ thân, giày CC0, nón lá, sừng D14, FX ma (alpha viền Fresnel, phát sáng, mắt trắng/đen, không mặt), da bớt sáp + rám nắng, răng người lớn, hiệu chỉnh chiều cao thật, **tóc sợi** `hair_strands.py` (Curves + Principled Hair mọc theo tấm tóc CC0).
+3. `run_batch.py N`: dựng → 8 ảnh (4 mặt, đầu 3/4, toàn thân ngày/nghiêng/đêm) → bảng 1536×1464 → Claude Vision chấm 13 tiêu chí → QA_PASS chỉ khi mọi tiêu chí ≥ 7 (null = chưa đạt; chuyển động/đạo cụ/nhất quán không chấm được từ ảnh tĩnh). `gen_docs.py` → `CAST_BIBLE.md`, `profiles/<ID>.md`, `CAST_MASTER_MATRIX.xlsx` (CAST, QA_SCORES, BATCHES, API_COST).
+4. Kết quả trung thực: lô 1 qua 3 vòng (`qa/batch_01_r1`, `_r2`, `batch_01`) và lô 2 đều **QA_FAILED**, điểm 2–6. Lỗi hệ thống Vision nêu: chung lưới gốc MakeHuman, dáng khó đọc dưới áo rộng, tóc khối (đã thay bằng tóc sợi sau lô 2), da nhựa, răng nhỏ.
+## Tiếp tục
+- Lô chạy nền: `/opt/hqwork/cast/run_all.sh` (bỏ lô đã có `qa.json`), log `/opt/hqwork/cast/batchNN.log`, tiến độ `/opt/hqwork/cast/progress.txt`. Luôn chạy `chrt -i 0` (SCHED_IDLE): `nice` không có tác dụng do autogroup, từng làm phim HQ chậm một nửa.
+- Sau lô 10: chạy lại lô 1–3 với mẫu cuối (đổi tên thư mục cũ thành `_rN`), `gen_docs.py`, commit.
+- Phim HQ (CP07-V3): `/opt/hqwork/run_final.sh` → `/opt/hqwork/final900` (1600×900, sẽ upscale lên 1080p, phải ghi rõ), có tiếp tục khung đã render. Xong thì `hq_assemble.py --frames /opt/hqwork/final900 --from 408 --to 1128 --film-dir runs/VS04b-film-a60`.
