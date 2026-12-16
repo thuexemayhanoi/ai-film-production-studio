@@ -21,3 +21,6 @@ runs/VS*/**/*.wav
 runs/VS*/**/*_vieneu/
 runs/VS*/audio/say.err
 runs/VS*/out/
+
+# Trạng thái Claude API cục bộ (sổ cái, cache, lượt dở) — không bao giờ vào Git
+.claude_api/
