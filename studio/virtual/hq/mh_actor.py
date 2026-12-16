@@ -678,10 +678,10 @@ def face_morph(aid, body, rig, spec):
                 qx, qz = ax_ + vx * t_ - dx / H, az_ + vz * t_ - rz
                 dd = math.hypot(qx, qz)
                 outer = 1.0 if sg * (dx / H - (ax_ + vx * t_)) > 0 else 0.0
-                d.y += AG * 0.0035 * H * gs(dd, 0.004) * front
-                d.y -= AG * 0.0025 * H * gs(dd - 0.007, 0.005) * outer * front
-            d.z -= AG * 0.006 * H * gs(rz + 0.075, 0.035) * sm(0.03 * H, 0.05 * H, abs(dx))
-            d.x += AG * 0.05 * dx * sm(-0.08, -0.12, rz) * sm(0.03 * H, 0.05 * H, abs(dx))
+                d.y += AG * 0.0022 * H * gs(dd, 0.005) * front  # vòng 7 lô 6: 0,0035 'khắc sâu thành vết' (C03)
+                d.y -= AG * 0.0015 * H * gs(dd - 0.007, 0.006) * outer * front
+            d.z -= AG * 0.004 * H * gs(rz + 0.075, 0.035) * sm(0.03 * H, 0.05 * H, abs(dx))
+            d.x += AG * 0.022 * dx * sm(-0.08, -0.12, rz) * sm(0.03 * H, 0.05 * H, abs(dx))  # 0,05: 'nửa dưới mặt phình như sưng' (C01)
             if HOL > 0:  # già + gầy: má hóp dưới gò má, gò má nhô (Vision: cụ ông 'mặt tròn, cằm mềm')
                 cb = sm(0.028 * H, 0.04 * H, abs(dx)) * (1 - sm(0.055 * H, 0.068 * H, abs(dx)))
                 d.y += HOL * 0.006 * H * gs(rz + 0.062, 0.018) * cb
