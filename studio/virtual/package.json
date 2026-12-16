@@ -1,0 +1,9 @@
+{
+  "name": "studio-virtual",
+  "private": true,
+  "type": "module",
+  "description": "Phim truong 3D thuong truc (STUDIO-01) - Three.js viewer + CPU renderer",
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

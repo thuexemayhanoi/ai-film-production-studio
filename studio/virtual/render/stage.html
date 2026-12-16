@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>STUDIO stage (render tất định)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+// Trang kết xuất tất định: không vòng lặp rAF, mỗi khung được tính từ (shot, frame).
+// Dùng chung world/build.js với trình xem và chung camera/timeline.js với công cụ dựng cảnh.
+import * as THREE from 'three';
+import { buildWorld } from '../world/build.js';
+import { evalShot, applyCamera } from '../camera/timeline.js';
+
+let world, renderer, camera, shotCache = null, actors = null;
+
+window.stage = {
+  async init({ setPath = '/sets/STUDIO-01/set.json', quality = 'high', width = 960, height = 540, lighting = 'night_oil_lamp', shot = null } = {}) {
+    lighting = lighting || shot?.lighting || 'night_oil_lamp';
+    const set = await (await fetch(setPath)).json();
+    world = await buildWorld(set, { quality });
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+    camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 220);
+    const lp = world.applyLighting(lighting);
+    renderer.toneMappingExposure = lp?.exposure ?? 1;
+    shotCache = shot;
+    if (shot && shot.actors && shot.actors.length) {
+      const mod = await import('../actors/actors.js');
+      actors = await mod.createActors(world, shot, { quality });
+    }
+    return { stats: world.stats(), set_id: set.set_id, set_version: set.set_version };
+  },
+  setShot(shot) { shotCache = shot; },
+  evalShot(shot, frame) { return evalShot(shot, frame, world); },
+  async applyFrame(state) {
+    if (state.lighting && state.lighting !== world._lightingName) {
+      const lp = world.applyLighting(state.lighting);
+      world._lightingName = state.lighting;
+      renderer.toneMappingExposure = lp?.exposure ?? 1;
+    }
+    world.setDoor(state.door.open_deg, state.door.latched, state.door.lift);
+    if (state.lamp) {
+      world.setLampLit(state.lamp.lit);
+      if (state.lamp.pos) world.lamp.position.copy(state.lamp.pos);
+    }
+    if (actors) actors.apply(state);
+    world.update(state.frame);
+    world.setLampFrame(state.frame);
+    applyCamera(camera, state.camera, renderer);
+    renderer.render(world.scene, camera);
+    return true;
+  },
+  async renderShotFrame(frame, shot = shotCache) {
+    const st = evalShot(shot, frame, world);
+    if (actors) actors.solve(st, frame);
+    await this.applyFrame(st);
+    return { frame, camera: st.camera.pos_data, door: st.door, lamp: st.lamp ? st.lamp.at : null, actors: st.actorsDebug || null };
+  },
+  canvasPNG() { return renderer.domElement.toDataURL('image/png'); },
+  get world() { return world; },
+};
+window.stageReady = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "schema": "studio.set/1",
+  "set_id": "STUDIO-01",
+  "set_version": "1.0.0",
+  "name": "Làng Bãi Dâu",
+  "description": "Làng Bắc Bộ hư cấu ven đê. Tuyến quay đầu: cổng làng → đường gạch → giếng, cây đa → cổng sân → sân gạch → nhà ba gian.",
+  "conventions": {
+    "axes": "right-handed, X=đông, Y=bắc, Z=lên; 1 đơn vị = 1 m",
+    "heading": "độ, 0 = nhìn về +Y (bắc), dương = quay ngược chiều kim đồng hồ nhìn từ trên",
+    "viewer_conversion": "three.js Y-up: (x, y, z) → (x, z, -y), áp dụng đúng một lần trong world/loader",
+    "fps": 24,
+    "frame_range": "đầu tính, cuối không tính"
+  },
+  "seed": 1642,
+  "bounds": {"min": [-30, -14, 0], "max": [30, 40, 12]},
+  "palette": {
+    "brick_old": "#9a5a3c", "brick_yard": "#a4664a", "earth": "#7b6247", "grass": "#5d6b3a",
+    "wood_dark": "#4a3222", "wood": "#6e4a30", "roof_tile": "#8e4a2e", "lime_wall": "#cdbfa3",
+    "stone": "#8a8478", "water": "#1d2a2c", "bamboo": "#6f7d3c", "rattan": "#a07d4c"
+  },
+  "objects": [
+    {"id": "GROUND_01", "type": "ground", "size": [60, 54], "center": [0, 13], "material": "earth", "grass_material": "grass"},
+    {"id": "DYKE_01", "type": "dyke", "note": "triền đê phía nam, nền xa", "from": [-30, -9], "to": [30, -9], "height": 2.4, "width": 7},
+    {"id": "GATE_01", "type": "village_gate", "center": [0, 0, 0], "heading": 0, "clear_width": 3.0, "clear_height": 3.2, "depth": 0.9, "pier_width": 0.9, "material": "brick_old", "roof_material": "roof_tile",
+      "anchors": {"outside": [0, -2.0, 0], "inside": [0, 1.6, 0]}},
+    {"id": "VILLAGE_WALL_W", "type": "wall", "from": [-1.95, 0], "to": [-14, 0], "height": 1.6, "thickness": 0.35, "material": "brick_old"},
+    {"id": "VILLAGE_WALL_E", "type": "wall", "from": [1.95, 0], "to": [14, 0], "height": 1.6, "thickness": 0.35, "material": "brick_old"},
+    {"id": "LANE_01", "type": "brick_lane", "from": [0, -3], "to": [0, 12], "width": 2.8, "material": "brick_old", "verge": 0.5,
+      "anchors": {"start": [0, 0.5, 0], "mid": [0, 6, 0], "yard_gate_front": [0, 11.2, 0]}},
+    {"id": "SIDE_LANE_01", "type": "earth_lane", "from": [1.4, 5.0], "to": [9, 5.0], "width": 1.6, "material": "earth"},
+    {"id": "WELL_01", "type": "well", "center": [3.4, 8.0, 0], "radius": 1.0, "wall_thickness": 0.22, "height": 0.75, "water_depth": 1.4, "material": "stone",
+      "anchors": {"look_in": [2.2, 8.0, 0], "bucket": [3.4, 8.0, 0.9]}, "no_step_radius": 1.25},
+    {"id": "BANYAN_01", "type": "tree_banyan", "center": [6.5, 9.5, 0], "trunk_radius": 0.7, "canopy_radius": 5.0, "height": 9.0},
+    {"id": "BAMBOO_W", "type": "bamboo_clump", "center": [-3.6, 4.0, 0], "radius": 1.6, "count": 26, "height": 7.5},
+    {"id": "BAMBOO_W2", "type": "bamboo_clump", "center": [-4.2, 9.2, 0], "radius": 1.4, "count": 22, "height": 7.0},
+    {"id": "BAMBOO_E", "type": "bamboo_clump", "center": [7.8, 2.4, 0], "radius": 1.5, "count": 22, "height": 6.5},
+    {"id": "FENCE_POSTS_01", "type": "bamboo_posts", "from": [1.7, 1.2], "to": [1.7, 4.2], "spacing": 0.45, "height": 0.9},
+    {"id": "YARD_WALL_S_W", "type": "wall", "from": [-0.85, 12], "to": [-6, 12], "height": 1.3, "thickness": 0.25, "material": "lime_wall"},
+    {"id": "YARD_WALL_S_E", "type": "wall", "from": [0.85, 12], "to": [6, 12], "height": 1.3, "thickness": 0.25, "material": "lime_wall"},
+    {"id": "YARD_WALL_W", "type": "wall", "from": [-6, 12], "to": [-6, 24.5], "height": 1.3, "thickness": 0.25, "material": "lime_wall"},
+    {"id": "YARD_WALL_E", "type": "wall", "from": [6, 12], "to": [6, 24.5], "height": 1.3, "thickness": 0.25, "material": "lime_wall"},
+    {"id": "YARD_GATE_01", "type": "yard_gate", "center": [0, 12, 0], "heading": 0, "clear_width": 1.6, "height": 1.9, "leaf_count": 2, "material": "wood", "open_deg": 70,
+      "anchors": {"outside": [0, 11.2, 0], "inside": [0, 12.8, 0], "mother_mark": [0.3, 12.6, 0]}},
+    {"id": "YARD_01", "type": "brick_yard", "min": [-5.85, 12.15], "max": [5.85, 17.0], "material": "brick_yard"},
+    {"id": "JAR_01", "type": "water_jar", "center": [-3.2, 16.4, 0], "radius": 0.45, "height": 0.85, "material": "earthenware", "mark": "vệt vôi phía đông"},
+    {"id": "HOUSE_01", "type": "house_three_bay", "min": [-4.0, 18.0], "max": [4.0, 24.0], "floor_z": 0.15, "wall_height": 2.9, "ridge_height": 5.4,
+      "porch_depth": 1.2, "columns": [[-4.0, 16.9], [-1.35, 16.9], [1.35, 16.9], [4.0, 16.9]], "material": "lime_wall", "frame_material": "wood_dark", "roof_material": "roof_tile",
+      "door_opening": {"wall": "front", "center_x": 0.0, "width": 1.25, "height": 2.15},
+      "windows": [{"wall": "back", "center_x": -1.6, "sill": 0.95, "width": 1.0, "height": 0.9}, {"wall": "front", "center_x": -2.7, "sill": 1.0, "width": 0.9, "height": 0.8}, {"wall": "front", "center_x": 2.7, "sill": 1.0, "width": 0.9, "height": 0.8}],
+      "anchors": {"porch": [0, 17.4, 0.15], "center": [0, 21.0, 0.15], "under_window": [-1.6, 23.3, 0.15]}},
+    {"id": "DOOR_01", "type": "door_hinged", "threshold": [0.0, 18.0, 0.15], "heading": 0, "clear_width": 1.25, "clear_height": 2.15, "thickness": 0.06,
+      "hinge_side": "west", "swing": "inward", "max_open_deg": 100, "sill_height": 0.06, "material": "wood",
+      "latch": {"type": "lift_bar", "x": 0.18, "z": 1.05, "lift_m": 0.06},
+      "anchors": {"outside": [0.0, 17.25, 0.15], "threshold": [0.0, 18.0, 0.15], "inside": [0.0, 18.8, 0.15], "latch_outside": [0.18, 17.92, 1.2], "push_point": [0.35, 17.95, 1.15]},
+      "state_default": {"open_deg": 0, "latched": true}},
+    {"id": "TABLE_01", "type": "table", "center": [1.3, 20.4, 0.15], "size": [1.2, 0.7], "top_z": 0.95, "material": "wood",
+      "anchors": {"stand": [1.25, 19.72, 0.15], "top_lamp": [1.1, 20.32, 0.95]}},
+    {"id": "CHAIR_01", "type": "chair_rattan", "center": [-1.5, 21.5, 0.15], "heading": -35, "material": "rattan",
+      "anchors": {"front": [-1.1, 20.95, 0.15]}},
+    {"id": "ALTAR_01", "type": "altar_cabinet", "center": [0, 23.55, 0.15], "size": [1.8, 0.55], "height": 1.05, "material": "wood_dark"},
+    {"id": "BED_01", "type": "plank_bed", "center": [3.0, 22.4, 0.15], "size": [1.6, 1.9], "height": 0.45, "material": "wood"}
+  ],
+  "props": [
+    {"id": "LAMP_01", "type": "oil_lamp", "grip": [0, 0, 0.27], "base": [0, 0, 0], "height": 0.3, "light": {"color": "#ffb35c", "intensity": 6.0, "distance": 7.5, "flicker": 0.08},
+      "default_location": "TABLE_01.top_lamp"}
+  ],
+  "lighting_presets": {
+    "night_oil_lamp": {"sky_top": "#0b1424", "sky_horizon": "#24324a", "fog": {"color": "#1a2333", "near": 12, "far": 55},
+      "moon": {"dir_heading": 210, "elevation": 38, "color": "#a9bde0", "intensity": 1.7}, "ambient": {"color": "#7489ad", "intensity": 0.9}, "exposure": 1.5},
+    "day_morning": {"sky_top": "#8fb6d8", "sky_horizon": "#e8dcc4", "fog": {"color": "#d8d4c6", "near": 20, "far": 90},
+      "sun": {"dir_heading": 120, "elevation": 24, "color": "#ffe2b8", "intensity": 2.6}, "ambient": {"color": "#c7cfd8", "intensity": 0.55}, "exposure": 1.0}
+  },
+  "walk": {"eye_height": 1.6, "radius": 0.28, "step_height": 0.2, "spawn": {"pos": [0, -4.0, 0], "heading": 0},
+    "safe_points": [{"id": "SAFE_GATE", "pos": [0, -2.0, 0], "heading": 0}, {"id": "SAFE_YARD", "pos": [0, 14.5, 0], "heading": 0}, {"id": "SAFE_HOUSE", "pos": [0, 20.5, 0.15], "heading": 180}]},
+  "locations": [
+    {"id": "GATE_01", "label": "Cổng làng", "view": {"pos": [0, -5.5, 1.6], "heading": 0}},
+    {"id": "WELL_01", "label": "Giếng và cây đa", "view": {"pos": [0.6, 5.2, 1.6], "heading": -40}},
+    {"id": "YARD_01", "label": "Sân gạch", "view": {"pos": [0, 13.2, 1.6], "heading": 0}},
+    {"id": "DOOR_01", "label": "Cửa nhà", "view": {"pos": [0, 16.4, 1.6], "heading": 0}},
+    {"id": "HOUSE_01", "label": "Trong nhà", "view": {"pos": [0.4, 22.6, 1.75], "heading": 180}}
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "studio.shot/1",
+  "shot_id": "VS01_YARD_TO_HOUSE",
+  "purpose": "VS01: máy đi từ sân qua cửa thật vào nhà rồi quay ngược nhìn ra sân (10 s)",
+  "set_path": "sets/STUDIO-01/set.json",
+  "set_version": "1.0.0",
+  "fps": 24,
+  "frames": [
+    0,
+    240
+  ],
+  "lighting": "night_oil_lamp",
+  "camera": {
+    "rig": "dolly",
+    "keys": [
+      {
+        "f": 0,
+        "pos": [
+          0.9,
+          12.7,
+          1.6
+        ],
+        "look": [
+          0.0,
+          18.0,
+          1.5
+        ],
+        "focal_mm": 22
+      },
+      {
+        "f": 70,
+        "pos": [
+          0.2,
+          16.0,
+          1.55
+        ],
+        "look": [
+          0.0,
+          19.5,
+          1.3
+        ],
+        "focal_mm": 26
+      },
+      {
+        "f": 120,
+        "pos": [
+          0.05,
+          18.0,
+          1.55
+        ],
+        "look": [
+          0.6,
+          21.5,
+          1.1
+        ],
+        "focal_mm": 24
+      },
+      {
+        "f": 165,
+        "pos": [
+          0.35,
+          19.6,
+          1.55
+        ],
+        "look": [
+          1.2,
+          20.4,
+          0.95
+        ],
+        "focal_mm": 24
+      },
+      {
+        "f": 205,
+        "pos": [
+          0.55,
+          20.6,
+          1.55
+        ],
+        "look": [
+          -1.4,
+          21.0,
+          0.9
+        ],
+        "focal_mm": 24
+      },
+      {
+        "f": 240,
+        "pos": [
+          0.5,
+          21.4,
+          1.6
+        ],
+        "look": [
+          0.0,
+          14.0,
+          1.25
+        ],
+        "focal_mm": 24
+      }
+    ]
+  },
+  "door": [
+    {
+      "f": 0,
+      "open_deg": 0,
+      "lift": 0,
+      "latched": true
+    },
+    {
+      "f": 18,
+      "open_deg": 0,
+      "lift": 0,
+      "latched": true
+    },
+    {
+      "f": 34,
+      "open_deg": 0,
+      "lift": 1,
+      "latched": false
+    },
+    {
+      "f": 82,
+      "open_deg": 88,
+      "lift": 1,
+      "latched": false
+    }
+  ],
+  "lamp": [
+    {
+      "f": 0,
+      "lit": true,
+      "at": "TABLE_01.top_lamp"
+    }
+  ],
+  "stills": {
+    "outside": 0,
+    "threshold": 120,
+    "inside": 165,
+    "reverse": 240
+  }
+}

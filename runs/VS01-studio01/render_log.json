@@ -1,0 +1,105 @@
+{
+  "shot_id": "VS01_YARD_TO_HOUSE",
+  "mode": "shot",
+  "status": "ok",
+  "error": null,
+  "shot_path": "studio/virtual/tests/shots/VS01_yard_to_house.json",
+  "shot_sha256": "89d7f66a89ba48a158588fe34fe199a9c12f14f46fbb820d4b689ee4514c0b2c",
+  "set_path": "sets/STUDIO-01/set.json",
+  "set_sha256": "7cebbdd35475d90115e57ff39dca7efa8cbc695b98b323412f8a0afc0843d196",
+  "params": {
+    "width": 960,
+    "height": 540,
+    "quality": "high",
+    "fps": 24,
+    "step": 1,
+    "start": 0,
+    "end": 240,
+    "jobs": 3,
+    "resume": false,
+    "video": "../VS01_yard_to_house.mp4",
+    "lighting": "night_oil_lamp"
+  },
+  "timing": {
+    "startup_s": [
+      0.667,
+      0.682,
+      0.672
+    ],
+    "startup_max_s": 0.682,
+    "avg_frame_s": 0.291,
+    "wall_per_frame_s": 0.108,
+    "total_s": 29.65,
+    "render_wall_s": 25.84
+  },
+  "memory": {
+    "node_rss_peak_mb": 164.1,
+    "browser_main_rss_peak_mb": null,
+    "browser_tree_rss_peak_mb": null,
+    "ps_available": null
+  },
+  "frames": {
+    "requested": 240,
+    "rendered": 240,
+    "skipped": 0
+  },
+  "stats": {
+    "triangles": 40942,
+    "meshes": 461
+  },
+  "versions": {
+    "three": "0.170.0",
+    "chromium": "158.0.8127.88",
+    "playwright": "1.63.0",
+    "node": "v22.23.5",
+    "platform": "linux-x64"
+  },
+  "video": {
+    "path": "/home/user/ai-film-production-studio/runs/VS01-studio01/VS01_yard_to_house.mp4",
+    "ffmpeg_args": [
+      "-y",
+      "-nostdin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-framerate",
+      "24/1",
+      "-start_number",
+      "0",
+      "-i",
+      "/home/user/ai-film-production-studio/runs/VS01-studio01/frames/frame_%06d.png",
+      "-vf",
+      "scale=w=trunc(iw/2)*2:h=trunc(ih/2)*2:out_color_matrix=bt709:out_range=tv",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-movflags",
+      "+faststart",
+      "/home/user/ai-film-production-studio/runs/VS01-studio01/VS01_yard_to_house.mp4"
+    ],
+    "encode_s": 3.24,
+    "expected_frames": 240,
+    "probe": {
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "nb_read_frames": "240"
+    },
+    "frame_count": 240,
+    "frame_count_ok": true
+  },
+  "started_at": "2026-12-16T05:01:05.231Z",
+  "finished_at": "2026-12-16T05:01:34.881Z"
+}

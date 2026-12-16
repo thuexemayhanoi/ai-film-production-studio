@@ -8,3 +8,9 @@ runtime/
 renders/
 *.cache
 __pycache__/
+
+# Phim trường 3D (studio/virtual): phụ thuộc và khung render không vào Git
+studio/virtual/node_modules/
+runs/VS*/frames/
+runs/VS*/**/*.mp4
+runs/VS*/**/frames_*/
