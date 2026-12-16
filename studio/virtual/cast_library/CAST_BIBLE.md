@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 45, QA_FAILED 5
+Trạng thái: PLANNED 40, QA_FAILED 10
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -15,11 +15,11 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 | [A03](profiles/A03.md) | `A03` | Đạt | M | 27 | stocky | thợ xây | Quốc Tuấn +0.0 | QA_FAILED |
 | [A04](profiles/A04.md) | `A04` | Phong | M | 19 | slim | phụ quán, chạy xe ôm | Adam bựa -0.5 | QA_FAILED |
 | [A05](profiles/A05.md) | `MAI` | Mai | F | 22 | slim | con gái út, ở nhà chăm mẹ | Trúc Ly +0.0 | QA_FAILED |
-| [A06](profiles/A06.md) | `A06` | Lan | F | 25 | average | cô giáo trường làng | Đoan Trang +0.6 | PLANNED |
-| [A07](profiles/A07.md) | `A07` | Hà | F | 20 | slim | công nhân may | Ngọc Trân +0.0 | PLANNED |
-| [A08](profiles/A08.md) | `A08` | Thảo | F | 27 | average | y tá trạm xá | Mai Anh -0.3 | PLANNED |
-| [A09](profiles/A09.md) | `CHU_TRUNG` | Chú Trung | M | 48 | stocky | trưởng thôn | Phạm Tuyên +0.0 | PLANNED |
-| [A10](profiles/A10.md) | `A10` | Bác Hùng | M | 52 | heavy | chủ quán nước đầu làng | Quang Sơn +0.0 | PLANNED |
+| [A06](profiles/A06.md) | `A06` | Lan | F | 25 | average | cô giáo trường làng | Đoan Trang +0.6 | QA_FAILED |
+| [A07](profiles/A07.md) | `A07` | Hà | F | 20 | slim | công nhân may | Ngọc Trân +0.0 | QA_FAILED |
+| [A08](profiles/A08.md) | `A08` | Thảo | F | 27 | average | y tá trạm xá | Mai Anh -0.3 | QA_FAILED |
+| [A09](profiles/A09.md) | `CHU_TRUNG` | Chú Trung | M | 48 | stocky | trưởng thôn | Phạm Tuyên +0.0 | QA_FAILED |
+| [A10](profiles/A10.md) | `A10` | Bác Hùng | M | 52 | heavy | chủ quán nước đầu làng | Quang Sơn +0.0 | QA_FAILED |
 | [A11](profiles/A11.md) | `A11` | Anh Sáu | M | 42 | athletic | thợ mộc | Minh Đức +0.0 | PLANNED |
 | [A12](profiles/A12.md) | `A12` | Chú Bình | M | 55 | slim | cán bộ xã về hưu | Đức Trí +0.0 | PLANNED |
 | [A13](profiles/A13.md) | `CO_TRUNG` | Cô Trung (vợ trưởng thôn) | F | 45 | average | nội trợ, bán tạp hóa | Đoan Trang -1.0 | PLANNED |

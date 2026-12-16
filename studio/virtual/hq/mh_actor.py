@@ -675,6 +675,20 @@ def build(aid, spec):
     s = HumanService.get_default_deserialization_settings()
     s["clothes_deep_search"] = False; s["bodypart_deep_search"] = True; s["subdiv_levels"] = 1
     body = HumanService.deserialize_from_mhm(str(mhm), s)
+    if spec.get("height_m"):  # hiệu chỉnh chiều cao thật (macro Height của MakeHuman phụ thuộc tuổi/giới, không tuyến tính)
+        for it in range(3):
+            dg = bpy.context.evaluated_depsgraph_get(); em = body.evaluated_get(dg).to_mesh()
+            hz = max((body.matrix_world @ v.co).z for v in em.vertices) - min((body.matrix_world @ v.co).z for v in em.vertices)
+            body.evaluated_get(dg).to_mesh_clear()
+            if abs(hz - spec["height_m"]) < 0.012:
+                break
+            spec["macro"]["height"] = max(0.0, min(1.0, spec["macro"]["height"] + (spec["height_m"] - hz) / 1.9))
+            for o in list(bpy.data.objects):
+                bpy.data.objects.remove(o)
+            bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+            mhm.write_text(make_mhm(aid, spec))
+            body = HumanService.deserialize_from_mhm(str(mhm), s)
+        print(f"[mh_actor] {aid}: cao {hz:.3f} m (đích {spec['height_m']}), macro height {spec['macro']['height']:.3f}")
     FaceService.load_targets(body, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
     FaceService.interpolate_targets(body)
     rig = body.parent

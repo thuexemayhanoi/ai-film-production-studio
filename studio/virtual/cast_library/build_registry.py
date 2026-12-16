@@ -148,7 +148,7 @@ LOOK = {
 }
 
 FACE_GROUPS = ("head", "nose", "mouth", "eyes", "chin", "cheek", "forehead", "ears", "eyebrows")
-BUILD = {"slim": (0.36, 0.30), "average": (0.5, 0.5), "stocky": (0.78, 0.74), "heavy": (0.5, 0.95),
+BUILD = {"slim": (0.36, 0.30), "average": (0.5, 0.5), "stocky": (0.78, 0.74), "heavy": (0.5, 1.0),
          "frail": (0.22, 0.22), "athletic": (0.92, 0.42)}  # (muscle, weight) — vòng 2: nới rộng để dáng đọc được
 # modifier thân theo dáng (cộng thêm, MakeHuman target CC0)
 BUILD_MODS = {  # vòng 3: mạnh hơn — áo bà ba rộng che thân, dáng phải đọc qua vai, cổ, tay, mặt
@@ -161,7 +161,9 @@ BUILD_MODS = {  # vòng 3: mạnh hơn — áo bà ba rộng che thân, dáng ph
                "torso/measure-shoulder-dist-decr|measure-shoulder-dist-incr": 0.6, "head/head-fat-decr|head-fat-incr": 0.35,
                "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.5, "arms/l-upperarm-fat-decr|l-upperarm-fat-incr": 0.5,
                "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.5},
-    "heavy": {"stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.6, "head/head-fat-decr|head-fat-incr": 0.7,
+    "heavy": {"stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.75, "torso/torso-scale-depth-decr|torso-scale-depth-incr": 0.6,
+              "hip/hip-scale-horiz-decr|hip-scale-horiz-incr": 0.4, "arms/l-upperarm-fat-decr|l-upperarm-fat-incr": 0.7,
+              "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.7, "head/head-fat-decr|head-fat-incr": 0.7,
               "neck/neck-double-decr|neck-double-incr": 0.7, "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.6},
     "frail": {"head/head-fat-decr|head-fat-incr": -0.5, "torso/torso-scale-horiz-decr|torso-scale-horiz-incr": -0.35,
               "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.4},
@@ -284,7 +286,7 @@ def hq_spec(row, look):
     spec = {"macro": {"gender": 1.0 if sex == "M" else 0.0, "age": round(age_macro(y), 4), "muscle": mus,
                       "weight": wei, "height": round(height_macro(h, sex, y), 3), "proportions": 0.5},
             "skin": skin_for(sex, y), "eyes": "high-poly", "eye_mat": "brown",
-            "eyebrows": brow_for(cid, sex, look.get("brow", "")), "eyelashes": "eyelashes02" if sex == "F" else "eyelashes01"}
+            "eyebrows": brow_for(cid, sex, look.get("brow", "")), "height_m": h, "eyelashes": "eyelashes02" if sex == "F" else "eyelashes01"}
     if look.get("hair"):
         g = look.get("hair_grey", 0.0)
         base = (0.035, 0.028, 0.024)

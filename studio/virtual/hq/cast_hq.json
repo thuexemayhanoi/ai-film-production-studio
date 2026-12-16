@@ -135,6 +135,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow002",
+   "height_m": 1.7,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -215,6 +216,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 1.68,
    "eyelashes": "eyelashes01",
    "hair": "short02",
    "hair_tint": [
@@ -298,6 +300,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow009",
+   "height_m": 1.72,
    "eyelashes": "eyelashes01",
    "hair": "short01",
    "hair_tint": [
@@ -387,6 +390,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow008",
+   "height_m": 1.66,
    "eyelashes": "eyelashes01",
    "hair": "short03",
    "hair_tint": [
@@ -462,6 +466,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.6,
    "eyelashes": "eyelashes02",
    "hair": "bob02",
    "hair_tint": [
@@ -536,6 +541,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.56,
    "eyelashes": "eyelashes02",
    "hair": "braid01",
    "hair_tint": [
@@ -606,6 +612,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.62,
    "eyelashes": "eyelashes02",
    "hair": "bob01",
    "hair_tint": [
@@ -671,7 +678,7 @@
     "gender": 1.0,
     "age": 0.7077,
     "muscle": 0.5,
-    "weight": 0.95,
+    "weight": 1.0,
     "height": 0.467,
     "proportions": 0.5
    },
@@ -679,6 +686,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow012",
+   "height_m": 1.65,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -733,7 +741,11 @@
     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.3,
     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
-    "stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.6,
+    "stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.75,
+    "torso/torso-scale-depth-decr|torso-scale-depth-incr": 0.6,
+    "hip/hip-scale-horiz-decr|hip-scale-horiz-incr": 0.4,
+    "arms/l-upperarm-fat-decr|l-upperarm-fat-incr": 0.7,
+    "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.7,
     "head/head-fat-decr|head-fat-incr": 0.7,
     "neck/neck-double-decr|neck-double-incr": 0.7,
     "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.6
@@ -767,6 +779,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow002",
+   "height_m": 1.7,
    "eyelashes": "eyelashes01",
    "hair": "short03",
    "hair_tint": [
@@ -856,6 +869,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow008",
+   "height_m": 1.63,
    "eyelashes": "eyelashes01",
    "hair": "short01",
    "hair_tint": [
@@ -939,6 +953,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow007",
+   "height_m": 1.55,
    "eyelashes": "eyelashes02",
    "hair": "bob02",
    "hair_tint": [
@@ -1015,6 +1030,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.57,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -1083,7 +1099,7 @@
     "gender": 0.0,
     "age": 0.6923,
     "muscle": 0.5,
-    "weight": 0.95,
+    "weight": 1.0,
     "height": 0.433,
     "proportions": 0.5
    },
@@ -1091,6 +1107,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.54,
    "eyelashes": "eyelashes02",
    "hair": "bob01",
    "hair_tint": [
@@ -1137,7 +1154,11 @@
     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.343,
     "chin/chin-width-decr|chin-width-incr": -0.15,
     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.3,
-    "stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.6,
+    "stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.75,
+    "torso/torso-scale-depth-decr|torso-scale-depth-incr": 0.6,
+    "hip/hip-scale-horiz-decr|hip-scale-horiz-incr": 0.4,
+    "arms/l-upperarm-fat-decr|l-upperarm-fat-incr": 0.7,
+    "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.7,
     "head/head-fat-decr|head-fat-incr": 0.7,
     "neck/neck-double-decr|neck-double-incr": 0.7,
     "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.6
@@ -1170,6 +1191,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow002",
+   "height_m": 1.58,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -1252,6 +1274,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.48,
    "eyelashes": "eyelashes02",
    "hair": "bob01",
    "hair_tint": [
@@ -1327,6 +1350,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow007",
+   "height_m": 1.45,
    "eyelashes": "eyelashes02",
    "hair": "braid01",
    "hair_tint": [
@@ -1404,6 +1428,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 1.2,
    "eyelashes": "eyelashes01",
    "hair": "short01",
    "hair_tint": [
@@ -1474,6 +1499,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 1.3,
    "eyelashes": "eyelashes01",
    "hair": "short02",
    "hair_tint": [
@@ -1545,6 +1571,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.15,
    "eyelashes": "eyelashes02",
    "hair": "ponytail01",
    "hair_tint": [
@@ -1613,6 +1640,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.36,
    "eyelashes": "eyelashes02",
    "hair": "braid01",
    "hair_tint": [
@@ -1684,6 +1712,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow009",
+   "height_m": 1.62,
    "eyelashes": "eyelashes01",
    "hair": "short03",
    "hair_tint": [
@@ -1753,6 +1782,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.52,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -1827,6 +1857,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow012",
+   "height_m": 1.64,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -1907,6 +1938,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 1.68,
    "eyelashes": "eyelashes01",
    "modifiers": {
     "head/head-triangular": 0.659,
@@ -1977,6 +2009,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.56,
    "eyelashes": "eyelashes02",
    "hair": "ponytail01",
    "hair_tint": [
@@ -2044,7 +2077,7 @@
     "gender": 0.0,
     "age": 0.7692,
     "muscle": 0.5,
-    "weight": 0.95,
+    "weight": 1.0,
     "height": 0.3,
     "proportions": 0.5
    },
@@ -2052,6 +2085,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow004",
+   "height_m": 1.5,
    "eyelashes": "eyelashes02",
    "hair": "bob02",
    "hair_tint": [
@@ -2099,7 +2133,11 @@
     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.629,
     "chin/chin-width-decr|chin-width-incr": -0.15,
     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.3,
-    "stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.6,
+    "stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.75,
+    "torso/torso-scale-depth-decr|torso-scale-depth-incr": 0.6,
+    "hip/hip-scale-horiz-decr|hip-scale-horiz-incr": 0.4,
+    "arms/l-upperarm-fat-decr|l-upperarm-fat-incr": 0.7,
+    "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.7,
     "head/head-fat-decr|head-fat-incr": 0.7,
     "neck/neck-double-decr|neck-double-incr": 0.7,
     "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.6
@@ -2133,6 +2171,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow009",
+   "height_m": 1.69,
    "eyelashes": "eyelashes01",
    "hair": "short02",
    "hair_tint": [
@@ -2220,6 +2259,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow007",
+   "height_m": 1.53,
    "eyelashes": "eyelashes02",
    "hair": "bob01",
    "hair_tint": [
@@ -2294,6 +2334,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow008",
+   "height_m": 1.66,
    "eyelashes": "eyelashes01",
    "hair": "short01",
    "hair_tint": [
@@ -2381,6 +2422,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow002",
+   "height_m": 1.62,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -2464,6 +2506,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow009",
+   "height_m": 1.74,
    "eyelashes": "eyelashes01",
    "hair": "short03",
    "hair_tint": [
@@ -2538,6 +2581,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow005",
+   "height_m": 1.63,
    "eyelashes": "eyelashes02",
    "hair": "bob02",
    "hair_tint": [
@@ -2608,6 +2652,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.6,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -2697,6 +2742,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.62,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -2780,6 +2826,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.61,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -2858,6 +2905,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow004",
+   "height_m": 1.58,
    "eyelashes": "eyelashes02",
    "hair": "bob01",
    "hair_tint": [
@@ -2949,6 +2997,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 1.58,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -3042,6 +3091,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.46,
    "eyelashes": "eyelashes02",
    "hair": "bob01",
    "hair_tint": [
@@ -3124,6 +3174,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.18,
    "eyelashes": "eyelashes02",
    "hair": "bob02",
    "hair_tint": [
@@ -3209,6 +3260,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.6,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -3291,6 +3343,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 1.92,
    "eyelashes": "eyelashes01",
    "modifiers": {
     "head/head-triangular": 0.48,
@@ -3363,6 +3416,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
+   "height_m": 1.58,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -3452,6 +3506,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow012",
+   "height_m": 1.66,
    "eyelashes": "eyelashes01",
    "hair": "short04",
    "hair_tint": [
@@ -3536,6 +3591,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
+   "height_m": 1.57,
    "eyelashes": "eyelashes02",
    "hair": "long01",
    "hair_tint": [
@@ -3616,6 +3672,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow001",
+   "height_m": 2.05,
    "eyelashes": "eyelashes01",
    "modifiers": {
     "head/head-square": 0.757,
@@ -3704,6 +3761,7 @@
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow009",
+   "height_m": 1.85,
    "eyelashes": "eyelashes01",
    "modifiers": {
     "head/head-invertedtriangular": 0.846,
