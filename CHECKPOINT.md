@@ -90,6 +90,8 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 
    Lô 9 (D05–D09) QA_FAILED (2–5). Sửa sau lô 9: ma không mặt D08 làm phẳng vùng mặt trên lưới shape key (`faceless_smooth`, tắt key biểu cảm, ẩn răng/lưỡi); D07 chết đuối: tóc dài bết + `fx.wet` (mọi vật liệu ướt); trẻ dưới 12 đầu to hơn, tỉ lệ không lý tưởng hoá; D06 bà cụ búi tóc; bóng đen D09 bỏ lớp chân râu (vệt sáng ở cằm).
 
+   Lô 10 (D10–D14) QA_FAILED (2–5): sai hồ sơ là lỗi chính. Sửa sau lô 10: D10 chết đuối `fx.wet`; D11 quan lại: búi tó + khăn xếp lĩnh đen, ma trong suốt nam nay mọc râu; D12 bị nhập: mắt đen, quầng mắt, nét mặt lệch (`fx.bake_keys`); D13 biến dạng thật trên lưới (`fx.warp`, `warp_head`: nửa mặt xệ, sọ lệch, hàm dài lệch, mắt/mày/răng theo cùng trường) + tay, ngón dài; khăn/nón dựng SAU fx (đặc, không nhận alpha ma).
+
    Đã thử nhưng bỏ: lớp phủ bóng giác mạc (làm tròng nâu ngả xanh xám).
    Bẫy hệ hạt đã gặp:
    - phải cấu hình đủ thông số trước khi gắn vào modifier;

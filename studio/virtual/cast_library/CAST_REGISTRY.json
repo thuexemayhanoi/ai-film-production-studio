@@ -8335,7 +8335,8 @@
       0.55,
       0.5,
       0.06
-     ]
+     ],
+     "wet": true
     },
     "facial_hair": "none"
    },
@@ -8343,9 +8344,73 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D10.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:30",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Da trắng bột như thạch cao, không có lỗ chân lông, không có ven xanh. Không có dấu hiệu người chết đuối: không ướt, không tái xanh, không trương phù.",
+     "Tóc khô, phồng, sợi thô dạng card. Đường chân tóc lộ mảng da đầu lởm chởm. Tóc không bết nước, trái với hồ sơ vong hồn bên sông.",
+     "Áo và váy là hai khối rời. Ở eo có khe hở và gờ thô, váy như ống trụ cứng, không rủ.",
+     "Biểu cảm sợ hãi chỉ là mở to mắt và nhe răng. Hàm răng phẳng như dải trắng, không có nướu hay độ sâu khoang miệng.",
+     "Khẩu hình 'a': khoang miệng hồng phẳng, chỉ thấy 2 răng dưới, không có răng trên và lưỡi.",
+     "Tay cứng tư thế A, ngón tay xòe đều như ma-nơ-canh.",
+     "Mặt bầu, má phúng phính, trông khoảng 18-20 tuổi chứ không phải 28.",
+     "Mặt gần như trùng hoàn toàn với D12."
+    ],
+    "fixes": [
+     "Thêm shader da ướt (specular cao, coat) và tông xanh xám tái, vân tĩnh mạch, môi tím.",
+     "Đổi tóc sang dạng bết ướt dính mặt và cổ, giảm volume, thêm độ bóng nước.",
+     "Dùng cloth sim cho váy liền một mảnh ướt dính người, xóa khe eo.",
+     "Thêm răng trên, nướu, lưỡi và khoang miệng tối dần. Sửa shape key cho môi trên.",
+     "Gọt mặt thon hơn, thêm nếp mắt và nếp mũi má cho đúng tuổi 28, phân biệt với D12."
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_10/D10_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 18:20",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:23",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D11",
@@ -8382,7 +8447,7 @@
     "eyebrows": "eyebrow012",
     "height_m": 1.66,
     "eyelashes": "eyelashes01",
-    "hair": "short04",
+    "hair": "ponytail01",
     "hair_tint": [
      0.035,
      0.028,
@@ -8450,8 +8515,9 @@
       "length": "none"
      }
     },
+    "hat": "khan_xep",
     "fx": {
-     "alpha": 0.25,
+     "alpha": 0.2,
      "skin_tint": [
       0.62,
       0.64,
@@ -8465,9 +8531,71 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D11.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:30",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 3,
+     "da_vat_lieu": 3,
+     "mat": 3,
+     "toc": 3,
+     "trang_phuc": 2,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Sai hồ sơ nặng: không có dấu hiệu nam 40 tuổi hay quan lại. Mặt nữ tính, mịn, không râu, không nếp nhăn.",
+     "Tóc chải ngược kiểu hiện đại hoặc bob. Không có búi tó, khăn xếp hay mũ cánh chuồn. Mép tóc cắt vuông như tấm nhựa.",
+     "Trang phục là áo và váy xanh hiện đại giống D10, không phải áo giao lĩnh hay bổ phục quan lại. Cổ áo rách viền đen lởm chởm, eo có khe hở.",
+     "Mắt đen đặc hoàn toàn, không có độ sâu, trông như lỗ thủng texture chứ không phải hốc mắt ma.",
+     "Có khuyên tai kim loại, không hợp vai.",
+     "Chấm đỏ lạ ở cằm trong ô khẩu hình (lỗi mesh hoặc texture).",
+     "Thân có ngực nữ, vai hẹp, không phải dáng nam average."
+    ],
+    "fixes": [
+     "Làm lại base nam: hàm vuông, gò mày, râu ria, nếp nhăn trán và rãnh mũi má.",
+     "Thêm búi tóc, khăn xếp hoặc mũ cánh chuồn, áo bào có bổ tử, đai lưng.",
+     "Mắt ma: giữ nhãn cầu đục trắng hoặc hốc tối có độ sâu, thay cho decal đen phẳng.",
+     "Xóa khuyên tai và chấm đỏ ở cằm. Sửa viền cổ áo."
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_10/D11_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 18:20",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:25",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D12",
@@ -8554,7 +8682,11 @@
      "chin/chin-width-decr|chin-width-incr": -0.15,
      "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.3,
      "head/head-fat-decr|head-fat-incr": -0.3,
-     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
+     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
+     "eyes/l-eye-bag-in|l-eye-bag-out": 1.0,
+     "eyes/r-eye-bag-in|r-eye-bag-out": 1.0,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 1.0,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 1.0
     },
     "outfit": {
      "shirt": {
@@ -8571,11 +8703,17 @@
     },
     "fx": {
      "skin_tint": [
-      0.6,
-      0.6,
-      0.58
+      0.56,
+      0.56,
+      0.55
      ],
-     "eye": "white"
+     "eye": "black",
+     "bake_keys": {
+      "mouthSmileLeft": 0.55,
+      "browDownRight": 0.6,
+      "eyeSquintLeft": 0.35,
+      "noseSneerRight": 0.3
+     }
     },
     "facial_hair": "none"
    },
@@ -8583,9 +8721,70 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D12.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:30",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Mặt gần như copy D10 (cùng mắt, mũi, miệng, tỷ lệ). Khán giả sẽ nhầm hai nhân vật.",
+     "Không có dấu hiệu bị nhập: mắt bình thường, da bình thường, không có quầng thâm hay biểu cảm bất thường.",
+     "Da bột trắng, không có SSS rõ, trông như búp bê sứ.",
+     "Tóc đỡ hơn D10 nhưng vẫn lộ chân tóc dạng răng cưa ở trán. Ở góc 3/4 tóc thành mảng đặc.",
+     "Khẩu hình 'a' và răng vẫn lỗi như D10 (thiếu răng trên, khoang phẳng).",
+     "Quần đen ống cứng, nếp vải ít. Tay cứng."
+    ],
+    "fixes": [
+     "Thay đổi cấu trúc mặt: mặt dài hơn, gò má cao, mắt sâu hơn.",
+     "Thêm trạng thái nhập: lòng trắng đỏ ngầu hoặc đồng tử co, quầng mắt thâm, môi khô nứt.",
+     "Thêm vân da, tàn nhang, độ ửng đỏ. Tăng SSS.",
+     "Xử lý hairline bằng sợi tóc con mịn."
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_10/D12_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 18:20",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:27",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D13",
@@ -8624,14 +8823,14 @@
     "eyelashes": "eyelashes01",
     "modifiers": {
      "head/head-square": 0.757,
-     "eyes/l-eye-scale-decr|l-eye-scale-incr": 0.049,
-     "eyes/r-eye-scale-decr|r-eye-scale-incr": 0.049,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": 1.0,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.8,
      "eyes/l-eye-push1-in|l-eye-push1-out": -0.96,
      "eyes/r-eye-push1-in|r-eye-push1-out": -0.96,
      "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.953,
      "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.953,
      "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": 0.894,
-     "eyes/l-eye-trans-down|l-eye-trans-up": 0.173,
+     "eyes/l-eye-trans-down|l-eye-trans-up": -1.0,
      "eyes/r-eye-trans-down|r-eye-trans-up": 0.173,
      "mouth/mouth-lowerlip-middle-down|mouth-lowerlip-middle-up": -1.0,
      "nose/nose-width2-decr|nose-width2-incr": 0.822,
@@ -8681,7 +8880,15 @@
      "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.4,
      "head/head-scale-vert-decr|head-scale-vert-incr": 0.9,
      "neck/neck-scale-vert-decr|neck-scale-vert-incr": 1.0,
-     "head/head-scale-horiz-decr|head-scale-horiz-incr": -0.6
+     "head/head-scale-horiz-decr|head-scale-horiz-incr": -0.6,
+     "head/head-angle-in|head-angle-out": 1.0,
+     "mouth/mouth-angles-down|mouth-angles-up": -1.0,
+     "arms/l-lowerarm-scale-vert-decr|l-lowerarm-scale-vert-incr": 1.0,
+     "arms/r-lowerarm-scale-vert-decr|r-lowerarm-scale-vert-incr": 1.0,
+     "arms/l-upperarm-scale-vert-decr|l-upperarm-scale-vert-incr": 0.6,
+     "arms/r-upperarm-scale-vert-decr|r-upperarm-scale-vert-incr": 0.6,
+     "hands/l-hand-fingers-length-decr|l-hand-fingers-length-incr": 1.0,
+     "hands/r-hand-fingers-length-decr|r-hand-fingers-length-incr": 1.0
     },
     "outfit": {
      "shirt": {
@@ -8701,7 +8908,8 @@
       0.42,
       0.44
      ],
-     "eye": "black"
+     "eye": "black",
+     "warp": 1.0
     },
     "facial_hair": "none"
    },
@@ -8709,9 +8917,71 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D13.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:30",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 2,
+     "da_vat_lieu": 3,
+     "mat": 3,
+     "toc": 5,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Hồ sơ là 'thực thể biến dạng méo mó' nhưng mặt và thân hoàn toàn bình thường, không có biến dạng nào.",
+     "Dáng frail không đạt: thân trông bình thường, hơi nữ tính, không gầy guộc hay lộ xương.",
+     "Đầu trọc nhẵn như ma-nơ-canh, không có texture da đầu hay nếp da.",
+     "Mắt đen phẳng như decal.",
+     "Chấm đỏ lạ ở cằm khi mở miệng.",
+     "Áo và váy rời nhau, có khe eo và mảnh vải hoặc clip lộ ra ở hông (ô nghiêng). Đồ đen nuốt hết chi tiết dưới ánh đêm.",
+     "Mặt dùng chung base với D11."
+    ],
+    "fixes": [
+     "Thêm biến dạng: kéo dài cổ, lệch hàm, mắt bất đối xứng, khớp ngón tay dài và cong.",
+     "Gầy hóa: xương đòn, xương sườn, má hóp, da căng bọc xương.",
+     "Texture da đầu có vết thâm, tĩnh mạch, sẹo.",
+     "Sửa khe eo, xóa chấm đỏ ở cằm, thêm rim light để đồ đen không mất form."
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_10/D13_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 18:20",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:28",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D14",
@@ -8831,9 +9101,71 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D14.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:30",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Sừng là hình nón xám đơn giản, cắm vào sọ không có chân sừng hay da bao quanh, trông như đạo cụ nhựa.",
+     "Da có texture tốt nhất batch nhưng tông cam đều, dưới đèn đêm bị cháy cam quá mức.",
+     "Dáng stocky chưa đạt: thân trung bình, vai và bụng không đậm.",
+     "Mắt đen phẳng, không có phản chiếu.",
+     "Biểu cảm sợ hãi khá nhất (mày nhướn), nhưng một con quỷ thì nên có vẻ đe dọa hơn là sợ.",
+     "Răng nhỏ đều như người thường, không có nanh. Khoang miệng nông.",
+     "Cổ áo rách lởm chởm giống lỗi mesh hơn là chủ ý. Áo ngắn tay và quần short trông như đồ ngủ hiện đại."
+    ],
+    "fixes": [
+     "Sculpt chân sừng mọc từ da, có vân và nứt. Đổi màu sừng ngà hoặc đen sừng.",
+     "Giảm saturation da, thêm vân và màu loang. Cân lại white balance ánh đèn dầu.",
+     "Tăng bụng, cổ dày, vai rộng cho đúng stocky.",
+     "Thêm nanh, mắt có đồng tử phát sáng mờ, trang phục hư cấu kiểu dân gian (khố, vải thô)."
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_10/D14_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 18:20",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:29",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:30",
+     "QA_FAILED"
+    ]
+   ]
   }
  ]
 }

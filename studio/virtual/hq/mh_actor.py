@@ -591,6 +591,54 @@ def link_mouth_keys(body):
     print(f"[mouth] {body.name}: {n} driver răng/lưỡi theo thân")
 
 
+def warp_head(body, rig, amount=1.0):
+    """Thực thể biến dạng (lô 10: modifier MakeHuman quá nhẹ, mặt/thân vẫn bình thường): biến dạng thẳng trên lưới,
+    cộng cùng độ dịch vào mọi shape key -> vẫn diễn được. Nửa mặt trái xệ xuống, sọ lệch nghiêng, hàm kéo dài lệch."""
+    kb = body.data.shape_keys.key_blocks
+    eye = rig.matrix_world @ rig.data.bones["eye.L"].head_local
+    eyer = rig.matrix_world @ rig.data.bones["eye.R"].head_local
+    cx = (eye.x + eyer.x) / 2; ez = eye.z
+    neck = rig.matrix_world @ rig.data.bones["neck01"].head_local
+    # vùng tính trên lưới đã áp shape key (lưới gốc tỉ lệ khác rig -> thử 1 không đỉnh nào lọt vùng)
+    vis = [m.show_viewport for m in body.modifiers]
+    for m in body.modifiers: m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    ev = body.evaluated_get(dg).to_mesh(); P = [v.co.copy() for v in ev.vertices]
+    body.evaluated_get(dg).to_mesh_clear()
+    for m, sv in zip(body.modifiers, vis): m.show_viewport = sv
+    def disp(p):
+        if p.z < neck.z + 0.05: return None
+        w = min(1.0, (p.z - neck.z - 0.05) / 0.08)
+        side = max(0.0, min(1.0, (p.x - cx) / 0.06 + 0.5))  # 1 = một bên mặt
+        d = Vector((0.0, 0.0, 0.0))
+        rz = p.z - ez
+        d.z -= 0.022 * side * math.exp(-(rz / 0.07) ** 2)                 # nửa mặt xệ
+        d.x += 0.018 * (rz / 0.12)                                          # sọ nghiêng lệch
+        if rz < -0.04: d.z -= 0.03 * min(1.0, (-0.04 - rz) / 0.06) * (0.6 + 0.8 * side)  # hàm kéo dài lệch
+        d.y += 0.006 * math.sin(p.x * 70 + p.z * 45)                        # mặt gợn lồi lõm
+        return d * w * amount
+    n = 0
+    for i, p in enumerate(P):
+        d = disp(p)
+        if d is None: continue
+        for k in kb:
+            k.data[i].co += d
+        n += 1
+    # mắt, mày, mi, răng, lưỡi đi cùng trường biến dạng (thử 1: nhãn cầu tách khỏi hốc mắt, mày lơ lửng)
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.parent != rig or o == body: continue
+        if not any(t in o.name.lower() for t in ("eye", "brow", "lash", "teeth", "tongue", "high-poly", "low-poly")): continue
+        ks = o.data.shape_keys.key_blocks if o.data.shape_keys else None
+        for i, v in enumerate(o.data.vertices):
+            d = disp(o.matrix_world @ (ks[0].data[i].co if ks else v.co))
+            if d is None: continue
+            if ks:
+                for k in ks: k.data[i].co += d
+            else:
+                v.co += d
+    print(f"[warp] {body.name}: biến dạng {n} đỉnh đầu")
+
+
 def faceless_smooth(body, rig, iters=70):
     """Ma không mặt (lô 9: vẫn thấy mũi, miệng, mí như mặt nạ thạch cao; biểu cảm sợ làm méo hình):
     làm mượt mạnh vùng mặt trước trên lưới đã áp shape key, cộng cùng độ dịch vào mọi key, rồi tắt key biểu cảm."""
@@ -645,24 +693,26 @@ def faceless_smooth(body, rig, iters=70):
     print(f"[faceless] {body.name}: làm phẳng {len(idx)} đỉnh mặt, tắt {n} key biểu cảm")
 
 
-def add_khan_van(aid, rig):
+def add_khan_van(aid, rig, dark=False):
     """Khăn vấn (khăn xếp quấn quanh đầu kiểu cô dâu xưa): vòng xuyến dẹt, vân xoắn chéo, gắn xương đầu."""
     hb = rig.data.bones["head"]
     top = rig.matrix_world @ hb.tail_local
     eye = rig.matrix_world @ rig.data.bones["eye.L"].head_local
     # ôm sát đầu ngang chân tóc trán (thử 1: đặt cao + to -> vòng hào quang lơ lửng)
-    zc = eye.z + (top.z - eye.z) * 0.52
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.07, minor_radius=0.024, major_segments=64, minor_segments=16,
+    zc = eye.z + (top.z - eye.z) * (0.45 if dark else 0.52)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.078 if dark else 0.07, minor_radius=0.026 if dark else 0.024,
+                                     major_segments=64, minor_segments=16,
                                      location=(top.x, top.y + 0.022, zc), rotation=(math.radians(-20), 0, 0))
     k = bpy.context.object; k.name = f"{aid}.khan_van"; k.scale = (1.0, 1.2, 1.3)  # dải vải dày ôm đầu, không phải vành dẹt
     mat = bpy.data.materials.new(f"{aid}_khan_van"); mat.use_nodes = True; nt = mat.node_tree
-    b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.45
-    if "Sheen Weight" in b.inputs: b.inputs["Sheen Weight"].default_value = 0.4
+    b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.75 if dark else 0.45
+    if "Sheen Weight" in b.inputs: b.inputs["Sheen Weight"].default_value = 0.0 if dark else 0.4  # lĩnh đen: hết ánh bạc
     tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"
     wv.bands_direction = "DIAGONAL"; wv.inputs["Scale"].default_value = 9.0; wv.inputs["Distortion"].default_value = 1.5
     nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.25, 0.02, 0.03, 1); ramp.color_ramp.elements[1].color = (0.55, 0.08, 0.07, 1)
+    c0, c1 = ((0.012, 0.011, 0.012, 1), (0.05, 0.045, 0.045, 1)) if dark else ((0.25, 0.02, 0.03, 1), (0.55, 0.08, 0.07, 1))
+    ramp.color_ramp.elements[0].color = c0; ramp.color_ramp.elements[1].color = c1  # khăn xếp quan: lĩnh đen
     nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
     bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.4
     nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
@@ -675,8 +725,8 @@ def add_khan_van(aid, rig):
 
 def add_hat(aid, rig, kind):
     """Nón lá: chóp nón dựng thủ tục (lá cọ đan = vân sọc + bump), gắn xương đầu."""
-    if kind == "khan_van":
-        return add_khan_van(aid, rig)
+    if kind in ("khan_van", "khan_xep"):
+        return add_khan_van(aid, rig, dark=kind == "khan_xep")
     if kind != "non_la":
         return None
     hb = rig.data.bones["head"]
@@ -785,6 +835,11 @@ def apply_fx(aid, rig, body, spec):
             if k in kb:
                 kb[k].value = 1.0; kb[k].slider_max = max(kb[k].slider_max, 1.0)
         faceless_smooth(body, rig)
+    if fx.get("warp"):
+        warp_head(body, rig, fx["warp"])
+    for k, v in (fx.get("bake_keys") or {}).items():  # nét mặt nướng sẵn (người bị nhập: lệch, bất thường)
+        if k in kb:
+            kb[k].value = v
     if fx.get("eye") == "white":
         spec_hsv = [0.5, 0.0, 1.6]
         eye_tone(dict(spec, eye_hsv=spec_hsv))
@@ -1003,13 +1058,13 @@ def build(aid, spec):
         eye_tone(spec)
     clothes = make_outfit(aid, rig, body, dict(spec.get("outfit", {}), _male=spec["macro"]["gender"] > 0.5)) \
         if not spec.get("mh_clothes") else []
-    if spec.get("hat"):
-        add_hat(aid, rig, spec["hat"])
     apply_fx(aid, rig, body, spec)
+    if spec.get("hat"):  # sau fx: khăn/nón đặc, không nhận alpha + phát sáng của ma (lô 10: khăn xếp D11 bạc trắng)
+        add_hat(aid, rig, spec["hat"])
     darken_socks(spec)
     fx = spec.get("fx") or {}
-    if spec["macro"]["gender"] > 0.5 and spec["macro"]["age"] >= 0.45 and not fx.get("faceless") and not fx.get("alpha") \
-            and not fx.get("shadow"):  # lô 9: bóng đen D09 có vệt sáng ở cằm = lớp chân râu shader
+    if spec["macro"]["gender"] > 0.5 and spec["macro"]["age"] >= 0.45 and not fx.get("faceless") \
+            and not fx.get("shadow"):  # lô 10: ma trong suốt nam không râu đọc ra nữ -> cho mọc râu (vật liệu sợi riêng)  # lô 9: bóng đen D09 có vệt sáng ở cằm = lớp chân râu shader
         fh = spec.get("facial_hair", "stubble")
         # vòng 5: chân râu shader chỉ còn là bóng mờ dưới sợi thật (shader mạnh trông như vết bầm — Vision lô 4)
         add_stubble(body, rig, 0.3 if fh and os.environ.get("HQ_FACIAL_HAIR", "1") != "0" else 0.8)

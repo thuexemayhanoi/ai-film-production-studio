@@ -138,16 +138,32 @@ LOOK = {
                 fx=dict(faceless=True, skin_tint=[0.72, 0.72, 0.72])),
     "D09": dict(hair=None, brow="eyebrow001", shirt=("#050505", "ankle", "long"), trousers=None, fx=dict(shadow=True)),
     "D10": dict(hair="long01", brow="eyebrow011", shirt=("#3b4740", "ankle", "long"), trousers=None,
-                fx=dict(alpha=0.2, skin_tint=[0.45, 0.58, 0.56], eye="white", emit=[0.3, 0.55, 0.5, 0.06])),
-    "D11": dict(hair="short04", brow="eyebrow006", shirt=("#1d2a44", "ankle", "long"), trousers=None,
-                fx=dict(alpha=0.25, skin_tint=[0.62, 0.64, 0.68], eye="black")),
+                fx=dict(alpha=0.2, skin_tint=[0.45, 0.58, 0.56], eye="white", emit=[0.3, 0.55, 0.5, 0.06], wet=True)),  # lô 10: chết đuối phải ướt
+    # lô 10: không đọc ra nam/quan lại -> khăn xếp đen, chòm râu (ma trong suốt nay được mọc râu), mày đậm
+    "D11": dict(hair="ponytail01", brow="eyebrow006",  # búi tó của nam thời phong kiến dưới khăn xếp
+                shirt=("#1d2a44", "ankle", "long"), trousers=None, hat="khan_xep",
+                fx=dict(alpha=0.2, skin_tint=[0.62, 0.64, 0.68], eye="black")),
     "D12": dict(hair="long01", brow="eyebrow010", shirt=("#6b6157", "hip", "long"), trousers=("#1a1816", "long"),
-                fx=dict(skin_tint=[0.6, 0.6, 0.58], eye="white")),
+                # lô 10: không thấy dấu hiệu bị nhập -> mắt đen, quầng mắt sâu, nét mặt lệch (key nướng sẵn)
+                fx=dict(skin_tint=[0.56, 0.56, 0.55], eye="black",
+                        bake_keys={"mouthSmileLeft": 0.55, "browDownRight": 0.6, "eyeSquintLeft": 0.35, "noseSneerRight": 0.3}),
+                extra_mods={"eyes/l-eye-bag-in|l-eye-bag-out": 1.0, "eyes/r-eye-bag-in|r-eye-bag-out": 1.0,
+                            "eyes/l-eye-bag-decr|l-eye-bag-incr": 1.0, "eyes/r-eye-bag-decr|r-eye-bag-incr": 1.0}),
     "D13": dict(hair=None, brow="eyebrow001", shirt=("#1b1a18", "calf", "long"), trousers=None,
-                fx=dict(skin_tint=[0.42, 0.42, 0.44], eye="black"),
+                fx=dict(skin_tint=[0.42, 0.42, 0.44], eye="black", warp=1.0),
                 extra_mods={"head/head-scale-vert-decr|head-scale-vert-incr": 0.9, "neck/neck-scale-vert-decr|neck-scale-vert-incr": 1.0,
                             "head/head-scale-horiz-decr|head-scale-horiz-incr": -0.6,
-                            "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.8}),
+                            "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.8,
+                            # lô 10: "biến dạng" mà thân/mặt bình thường -> lệch trái phải mạnh, tay dài, ngón dài
+                            "eyes/l-eye-scale-decr|l-eye-scale-incr": 1.0, "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.8,
+                            "eyes/l-eye-trans-down|l-eye-trans-up": -1.0, "head/head-angle-in|head-angle-out": 1.0,
+                            "mouth/mouth-angles-down|mouth-angles-up": -1.0,
+                            "arms/l-lowerarm-scale-vert-decr|l-lowerarm-scale-vert-incr": 1.0,
+                            "arms/r-lowerarm-scale-vert-decr|r-lowerarm-scale-vert-incr": 1.0,
+                            "arms/l-upperarm-scale-vert-decr|l-upperarm-scale-vert-incr": 0.6,
+                            "arms/r-upperarm-scale-vert-decr|r-upperarm-scale-vert-incr": 0.6,
+                            "hands/l-hand-fingers-length-decr|l-hand-fingers-length-incr": 1.0,
+                            "hands/r-hand-fingers-length-decr|r-hand-fingers-length-incr": 1.0}),
     "D14": dict(hair=None, brow="eyebrow009", shirt=("#2a1210", "hip", "short"), trousers=("#1a0e0c", "knee"),
                 fx=dict(skin_tint=[0.40, 0.08, 0.06], eye="black", horns=True)),
 }
