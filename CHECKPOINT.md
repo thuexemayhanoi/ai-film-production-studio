@@ -104,5 +104,12 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 - Lô chạy nền: `/opt/hqwork/cast/run_all.sh` (bỏ lô đã có `qa.json`), log `/opt/hqwork/cast/batchNN.log`, tiến độ `/opt/hqwork/cast/progress.txt`. Luôn chạy `chrt -i 0` VÀ `echo 19 > /proc/$$/autogroup` (Linux autogroup chia CPU theo phiên trước khi xét nice/SCHED_IDLE; thiếu bước này phim HQ chậm một nửa).
 - Vòng 5 chạy theo thứ tự lô 4 3 5 6 7 8 9 10 1 2 (lô cũ đã đổi tên `_rN`). Sau mỗi lô: `gen_docs.py`, commit, push. Lô 7 trở đi dựng bằng code đã sửa một phần; khi vòng 5 xong, chạy vòng 6 cho mọi lô bằng code cuối.
 - Vòng 5 xong (lô 1–10 QA_FAILED, 1–6 điểm). Vòng 6 đang chạy: `/opt/hqwork/cast/run_all6.sh` đổi `qa/batch_NN` → `batch_NN_v5` rồi dựng lại lô 1→10 bằng code cuối, log `batchNN_v6.log`, xong ghi `ALLDONE6` vào `progress.txt`. Không sửa code giữa vòng 6.
+- **Vòng 6 xong 20:47** (10 lô, code cuối vòng 5, không sửa giữa vòng): toàn bộ QA_FAILED, 1–6 điểm. Lỗi lặp: mặt như sinh đôi, A06/A07/A08 trùng, dáng heavy/stocky không đọc được, tóc 'vỏ mũ', da cam (người già), 'sợ' đọc thành 'giận', ma rẻ (D01 ma-nơ-canh, D02 sai hồ sơ tóc, D04 không ra cô dâu).
+- **Vòng 7 bắt đầu 20:48** (`/opt/hqwork/cast/run_all7.sh`, lô cũ đổi tên `_v6`, log `batchNN_v7.log`, xong ghi `ALLDONE7`). Code mới (bản sao ở `/opt/hqwork/cast/v7/`):
+  - lỗi gốc: shape key của lông mày/lông mi/tóc chưa từng được lái → `link_mouth_keys` nối mọi lưới con;
+  - `face_morph` (tỉ lệ mặt riêng + dấu tuổi + má hóp), `build_morph` (bụng/eo/hông/bắp tay/cổ theo cân nặng–cơ), `fringe_lift` (tóc bob/mái lệch dùng lại được), `hair_veil` (D02), khăn vấn mịn + hạ thấp, giảm bão hoà da theo tuổi;
+  - `hair_strands`: sợi tách lớp, 30% sợi vượt mép tấm 1–2 cm (không ở trán);
+  - `build_registry`: FRINGE chỉ còn bob01; A08 short03; ngực nam phẳng mọi tuổi (+ chống xệ ≥45); kẹp mũi hếch ±0,42; D02 long01 + hair_veil.
+  - Tắt từng phần bằng env `HQ_FACE_MORPH=0`, `HQ_BUILD_MORPH=0` để dựng lại diễn viên phim cũ y hệt.
 - Ngân sách Claude API nâng **40 → 80 USD** theo duyệt của Tổng Thống (2026-12-16); `.claude_api/config.json` (ngoài Git): total 80, daily 60, per-call 3. Đã dùng ≈ 21 USD khi nâng.
 - Phim HQ (CP07-V3) **ĐÃ XONG**: 720 khung `/opt/hqwork/final900` → clip `/opt/hqwork/clip/HQ_A_30s.mp4` (ngoài Git). QA kỹ thuật PASS (−13,9 LUFS, −1,7 dBTP, BT.709, 720 khung). Đây là upscale 1600×900→1080p, không phải gốc 1080p. Vision 13 hạng mục: 4–6, 5 hạng mục null → **chưa đạt mục tiêu V3** (xem `runs/CP07-V3-hq/README.md`). Không sản xuất 400 phim khi chưa có Tổng Thống duyệt.

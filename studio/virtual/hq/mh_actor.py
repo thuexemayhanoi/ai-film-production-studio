@@ -536,6 +536,16 @@ def skin_detail(body, spec=None):
                     "colorMixInStrength": 0.22, "Contrast": 0.14, "Brightness": -0.03}
             for k, v in vals.items():
                 if k in g.inputs: g.inputs[k].default_value = v
+            gt = g.node_tree  # vòng 7: texture da MH 'old/middleage' cam đỏ bão hoà (Vision: 'da cam như sáp') -> giảm bão hoà
+            bc = next((n for n in gt.nodes if n.type == "BRIGHTCONTRAST"), None) if gt and gt.users == 1 else None
+            if bc and bc.outputs[0].links and not any(n.type == "HUE_SAT" for n in gt.nodes):
+                age_m = (spec or {}).get("macro", {}).get("age", 0.5)
+                hs = gt.nodes.new("ShaderNodeHueSaturation")
+                hs.inputs["Saturation"].default_value = 0.97 if age_m < 0.6 else 0.93 if age_m < 0.85 else 0.9
+                hs.inputs["Hue"].default_value = 0.503 if age_m >= 0.6 else 0.5  # nhích khỏi cam đỏ về vàng
+                dst = [l.to_socket for l in bc.outputs[0].links]
+                gt.links.new(bc.outputs[0], hs.inputs["Color"])
+                for so in dst: gt.links.new(hs.outputs["Color"], so)
             if "colorMixIn" in g.inputs:  # màu trộn lốm đốm (má/mũi hồng hơn, vùng khác ngả vàng), không phẳng
                 tc0 = nt.nodes.new("ShaderNodeTexCoord")
                 nz0 = nt.nodes.new("ShaderNodeTexNoise"); nz0.inputs["Scale"].default_value = 14.0; nz0.inputs["Detail"].default_value = 3
@@ -588,8 +598,9 @@ def link_mouth_keys(body):
     for o in bpy.data.objects:
         if o.type != "MESH" or o.parent != body.parent or not o.data.shape_keys:
             continue
-        if not any(t in o.name.lower() for t in ("teeth", "tongue")):
-            continue
+        if o.name == body.name or "high-poly" in o.name or "eye" == o.name.split(".")[-1][:3] and "brow" not in o.name \
+                and "lash" not in o.name:
+            continue  # vòng 7: lông mày, lông mi, tóc cũng có key cùng tên mà chưa ai lái (sợ đọc thành giận, chớp mắt hở mi)
         for k in o.data.shape_keys.key_blocks[1:]:
             if k.name not in bk:
                 continue
@@ -599,7 +610,238 @@ def link_mouth_keys(body):
             v.targets[0].id_type = "KEY"; v.targets[0].id = body.data.shape_keys
             v.targets[0].data_path = f'key_blocks["{k.name}"].value'
             n += 1
-    print(f"[mouth] {body.name}: {n} driver răng/lưỡi theo thân")
+    print(f"[mouth] {body.name}: {n} driver răng/lưỡi/mày/mi/tóc theo thân")
+
+
+def _eval_positions(o):
+    """Vị trí đỉnh sau shape key, chưa qua modifier (lưới gốc tỉ lệ người lớn, không khớp rig với trẻ em/người cao)."""
+    vis = [m.show_viewport for m in o.modifiers]
+    for m in o.modifiers: m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    ev = o.evaluated_get(dg).to_mesh(); P = [o.matrix_world @ v.co for v in ev.vertices]
+    o.evaluated_get(dg).to_mesh_clear()
+    for m, sv in zip(o.modifiers, vis): m.show_viewport = sv
+    return P if len(P) == len(o.data.vertices) else None
+
+
+def face_morph(aid, body, rig, spec):
+    """Vòng 7: tỉ lệ khuôn mặt riêng theo cast_id, vượt biên ±1 của modifier MakeHuman (Vision 6 vòng: 'cùng base mesh,
+    mặt như sinh đôi'). Trường dịch chuyển trơn: hàm rộng/hẹp, gò má, mặt dài/ngắn, sống mũi, mày, cằm, sọ.
+    Vùng quanh nhãn cầu giữ nguyên (mắt không tách hốc). Cộng cùng độ dịch vào mọi shape key -> vẫn diễn được;
+    mày, mi, tóc tấm, răng, lưỡi đi cùng trường."""
+    import random
+    r = random.Random("face" + aid)
+    g = lambda s, lo, hi: max(lo, min(hi, r.gauss(0, s)))
+    male = spec["macro"]["gender"] > 0.5
+    kid = spec["macro"]["age"] < 0.42
+    amp = 0.55 if kid else 1.0
+    P = {"jaw": g(0.07, -0.12, 0.13) + (0.04 if male else -0.04), "cheek": g(0.06, -0.08, 0.10),
+         "length": g(0.045, -0.07, 0.08), "nose": g(0.45, -0.8, 0.9), "nose_w": g(0.10, -0.15, 0.2),
+         "brow": g(0.0022, -0.003, 0.0045) + (0.0012 if male else -0.001), "chin": g(0.0035, -0.006, 0.007),
+         "skull": g(0.03, -0.05, 0.05), "mouth_w": g(0.07, -0.12, 0.12), "lips": g(0.18, -0.3, 0.35)}
+    a_ = spec["macro"]["age"]; yrs = 25 + (a_ - 0.5) / 0.5 * 65 if a_ > 0.5 else 25
+    AG = max(0.0, min(1.0, (yrs - 32) / 38))
+    HOL = AG * max(0.0, min(1.0, (0.45 - spec["macro"].get("weight", 0.5)) / 0.2)) * max(0.0, min(1.0, (yrs - 55) / 20))
+    P.update(spec.get("face_morph", {})); P.update(json.loads(os.environ.get("HQ_FACE_TEST", "{}")))
+    eL = rig.matrix_world @ rig.data.bones["eye.L"].head_local
+    eR = rig.matrix_world @ rig.data.bones["eye.R"].head_local
+    cx, ez, ey = (eL.x + eR.x) / 2, (eL.z + eR.z) / 2, (eL.y + eR.y) / 2
+    neck = rig.matrix_world @ rig.data.bones["neck01"].head_local
+    H = max(0.6, (ez - neck.z) / 0.13)  # kích thước đầu tương đối (trẻ em đầu nhỏ)
+    sm = lambda a, b, x: 0.0 if x <= a else 1.0 if x >= b else (lambda t: t * t * (3 - 2 * t))((x - a) / (b - a))
+    gs = lambda x, s: math.exp(-(x / s) ** 2)
+
+    def disp(p):
+        wh = sm(neck.z + 0.03 * H, neck.z + 0.08 * H, p.z)
+        if wh <= 0: return None
+        de = min((p - eL).length, (p - eR).length)
+        we = sm(0.02 * H, 0.04 * H, de)
+        dx, rz = p.x - cx, (p.z - ez) / H
+        front = sm(ey + 0.03 * H, ey - 0.0, p.y)  # 1 = mặt trước
+        d = Vector((0.0, 0.0, 0.0))
+        d.x += P["jaw"] * dx * sm(-0.06, -0.11, rz)                                   # hàm
+        d.x += P["cheek"] * dx * gs(rz + 0.035, 0.03) * sm(0.025 * H, 0.05 * H, abs(dx))  # gò má
+        if rz < -0.04: d.z += P["length"] * (rz + 0.04) * H                           # mặt dài/ngắn (dưới sống mũi)
+        nz = gs((rz + 0.035) / 0.03, 1.0) * gs(dx / (0.02 * H), 1.0) * front
+        d.y -= P["nose"] * 0.006 * H * nz                                              # sống mũi cao/tẹt
+        d.x += P["nose_w"] * dx * gs(rz + 0.058, 0.014) * gs(dx / (0.03 * H), 1.0) * front  # cánh mũi
+        d.y -= P["brow"] * gs(rz - 0.022, 0.012) * gs(dx / (0.055 * H), 1.0) * front  # cung mày
+        d.y -= P["chin"] * sm(-0.09, -0.13, rz) * gs(dx / (0.03 * H), 1.0) * front    # cằm nhô/lẹm
+        d.x += P["skull"] * dx * sm(0.01, 0.06, rz)                                    # sọ rộng/hẹp
+        if AG > 0:  # tuổi: rãnh mũi-má sâu, má chảy xệ, hàm bạnh (Vision: '48 tuổi trông 30-35')
+            for sg in (1, -1):
+                ax_, az_, bx_, bz_ = sg * 0.019, -0.048, sg * 0.031, -0.088
+                vx, vz = bx_ - ax_, bz_ - az_
+                t_ = max(0.0, min(1.0, ((dx / H - ax_) * vx + (rz - az_) * vz) / (vx * vx + vz * vz)))
+                qx, qz = ax_ + vx * t_ - dx / H, az_ + vz * t_ - rz
+                dd = math.hypot(qx, qz)
+                outer = 1.0 if sg * (dx / H - (ax_ + vx * t_)) > 0 else 0.0
+                d.y += AG * 0.0035 * H * gs(dd, 0.004) * front
+                d.y -= AG * 0.0025 * H * gs(dd - 0.007, 0.005) * outer * front
+            d.z -= AG * 0.006 * H * gs(rz + 0.075, 0.035) * sm(0.03 * H, 0.05 * H, abs(dx))
+            d.x += AG * 0.05 * dx * sm(-0.08, -0.12, rz) * sm(0.03 * H, 0.05 * H, abs(dx))
+            if HOL > 0:  # già + gầy: má hóp dưới gò má, gò má nhô (Vision: cụ ông 'mặt tròn, cằm mềm')
+                cb = sm(0.028 * H, 0.04 * H, abs(dx)) * (1 - sm(0.055 * H, 0.068 * H, abs(dx)))
+                d.y += HOL * 0.006 * H * gs(rz + 0.062, 0.018) * cb
+                d.y -= HOL * 0.0025 * H * gs(rz + 0.028, 0.01) * cb
+                d.x -= HOL * 0.06 * dx * gs(rz + 0.065, 0.025) * sm(0.03 * H, 0.05 * H, abs(dx))
+        mz = rz + 0.077                                                                # quanh khe miệng
+        wm = gs(mz, 0.016) * gs(dx / (0.032 * H), 1.0) * front
+        d.x += 1.6 * P["mouth_w"] * dx * wm                                                  # miệng rộng/hẹp
+        d.z += 1.8 * P["lips"] * mz * H * gs(mz, 0.011) * gs(dx / (0.026 * H), 1.0) * front  # môi dày/mỏng
+        return d * wh * we * amp
+
+    n = 0
+    for o in [body] + [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig and o != body]:
+        if "high-poly" in o.name or "low-poly" in o.name: continue  # nhãn cầu: vùng quanh mắt đứng yên
+        Pw = _eval_positions(o)
+        if Pw is None: continue
+        ks = o.data.shape_keys.key_blocks if o.data.shape_keys else None
+        inv = o.matrix_world.to_3x3().inverted()
+        for i, p in enumerate(Pw):
+            d = disp(p)
+            if d is None or d.length < 1e-6: continue
+            dl = inv @ d
+            if ks:
+                for k in ks: k.data[i].co += dl
+            else:
+                o.data.vertices[i].co += dl
+            if o == body: n += 1
+    body["hq_face_morph"] = json.dumps({k: round(v, 4) for k, v in P.items()})
+    print(f"[face] {aid}: {n} đỉnh, " + ", ".join(f"{k}={v:+.3f}" for k, v in P.items()))
+
+
+def fringe_lift(hob, rig):
+    """Vòng 7: tóc bob/mái lệch CC0 (bob01, bob02, braid01, short03) có mái che kín một mắt nên trước đây bị thay bằng
+    long01/ponytail01 -> nữ trùng tóc (Vision: A06/A07/A08 như một). Vén mái: đỉnh tóc nằm trong 'cửa sổ mặt'
+    (elip quanh mắt-mũi-miệng, phía trước) bị đẩy ra mép elip theo hướng lên/ra ngoài, giữ thứ tự -> mái vén lên trán,
+    hai bên ôm má. Cộng vào mọi shape key của tấm tóc."""
+    eL = rig.matrix_world @ rig.data.bones["eye.L"].head_local
+    eR = rig.matrix_world @ rig.data.bones["eye.R"].head_local
+    cx, ez, ey = (eL.x + eR.x) / 2, (eL.z + eR.z) / 2, (eL.y + eR.y) / 2
+    H = max(0.6, abs(eL.x - eR.x) / 0.064)
+    a, b, zc = 0.060 * H, 0.080 * H, ez - 0.028 * H
+    Pw = _eval_positions(hob)
+    if Pw is None: return
+    ks = hob.data.shape_keys.key_blocks if hob.data.shape_keys else None
+    inv = hob.matrix_world.to_3x3().inverted()
+    n = 0
+    for i, p in enumerate(Pw):
+        if p.y > ey + 0.045 * H: continue
+        u, w = (p.x - cx) / a, (p.z - zc) / b
+        r = math.hypot(u, w)
+        if r >= 1.25: continue
+        du, dw = u, w + 0.35 * (1.0 - min(1.0, r))  # gần tâm: ưu tiên vén lên
+        L = math.hypot(du, dw) or 1.0
+        r2 = 1.05 + (r / 1.25) * 0.20
+        q = Vector((cx + du / L * r2 * a, p.y + 0.004 * (1.25 - r), zc + dw / L * r2 * b))
+        d = inv @ (q - p)
+        if ks:
+            for k in ks: k.data[i].co += d
+        else:
+            hob.data.vertices[i].co += d
+        n += 1
+    print(f"[fringe] {hob.name}: vén {n} đỉnh mái khỏi mặt")
+
+
+def build_morph(aid, body, rig, spec):
+    """Vòng 7: dáng người đọc được dưới áo rộng (Vision 6 vòng: 'heavy/stocky/athletic trông như nhau'). Từ macro
+    cân nặng/cơ bắp: bụng nhô + eo, hông, bắp tay, cổ dày (béo); vai rộng, bắp tay, cổ (cơ); thân/tay/cổ thon (gầy).
+    Dịch chuyển trên lưới đã áp shape key, cộng vào mọi key; áo may sau từ thân nên ôm theo."""
+    m = spec["macro"]; age = m["age"]
+    fat = max(0.0, (m.get("weight", 0.5) - 0.55) / 0.45)
+    bulk = max(0.0, (m.get("muscle", 0.5) - 0.6) / 0.4)
+    thin = max(0.0, (0.42 - m.get("weight", 0.5)) / 0.2)
+    if age < 0.42: fat, bulk, thin = fat * 0.5, bulk * 0.3, thin * 0.6
+    if m["gender"] < 0.5: bulk *= 0.6  # nữ dáng khỏe: vai rộng vừa phải
+    fat, bulk, thin = min(1.0, fat), min(1.0, bulk), min(1.0, thin)
+    bm = spec.get("build_morph", {}); fat = bm.get("fat", fat); bulk = bm.get("bulk", bulk); thin = bm.get("thin", thin)
+    if fat + bulk + thin < 0.05: return
+    B = lambda n: rig.matrix_world @ rig.data.bones[n].head_local
+    hip, neck, head, sp3 = B("upperleg01.L").z, B("neck01"), B("head"), B("spine03")
+    cx = (B("upperleg01.L").x + B("upperleg01.R").x) / 2
+    sy = sp3.y
+    T = neck.z - hip  # chiều dài thân
+    Pw = _eval_positions(body)
+    if Pw is None: return
+    gi = {g.index: g.name for g in body.vertex_groups}
+    gs = lambda x, s: math.exp(-(x / s) ** 2)
+    arms = {}
+    for side in ("L", "R"):
+        arms[side] = (B(f"upperarm01.{side}"), B(f"lowerarm01.{side}"), B(f"wrist.{side}"))
+
+    def seg_push(p, a, b, k):
+        ab = b - a; t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+        c = a + ab * t; r = p - c
+        return r * k * math.sin(math.pi * min(1.0, max(0.0, t * 0.9 + 0.1)))
+
+    kb = body.data.shape_keys.key_blocks
+    n = 0
+    for i, p in enumerate(Pw):
+        v = body.data.vertices[i]
+        wa = wl = wn = 0.0
+        for g in v.groups:
+            nm = gi.get(g.group, "")
+            if nm.startswith(("upperarm", "lowerarm", "shoulder")): wa += g.weight
+            elif nm.startswith("neck"): wn += g.weight
+        d = Vector((0.0, 0.0, 0.0))
+        dx = p.x - cx; rz = (p.z - hip) / T  # 0 = hông, 1 = gốc cổ
+        if wa > 0.4:  # cánh tay: dày/thon quanh trục xương
+            side = "L" if p.x > cx else "R"
+            ua, la, wr = arms[side]
+            k = 0.16 * fat + 0.12 * bulk - 0.10 * thin
+            d += seg_push(p, ua, la, k) + seg_push(p, la, wr, k * 0.55)
+        elif -0.25 < rz < 1.02 and abs(dx) < 0.26:
+            # thân: eo/hông rộng, bụng nhô, vai rộng
+            d.x += dx * (0.13 * fat * gs(rz - 0.32, 0.32) + 0.06 * fat * gs(rz + 0.05, 0.18)
+                         + 0.09 * bulk * gs(rz - 0.9, 0.16) - 0.08 * thin * gs(rz - 0.45, 0.5))
+            if p.y < sy + 0.02:  # bụng (mặt trước)
+                d.y -= (0.075 * fat * gs(rz - 0.28, 0.2) + 0.02 * bulk * gs(rz - 0.75, 0.12)) * gs(dx / 0.15, 1.0)
+            else:  # lưng: hơi dày khi béo
+                d.y += 0.02 * fat * gs(rz - 0.5, 0.3) * gs(dx / 0.15, 1.0)
+        if wn > 0.3 or (neck.z - 0.02 < p.z < head.z + 0.02 and abs(dx) < 0.08):
+            c = Vector((cx, neck.y, p.z)); r = p - c; r.z = 0
+            d += r * (0.14 * fat + 0.12 * bulk - 0.08 * thin) * min(1.0, max(wn, 0.5))
+        if d.length < 1e-6: continue
+        for k in kb: k.data[i].co += d
+        n += 1
+    print(f"[build] {aid}: béo {fat:.2f} cơ {bulk:.2f} gầy {thin:.2f}, {n} đỉnh")
+
+
+def hair_veil(hob, rig, amount=1.0):
+    """Vòng 7: ma 'tóc dài phủ mặt' (D02; Vision: hồ sơ ghi phủ mặt mà tóc gọn sau tai). Ngược fringe_lift: hai rèm tóc
+    hai bên khép vào giữa trước mặt, rủ dài xuống ngực; để hở một khe dọc giữa mặt."""
+    eL = rig.matrix_world @ rig.data.bones["eye.L"].head_local
+    eR = rig.matrix_world @ rig.data.bones["eye.R"].head_local
+    cx, ez, ey = (eL.x + eR.x) / 2, (eL.z + eR.z) / 2, (eL.y + eR.y) / 2
+    Pw = _eval_positions(hob)
+    if Pw is None: return
+    # thử 1–2: dời chính tấm tóc -> hai bên đầu hói lộ má/tai. Làm bản sao làm 'rèm', tấm gốc giữ nguyên.
+    veil = hob.copy(); veil.data = hob.data.copy(); veil.name = hob.name + "_veil"
+    for c in hob.users_collection: c.objects.link(veil)
+    hob = veil
+    vg = veil.vertex_groups.new(name="veil")
+    ks = hob.data.shape_keys.key_blocks if hob.data.shape_keys else None
+    inv = hob.matrix_world.to_3x3().inverted()
+    n = 0
+    for i, p in enumerate(Pw):
+        dx = p.x - cx
+        if p.y > ey + 0.11 or abs(dx) < 0.012 or p.z > ez + 0.06: continue
+        wz = max(0.0, min(1.0, (ez + 0.06 - p.z) / 0.05))       # dưới trán
+        wy = max(0.0, min(1.0, (ey + 0.11 - p.y) / 0.09)) ** 0.7  # phía trước tai, chuyển dần (thử 1: rách lộ má)
+        w = wz * wy * amount
+        tx = math.copysign(0.016 + 0.25 * max(0.0, abs(dx) - 0.016), dx)  # khép vào giữa, chừa khe
+        q = Vector((cx + dx + (tx - dx) * w, p.y - 0.03 * w - 0.004, p.z - 0.04 * w * max(0.0, min(1.0, (ez - p.z + 0.06) / 0.1))))
+        d = inv @ (q - p)
+        if ks:
+            for k in ks: k.data[i].co += d
+        else:
+            hob.data.vertices[i].co += d
+        if w > 0.15: vg.add([i], 1.0, "REPLACE")
+        n += 1
+    mk = veil.modifiers.new("chi_rem", "MASK"); mk.vertex_group = "veil"
+    veil.modifiers.move(len(veil.modifiers) - 1, 0)  # mặt nạ trước Armature
+    print(f"[veil] {hob.name}: {n} đỉnh tóc phủ mặt")
 
 
 def warp_head(body, rig, amount=1.0):
@@ -710,7 +952,7 @@ def add_khan_van(aid, rig, dark=False):
     top = rig.matrix_world @ hb.tail_local
     eye = rig.matrix_world @ rig.data.bones["eye.L"].head_local
     # ôm sát đầu ngang chân tóc trán (thử 1: đặt cao + to -> vòng hào quang lơ lửng)
-    zc = eye.z + (top.z - eye.z) * (0.45 if dark else 0.52)
+    zc = eye.z + (top.z - eye.z) * (0.45 if dark else 0.47)  # vòng 7: 0,52 vẫn 'trôi nổi'
     bpy.ops.mesh.primitive_torus_add(major_radius=0.078 if dark else 0.07, minor_radius=0.026 if dark else 0.024,
                                      major_segments=64, minor_segments=16,
                                      location=(top.x, top.y + 0.022, zc), rotation=(math.radians(-20), 0, 0))
@@ -728,6 +970,9 @@ def add_khan_van(aid, rig, dark=False):
     bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.4
     nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     k.data.materials.append(mat)
+    # vòng 7: Vision 'mấn vỡ ô vuông' = mặt phẳng lộ cạnh -> tô mịn + chia lưới (thử co ôm sọ bằng Shrinkwrap: thành mũ chỏm, bỏ)
+    for pl in k.data.polygons: pl.use_smooth = True
+    sd = k.modifiers.new("min", "SUBSURF"); sd.levels = 1; sd.render_levels = 2
     k.parent = rig; k.parent_type = "BONE"; k.parent_bone = "head"
     k.matrix_parent_inverse = (rig.matrix_world @ rig.pose.bones["head"].matrix @ Matrix.Translation((0, hb.length, 0))).inverted()
     print(f"[hat] {aid}: khăn vấn")
@@ -1040,6 +1285,16 @@ def build(aid, spec):
     FaceService.interpolate_targets(body)
     link_mouth_keys(body)
     rig = body.parent
+    if os.environ.get("HQ_FACE_MORPH", "1") != "0":
+        face_morph(aid, body, rig, spec)
+    if os.environ.get("HQ_BUILD_MORPH", "1") != "0":
+        build_morph(aid, body, rig, spec)
+    if (spec.get("fx") or {}).get("hair_veil") and spec.get("hair"):
+        hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
+        if hob: hair_veil(hob, rig, spec["fx"]["hair_veil"])
+    elif spec.get("hair") in ("bob01", "bob02", "braid01", "short03"):
+        hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
+        if hob: fringe_lift(hob, rig)
     for o in bpy.data.objects:
         if spec.get("hair") and o.name.endswith("." + spec["hair"]) and spec.get("hair_tint"):
             tint_hair(o, spec["hair_tint"])

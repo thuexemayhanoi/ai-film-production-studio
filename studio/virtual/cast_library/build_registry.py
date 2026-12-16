@@ -90,7 +90,7 @@ LOOK = {
     "A01": dict(hair="short04", brow="eyebrow005", shirt=("#39424c", "hip", "long"), trousers=("#23211f", "long")),
     "A06": dict(hair="bob02", brow="eyebrow010", shirt=("#e6e1d3", "hip", "long"), trousers=("#1e1c1a", "long")),
     "A07": dict(hair="braid01", brow="eyebrow011", shirt=("#8a4b55", "hip", "short"), trousers=("#2a2622", "long")),
-    "A08": dict(hair="bob01", brow="eyebrow012", shirt=("#d9dfe2", "hip", "long"), trousers=("#3a4048", "long")),
+    "A08": dict(hair="short03", brow="eyebrow012", shirt=("#d9dfe2", "hip", "long"), trousers=("#3a4048", "long")),
     "A10": dict(hair="short04", brow="eyebrow004", shirt=("#6b5a3f", "hip", "short"), trousers=("#2d2a25", "calf")),
     "A11": dict(hair="short03", brow="eyebrow006", shirt=("#3e4a3a", "hip", "short"), trousers=("#2a2724", "long")),
     "A12": dict(hair="short01", brow="eyebrow008", shirt=("#c9c3b4", "hip", "long"), trousers=("#3a3631", "long")),
@@ -119,9 +119,9 @@ LOOK = {
     "C10": dict(hair="bob02", brow="eyebrow012", mh_clothes=["female_elegantsuit01", "shoes05"]),
     "D01": dict(hair="long01", brow="eyebrow011", shirt=("#e8e6df", "ankle", "long"), trousers=None,
                 fx=dict(alpha=0.22, skin_tint=[0.62, 0.66, 0.70], emit=[0.55, 0.65, 0.8, 0.12], eye="white")),
-    "D02": dict(hair="braid01",  # lô 8: hồ sơ "tóc phủ mặt": braid01 là mái lệch che mắt
+    "D02": dict(hair="long01",  # vòng 7: tóc dài + rèm tóc rủ trước mặt (mh_actor.hair_veil); braid01 là bob ngắn
                 brow="eyebrow010", shirt=("#cfc9bb", "ankle", "long"), trousers=None,
-                fx=dict(skin_tint=[0.58, 0.60, 0.62], eye="black")),
+                fx=dict(skin_tint=[0.58, 0.60, 0.62], eye="black", hair_veil=1.0)),
     "D03": dict(hair="long01", brow="eyebrow011", shirt=("#6e0d12", "ankle", "long"), trousers=None,
                 fx=dict(skin_tint=[0.66, 0.64, 0.64], eye="black", alpha=0.1)),
     # lô 8: không đọc ra cô dâu, mái bob che mắt -> búi gọn + khăn vấn đỏ, áo dài đỏ thẫm
@@ -202,7 +202,7 @@ def brow_for(cid, sex, want):
     return want if want in pool else pool[_rng(cid + "brow").randrange(len(pool))]
 
 
-FRINGE = {"short03", "bob01", "bob02", "braid01"}  # tóc mái lệch che mắt (braid01 thực chất là bob mái lệch: lô 4)
+FRINGE = {"bob01"}  # vòng 7: mh_actor.fringe_lift vén mái bob02/short03/braid01 khỏi mặt; bob01 vẫn còn sợi vắt ngang mặt
 HAIR_M = ["short01", "short02", "short04"]
 HAIR_F = ["ponytail01", "long01"]
 # râu sợi thật (vòng 5) theo vai: sư cạo râu, ma/thực thể không râu, cụ đồ râu dài
@@ -309,6 +309,9 @@ def face_modifiers(cast_id, n=30, sex="M", y=30, build="average"):
         add("chin/chin-width-decr|chin-width-incr", -0.15); add("forehead/forehead-scale-vert-decr|forehead-scale-vert-incr", -0.3)
     for k, v in BUILD_MODS.get(build, {}).items():
         out[k] = round(max(-1.0, min(1.0, out.get(k, 0.0) + v)), 3)
+    for k in list(out):  # vòng 7: mũi hếch cực đại lộ lòng lỗ mũi hồng (A19)
+        if "nose-point-down" in k or "nostrils-angle" in k:
+            out[k] = round(max(-0.42, min(0.42, out[k])), 3)
     return out
 
 
@@ -350,11 +353,15 @@ def hq_spec(row, look):
         spec["modifiers"].update({"head/head-scale-horiz-decr|head-scale-horiz-incr": 0.25,
                                   "head/head-scale-vert-decr|head-scale-vert-incr": 0.2,
                                   "head/head-scale-depth-decr|head-scale-depth-incr": 0.2})
-    if sex == "M" and y < 30:
-        # nam trẻ/thiếu niên dáng gầy: lưới MH để ngực nhô, áo đẩy theo pháp tuyến thành dáng ngực nữ (lỗi B05 vòng 5)
-        spec["modifiers"].update({"torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6,
+    if sex == "M":
+        # nam: lưới MH để ngực nhô (trẻ) hoặc chảy xệ (già), áo đẩy theo pháp tuyến thành dáng ngực nữ
+        # (lỗi B05 vòng 5; vòng 6: cụ ông A17/A18 'áo lộ ngực dáng nữ')
+        spec["modifiers"].update({"torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6 if y < 30 else -0.3,
                                   "breast/breast-point-decr|breast-point-incr": -1.0,
                                   "breast/nipple-point-decr|nipple-point-incr": -1.0})
+        if y >= 45:
+            spec["modifiers"]["breast/breast-volume-vert-down|breast-volume-vert-up"] = min(1.0, 0.4 + (y - 45) / 50)
+            spec["modifiers"]["breast/breast-trans-down|breast-trans-up"] = min(0.8, 0.3 + (y - 45) / 60)
     if cid in OUTDOOR:
         spec["skin_tone"] = "tan"  # rám nắng: làm việc ngoài trời
     sh = shoes_for(cid, sex, y, grp, look)

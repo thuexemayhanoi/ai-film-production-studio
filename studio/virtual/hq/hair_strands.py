@@ -149,6 +149,8 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
     if tot <= 0:
         bm.free(); bpy.data.meshes.remove(me); return None
     n_target = min(max_strands, int(tot * 140000 * density))
+    _eb = [rig.matrix_world @ rig.data.bones[b].head_local for b in ("eye.L", "eye.R") if b in rig.data.bones]
+    front_y = (sum(e.y for e in _eb) / len(_eb) + 0.035) if _eb else -1e9
     cum = np.cumsum(areas) / tot
     strands = []
     tries = 0
@@ -169,18 +171,24 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
         off = f.normal * rng.uniform(0.0008, 0.0045)
         d = _settle(tang[f.index].copy(), p, f.normal, crown)
         pts = [p + off]
+        fly = rng.random() < 0.3
         L = rng.uniform(0.035, 0.11)
         step = 0.009
         for k in range(int(L / step)):
             q = pts[-1] - off + d * step
             loc, nrm, idx, dist = bvh.find_nearest(q)
             if loc is None or dist > 0.008 or tang[idx] is None:  # vòng 5: 0,02 làm sợi thõng thành rèm ở mép tấm tóc
+                if fly and len(pts) > 2 and pts[-1].y > front_y:  # không vượt mép phía trán (rủ như tóc ướt)  # vòng 7: một phần sợi vượt mép tấm 1–2 cm (viền tóc không cắt sắc như vỏ mũ)
+                    dd = (pts[-1] - pts[-2]).normalized()
+                    for _ in range(rng.randint(1, 3)):
+                        dd = (dd + Vector((0, 0, -0.35)) + Vector((rng.gauss(0, 0.25), rng.gauss(0, 0.25), 0))).normalized()
+                        pts.append(pts[-1] + dd * step * rng.uniform(0.8, 1.3))
                 break
             nd = tang[idx]
             if nd.dot(d) < 0:
                 nd = -nd
             d = _settle((d * 0.6 + nd * 0.4).normalized(), loc, nrm, crown)
-            off = off * 0.9 + nrm * rng.uniform(0.0, 0.0006)
+            off = off * 0.9 + nrm * rng.uniform(0.0, 0.0011)  # vòng 7: dày hơn, sợi tách lớp (bớt 'vỏ bóng')
             pts.append(loc + off + Vector((rng.gauss(0, 0.0004), rng.gauss(0, 0.0004), rng.gauss(0, 0.0004))))
         if len(pts) >= 3:
             strands.append(pts)
