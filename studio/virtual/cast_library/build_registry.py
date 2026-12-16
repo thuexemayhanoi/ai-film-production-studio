@@ -237,7 +237,7 @@ def height_macro(h, sex, y):
 
 def skin_for(sex, y):
     s = "male" if sex == "M" else "female"
-    return f"{'young' if y < 36 else ('middleage' if y < 62 else 'old')}_asian_{s}"
+    return f"{'young' if y < 33 else ('middleage' if y < 55 else 'old')}_asian_{s}"  # vòng 5: 55 tuổi trông 30 (Vision)
 
 
 def face_modifiers(cast_id, n=30, sex="M", y=30, build="average"):
@@ -318,6 +318,11 @@ def hq_spec(row, look):
         spec["hair"] = look["hair"]
         spec["hair_tint"] = [round(b + (0.45 - b) * g, 3) for b in base]
     spec["modifiers"] = dict(face_modifiers(cid, sex=sex, y=y, build=build), **look.get("extra_mods", {}))
+    if sex == "M" and y < 30:
+        # nam trẻ/thiếu niên dáng gầy: lưới MH để ngực nhô, áo đẩy theo pháp tuyến thành dáng ngực nữ (lỗi B05 vòng 5)
+        spec["modifiers"].update({"torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6,
+                                  "breast/breast-point-decr|breast-point-incr": -1.0,
+                                  "breast/nipple-point-decr|nipple-point-incr": -1.0})
     if cid in OUTDOOR:
         spec["skin_tone"] = "tan"  # rám nắng: làm việc ngoài trời
     sh = shoes_for(cid, sex, y, grp, look)

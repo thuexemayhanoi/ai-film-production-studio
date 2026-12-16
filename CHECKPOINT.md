@@ -69,6 +69,22 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
    - tay xòe cứng. Nay ngón tay khép tự nhiên bằng `Retarget.curl_fingers`, trục X cục bộ;
    - mặt giống nhau. Nay σ modifier 0,55 → 0,72 với 30 hạng mục, nét nam mạnh hơn.
 
+   Đã thêm sau lô 3:
+   - tóc tơ chân tóc (`add_hairline`);
+   - `jawOpen = 0,32 × jaw_open` cộng lên viseme, ở cả `hq_render` lẫn `actor_sheet`;
+   - răng người lớn phóng 22%;
+   - da `old` từ 55 tuổi, `middleage` từ 33 tuổi;
+   - `run_batch` chỉ cập nhật trạng thái/QA, không ghi đè spec.
+
+   Vòng 5 lô 5 (trẻ em) và lô 6 vẫn QA_FAILED (1–6). Lỗi dựng thật Vision bắt được, **đã sửa sau lô 6** (kiểm bằng ảnh thử trong kho tạm, chưa qua Vision):
+   - mất đùi giữa quần short và gối (B01, B03): mask ẩn da tính trên lưới gốc tỉ lệ người lớn, quần tính trên lưới đã áp dáng trẻ em. Nay mask dùng lưới chỉ áp shape key (tắt mọi modifier để giữ đủ chỉ số đỉnh);
+   - nón lá thành đĩa dựng sau đầu (B02, C03): parent inverse bỏ qua hướng xương đầu. Nay tính đủ ma trận pose; nón tự nâng cho chóp phủ trên sợi tóc; vành đặt trên lông mày;
+   - áo nam thiếu niên phồng dáng ngực (B05): nam dưới 30 giảm cơ ngực/đầu ngực; vải áo nam rủ thẳng từ ngực (taper 0,04 thay 0,12);
+   - cạp quần khuyết chữ U lộ bụng: loại cánh tay theo trọng số xương tay thay vì loại cả vùng spine; áo đẩy phủ hết cạp;
+   - **răng/lưỡi không theo khẩu hình** (C02–C04 trông như thè lưỡi): shape key jawOpen/viseme của răng, lưỡi chưa từng được điều khiển → hàm dưới đứng yên, lộ lợi. Nay `link_mouth_keys` gắn driver AVERAGE theo key của thân; phóng răng 22% giữ nguyên độ dịch key (không đâm xuyên cằm). Lỗi này có cả trong phim CP07-V3 đã render;
+   - râu muối tiêu ra nâu (C01): nay tô xám trung tính theo tỉ lệ bạc (`salt_pepper_material`); chòm cằm 4000 sợi 20 mm, ria trên môi ngắn.
+
+   Đã thử nhưng bỏ: lớp phủ bóng giác mạc (làm tròng nâu ngả xanh xám).
    Bẫy hệ hạt đã gặp:
    - phải cấu hình đủ thông số trước khi gắn vào modifier;
    - độ dài sợi = độ lớn vận tốc. Setter `hair_length` không co `object_align_factor`. Hệ số thực đo 0,30;
@@ -76,5 +92,5 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
    - mặt trước chỉ nằm trước tâm mắt khoảng 1–2 cm.
 ## Tiếp tục
 - Lô chạy nền: `/opt/hqwork/cast/run_all.sh` (bỏ lô đã có `qa.json`), log `/opt/hqwork/cast/batchNN.log`, tiến độ `/opt/hqwork/cast/progress.txt`. Luôn chạy `chrt -i 0` VÀ `echo 19 > /proc/$$/autogroup` (Linux autogroup chia CPU theo phiên trước khi xét nice/SCHED_IDLE; thiếu bước này phim HQ chậm một nửa).
-- Vòng 5 chạy theo thứ tự lô 4 3 5 6 7 8 9 10 1 2 (lô cũ đã đổi tên `_rN`). Sau mỗi lô: `gen_docs.py`, commit, push.
+- Vòng 5 chạy theo thứ tự lô 4 3 5 6 7 8 9 10 1 2 (lô cũ đã đổi tên `_rN`). Sau mỗi lô: `gen_docs.py`, commit, push. Lô 7 trở đi dựng bằng code đã sửa một phần; khi vòng 5 xong, chạy vòng 6 cho mọi lô bằng code cuối.
 - Phim HQ (CP07-V3) **ĐÃ XONG**: 720 khung `/opt/hqwork/final900` → clip `/opt/hqwork/clip/HQ_A_30s.mp4` (ngoài Git). QA kỹ thuật PASS (−13,9 LUFS, −1,7 dBTP, BT.709, 720 khung). Đây là upscale 1600×900→1080p, không phải gốc 1080p. Vision 13 hạng mục: 4–6, 5 hạng mục null → **chưa đạt mục tiêu V3** (xem `runs/CP07-V3-hq/README.md`). Không sản xuất 400 phim khi chưa có Tổng Thống duyệt.

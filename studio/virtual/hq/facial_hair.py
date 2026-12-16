@@ -7,14 +7,14 @@ Vùng râu lấy từ thuộc tính đỉnh 'hq_stubble' do mh_actor.add_stubble
 """
 import bpy
 
-from hair_strands import hair_material
+from hair_strands import hair_material, salt_pepper_material
 
 # kind -> (số sợi, độ dài m, hệ số hướng xuống, bán kính gốc m)
 KINDS = {
     "stubble": (16000, 0.0022, 0.15, 0.00005),
     "stubble_heavy": (18000, 0.0030, 0.3, 0.00006),
     "mustache": (3500, 0.006, 0.4, 0.00007),
-    "goatee": (6000, 0.030, 1.0, 0.00007),
+    "goatee": (4000, 0.020, 1.0, 0.00007),  # lô 6: 6000 sợi 30 mm thành búi bông che kín miệng (C01)
     "beard_long": (14000, 0.085, 1.0, 0.00008),
 }
 
@@ -84,6 +84,8 @@ def add_facial_hair(body, rig, kind, grey=0.0, seed=1):
             ln = 1.0
             if kind == "beard_long":
                 ln = 0.22 if rz < 0.7 else max(0.35, min(1.0, (rz - 0.75) / 0.35))
+            elif kind == "goatee" and rz < 0.7:
+                ln = 0.35  # ria trên môi ngắn: không phủ khẩu hình
             vl.add([i], ln, "REPLACE")
     if tot < 1.0:
         body.vertex_groups.remove(vg); body.vertex_groups.remove(vl)
@@ -132,13 +134,10 @@ def add_facial_hair(body, rig, kind, grey=0.0, seed=1):
     # vật liệu: đen / bạc theo tỉ lệ tuổi (hệ hạt dùng một vật liệu: chọn theo đa số, muối tiêu khi lưng chừng)
     if grey >= 0.6:
         m = hair_material(body.name + "_beard_white", white=True)
+    elif grey > 0.15:
+        m = salt_pepper_material(body.name + "_beard_grey", grey)
     else:
         m = hair_material(body.name + "_beard", None)
-        if grey > 0.15:  # muối tiêu: hạ melanin + ngẫu nhiên màu mạnh cho từng sợi
-            hb = next(n for n in m.node_tree.nodes if n.type == "BSDF_HAIR_PRINCIPLED")
-            hb.inputs["Melanin"].default_value = 0.8 - 0.5 * grey
-            hb.inputs["Melanin Redness"].default_value = 0.0
-            hb.inputs["Random Color"].default_value = 1.0
     body.data.materials.append(m)
     st.material_slot = m.name
     print(f"[facial_hair] {body.name}: {kind}, {count} sợi, dài {KINDS[kind][1] * 1000:.1f} mm, bạc {grey:.2f}")
@@ -209,12 +208,8 @@ def add_hairline(body, rig, hair_obj, grey=0.0, seed=3):
         bpy.data.particles.remove(tmp)
     ps.vertex_group_density = vg.name
     ps.seed = seed
-    m = hair_material(body.name + "_hairline", white=grey >= 0.6)
-    if 0.15 < grey < 0.6:
-        hb = next(n for n in m.node_tree.nodes if n.type == "BSDF_HAIR_PRINCIPLED")
-        hb.inputs["Melanin"].default_value = 0.8 - 0.5 * grey
-        hb.inputs["Melanin Redness"].default_value = 0.0
-        hb.inputs["Random Color"].default_value = 1.0
+    m = (salt_pepper_material(body.name + "_hairline", grey) if 0.15 < grey < 0.6
+         else hair_material(body.name + "_hairline", white=grey >= 0.6))
     body.data.materials.append(m)
     st.material_slot = m.name
     print(f"[hairline] {body.name}: 9000 sợi tơ chân tóc, trọng số {tot:.0f}")

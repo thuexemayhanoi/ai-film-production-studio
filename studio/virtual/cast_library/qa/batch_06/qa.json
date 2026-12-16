@@ -1,0 +1,215 @@
+{
+ "batch": "batch_06",
+ "when": "2026-12-16 17:33",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "B06": 129.3,
+  "C01": 153.6,
+  "C02": 86.9,
+  "C03": 119.2,
+  "C04": 120.9
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "2b883340f617",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "B06",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc không nhất quán: chính diện là tóc bob ngang vai, nhưng góc nghiêng lại dài tới eo",
+     "Tóc dạng hair-card thô, mảng tóc cứng như mũ bảo hiểm, đường chân tóc trán lộ lưới sợi lưa thưa giả",
+     "Da mịn như nhựa, thiếu lỗ chân lông và subsurface; vùng má và mũi phẳng màu",
+     "Mặt tròn to so với cổ, nét hơi già so với 14 tuổi, giống phụ nữ 20+ mặt bầu",
+     "Biểu cảm sợ: chỉ mở to mắt và nhe răng, lông mày gần như không nhướng, trán không nhăn, nên nhìn ngơ ngác hơn là sợ",
+     "Khẩu hình 'a': khoang miệng đen kịt, môi mỏng, viền môi cứng",
+     "Áo trắng kiểu bà ba có túi đen giả, không giống đồng phục học sinh lớp 8; giày như dép nhựa crocs",
+     "Tư thế A-pose, tay cứng, ngón tay xòe vô hồn",
+     "Gấu áo răng cưa lởm chởm"
+    ],
+    "fixes": [
+     "Đồng bộ một mesh tóc duy nhất (bob hoặc dài buộc), dùng hair curves/particle thay card, thêm baby hair mềm ở chân tóc",
+     "Thêm texture lỗ chân lông, roughness map, SSS radius đỏ cho da trẻ",
+     "Thu nhỏ khung hàm và má, mắt to hơn, mũi nhỏ để đúng tuổi 14",
+     "Bổ sung blendshape nhướng lông mày trong và nhăn trán cho biểu cảm sợ",
+     "Đổi trang phục sang áo sơ mi trắng đồng phục, quần âu xanh, dép quai hậu"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "C01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 1,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Râu màu nâu trong khi tóc bạc trắng, lệch màu rõ, nhìn như râu dán",
+     "Râu là một mảng lông dày che kín miệng nên khẩu hình 'a' hoàn toàn không thấy thay đổi",
+     "Biểu cảm sợ chỉ thể hiện ở mắt, miệng bị râu che",
+     "Tóc bạc thành mảng sọc cứng, hai bên mai cụp như mũ, viền tóc cắt gọn bất thường, lộ khe da cam giữa các lọn",
+     "Da màu cam đều, bóng nhựa; thiếu nếp nhăn, đồi mồi, da chảy xệ của người 62 tuổi",
+     "Mặt tròn, hàm mềm, nét nữ tính, không ra đàn ông 62",
+     "Thân hình dùng template nữ: ngực, eo và vai hẹp lộ rõ ở góc nghiêng",
+     "Trang phục áo đen ghép váy dài như đầm, không phải áo the, khăn xếp của thầy cúng; đường nối thân trên và váy lộ khe",
+     "Tay cứng, A-pose"
+    ],
+    "fixes": [
+     "Đổi râu sang màu bạc muối tiêu, làm râu thưa dạng chòm dê, tách khỏi môi để lộ miệng",
+     "Dùng body mesh nam, vai rộng, ngực phẳng",
+     "Sculpt nếp nhăn trán, rãnh mũi má sâu, bọng mắt, da xệ cổ; thêm texture đồi mồi",
+     "Trang phục áo the đen dài, khăn xếp, quần trắng; thêm chuỗi tràng hạt",
+     "Giảm saturation màu da cam"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "C02",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 5,
+     "trang_phuc": 4,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Sọ dài hình quả trứng, méo bất thường, nhìn như sinh vật hơn là nhà sư",
+     "Mặt tròn phúng phính, nét nữ, giống phụ nữ hoặc trẻ to xác, không ra nam 46 tuổi",
+     "Đầu trọc bóng nhựa, có mảng cam loang trên đỉnh; không có chân tóc cạo xanh",
+     "Body nữ có ngực rõ ở toàn thân ngày và nghiêng",
+     "Áo nâu ghép váy rời, lộ khe đen ở eo, quần thò dưới gấu; không giống áo tràng hay áo nhật bình",
+     "Khẩu hình 'a': lưỡi thè ra phủ lên răng dưới, hình dạng lưỡi méo, nhìn lỗi",
+     "Biểu cảm sợ nhe răng cứng đờ, giống hệt template các diễn viên khác"
+    ],
+    "fixes": [
+     "Sculpt lại hộp sọ tròn tự nhiên, rút chiều cao đỉnh đầu khoảng 15%",
+     "Thêm stubble cạo đầu (texture tóc chân xanh mờ), giảm specular",
+     "Dùng body nam gầy; trang phục áo tràng nâu liền một mảnh, dài qua gối",
+     "Hạ vị trí lưỡi trong viseme aa, giữ lưỡi nằm sau răng dưới",
+     "Làm hàm vuông, gò má cao, có nếp nhăn nhẹ để đúng tuổi 46"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "C03",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Nón lá là một đĩa phẳng vân tròn đặt sau đầu như vầng hào quang, không đội trên đầu và không có dáng chóp nón; hoàn toàn sai",
+     "Mặt có rãnh mũi má sâu, nhìn khoảng 40-45 tuổi, già hơn 34",
+     "Tóc ngắn bết sát đầu ở chính diện nhưng góc nghiêng lại có đuôi tóc, chân tóc trán lưa thưa giả",
+     "Khẩu hình 'a' thè lưỡi qua răng, nhìn kỳ dị",
+     "Áo tím dùng chung template với B06 và C04, túi đen giả, gấu răng cưa",
+     "Không có đòn gánh hay quang gánh để đúng nghề"
+    ],
+    "fixes": [
+     "Làm nón lá dạng chóp nón thật, đội trên đỉnh đầu, có quai",
+     "Giảm độ sâu nếp nhăn khoảng 50%",
+     "Búi tóc gọn sau gáy, nhất quán mọi góc quay",
+     "Sửa viseme lưỡi",
+     "Thêm khăn rằn quàng cổ và đạo cụ đòn gánh"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "C04",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 3,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Hồ sơ dáng heavy nhưng body gần như slim, chỉ hơi đầy ngực; bụng, eo, bắp tay không có mỡ",
+     "Tóc bạc thành sợi trắng chéo thô như rơm hoặc len, chính diện trông ngắn nhưng góc nghiêng có đuôi ngựa",
+     "Nếp nhăn có nhưng da vẫn căng bóng, không xệ cằm và cổ của người 60 tuổi nặng cân",
+     "Khẩu hình 'a' lưỡi thè, lỗi giống C02 và C03",
+     "Biểu cảm sợ dùng chung template nhe răng",
+     "Áo xanh lá cùng template với B06 và C03"
+    ],
+    "fixes": [
+     "Tăng shape key béo: bụng, cằm đôi, bắp tay, eo dày",
+     "Tóc muối tiêu búi củ tỏi, sợi mảnh hơn",
+     "Thêm da chảy xệ hai bên má và cổ",
+     "Trang phục áo bà ba nâu cũ, có nón hoặc khăn trùm đầu bán chợ"
+    ],
+    "distinct_face": true
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mesh mặt và thân: mắt, mũi, môi gần như giống hệt; body nữ bị dùng cho cả hai vai nam (C01, C02). Biểu cảm sợ là cùng một shape (mở to mắt, nhe hàm răng trên) cho mọi người, thiếu lông mày trong nhướng lên. Viseme 'a' lỗi lưỡi thè ở C02, C03, C04; C01 bị râu che hoàn toàn. Da nhựa, thiếu SSS và micro detail. Tóc dạng card thô, không nhất quán giữa chính diện và nghiêng (B06, C03, C04). Ánh sáng đèn dầu ban đêm có không khí, đổ bóng mũi tốt, nhưng mắt chìm đen và chưa có hiệu ứng lửa lập lòe. Ba nhân vật nữ dùng cùng một áo template, chỉ đổi màu. Mức chung khoảng 4/10, chưa đạt chuẩn 7 cho phim YouTube chất lượng cao.",
+  "faces_too_similar": [
+   [
+    "B06",
+    "C03"
+   ],
+   [
+    "C03",
+    "C04"
+   ],
+   [
+    "B06",
+    "C02"
+   ],
+   [
+    "C02",
+    "C04"
+   ]
+  ]
+ }
+}

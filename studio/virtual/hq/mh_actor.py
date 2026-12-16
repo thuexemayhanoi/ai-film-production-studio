@@ -210,7 +210,9 @@ def make_outfit(aid, rig, body, outfit):
             z_cut = z_crotch - 0.01 if robe else z_hem  # áo dài: thân áo tới hông, vạt dựng riêng (add_skirt)
             if part == "shirt" and (ws > 0.45 or (wt > 0.15 and z > z_cut)) and z > z_cut:
                 keep.add(v.index)
-            if part == "trousers" and (wt > 0.4 or (z < z_waist + 0.07 and ws < 0.95)) and z < z_waist + 0.07 and z > z_tr_bot and wn < 0.2:
+            # cạp quần: lấy cả bụng dưới (trọng số spine ~1) nhưng loại cánh tay buông ngang hông -> không khuyết chữ U lộ bụng
+            wa = sum(w for gi, w in d.items() if groups.get(gi, "").startswith(("lowerarm", "upperarm", "wrist")))
+            if part == "trousers" and (wt > 0.4 or (z < z_waist + 0.07 and wa < 0.3)) and z < z_waist + 0.07 and z > z_tr_bot and wn < 0.2:
                 keep.add(v.index)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context="VERTS")
         # bỏ mảnh vụn, giữ thân áo/quần chính
@@ -239,9 +241,10 @@ def make_outfit(aid, rig, body, outfit):
                         v.co = loc + nrm * clear_t
         if part == "shirt":
             if os.environ.get("HQ_DRAPE_STAGE", "9") != "0":
-                drape_loose(bm, dl, groups, jw, clear_t)
+                # nam: vải rủ thẳng từ ngực xuống (thu vào ít) -> không lộ chân ngực thành dáng ngực nữ (B05 vòng 5)
+                drape_loose(bm, dl, groups, jw, clear_t, taper=0.04 if outfit.get("_male") else 0.12)
         if part == "shirt" and TROUSER_BVH is not None:
-            push_out([v for v in bm.verts if v.co.z < z_waist - 0.01], TROUSER_BVH, 0.010, max_dist=0.04)
+            push_out([v for v in bm.verts if v.co.z < z_waist + 0.09], TROUSER_BVH, 0.010, max_dist=0.04)  # phủ hết cạp quần
         if part == "trousers":
             TROUSER_BVH = BVHTree.FromBMesh(bm)
         cm = bpy.data.meshes.new(f"{aid}.{part}")
@@ -260,7 +263,18 @@ def make_outfit(aid, rig, body, outfit):
         out.append(ob)
     if robe:
         out.append(add_skirt(aid, rig, body, me, groups, jw, z_crotch, z_hem, hex_rgb(sh.get("color", "#5a4a3a"))))
+    # cao độ đỉnh theo lưới đã áp shape key (trẻ em/dáng người): lưới gốc mang tỉ lệ người lớn -> mask lệch, hở đùi
     bpy.data.meshes.remove(me)
+    vis = [m.show_viewport for m in body.modifiers]
+    for m in body.modifiers:
+        m.show_viewport = False  # chỉ shape key: giữ đủ đỉnh (mask "Hide helpers" xoá đỉnh làm lệch chỉ số)
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    ev = body.evaluated_get(dg).to_mesh()
+    zs = [v.co.z for v in ev.vertices] if len(ev.vertices) == len(body.data.vertices) else None
+    body.evaluated_get(dg).to_mesh_clear()
+    for m, sv in zip(body.modifiers, vis):
+        m.show_viewport = sv
+    print(f"[outfit] {aid}: mask theo lưới shape key {'có' if zs else 'KHÔNG (lệch số đỉnh)'}")
     out.sort(key=lambda o: (o.name.endswith('trousers'), o.name.endswith('skirt')))  # [áo, vạt, quần]
     if sh.get("buttons", True):
         add_buttons(aid, out[0], jw, z_crotch)
@@ -268,7 +282,7 @@ def make_outfit(aid, rig, body, outfit):
     vg = body.vertex_groups.new(name="hq_covered")
     for v in body.data.vertices:
         ws = bone_w(v, groups, BONES_SHIRT); wt = bone_w(v, groups, BONES_TROUSER); wn = bone_w(v, groups, BONES_NO)
-        z = v.co.z
+        z = zs[v.index] if zs else v.co.z
         if short_sleeve and bone_w(v, groups, ("lowerarm", "upperarm")) > 0.2:
             continue  # tay áo ngắn: giữ da cánh tay (nhìn vào lòng tay áo không thấy hốc đen)
         legs_hidden = (t_len != "none" and z_tr_bot + 0.085 < z < z_waist - 0.03) or (robe and z_hem + 0.10 < z < z_waist - 0.03)
@@ -537,6 +551,29 @@ def eye_tone(spec):
                 hs.inputs["Hue"].default_value, hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = hsv
                 nt.links.new(tex.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], link.to_socket)
                 print(f"[eye_tone] {mat.name} hsv={hsv}")
+            # (đã thử lớp phủ bóng giác mạc vòng 5: tròng nâu ngả xanh xám -> bỏ; giữ catchlight bằng đèn)
+
+
+def link_mouth_keys(body):
+    """Răng/lưỡi có shape key cùng tên (jawOpen, viseme_*) nhưng không ai điều khiển: hàm dưới đứng yên khi miệng mở,
+    lộ lợi hồng như thè lưỡi (Vision lô 6). Gắn driver kiểu AVERAGE (không biểu thức Python) theo key của thân."""
+    bk = body.data.shape_keys.key_blocks if body.data.shape_keys else {}
+    n = 0
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.parent != body.parent or not o.data.shape_keys:
+            continue
+        if not any(t in o.name.lower() for t in ("teeth", "tongue")):
+            continue
+        for k in o.data.shape_keys.key_blocks[1:]:
+            if k.name not in bk:
+                continue
+            k.slider_max = max(k.slider_max, 2.0)
+            fc = k.driver_add("value"); dr = fc.driver; dr.type = "AVERAGE"
+            v = dr.variables.new(); v.type = "SINGLE_PROP"; v.name = "src"
+            v.targets[0].id_type = "KEY"; v.targets[0].id = body.data.shape_keys
+            v.targets[0].data_path = f'key_blocks["{k.name}"].value'
+            n += 1
+    print(f"[mouth] {body.name}: {n} driver răng/lưỡi theo thân")
 
 
 def add_hat(aid, rig, kind):
@@ -545,8 +582,19 @@ def add_hat(aid, rig, kind):
         return None
     hb = rig.data.bones["head"]
     top = rig.matrix_world @ hb.tail_local
-    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.235, radius2=0.004, depth=0.17,
-                                    location=(top.x, top.y + 0.01, top.z - 0.035))
+    # nâng nón cho mặt trong chóp nón phủ trên tóc (tấm tóc + sợi): không để sợi tóc xuyên qua đỉnh nón (B02 vòng 5)
+    cx, cy, cz0, R, D = top.x, top.y + 0.01, top.z - 0.005, 0.235, 0.17  # vành trên lông mày (lô 6: vành che mắt)
+    lift = 0.0
+    for o in bpy.data.objects:
+        if not (o.name.startswith(aid + ".") and o.type == "CURVES"):
+            continue
+        for q in (o.matrix_world @ a.vector for a in o.data.attributes["position"].data):
+            r = ((q.x - cx) ** 2 + (q.y - cy) ** 2) ** 0.5
+            if r < R * 0.8 and q.z > cz0 - D / 2:
+                lift = max(lift, q.z - (cz0 - D / 2 + D * (1 - r / R)) + 0.008)
+    lift = min(lift, 0.06)
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=R, radius2=0.004, depth=D, location=(cx, cy, cz0 + lift))
+    print(f"[hat] {aid}: nón lá nâng {lift * 100:.1f} cm cho tóc")
     hat = bpy.context.object; hat.name = f"{aid}.non_la"
     sol = hat.modifiers.new("solid", "SOLIDIFY"); sol.thickness = 0.003
     mat = bpy.data.materials.new(f"{aid}_non_la"); mat.use_nodes = True; nt = mat.node_tree
@@ -561,7 +609,7 @@ def add_hat(aid, rig, kind):
     nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     hat.data.materials.append(mat)
     hat.parent = rig; hat.parent_type = "BONE"; hat.parent_bone = "head"
-    hat.matrix_parent_inverse = (rig.matrix_world @ Matrix.Translation(hb.tail_local)).inverted()
+    hat.matrix_parent_inverse = (rig.matrix_world @ rig.pose.bones["head"].matrix @ Matrix.Translation((0, hb.length, 0))).inverted()  # gồm cả hướng xương: xương đầu nghiêng làm nón dựng đứng
     return hat
 
 
@@ -579,7 +627,7 @@ def add_horns(aid, rig):
                                         rotation=(math.radians(-20), math.radians(sx * 25), 0))
         h = bpy.context.object; h.name = f"{aid}.horn{sx}"; h.data.materials.append(mat)
         h.parent = rig; h.parent_type = "BONE"; h.parent_bone = "head"
-        h.matrix_parent_inverse = (rig.matrix_world @ Matrix.Translation(hb.tail_local)).inverted()
+        h.matrix_parent_inverse = (rig.matrix_world @ rig.pose.bones["head"].matrix @ Matrix.Translation((0, hb.length, 0))).inverted()  # gồm cả hướng xương: xương đầu nghiêng làm nón dựng đứng
         out.append(h)
     return out
 
@@ -811,6 +859,7 @@ def build(aid, spec):
         print(f"[mh_actor] {aid}: cao {hz:.3f} m (đích {spec['height_m']}), macro height {spec['macro']['height']:.3f}")
     FaceService.load_targets(body, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
     FaceService.interpolate_targets(body)
+    link_mouth_keys(body)
     rig = body.parent
     for o in bpy.data.objects:
         if spec.get("hair") and o.name.endswith("." + spec["hair"]) and spec.get("hair_tint"):
@@ -821,15 +870,23 @@ def build(aid, spec):
         add_strands(hob, rig, spec.get("hair_tint", [0.035, 0.028, 0.024]), seed=sum(map(ord, aid)))
     skin_detail(body, spec)
     if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 22% quanh tâm (vòng 5: 12% vẫn 'răng trẻ em')
+        # lưỡi phóng cùng tâm răng: nếu không, hàm dưới (key jawOpen của răng cũng x1.22) hạ sâu hơn lưỡi
+        # -> lưỡi nhô trên hàm răng dưới như thè lưỡi khi nói "a" (Vision lô 6: C02/C03/C04)
+        tee = next((o for o in bpy.data.objects if o.type == "MESH" and "teeth" in o.name.lower()), None)
+        c = sum((v.co for v in tee.data.vertices), Vector()) / max(1, len(tee.data.vertices)) if tee else None
         for o in bpy.data.objects:
-            if o.type == "MESH" and "teeth" in o.name.lower():
-                vs = o.data.vertices; c = sum((v.co for v in vs), Vector()) / max(1, len(vs))
+            if c is not None and o.type == "MESH" and ("teeth" in o.name.lower() or "tongue" in o.name.lower()):
+                # giữ nguyên độ dịch của shape key (jawOpen, viseme): phóng cả độ dịch làm hàm dưới hạ quá sâu,
+                # lợi/răng dưới đâm xuyên da cằm khi nói "a" (thử C03 sau khi gắn driver)
+                vs = o.data.vertices
+                old = [v.co.copy() for v in vs]
                 for v in vs: v.co = c + (v.co - c) * 1.22
                 for kb in (o.data.shape_keys.key_blocks if o.data.shape_keys else []):
-                    for d in kb.data: d.co = c + (d.co - c) * 1.22
+                    for i, d in enumerate(kb.data): d.co = c + (old[i] - c) * 1.22 + (d.co - old[i])
     if os.environ.get("HQ_EYE_TONE", "1") != "0":
         eye_tone(spec)
-    clothes = make_outfit(aid, rig, body, spec.get("outfit", {})) if not spec.get("mh_clothes") else []
+    clothes = make_outfit(aid, rig, body, dict(spec.get("outfit", {}), _male=spec["macro"]["gender"] > 0.5)) \
+        if not spec.get("mh_clothes") else []
     if spec.get("hat"):
         add_hat(aid, rig, spec["hat"])
     apply_fx(aid, rig, body, spec)

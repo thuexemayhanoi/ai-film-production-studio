@@ -1,0 +1,217 @@
+{
+ "batch": "batch_05",
+ "when": "2026-12-16 17:21",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "B01": 140.0,
+  "B02": 163.7,
+  "B03": 93.2,
+  "B04": 116.3,
+  "B05": 103.9
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "05d24e5e368b",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "B01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mất đoạn đùi giữa quần short và đầu gối ở body_day, body_side và body_night: chân như bị cắt rời, lơ lửng dưới quần",
+     "Mặt quá to và tròn, má phị, cằm đôi. Không khớp dáng slim, trông như bé béo phì",
+     "Tóc dạng mũ bảo hiểm, đỉnh đầu lởm chởm như vụn mesh, chân tóc trán là texture vẽ phẳng",
+     "Cổ áo là vòng ống dày như phao, áo phồng cứng như nhựa, không có nếp vải thật",
+     "Da sáp/nhựa, mặt hồng đều, thiếu lỗ chân lông và biến thiên màu",
+     "Mắt đục, thiếu độ ẩm và highlight. Khi sợ, tròng trắng lộ quá máy móc",
+     "Khi sợ chỉ lộ răng dưới, môi như cao su",
+     "Tay buông cứng kiểu A-pose, ngón xòe giả",
+     "Không thấy chất nghịch ngợm: biểu cảm trung tính đờ đẫn"
+    ],
+    "fixes": [
+     "Sửa weight/mask ẩn thân để hiện lại phần đùi, hoặc dùng quần dài hơn che khe hở",
+     "Giảm shape key độ phồng má và hàm, kéo dài mặt cho đúng bé trai 7 tuổi gầy",
+     "Thay tóc bằng hair particle/curves có nhiều độ dày, xử lý chân tóc mềm",
+     "Làm lại áo bằng cloth sim, cổ áo mỏng, thêm normal map vải",
+     "Bật SSS có radius đúng, thêm texture da có tàn nhang và roughness map",
+     "Thêm lớp giác mạc trong suốt và tear line cho mắt"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B02",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Nón lá render thành đĩa phẳng khổng lồ dựng đứng sau đầu như vầng hào quang. Sai hoàn toàn hình học và hướng đội, không có quai",
+     "Texture vòng tròn đồng tâm trên nón trông như đĩa nhựa, không giống lá cọ",
+     "Mặt hơi nữ tính, khó nhận ra cậu bé chăn trâu 9 tuổi rám nắng. Da quá trắng hồng so với nghề",
+     "Tóc bết thành mảng như đất nặn, mái cắt răng cưa giả",
+     "Áo xanh sạch sẽ, phồng cứng, cổ áo ống dày. Không có dấu lao động, bùn đất",
+     "Ở body_night áo đổi sang xám, có thể do lỗi material dưới đèn ấm",
+     "Viseme 'a' miệng tròn đen sâu, thiếu lưỡi rõ ràng",
+     "Tay cứng, giày thể thao xanh hiện đại lệch bối cảnh nông thôn"
+    ],
+    "fixes": [
+     "Dựng lại nón lá hình nón, đặt đúng trên đầu, có quai và texture lá",
+     "Tối màu da, thêm nắng cháy, bẩn và mồ hôi",
+     "Đổi trang phục: áo bà ba sờn cũ, quần xắn, chân đất hoặc dép tổ ong",
+     "Thay tóc bằng hair curves có sợi lẻ và độ rối tự nhiên"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B03",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Lại mất đùi: khe hở giữa quần và đầu gối, chân cụt lơ lửng ở cả 3 ô toàn thân",
+     "Tóc bó sát như mũ bơi. Đuôi ngựa chỉ thấy ở ô nghiêng, nhìn chính diện thì không có",
+     "Chân tóc trán là texture phẳng vẽ lên da",
+     "Mặt trông khoảng 8-9 tuổi, chưa đủ non của bé 6 tuổi (mắt nhỏ, mũi dài)",
+     "Áo có vạt/túi lòi lỗi mesh ở hông, cổ áo ống dày",
+     "Mặt đêm: hốc mắt tối đen, nhìn hơi ma, có ích cho kinh dị nhưng chưa có kiểm soát",
+     "Da sáp, môi nhạt dính liền da"
+    ],
+    "fixes": [
+     "Sửa mask thân/khe quần như B01",
+     "Tăng tỉ lệ đầu-thân, mắt to, mũi ngắn để đúng 6 tuổi",
+     "Làm tóc có volume và mái, đuôi ngựa thấy được từ trước",
+     "Xóa mesh túi lỗi, làm lại cổ áo"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B04",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Mặt trông 13-15 tuổi, già hơn 10 tuổi",
+     "Tóc dài khối liền như tấm, đỉnh đầu có vệt bóng loáng như nhựa ướt. Ở ô 3/4 có mảng tóc lởm chởm rời ở má",
+     "Áo trắng phồng cứng, túi đen dán phẳng, cổ áo ống dày",
+     "Viseme 'a' miệng đen sâu, môi cứng",
+     "Da trắng sáp, thiếu SSS ở tai và mũi",
+     "Tay buông A-pose cứng",
+     "Tóc dài đen, áo trắng có tiềm năng hình ảnh ma nữ nhưng nhân vật là chị trông em, chưa thể hiện vai"
+    ],
+    "fixes": [
+     "Làm mềm đường hàm, mặt tròn hơn, giảm chiều cao để ra đúng 10 tuổi",
+     "Giảm specular tóc, thêm sợi lẻ và clumping",
+     "Áo vải thô mỏng có nếp, bỏ túi dán"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B05",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Tóc như mũ tóc giả vuốt bóng, đường chân tóc cong vòm kỳ quặc, mảng tóc rủ hai bên cắt phẳng. Ở ô 3/4 có sợi tóc lơ lửng tách khỏi đầu",
+     "Áo phồng có dạng ngực ở body_day và body_side, khiến nhân vật mang dáng nữ",
+     "Mặt to bè, má phị, lông mày ngang. Thiếu nét nam thiếu niên 15 tuổi (xương hàm, yết hầu)",
+     "Có chấm đen ở dái tai trông như khuyên tai",
+     "Da sáp hồng đều, không có mụn hay dầu của tuổi dậy thì",
+     "Đồng phục học sinh lớp 9 không đúng: thiếu áo sơ mi trắng có cổ bẻ và phù hiệu",
+     "Tay cứng, ngón xòe"
+    ],
+    "fixes": [
+     "Thay kiểu tóc ngắn húi cua hoặc rẽ ngôi tự nhiên bằng hair curves",
+     "Sửa body shape để ngực phẳng, vai rộng hơn, hàm vuông",
+     "Dùng áo sơ mi trắng cổ bẻ, quần xanh đen đúng đồng phục",
+     "Thêm texture da tuổi teen, xóa chấm ở tai"
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mesh mặt: mặt tròn, mũi giống, mắt cùng shader, nên các nhân vật khó phân biệt. Ở thang casting, tất cả chỉ quanh mức 4-5 (CG game cũ thấy rõ giả), chưa đạt 7. Lỗi hệ thống: (1) mất đùi/khe hở chân ở B01 và B03; (2) cổ áo dạng ống dày và áo phồng cứng như nhựa ở mọi nhân vật; (3) da sáp không có SSS và chi tiết; (4) mắt thiếu giác mạc và độ ẩm; (5) tóc dạng mũ, chân tóc là texture phẳng; (6) biểu cảm sợ dùng chung một shape key, chỉ lộ răng dưới; (7) tay A-pose cứng; (8) giày thể thao xanh giống nhau cho mọi nhân vật, lệch bối cảnh làng quê Việt. Ánh sáng đèn dầu ban đêm là điểm khá nhất, cho mood kinh dị được, nhưng hốc mắt tối do chưa có catchlight. Tuổi chưa được phân hóa rõ: bé 6 tuổi và cậu 15 tuổi có tỉ lệ đầu-thân gần như nhau.",
+  "faces_too_similar": [
+   [
+    "B01",
+    "B05"
+   ],
+   [
+    "B01",
+    "B03"
+   ],
+   [
+    "B02",
+    "B05"
+   ],
+   [
+    "B03",
+    "B04"
+   ],
+   [
+    "B01",
+    "B02"
+   ]
+  ]
+ }
+}

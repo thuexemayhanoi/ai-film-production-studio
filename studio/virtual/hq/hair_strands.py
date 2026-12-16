@@ -68,6 +68,18 @@ def hair_material(name, rgb=None, white=False):
     return m
 
 
+def salt_pepper_material(name, grey):
+    """Râu/tơ chân tóc muối tiêu: hệ hạt chỉ một vật liệu -> tô xám trung tính theo tỉ lệ bạc, ngẫu nhiên sáng tối
+    từng sợi. (Hạ melanin cho ra màu nâu — Vision lô 6: râu C01 nâu trong khi tóc bạc.)"""
+    m = hair_material(name, white=True)
+    hb = next(n for n in m.node_tree.nodes if n.type == "BSDF_HAIR_PRINCIPLED")
+    c = 0.05 + (0.74 - 0.05) * max(0.0, min(1.0, grey))
+    hb.inputs["Color"].default_value = (c, c, c * 1.02, 1)
+    if "Random Roughness" in hb.inputs:
+        hb.inputs["Random Roughness"].default_value = 0.4
+    return m
+
+
 def grey_ratio(rgb):
     """Tỉ lệ sợi bạc từ hair_tint của registry (tint = đen + (0.45 - đen) * grey)."""
     if not rgb:

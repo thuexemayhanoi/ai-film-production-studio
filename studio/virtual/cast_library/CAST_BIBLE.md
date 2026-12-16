@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 30, QA_FAILED 20
+Trạng thái: PLANNED 20, QA_FAILED 30
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -35,21 +35,21 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 
 | ID | ID phim | Tên | Giới | Tuổi | Dáng | Vai | Giọng | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| [B01](profiles/B01.md) | `B01` | Bé Tí | M | 7 | slim | cậu bé nghịch ngợm | Quỳnh Anh -2.0 | PLANNED |
-| [B02](profiles/B02.md) | `B02` | Cu Bin | M | 9 | average | cậu bé chăn trâu | Quỳnh Anh -2.5 | PLANNED |
-| [B03](profiles/B03.md) | `B03` | Bé Na | F | 6 | slim | bé gái út nhà Bác Hùng | Quỳnh Anh +0.5 | PLANNED |
-| [B04](profiles/B04.md) | `B04` | Bé Thơ | F | 10 | slim | chị cả trông em | Quỳnh Anh +0.0 | PLANNED |
-| [B05](profiles/B05.md) | `B05` | Hiếu | M | 15 | slim | học sinh lớp 9 | Xuân Vĩnh +1.5 | PLANNED |
-| [B06](profiles/B06.md) | `B06` | Ngân | F | 14 | slim | học sinh lớp 8 | Ngọc Trân +1.0 | PLANNED |
+| [B01](profiles/B01.md) | `B01` | Bé Tí | M | 7 | slim | cậu bé nghịch ngợm | Quỳnh Anh -2.0 | QA_FAILED |
+| [B02](profiles/B02.md) | `B02` | Cu Bin | M | 9 | average | cậu bé chăn trâu | Quỳnh Anh -2.5 | QA_FAILED |
+| [B03](profiles/B03.md) | `B03` | Bé Na | F | 6 | slim | bé gái út nhà Bác Hùng | Quỳnh Anh +0.5 | QA_FAILED |
+| [B04](profiles/B04.md) | `B04` | Bé Thơ | F | 10 | slim | chị cả trông em | Quỳnh Anh +0.0 | QA_FAILED |
+| [B05](profiles/B05.md) | `B05` | Hiếu | M | 15 | slim | học sinh lớp 9 | Xuân Vĩnh +1.5 | QA_FAILED |
+| [B06](profiles/B06.md) | `B06` | Ngân | F | 14 | slim | học sinh lớp 8 | Ngọc Trân +1.0 | QA_FAILED |
 
 ## Nhóm C · Nghề nghiệp, dân gian
 
 | ID | ID phim | Tên | Giới | Tuổi | Dáng | Vai | Giọng | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| [C01](profiles/C01.md) | `C01` | Thầy Cả (thầy cúng) | M | 62 | slim | thầy cúng làng | Minh Đức -1.5 | PLANNED |
-| [C02](profiles/C02.md) | `C02` | Sư Minh Tịnh (nhà sư) | M | 46 | slim | sư trụ trì chùa làng | Thiện Minh -0.5 | PLANNED |
-| [C03](profiles/C03.md) | `C03` | Chị Mận (bán hàng rong) | F | 34 | slim | gánh hàng rong | Mỹ Duyên +0.0 | PLANNED |
-| [C04](profiles/C04.md) | `C04` | Bà Tám (bán hàng chợ) | F | 60 | heavy | sạp rau chợ phiên | Kim Thanh +0.8 | PLANNED |
+| [C01](profiles/C01.md) | `C01` | Thầy Cả (thầy cúng) | M | 62 | slim | thầy cúng làng | Minh Đức -1.5 | QA_FAILED |
+| [C02](profiles/C02.md) | `C02` | Sư Minh Tịnh (nhà sư) | M | 46 | slim | sư trụ trì chùa làng | Thiện Minh -0.5 | QA_FAILED |
+| [C03](profiles/C03.md) | `C03` | Chị Mận (bán hàng rong) | F | 34 | slim | gánh hàng rong | Mỹ Duyên +0.0 | QA_FAILED |
+| [C04](profiles/C04.md) | `C04` | Bà Tám (bán hàng chợ) | F | 60 | heavy | sạp rau chợ phiên | Kim Thanh +0.8 | QA_FAILED |
 | [C05](profiles/C05.md) | `C05` | Anh Lực (đánh cá) | M | 38 | athletic | người đánh cá sông | Thái Sơn +0.0 | PLANNED |
 | [C06](profiles/C06.md) | `C06` | Dì Sáu (lái đò) | F | 52 | average | người lái đò bến sông | Ngọc Huyền -1.0 | PLANNED |
 | [C07](profiles/C07.md) | `C07` | Chú Mạnh (làm ruộng) | M | 47 | athletic | nông dân | Phạm Tuyên -0.8 | PLANNED |

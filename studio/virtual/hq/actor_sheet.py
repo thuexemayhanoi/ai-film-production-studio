@@ -121,6 +121,7 @@ K = max(0.55, eye.z / 1.50)  # khung toàn thân theo chiều cao (trẻ em, th�
 V = lambda x, y, z: Vector((x * K, y * K, z * K))
 rig_day(); shot("body_day", V(-0.9, -4.3, 1.0), V(0, 0, 0.85), 45)
 shot("body_chest", V(-0.35, -1.5, 1.2), V(0, 0, 1.1), 70)
+shot("body_waist", V(-0.3, -1.4, 0.95), V(0, 0, 0.9), 70)
 shot("body_side", V(-3.6, -1.6, 1.15), V(0, 0, 1.05), 60)
 shot("body_back", V(0.8, 3.8, 1.2), V(0, 0, 1.0), 50)
 rig_night(); shot("body_night", V(-0.9, -4.3, 1.0), V(0, 0, 0.85), 45)

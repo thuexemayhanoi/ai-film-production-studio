@@ -162,10 +162,15 @@ def main():
                 x["status"] = st; x["history"].append([now(), st])
                 print(f"[batch] {x['cast_id']}: {st} (thiếu: {', '.join(fails)})")
     (out / "qa.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1))
-    # ghi lại registry (chỉ các diễn viên của lô)
+    # ghi lại registry: đọc lại bản mới nhất, chỉ cập nhật trạng thái/QA/lịch sử của diễn viên trong lô
+    # (build_registry có thể đã đổi spec trong lúc lô chạy — không ghi đè bằng bản cũ nạp lúc đầu)
     byid = {x["cast_id"]: x for x in actors}
-    reg["actors"] = [byid.get(x["cast_id"], x) for x in reg["actors"]]
-    REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1))
+    fresh = json.loads(REG.read_text())
+    for x in fresh["actors"]:
+        b = byid.get(x["cast_id"])
+        if b:
+            x["status"], x["qa"], x["history"] = b["status"], b.get("qa", {}), b.get("history", [])
+    REG.write_text(json.dumps(fresh, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
