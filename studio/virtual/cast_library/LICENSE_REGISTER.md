@@ -11,7 +11,7 @@ Cập nhật 2026-12-16. Chỉ tài sản có trong bảng với trạng thái *
 | Áo bà ba, áo dài rộng/áo ma (vạt loft), nón lá, khăn vấn/khăn xếp, sừng quỷ hư cấu, râu sợi, tóc tơ chân tóc, biến dạng `warp_head` | Sinh thủ tục trong `studio/virtual/hq/mh_actor.py`, `facial_hair.py`, `hair_strands.py` | Mã của dự án | Không dùng mesh ngoài | USE |
 | Poly Haven texture/HDRI (vải `rough_linen`, HDRI) | Vải, ánh sáng môi trường | CC0 | `studio/virtual/hq/assets_manifest.json` | USE |
 | VieNeu-TTS v3 Turbo + 22 giọng preset | Hồ sơ giọng 50 nhân vật | Apache-2.0 (mã, trọng số, preset v3) | `voice_director/presets/voices.json`, `voice_director/LICENSES.md` | USE; **không** giọng v2 (CC BY-NC), không clone giọng người thật |
-| Claude API (Opus 5.5) | Vision chấm QA, nghiên cứu | Điều khoản Anthropic; đầu ra thuộc người dùng | `tools/claude_api.py` ghi sổ chi phí | USE trong ngân sách 40 USD |
+| Claude API (Opus 5.5) | Vision chấm QA, nghiên cứu | Điều khoản Anthropic; đầu ra thuộc người dùng | `tools/claude_api.py` ghi sổ chi phí | USE trong ngân sách 80 USD (nâng từ 40 USD theo duyệt của Tổng Thống) |
 
 ## Chưa tích hợp (cần quyết định/kiểm chứng trước)
 | Tài sản | Lý do chưa dùng |
