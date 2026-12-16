@@ -635,10 +635,12 @@ def face_morph(aid, body, rig, spec):
     male = spec["macro"]["gender"] > 0.5
     kid = spec["macro"]["age"] < 0.42
     amp = 0.55 if kid else 1.0
-    P = {"jaw": g(0.07, -0.12, 0.13) + (0.04 if male else -0.04), "cheek": g(0.06, -0.08, 0.10),
+    P = {"jaw": g(0.05, -0.09, 0.09) + (0.02 if male else -0.03), "cheek": g(0.06, -0.08, 0.10),
          "length": g(0.045, -0.07, 0.08), "nose": g(0.45, -0.8, 0.9), "nose_w": g(0.10, -0.15, 0.2),
          "brow": g(0.0022, -0.003, 0.0045) + (0.0012 if male else -0.001), "chin": g(0.0035, -0.006, 0.007),
-         "skull": g(0.03, -0.05, 0.05), "mouth_w": g(0.07, -0.12, 0.12), "lips": g(0.18, -0.3, 0.35)}
+         "skull": g(0.03, -0.05, 0.05), "mouth_w": g(0.07, -0.12, 0.12)}
+    # bỏ hạng 'môi dày/mỏng' (dời dọc vùng môi): lưới khoang miệng phía sau môi bị kéo theo, xuyên qua da môi
+    # thành vệt sẫm dưới mũi / mảng hồng khi mở miệng (vòng 7 lô 1, A01)
     a_ = spec["macro"]["age"]; yrs = 25 + (a_ - 0.5) / 0.5 * 65 if a_ > 0.5 else 25
     AG = max(0.0, min(1.0, (yrs - 32) / 38))
     HOL = AG * max(0.0, min(1.0, (0.45 - spec["macro"].get("weight", 0.5)) / 0.2)) * max(0.0, min(1.0, (yrs - 55) / 20))
@@ -659,7 +661,7 @@ def face_morph(aid, body, rig, spec):
         dx, rz = p.x - cx, (p.z - ez) / H
         front = sm(ey + 0.03 * H, ey - 0.0, p.y)  # 1 = mặt trước
         d = Vector((0.0, 0.0, 0.0))
-        d.x += P["jaw"] * dx * sm(-0.06, -0.11, rz)                                   # hàm
+        d.x += P["jaw"] * dx * sm(-0.06, -0.11, rz) * sm(0.025 * H, 0.045 * H, abs(dx))  # góc hàm (không phình quanh miệng: A03 'má sưng')
         d.x += P["cheek"] * dx * gs(rz + 0.035, 0.03) * sm(0.025 * H, 0.05 * H, abs(dx))  # gò má
         if rz < -0.04: d.z += P["length"] * (rz + 0.04) * H                           # mặt dài/ngắn (dưới sống mũi)
         nz = gs((rz + 0.035) / 0.03, 1.0) * gs(dx / (0.02 * H), 1.0) * front
@@ -687,8 +689,7 @@ def face_morph(aid, body, rig, spec):
                 d.x -= HOL * 0.06 * dx * gs(rz + 0.065, 0.025) * sm(0.03 * H, 0.05 * H, abs(dx))
         mz = rz + 0.077                                                                # quanh khe miệng
         wm = gs(mz, 0.016) * gs(dx / (0.032 * H), 1.0) * front
-        d.x += 1.6 * P["mouth_w"] * dx * wm                                                  # miệng rộng/hẹp
-        d.z += 1.8 * P["lips"] * mz * H * gs(mz, 0.011) * gs(dx / (0.026 * H), 1.0) * front  # môi dày/mỏng
+        d.x += P["mouth_w"] * dx * wm                                                  # miệng rộng/hẹp
         return d * wh * we * amp
 
     n = 0
@@ -799,9 +800,10 @@ def build_morph(aid, body, rig, spec):
                 d.y -= (0.075 * fat * gs(rz - 0.28, 0.2) + 0.02 * bulk * gs(rz - 0.75, 0.12)) * gs(dx / 0.15, 1.0)
             else:  # lưng: hơi dày khi béo
                 d.y += 0.02 * fat * gs(rz - 0.5, 0.3) * gs(dx / 0.15, 1.0)
-        if wn > 0.3 or (neck.z - 0.02 < p.z < head.z + 0.02 and abs(dx) < 0.08):
+        if wn > 0.3 and p.z < head.z:  # chỉ cổ: thử 1 lấn lên hàm -> da môi co vào, lợi răng xuyên da (A01 vòng 7)
             c = Vector((cx, neck.y, p.z)); r = p - c; r.z = 0
-            d += r * (0.14 * fat + 0.12 * bulk - 0.08 * thin) * min(1.0, max(wn, 0.5))
+            fade = max(0.0, min(1.0, (head.z - p.z) / 0.03))
+            d += r * (0.14 * fat + 0.12 * bulk - 0.08 * thin) * min(1.0, wn) * fade
         if d.length < 1e-6: continue
         for k in kb: k.data[i].co += d
         n += 1
