@@ -24,3 +24,6 @@ runs/VS*/out/
 
 # Trạng thái Claude API cục bộ (sổ cái, cache, lượt dở) — không bao giờ vào Git
 .claude_api/
+
+# Dữ liệu sản xuất nội bộ (kịch bản đề tài, bản thử, phim) — repo công khai, không bao giờ vào Git
+private/

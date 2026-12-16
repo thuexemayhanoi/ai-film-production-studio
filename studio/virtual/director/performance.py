@@ -53,11 +53,16 @@ ACTIONS: dict[str, tuple[str, ...]] = {
     'sit': ('target',),
     'stand_up': (),
     'gesture': ('name',),
+    'appear': (),
+    'disappear': (),
+    'pull_open': ('target', 'hand', 'end_deg'),
 }
+WORLD_EVENT_KINDS = ('shift',)
 ACTION_LIST = ', '.join(sorted(ACTIONS))
-OVERLAP_OK = frozenset({'look_at', 'say', 'blink', 'gesture'})
+OVERLAP_OK = frozenset({'look_at', 'say', 'blink', 'gesture', 'appear', 'disappear'})
 HANDS = ('left', 'right')
-DOOR_ACTIONS = ('unlatch', 'latch', 'push_open', 'close')
+DOOR_ACTIONS = ('unlatch', 'latch', 'push_open', 'pull_open', 'close')
+OPEN_ACTIONS = ('push_open', 'pull_open')
 
 
 # ------------------------------------------------------------------ tiện ích
@@ -270,8 +275,13 @@ class _Checker:
         self.raw_ok = isinstance(perf, dict)
         self.perf: dict = perf if isinstance(perf, dict) else {}
         self.set: dict = set_data if isinstance(set_data, dict) else {}
-        self.idx = SetIndex(self.set)
         self.r = Report(set_sha256=set_sha256(self.set))
+        # Đạo cụ riêng của phim (perf.props) chỉ bổ sung vào chỉ mục, không đổi set đã khóa.
+        fprops = self.perf.get('props') if isinstance(self.perf.get('props'), list) else []
+        self.film_props = [q for q in fprops if isinstance(q, dict) and isinstance(q.get('id'), str)]
+        merged = dict(self.set)
+        merged['props'] = list(self.set.get('props') or []) + self.film_props
+        self.idx = SetIndex(merged)
         self.film_id = self._s(self.perf.get('film_id'))
         self.scene_id = self._s(self.perf.get('scene_id'))
         self.performance_id = self._s(self.perf.get('performance_id'))
@@ -349,12 +359,52 @@ class _Checker:
         self.check_header()
         self.check_cast_start()
         self.check_events()
+        self.check_world_events()
         if self.duration is not None:
             self.simulate()
         self.check_expect_end()
         self.check_cameras()
         self.r.ok = not self.r.errors
         return self.r
+
+    # -------------------------------------------------------------- sự kiện thế giới (chủ ý kịch bản)
+    def check_world_events(self) -> None:
+        '''world_events: vật dịch chuyển có chủ ý (ví dụ ghế tự dịch). Ghi rõ để phân biệt với lỗi vật lý.'''
+        self.world_events: list[dict] = []
+        wev = self.perf.get('world_events')
+        if wev is None:
+            return
+        if not isinstance(wev, list):
+            self.err('BAD_TYPE', 'world_events phải là mảng.', 'Ví dụ: [{"frames":[40,70],"object":"CHAIR_01","kind":"shift","delta":[0.05,0.02],"dheading":6,"note":"..."}]', 'world_events')
+            return
+        for i, w in enumerate(wev):
+            if not isinstance(w, dict):
+                self.err('BAD_TYPE', f'world_events[{i}] phải là object.', 'Sửa phần tử.', 'world_events')
+                continue
+            fr, obj, kind = w.get('frames'), w.get('object'), w.get('kind')
+            ok = isinstance(fr, list) and len(fr) == 2 and all(_is_int(x) for x in fr) and 0 <= fr[0] < fr[1] and \
+                (self.duration is None or fr[1] <= self.duration)
+            if not ok:
+                self.err('EVENT_FRAMES_INVALID', f'world_events[{i}] frames {_dump(fr)} không hợp lệ.', 'Dùng [đầu, cuối) cục bộ trong thời lượng.', 'world_events')
+                continue
+            if obj not in self.idx.objects and obj not in self.idx.props:
+                self.err('UNKNOWN_OBJECT', f'world_events[{i}]: {obj!r} không có trong set.', 'Dùng ID đối tượng của set, ví dụ CHAIR_01.', 'world_events', fr[0])
+                continue
+            if kind not in WORLD_EVENT_KINDS:
+                self.err('UNKNOWN_ACTION', f'world_events[{i}]: kind {kind!r} không hỗ trợ.', f'Dùng: {", ".join(WORLD_EVENT_KINDS)}.', 'world_events', fr[0])
+                continue
+            dl = w.get('delta', [0, 0])
+            dh = w.get('dheading', 0)
+            if not (isinstance(dl, list) and len(dl) == 2 and all(_is_num(x) for x in dl) and _is_num(dh)):
+                self.err('BAD_TYPE', f'world_events[{i}]: delta [dx, dy] (m) và dheading (độ) phải là số.', 'Ví dụ delta [0.05, 0.02], dheading 6.', 'world_events', fr[0])
+                continue
+            if math.hypot(*dl) > 0.5 or abs(dh) > 45:
+                self.warn('WORLD_EVENT_LARGE', f'world_events[{i}]: {obj} dịch {math.hypot(*dl):.2f} m / {dh}° — lớn bất thường.', 'Kiểm lại ý đồ kịch bản.', 'world_events', fr[0])
+            if not isinstance(w.get('note'), str) or not w['note'].strip():
+                self.warn('WORLD_EVENT_NO_NOTE', f'world_events[{i}] thiếu note giải thích ý đồ.', 'Thêm note để QA phân biệt với lỗi vật lý.', 'world_events', fr[0])
+            self.world_events.append({'frames_local': list(fr), 'frame_film': [self._ff(fr[0]), self._ff(fr[1])],
+                                      'object': obj, 'kind': kind, 'delta': [float(dl[0]), float(dl[1])],
+                                      'dheading': float(dh), 'intentional': True, 'note': w.get('note', '')})
 
     # -------------------------------------------------------------- 1. schema
     def check_header(self) -> None:
@@ -436,7 +486,7 @@ class _Checker:
                 self.err('ACTOR_ID_CONFLICT', f'Mã diễn viên {aid} trùng ID đối tượng/prop của set.',
                          'Đổi mã diễn viên (ví dụ MAI, BA).', aid)
                 continue
-            self.actors[aid] = {'anchor': None, 'pos': None, 'heading': 0.0,
+            self.actors[aid] = {'anchor': None, 'pos': None, 'heading': 0.0, 'visible': True,
                                 'left_hand': None, 'right_hand': None, 'sitting': False}
             c = cast.get(aid)
             if aid not in cast:
@@ -483,6 +533,10 @@ class _Checker:
                 self.err('BAD_TYPE', f'start.{aid}.pos phải là mảng 3 số.', 'Dùng anchor hoặc pos [x, y, z].', aid, 0)
             else:
                 st['pos'] = pos
+        vis = v.get('visible')
+        if vis is not None and not isinstance(vis, bool):
+            self.err('BAD_TYPE', f'start.{aid}.visible phải là true/false.', 'Dùng visible: false nếu diễn viên xuất hiện sau (appear).', aid, 0)
+        st['visible'] = vis is not False
         h = v.get('heading')
         if h is not None:
             if _is_num(h):
@@ -690,7 +744,7 @@ class _Checker:
                 code = 'BAD_TARGET' if isinstance(t, str) and t in self.idx.objects else 'UNKNOWN_OBJECT'
                 dlist = ', '.join(sorted(self.idx.doors)) or '(không có)'
                 problems.append((code, f'{t!r} không phải cửa của set.', f'Dùng một cửa: {dlist}.'))
-            elif action == 'push_open':
+            elif action in OPEN_ACTIONS:
                 mx = self._door_max(t)
                 e = ev.get('end_deg')
                 if not (_is_num(e) and 0 < e <= mx):
@@ -842,6 +896,9 @@ class _Checker:
     def _apply(self, a, b, i, ev) -> list[Callable[[int], None]]:
         act, aid = ev['action'], ev['actor']
         st = self.actors[aid]
+        if not st.get('visible', True) and act not in ('appear', 'disappear', 'say', 'blink', 'look_at'):
+            self.warn('ACTOR_HIDDEN_ACTING', f'{aid} đang ẩn mà {act} tại khung {a}.',
+                      f'Thêm appear {aid} trước khung {a} nếu khán giả cần thấy hành động này.', aid, a)
         if act == 'walk_to':
             return self._do_walk(a, b, i, ev, st)
         if act in DOOR_ACTIONS:
@@ -875,6 +932,16 @@ class _Checker:
                 st['sitting'] = True
                 self._tl(f, aid, {'sitting': True, 'seat': tgt}, i, act)
             return [eff_sit]
+        if act in ('appear', 'disappear'):
+            want = act == 'appear'
+            if st.get('visible', True) == want:
+                self.warn('VISIBILITY_NO_CHANGE', f'{aid} {act} tại khung {a} nhưng đã {"hiện" if want else "ẩn"} sẵn.',
+                          f'Bỏ {act} thừa hoặc đặt start.{aid}.visible.', aid, a)
+            st['visible'] = want
+
+            def eff_vis(f):
+                self._tl(f, aid, {'visible': want}, i, act)
+            return [eff_vis]
         if act == 'stand_up':
             if not st['sitting']:
                 self.warn('ACTOR_NOT_SITTING', f'{aid} stand_up tại khung {a} nhưng không ngồi.', 'Bỏ stand_up thừa.', aid, a)
@@ -980,15 +1047,15 @@ class _Checker:
             def eff(f):
                 d['latched'] = True
                 self._door_key(did, f, act, i)
-        elif act == 'push_open':
+        elif act in OPEN_ACTIONS:
             blocked = d['latched']
             end_deg = float(ev['end_deg'])
             if blocked:
-                self.err('DOOR_PUSH_LATCHED', f'Đẩy cửa khi còn chốt: {aid} push_open {did} tại khung {a}.',
+                self.err('DOOR_PUSH_LATCHED', f'Mở cửa khi còn chốt: {aid} {act} {did} tại khung {a}.',
                          f'Thêm unlatch {did} (tay rảnh) kết thúc trước hoặc đúng khung {a}.', did, a)
             elif end_deg <= d['open_deg']:
                 od = d['open_deg']
-                self.warn('DOOR_NO_CHANGE', f'push_open {did} tới {end_deg:g}° nhưng cửa đã mở {od:g}°.', 'Tăng end_deg hoặc bỏ sự kiện.', did, a)
+                self.warn('DOOR_NO_CHANGE', f'{act} {did} tới {end_deg:g}° nhưng cửa đã mở {od:g}°.', 'Tăng end_deg hoặc bỏ sự kiện.', did, a)
             self._door_key(did, a, act + ':start', i)
 
             def eff(f):
@@ -1272,6 +1339,8 @@ class _Checker:
             'events': events,
             'attachments': self.attachments,
             'door_states': self.door_keys,
+            'world_events': copy.deepcopy(getattr(self, 'world_events', [])),
+            'film_props': copy.deepcopy(self.film_props),
             'cameras': self.cams,
             'edit_camera': p.get('edit_camera'),
             'end_state': self.r.end_state,

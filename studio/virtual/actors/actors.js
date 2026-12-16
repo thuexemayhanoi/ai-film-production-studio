@@ -183,6 +183,29 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
   }
   const actorById = new Map(actors.map((A) => [A.id, A]));
 
+  // ---- hiện/ẩn: start_state[id].visible + sự kiện appear/disappear (đổi ngay tại khung đầu sự kiện) ----
+  for (const A of actors) {
+    const v0 = !(start[A.id] && start[A.id].visible === false);
+    A.vis = [{ f: -Infinity, v: v0 }].concat(A.evs.filter((e) => e.action === 'appear' || e.action === 'disappear')
+      .map((e) => ({ f: e._a, v: e.action === 'appear' })));
+  }
+  const visibleAt = (A, t) => { let v = true; for (const k of A.vis) if (t >= k.f) v = k.v; return v; };
+
+  // ---- sự kiện thế giới có chủ ý (ví dụ ghế tự dịch): không phải lỗi vật lý ----
+  const worldEvents = (Array.isArray(perf.world_events) ? perf.world_events : []).map((w) => {
+    const o = world.objects && world.objects.get(w.object);
+    if (!o) { console.warn(`[actors] world_event: không thấy đối tượng ${w.object}`); return null; }
+    return { ...w, o, base: o.position.clone(), baseRotY: o.rotation.y, a: +w.frames_local[0], b: +w.frames_local[1] };
+  }).filter(Boolean);
+  function applyWorldEvents(t, dbg) {
+    for (const w of worldEvents) {
+      const u = smoother(clamp01((t - w.a) / Math.max(1, w.b - w.a)));
+      w.o.position.set(w.base.x + w.delta[0] * u, w.base.y, w.base.z - w.delta[1] * u);
+      w.o.rotation.y = w.baseRotY + (w.dheading * u * Math.PI) / 180;
+      if (dbg) (dbg.world = dbg.world || {})[w.object] = { u, offset: [w.delta[0] * u, w.delta[1] * u], dheading: w.dheading * u, intentional: true };
+    }
+  }
+
   // ---- cửa: suy từ sự kiện + start_state ----
   const doorId = Object.keys(start).find((k) => /^DOOR/i.test(k)) || 'DOOR_01';
   const ds0 = start[doorId] || {};
@@ -792,9 +815,13 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     const entry = cache.get(dbg.lf);
     if (!entry) throw new Error(`apply: không có tư thế đã giải cho khung cục bộ ${dbg.lf}`);
     const errOf = (g, tg) => (g && tg ? Math.round(dist3(g, tg) * 10000) / 100 : null);
+    applyWorldEvents(dbg.lf, dbg);
     for (const [id, body] of bodies) {
       const pose = entry.poses[id];
       if (!pose) continue;
+      const Av = actorById.get(id);
+      body.root.visible = Av ? visibleAt(Av, dbg.lf) : true;
+      if (dbg.actors[id]) dbg.actors[id].visible = body.root.visible;
       body.setPose(pose);
       let m = null;
       try { m = typeof body.measure === 'function' ? body.measure() : null; }
