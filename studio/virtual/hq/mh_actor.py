@@ -68,6 +68,21 @@ def hex_rgb(h):
     return [((int(h[i:i + 2], 16) / 255) ** 2.2) for i in (0, 2, 4)]
 
 
+def grey_brows(obj, rgb):
+    """Mày bạc: thay màu gốc (texture tối, nhân màu chỉ làm tối thêm) bằng xám theo tóc, giữ kênh alpha của texture."""
+    c = min(0.6, rgb[0] * 1.25)
+    for slot in obj.material_slots:
+        mat = slot.material
+        if not mat or not mat.use_nodes:
+            continue
+        for n in mat.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                bc = n.inputs["Base Color"]
+                for l in list(bc.links):
+                    mat.node_tree.links.remove(l)
+                bc.default_value = (c, c, c * 1.02, 1)
+
+
 def tint_hair(obj, rgb):
     """Ép màu tóc: giữ độ tương phản sợi từ texture, đổi sắc về màu đích (đen/xám)."""
     for slot in obj.material_slots:
@@ -517,11 +532,11 @@ def skin_detail(body, spec=None):
                 cr = nt.nodes.new("ShaderNodeValToRGB")
                 tan = (spec or {}).get("skin_tone") == "tan"
                 cr.color_ramp.elements[0].position = 0.35
-                cr.color_ramp.elements[0].color = (0.40, 0.25, 0.15, 1) if tan else (0.50, 0.33, 0.22, 1)
+                cr.color_ramp.elements[0].color = (0.36, 0.27, 0.20, 1) if tan else (0.50, 0.33, 0.22, 1)
                 cr.color_ramp.elements[1].position = 0.7
-                cr.color_ramp.elements[1].color = (0.48, 0.26, 0.18, 1) if tan else (0.60, 0.31, 0.25, 1)
+                cr.color_ramp.elements[1].color = (0.42, 0.29, 0.22, 1) if tan else (0.60, 0.31, 0.25, 1)
                 if tan:
-                    g.inputs["colorMixInStrength"].default_value = 0.42; g.inputs["Roughness"].default_value = 0.58
+                    g.inputs["colorMixInStrength"].default_value = 0.34; g.inputs["Roughness"].default_value = 0.58  # lô 7: rám nắng cam bão hoà như sáp nến -> nâu xám hơn, trộn ít hơn
                 nt.links.new(nz0.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], g.inputs["colorMixIn"])
         bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if not bsdf or bsdf.inputs["Normal"].is_linked: continue
@@ -583,7 +598,7 @@ def add_hat(aid, rig, kind):
     hb = rig.data.bones["head"]
     top = rig.matrix_world @ hb.tail_local
     # nâng nón cho mặt trong chóp nón phủ trên tóc (tấm tóc + sợi): không để sợi tóc xuyên qua đỉnh nón (B02 vòng 5)
-    cx, cy, cz0, R, D = top.x, top.y + 0.01, top.z - 0.005, 0.235, 0.17  # vành trên lông mày (lô 6: vành che mắt)
+    cx, cy, cz0, R, D = top.x, top.y + 0.01, top.z - 0.005, 0.21, 0.15  # vành trên lông mày (lô 6: vành che mắt); lô 7: nón quá to
     lift = 0.0
     for o in bpy.data.objects:
         if not (o.name.startswith(aid + ".") and o.type == "CURVES"):
@@ -592,7 +607,7 @@ def add_hat(aid, rig, kind):
             r = ((q.x - cx) ** 2 + (q.y - cy) ** 2) ** 0.5
             if r < R * 0.8 and q.z > cz0 - D / 2:
                 lift = max(lift, q.z - (cz0 - D / 2 + D * (1 - r / R)) + 0.008)
-    lift = min(lift, 0.06)
+    lift = min(lift, 0.03)  # lô 7: nâng nhiều trông như đặt hờ trên đầu
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=R, radius2=0.004, depth=D, location=(cx, cy, cz0 + lift))
     print(f"[hat] {aid}: nón lá nâng {lift * 100:.1f} cm cho tóc")
     hat = bpy.context.object; hat.name = f"{aid}.non_la"
@@ -864,6 +879,9 @@ def build(aid, spec):
     for o in bpy.data.objects:
         if spec.get("hair") and o.name.endswith("." + spec["hair"]) and spec.get("hair_tint"):
             tint_hair(o, spec["hair_tint"])
+        # lông mày bạc theo tóc (lô 7: tóc/râu bạc mà mày đen kẻ chì)
+        if o.type == "MESH" and "eyebrow" in o.name.lower() and spec.get("hair_tint") and spec["hair_tint"][0] > 0.18:
+            grey_brows(o, spec["hair_tint"])
     if spec.get("hair") and os.environ.get("HQ_STRANDS", "1") != "0" and not spec.get("no_strands"):
         from hair_strands import add_strands  # tóc sợi Curves mọc theo tấm tóc CC0
         hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)

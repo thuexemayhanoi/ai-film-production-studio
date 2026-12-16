@@ -84,6 +84,8 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
    - **răng/lưỡi không theo khẩu hình** (C02–C04 trông như thè lưỡi): shape key jawOpen/viseme của răng, lưỡi chưa từng được điều khiển → hàm dưới đứng yên, lộ lợi. Nay `link_mouth_keys` gắn driver AVERAGE theo key của thân; phóng răng 22% giữ nguyên độ dịch key (không đâm xuyên cằm). Lỗi này có cả trong phim CP07-V3 đã render;
    - râu muối tiêu ra nâu (C01): nay tô xám trung tính theo tỉ lệ bạc (`salt_pepper_material`); chòm cằm 4000 sợi 20 mm, ria trên môi ngắn.
 
+   Lô 7 (C05–C09) QA_FAILED (1–6). Sửa sau lô 7: nón lá nhỏ lại (R 0,21 m, nâng tối đa 3 cm, vành không che mắt); mày bạc theo tóc (`grey_brows`); rám nắng bớt cam; tuổi cảm nhận +0,07 macro từ 30–45 tuổi, da `middleage` từ 30, `old` từ 50; C09 đồng phục kaki; trẻ dưới 13 đi chân đất.
+
    Đã thử nhưng bỏ: lớp phủ bóng giác mạc (làm tròng nâu ngả xanh xám).
    Bẫy hệ hạt đã gặp:
    - phải cấu hình đủ thông số trước khi gắn vào modifier;

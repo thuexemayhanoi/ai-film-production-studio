@@ -113,7 +113,8 @@ LOOK = {
     "C06": dict(hair="bob01", brow="eyebrow007", shirt=("#4a3a2c", "hip", "long"), trousers=("#151412", "long"), hat="non_la", hair_grey=0.2),
     "C07": dict(hair="short01", brow="eyebrow008", shirt=("#57503f", "hip", "short"), trousers=("#2e2b26", "calf"), hat="non_la", barefoot=True),
     "C08": dict(hair="short04", brow="eyebrow004", shirt=("#2c2a28", "hip", "long"), trousers=("#24221f", "long"), hair_grey=0.65),
-    "C09": dict(hair="short03", brow="eyebrow009", mh_clothes=["male_casualsuit01", "shoes02"]),
+    # đồng phục bảo vệ kaki (lô 7: sơ mi xanh + jean thời trang sai nghề)
+    "C09": dict(hair="short03", brow="eyebrow009", shirt=("#6b6747", "hip", "long"), trousers=("#4b4835", "long")),
     "C10": dict(hair="bob02", brow="eyebrow012", mh_clothes=["female_elegantsuit01", "shoes05"]),
     "D01": dict(hair="long01", brow="eyebrow011", shirt=("#e8e6df", "ankle", "long"), trousers=None,
                 fx=dict(alpha=0.22, skin_tint=[0.62, 0.66, 0.70], emit=[0.55, 0.65, 0.8, 0.12], eye="white")),
@@ -207,8 +208,10 @@ def shoes_for(cid, sex, y, grp, look):
     """Giày dép MakeHuman CC0. Nông dân/đánh cá đi chân đất (đúng văn hoá); ma: không giày."""
     if grp == "D" or look.get("barefoot") or look.get("mh_clothes"):
         return None
+    if y < 13:
+        return None  # trẻ làng quê đi chân đất (Vision lô 5: giày thể thao xanh giống nhau, lệch bối cảnh)
     if y < 16:
-        return ["shoes05", "shoes06"][_rng(cid).randrange(2)]
+        return "shoes04"
     if sex == "M":
         return "shoes04" if y >= 45 else ["shoes01", "shoes02", "shoes04"][_rng(cid).randrange(3)]
     return "shoes04" if y >= 45 else ["shoes05", "shoes06", "shoes04"][_rng(cid).randrange(3)]
@@ -224,7 +227,8 @@ def age_macro(y):
         return max(0.0, (y - 1) / 10 * 0.1875)
     if y <= 25:
         return 0.1875 + (y - 11) / 14 * 0.3125
-    return min(1.0, 0.5 + (y - 25) / 65 * 0.5)
+    # lô 7: mọi người lớn trông trẻ hơn hồ sơ 10–20 tuổi (Vision) -> từ 30 tuổi cộng dồn tới +0,07 (~+9 năm thang MH)
+    return min(1.0, 0.5 + (y - 25) / 65 * 0.5 + (min(0.07, (y - 30) / 15 * 0.07) if y > 30 else 0.0))
 
 
 def height_macro(h, sex, y):
@@ -237,7 +241,7 @@ def height_macro(h, sex, y):
 
 def skin_for(sex, y):
     s = "male" if sex == "M" else "female"
-    return f"{'young' if y < 33 else ('middleage' if y < 55 else 'old')}_asian_{s}"  # vòng 5: 55 tuổi trông 30 (Vision)
+    return f"{'young' if y < 30 else ('middleage' if y < 50 else 'old')}_asian_{s}"  # vòng 5/lô 7: người lớn trông trẻ (Vision)
 
 
 def face_modifiers(cast_id, n=30, sex="M", y=30, build="average"):

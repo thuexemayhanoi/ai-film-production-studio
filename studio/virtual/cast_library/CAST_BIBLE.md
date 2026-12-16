@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 20, QA_FAILED 30
+Trạng thái: PLANNED 15, QA_FAILED 35
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -50,11 +50,11 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 | [C02](profiles/C02.md) | `C02` | Sư Minh Tịnh (nhà sư) | M | 46 | slim | sư trụ trì chùa làng | Thiện Minh -0.5 | QA_FAILED |
 | [C03](profiles/C03.md) | `C03` | Chị Mận (bán hàng rong) | F | 34 | slim | gánh hàng rong | Mỹ Duyên +0.0 | QA_FAILED |
 | [C04](profiles/C04.md) | `C04` | Bà Tám (bán hàng chợ) | F | 60 | heavy | sạp rau chợ phiên | Kim Thanh +0.8 | QA_FAILED |
-| [C05](profiles/C05.md) | `C05` | Anh Lực (đánh cá) | M | 38 | athletic | người đánh cá sông | Thái Sơn +0.0 | PLANNED |
-| [C06](profiles/C06.md) | `C06` | Dì Sáu (lái đò) | F | 52 | average | người lái đò bến sông | Ngọc Huyền -1.0 | PLANNED |
-| [C07](profiles/C07.md) | `C07` | Chú Mạnh (làm ruộng) | M | 47 | athletic | nông dân | Phạm Tuyên -0.8 | PLANNED |
-| [C08](profiles/C08.md) | `C08` | Ông Khuê (trông nghĩa trang) | M | 66 | slim | người canh nghĩa địa | Quang Sơn -1.5 | PLANNED |
-| [C09](profiles/C09.md) | `C09` | Anh Cường (bảo vệ) | M | 35 | stocky | bảo vệ đêm nhà máy | Quốc Tuấn -1.0 | PLANNED |
+| [C05](profiles/C05.md) | `C05` | Anh Lực (đánh cá) | M | 38 | athletic | người đánh cá sông | Thái Sơn +0.0 | QA_FAILED |
+| [C06](profiles/C06.md) | `C06` | Dì Sáu (lái đò) | F | 52 | average | người lái đò bến sông | Ngọc Huyền -1.0 | QA_FAILED |
+| [C07](profiles/C07.md) | `C07` | Chú Mạnh (làm ruộng) | M | 47 | athletic | nông dân | Phạm Tuyên -0.8 | QA_FAILED |
+| [C08](profiles/C08.md) | `C08` | Ông Khuê (trông nghĩa trang) | M | 66 | slim | người canh nghĩa địa | Quang Sơn -1.5 | QA_FAILED |
+| [C09](profiles/C09.md) | `C09` | Anh Cường (bảo vệ) | M | 35 | stocky | bảo vệ đêm nhà máy | Quốc Tuấn -1.0 | QA_FAILED |
 | [C10](profiles/C10.md) | `C10` | Chị Vy (điều tra viên) | F | 33 | athletic | điều tra viên hư cấu | Mai Anh +0.0 | PLANNED |
 
 ## Nhóm D · Ma, thực thể (hư cấu)

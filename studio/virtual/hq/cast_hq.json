@@ -756,13 +756,13 @@
   "A10": {
    "macro": {
     "gender": 1.0,
-    "age": 0.7077,
+    "age": 0.7777,
     "muscle": 0.5,
     "weight": 1.0,
     "height": 0.467,
     "proportions": 0.5
    },
-   "skin": "middleage_asian_male",
+   "skin": "old_asian_male",
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow012",
@@ -859,7 +859,7 @@
   "A11": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6308,
+    "age": 0.6868,
     "muscle": 0.92,
     "weight": 0.42,
     "height": 0.633,
@@ -958,7 +958,7 @@
   "A12": {
    "macro": {
     "gender": 1.0,
-    "age": 0.7308,
+    "age": 0.8008,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.4,
@@ -1051,7 +1051,7 @@
   "CO_TRUNG": {
    "macro": {
     "gender": 0.0,
-    "age": 0.6538,
+    "age": 0.7238,
     "muscle": 0.5,
     "weight": 0.5,
     "height": 0.467,
@@ -1139,7 +1139,7 @@
   "A14": {
    "macro": {
     "gender": 0.0,
-    "age": 0.6154,
+    "age": 0.6621,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.533,
@@ -1224,13 +1224,13 @@
   "A15": {
    "macro": {
     "gender": 0.0,
-    "age": 0.6923,
+    "age": 0.7623,
     "muscle": 0.5,
     "weight": 1.0,
     "height": 0.433,
     "proportions": 0.5
    },
-   "skin": "middleage_asian_female",
+   "skin": "old_asian_female",
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
@@ -1319,7 +1319,7 @@
   "A18": {
    "macro": {
     "gender": 1.0,
-    "age": 0.9538,
+    "age": 1.0,
     "muscle": 0.22,
     "weight": 0.22,
     "height": 0.233,
@@ -1412,7 +1412,7 @@
   "A19": {
    "macro": {
     "gender": 0.0,
-    "age": 0.8923,
+    "age": 0.9623,
     "muscle": 0.22,
     "weight": 0.22,
     "height": 0.233,
@@ -1496,7 +1496,7 @@
   "A20": {
    "macro": {
     "gender": 0.0,
-    "age": 0.9615,
+    "age": 1.0,
     "muscle": 0.22,
     "weight": 0.22,
     "height": 0.133,
@@ -1646,7 +1646,6 @@
     "breast/breast-point-decr|breast-point-incr": -1.0,
     "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
-   "shoes": "shoes06",
    "outfit": {
     "shirt": {
      "style": "ao_ba_ba",
@@ -1728,7 +1727,6 @@
     "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "skin_tone": "tan",
-   "shoes": "shoes06",
    "outfit": {
     "shirt": {
      "style": "ao_ba_ba",
@@ -1806,7 +1804,6 @@
     "head/head-fat-decr|head-fat-incr": -0.3,
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
    },
-   "shoes": "shoes05",
    "outfit": {
     "shirt": {
      "style": "ao_ba_ba",
@@ -1888,7 +1885,6 @@
     "head/head-fat-decr|head-fat-incr": -0.3,
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
    },
-   "shoes": "shoes06",
    "outfit": {
     "shirt": {
      "style": "ao_ba_ba",
@@ -1970,7 +1966,7 @@
     "breast/breast-point-decr|breast-point-incr": -1.0,
     "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
-   "shoes": "shoes06",
+   "shoes": "shoes04",
    "outfit": {
     "shirt": {
      "style": "ao_ba_ba",
@@ -2054,7 +2050,7 @@
     "head/head-fat-decr|head-fat-incr": -0.3,
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15
    },
-   "shoes": "shoes05",
+   "shoes": "shoes04",
    "outfit": {
     "shirt": {
      "style": "ao_ba_ba",
@@ -2073,7 +2069,7 @@
   "C01": {
    "macro": {
     "gender": 1.0,
-    "age": 0.7846,
+    "age": 0.8546,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.433,
@@ -2164,7 +2160,7 @@
   "C02": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6615,
+    "age": 0.7315,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.567,
@@ -2247,7 +2243,7 @@
   "C03": {
    "macro": {
     "gender": 0.0,
-    "age": 0.5692,
+    "age": 0.5879,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.5,
@@ -2333,7 +2329,7 @@
   "C04": {
    "macro": {
     "gender": 0.0,
-    "age": 0.7692,
+    "age": 0.8392,
     "muscle": 0.5,
     "weight": 1.0,
     "height": 0.3,
@@ -2429,7 +2425,7 @@
   "C05": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6,
+    "age": 0.6373,
     "muscle": 0.92,
     "weight": 0.42,
     "height": 0.6,
@@ -2525,13 +2521,13 @@
   "C06": {
    "macro": {
     "gender": 0.0,
-    "age": 0.7077,
+    "age": 0.7777,
     "muscle": 0.5,
     "weight": 0.5,
     "height": 0.4,
     "proportions": 0.5
    },
-   "skin": "middleage_asian_female",
+   "skin": "old_asian_female",
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow007",
@@ -2610,7 +2606,7 @@
   "C07": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6692,
+    "age": 0.7392,
     "muscle": 0.92,
     "weight": 0.42,
     "height": 0.5,
@@ -2705,7 +2701,7 @@
   "C08": {
    "macro": {
     "gender": 1.0,
-    "age": 0.8154,
+    "age": 0.8854,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 0.367,
@@ -2799,7 +2795,7 @@
   "C09": {
    "macro": {
     "gender": 1.0,
-    "age": 0.5769,
+    "age": 0.6003,
     "muscle": 0.78,
     "weight": 0.74,
     "height": 0.767,
@@ -2874,16 +2870,26 @@
     "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.5
    },
    "skin_tone": "tan",
-   "mh_clothes": [
-    "male_casualsuit01",
-    "shoes02"
-   ],
+   "shoes": "shoes04",
+   "outfit": {
+    "shirt": {
+     "style": "ao_ba_ba",
+     "color": "#6b6747",
+     "hem": "hip",
+     "sleeve": "long",
+     "buttons": true
+    },
+    "trousers": {
+     "color": "#4b4835",
+     "length": "long"
+    }
+   },
    "facial_hair": "stubble"
   },
   "C10": {
    "macro": {
     "gender": 0.0,
-    "age": 0.5615,
+    "age": 0.5755,
     "muscle": 0.92,
     "weight": 0.42,
     "height": 0.733,
@@ -3336,7 +3342,7 @@
   "D05": {
    "macro": {
     "gender": 1.0,
-    "age": 0.9231,
+    "age": 0.9931,
     "muscle": 0.22,
     "weight": 0.22,
     "height": 0.233,
@@ -3438,7 +3444,7 @@
   "D06": {
    "macro": {
     "gender": 0.0,
-    "age": 0.9385,
+    "age": 1.0,
     "muscle": 0.22,
     "weight": 0.22,
     "height": 0.167,
@@ -3631,7 +3637,7 @@
     "height": 0.633,
     "proportions": 0.5
    },
-   "skin": "young_asian_female",
+   "skin": "middleage_asian_female",
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow011",
@@ -3718,7 +3724,7 @@
   "D09": {
    "macro": {
     "gender": 1.0,
-    "age": 0.5769,
+    "age": 0.6003,
     "muscle": 0.36,
     "weight": 0.3,
     "height": 1.0,
@@ -3902,7 +3908,7 @@
   "D11": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6154,
+    "age": 0.6621,
     "muscle": 0.5,
     "weight": 0.5,
     "height": 0.5,
@@ -4002,7 +4008,7 @@
     "height": 0.533,
     "proportions": 0.5
    },
-   "skin": "young_asian_female",
+   "skin": "middleage_asian_female",
    "eyes": "high-poly",
    "eye_mat": "brown",
    "eyebrows": "eyebrow010",
@@ -4086,7 +4092,7 @@
   "D13": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6154,
+    "age": 0.6621,
     "muscle": 0.2,
     "weight": 0.15,
     "height": 1.0,
@@ -4184,7 +4190,7 @@
   "D14": {
    "macro": {
     "gender": 1.0,
-    "age": 0.6538,
+    "age": 0.7238,
     "muscle": 0.78,
     "weight": 0.74,
     "height": 1.0,
