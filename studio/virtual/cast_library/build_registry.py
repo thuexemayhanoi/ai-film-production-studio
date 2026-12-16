@@ -180,15 +180,26 @@ def brow_for(cid, sex, want):
     return want if want in pool else pool[_rng(cid + "brow").randrange(len(pool))]
 
 
-FRINGE = {"short03", "bob01", "bob02"}  # tóc mái lệch che mắt (Vision: phá biểu cảm, sai bối cảnh làng quê)
+FRINGE = {"short03", "bob01", "bob02", "braid01"}  # tóc mái lệch che mắt (braid01 thực chất là bob mái lệch: lô 4)
 HAIR_M = ["short01", "short02", "short04"]
-HAIR_F = ["ponytail01", "braid01", "long01"]
+HAIR_F = ["ponytail01", "long01"]
+# râu sợi thật (vòng 5) theo vai: sư cạo râu, ma/thực thể không râu, cụ đồ râu dài
+FACIAL = {"A01": "stubble", "A02": "none", "A03": "stubble_heavy", "A04": "none", "A09": "mustache",
+          "A10": "stubble_heavy", "A11": "stubble_heavy", "A12": "mustache", "A17": "goatee", "A18": "beard_long",
+          "C01": "goatee", "C02": "none", "C05": "stubble_heavy", "C07": "stubble", "C08": "stubble_heavy",
+          "C09": "stubble", "D05": "goatee", "D09": "none", "D11": "goatee", "D13": "none", "D14": "none"}
+
+
+def facial_for(cid, sex, y):
+    if sex != "M" or y < 18:
+        return "none"
+    return FACIAL.get(cid, "stubble" if y >= 25 else "none")
 
 
 def hair_for(cid, sex, y, grp, want):
     if not want or grp == "D" or want not in FRINGE:
         return want
-    pool = HAIR_M if sex == "M" else (["braid01", "ponytail01"] if y >= 40 else HAIR_F)
+    pool = HAIR_M if sex == "M" else (["ponytail01"] if y >= 40 else HAIR_F)
     return pool[_rng(cid + "hair").randrange(len(pool))]
 
 
@@ -229,7 +240,7 @@ def skin_for(sex, y):
     return f"{'young' if y < 36 else ('middleage' if y < 62 else 'old')}_asian_{s}"
 
 
-def face_modifiers(cast_id, n=24, sex="M", y=30, build="average"):
+def face_modifiers(cast_id, n=30, sex="M", y=30, build="average"):
     """Bộ modifier mặt tất định theo cast_id (vòng 2): 24 hạng mục ngẫu nhiên σ0.55 (±0.95) + lớp đặc điểm
     tuổi/giới/dáng (người lớn trông đúng tuổi, nam có hàm/xương gò má rõ). Trái/phải cùng giá trị."""
     t = json.load(open(MPFB_TARGETS))
@@ -252,7 +263,7 @@ def face_modifiers(cast_id, n=24, sex="M", y=30, build="average"):
     shapes = [f"head/{c['targets'][0]}" for c in t["head"]["categories"] if not c.get("opposites") and len(c["targets"]) == 1]
     out = {rng.choice(shapes): round(rng.uniform(0.4, 0.9), 3)}  # dáng đầu (oval/tròn/vuông/tam giác...)
     for names in rng.sample(cats, n):
-        v = round(max(-0.95, min(0.95, rng.gauss(0, 0.55))), 3)
+        v = round(max(-1.0, min(1.0, rng.gauss(0, 0.72))), 3)  # vòng 5: σ0.55 -> 0.72 (Vision: "cùng base mesh")
         for nm in names:
             out[nm] = v
 
@@ -265,7 +276,8 @@ def face_modifiers(cast_id, n=24, sex="M", y=30, build="average"):
     if y >= 38:
         add("eyes/eye-bag-decr|eye-bag-incr", min(0.9, (y - 38) / 35), sided=True)
     if y >= 16 and sex == "M":
-        add("chin/chin-width-decr|chin-width-incr", 0.45); add("chin/chin-bones-decr|chin-bones-incr", 0.35)
+        add("chin/chin-width-decr|chin-width-incr", 0.6); add("chin/chin-bones-decr|chin-bones-incr", 0.5)
+        add("nose/nose-scale-horiz-decr|nose-scale-horiz-incr", 0.2); add("mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr", 0.15)
         add("chin/chin-prominent-decr|chin-prominent-incr", 0.3); add("cheek/cheek-bones-decr|cheek-bones-incr", 0.3, sided=True)
         add("eyebrows/eyebrows-trans-down|eyebrows-trans-up", -0.2); add("forehead/forehead-scale-vert-decr|forehead-scale-vert-incr", -0.35)
     elif y >= 16:
@@ -340,7 +352,8 @@ def main(check_only=False):
             problems.append(f"trùng actor_id {aid}")
         seen_ids.add(aid)
         legacy_hq = aid in cast_hq["actors"] and cid not in LOOK
-        spec = cast_hq["actors"][aid] if legacy_hq else hq_spec(row, LOOK.get(cid, {}))
+        spec = dict(cast_hq["actors"][aid]) if legacy_hq else hq_spec(row, LOOK.get(cid, {}))
+        spec["facial_hair"] = facial_for(cid, sex, y)  # chỉ bản thư viện; cast_hq.json của phim không đổi
         prev = old_state.get(cid, {})
         actors.append({
             "cast_id": cid, "actor_id": aid, "name": name, "group": grp, "sex": sex, "age": y, "height_m": h,

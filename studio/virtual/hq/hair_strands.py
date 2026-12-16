@@ -37,7 +37,9 @@ def _sample_alpha(A, u, v):
     return float(A[int((v % 1.0) * (h - 1)), int((u % 1.0) * (w - 1))])
 
 
-def hair_material(name, rgb):
+def hair_material(name, rgb=None, white=False):
+    """Sợi tóc Principled Hair. Đen Á Đông: melanin cao. Sợi bạc: tô màu trực tiếp xám trung tính
+    (melanin thấp trong Cycles luôn ngả vàng hoe — thử nghiệm vòng 5). Tóc muối tiêu = trộn hai loại sợi."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -45,23 +47,52 @@ def hair_material(name, rgb):
         nt.nodes.remove(n)
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     hb = nt.nodes.new("ShaderNodeBsdfHairPrincipled")
-    lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
     try:
-        hb.parametrization = "MELANIN"
-        grey = lum > 0.15
-        hb.inputs["Melanin"].default_value = 0.25 if grey else 0.97  # tóc đen Á Đông; tóc bạc: ít melanin + tint xám
-        hb.inputs["Melanin Redness"].default_value = 0.02 if grey else 0.04
-        if grey and "Tint" in hb.inputs:
-            hb.inputs["Tint"].default_value = (0.78, 0.78, 0.8, 1)
-        hb.inputs["Roughness"].default_value = 0.46  # ít lấp lánh nhiễu ở đỉnh đầu
-        hb.inputs["Radial Roughness"].default_value = 0.4
+        if white:
+            hb.parametrization = "COLOR"
+            hb.inputs["Color"].default_value = (0.74, 0.74, 0.76, 1)
+        else:
+            hb.parametrization = "MELANIN"
+            hb.inputs["Melanin"].default_value = 0.95
+            hb.inputs["Melanin Redness"].default_value = 0.05
+            if "Random Color" in hb.inputs:
+                hb.inputs["Random Color"].default_value = 0.1
+        # vòng 5: tóc đen nhám hơn, IOR thấp -> hết màng xám bạc ở đỉnh đầu (thử 3 bộ trên A11, chọn v3)
+        hb.inputs["Roughness"].default_value = 0.5 if white else 0.62
+        hb.inputs["IOR"].default_value = 1.4 if white else 1.30
+        hb.inputs["Radial Roughness"].default_value = 0.75
         hb.inputs["Random Roughness"].default_value = 0.2
-        if "Random Color" in hb.inputs:
-            hb.inputs["Random Color"].default_value = 0.12
     except Exception:
         pass
     nt.links.new(hb.outputs[0], out.inputs["Surface"])
     return m
+
+
+def grey_ratio(rgb):
+    """Tỉ lệ sợi bạc từ hair_tint của registry (tint = đen + (0.45 - đen) * grey)."""
+    if not rgb:
+        return 0.0
+    return max(0.0, min(1.0, (rgb[0] - 0.035) / 0.415))
+
+
+def _settle(d, p, n, crown):
+    """Hướng sợi nằm sát da, chảy ra xa đỉnh đầu và không dựng ngược lên (vòng 5: chùm sợi dựng trắng ở đỉnh)."""
+    want = p - crown
+    want.z = min(want.z, 0.0) - 0.01
+    want = want - n * want.dot(n)
+    if want.length > 1e-6:
+        want.normalize()
+    else:
+        return d
+    hd = ((p.x - crown.x) ** 2 + (p.y - crown.y) ** 2) ** 0.5
+    k = 0.75 if hd < 0.04 else 0.25
+    d = d - n * d.dot(n)
+    if d.length < 1e-6 or d.dot(want) < 0:
+        d = want.copy()
+    d = (d.normalized() * (1 - k) + want * k)
+    if d.z > 0.15:
+        d.z = 0.15
+    return d.normalized()
 
 
 def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
@@ -121,19 +152,19 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
         if _sample_alpha(A, uv.x, uv.y) < 0.5:
             continue
         off = f.normal * rng.uniform(0.0008, 0.0045)
-        d = tang[f.index].copy()
+        d = _settle(tang[f.index].copy(), p, f.normal, crown)
         pts = [p + off]
         L = rng.uniform(0.035, 0.11)
         step = 0.009
         for k in range(int(L / step)):
             q = pts[-1] - off + d * step
             loc, nrm, idx, dist = bvh.find_nearest(q)
-            if loc is None or dist > 0.02 or tang[idx] is None:
+            if loc is None or dist > 0.008 or tang[idx] is None:  # vòng 5: 0,02 làm sợi thõng thành rèm ở mép tấm tóc
                 break
             nd = tang[idx]
             if nd.dot(d) < 0:
                 nd = -nd
-            d = (d * 0.6 + nd * 0.4).normalized()
+            d = _settle((d * 0.6 + nd * 0.4).normalized(), loc, nrm, crown)
             off = off * 0.9 + nrm * rng.uniform(0.0, 0.0006)
             pts.append(loc + off + Vector((rng.gauss(0, 0.0004), rng.gauss(0, 0.0004), rng.gauss(0, 0.0004))))
         if len(pts) >= 3:
@@ -141,26 +172,37 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
     bm.free(); bpy.data.meshes.remove(me)
     if not strands:
         return None
-    hc = bpy.data.hair_curves.new(hair_obj.name + ".strands")
-    hc.add_curves([len(s) for s in strands])
-    flat = [c for s in strands for v in s for c in v]
-    hc.position_data.foreach_set("vector", flat)
-    if "radius" not in hc.attributes:
-        hc.attributes.new("radius", "FLOAT", "POINT")
-    rad = []
-    for s in strands:
-        n = len(s)
-        rad += [0.0004 * (1 - 0.6 * i / (n - 1)) for i in range(n)]  # thon về ngọn
-    hc.attributes["radius"].data.foreach_set("value", rad)
-    ob = bpy.data.objects.new(hair_obj.name + ".strands", hc)
-    bpy.context.scene.collection.objects.link(ob)
-    hc.materials.append(hair_material(hair_obj.name + "_strand", rgb))
-    # gắn cứng vào xương đầu
+    g = grey_ratio(rgb)
+    # muối tiêu: tách sợi bạc thành đối tượng riêng (Cycles không đọc material_index của Curves: lô thử vòng 5)
+    white = [rng.random() < g for _ in strands] if g > 0.02 else [False] * len(strands)
+    groups = [("", [s for s, w in zip(strands, white) if not w], False),
+              ("_white", [s for s, w in zip(strands, white) if w], True)]
     head = "head" if "head" in rig.data.bones else None
-    if head:
-        mw = ob.matrix_world.copy()
-        ob.parent = rig; ob.parent_type = "BONE"; ob.parent_bone = head
-        ob.matrix_world = mw
+    first = None
+    for suf, ss, wh in groups:
+        if not ss:
+            continue
+        hc = bpy.data.hair_curves.new(hair_obj.name + ".strands" + suf)
+        hc.add_curves([len(s) for s in ss])
+        flat = [c for s in ss for v in s for c in v]
+        hc.position_data.foreach_set("vector", flat)
+        if "radius" not in hc.attributes:
+            hc.attributes.new("radius", "FLOAT", "POINT")
+        rad = []
+        for s in ss:
+            n = len(s)
+            rad += [0.0004 * (1 - 0.6 * i / (n - 1)) for i in range(n)]  # thon về ngọn
+        hc.attributes["radius"].data.foreach_set("value", rad)
+        ob = bpy.data.objects.new(hair_obj.name + ".strands" + suf, hc)
+        bpy.context.scene.collection.objects.link(ob)
+        hc.materials.append(hair_material(hair_obj.name + "_strand" + suf, rgb, white=wh))
+        if head:  # gắn cứng vào xương đầu
+            mw = ob.matrix_world.copy()
+            ob.parent = rig; ob.parent_type = "BONE"; ob.parent_bone = head
+            ob.matrix_world = mw
+        first = first or ob
+    flat = [0] * (3 * sum(len(s) for s in strands))
+    ob = first
     # tấm tóc thành lớp nền tối, mờ dần: sợi là bề mặt chính
     for slot in hair_obj.material_slots:
         m = slot.material

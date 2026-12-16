@@ -689,6 +689,7 @@ def add_stubble(body, rig, strength=0.5):
     if not hv:
         return
     d = max(0.07, max(p.z for _, p in hv) - eye.z)  # mắt ở giữa đầu: mắt→đỉnh ≈ mắt→cằm
+    body["hq_face_frame"] = [eye.x, eye.y, eye.z, d]  # facial_hair.py dùng cùng hệ mốc (vòng 5)
     attr = body.data.color_attributes.new("hq_stubble", "FLOAT_COLOR", "POINT")
     vals = [0.0] * len(body.data.vertices)
     for i, p in hv:
@@ -833,7 +834,14 @@ def build(aid, spec):
     darken_socks(spec)
     fx = spec.get("fx") or {}
     if spec["macro"]["gender"] > 0.5 and spec["macro"]["age"] >= 0.45 and not fx.get("faceless") and not fx.get("alpha"):
-        add_stubble(body, rig, 1.0 if spec["macro"]["age"] > 0.52 else 0.8)
+        fh = spec.get("facial_hair", "stubble")
+        # vòng 5: chân râu shader chỉ còn là bóng mờ dưới sợi thật (shader mạnh trông như vết bầm — Vision lô 4)
+        add_stubble(body, rig, 0.3 if fh and os.environ.get("HQ_FACIAL_HAIR", "1") != "0" else 0.8)
+        if fh and fh != "none" and os.environ.get("HQ_FACIAL_HAIR", "1") != "0":
+            from facial_hair import add_facial_hair
+            from hair_strands import grey_ratio
+            add_facial_hair(body, rig, fh, grey_ratio(spec.get("facial_hair_tint") or spec.get("hair_tint")),
+                            seed=sum(map(ord, aid)))
     rig["hq_actor"] = aid
     rig["hq_spec"] = json.dumps(spec)
     rig["hq_eye_z"] = float(((rig.matrix_world @ rig.data.bones["eye.L"].head_local).z))

@@ -1,0 +1,207 @@
+{
+ "batch": "batch_04",
+ "when": "2026-12-16 16:57",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A16": 100.7,
+  "A17": 129.4,
+  "A18": 180.6,
+  "A19": 118.8,
+  "A20": 114.0
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "4346cad3f618",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A16",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 6,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 6,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Da mặt trắng bệch, mịn như sáp. Thiếu lỗ chân lông và đốm nắng của người phụ nữ nông thôn 58 tuổi; trán gần như không có nếp nhăn.",
+     "Tóc là một khối mũ bám sọ, vân nét vẽ chéo lộn xộn như vết bút chì. Không có sợi tóc tơ nào ở đường chân tóc.",
+     "Ô nghiêng lộ đuôi tóc dài cứng như một khối nhựa, trong khi ô chính diện trông như tóc ngắn, hai góc nhìn không khớp nhau.",
+     "Lông mày mảnh như kẻ chì, trông như vẽ lên da.",
+     "Mắt tròng xám đục, thiếu độ ẩm và ánh phản chiếu ở mí dưới. Ở biểu cảm sợ hãi, lòng trắng lộ quá đều nên trông như búp bê.",
+     "Khẩu hình 'a' mở hẹp, lưỡi đỏ hồng nhô ra, môi trên gần như không nâng lên.",
+     "Tay buông thõng, ngón cong cứng như tư thế mặc định (A-pose). Chân trần trên nền xi măng lệch bối cảnh.",
+     "Áo nâu không có nếp nhăn vải, trông như vỏ cứng. Mép cổ áo dày như cao su."
+    ],
+    "fixes": [
+     "Thêm bản đồ độ gồ ghề da (lỗ chân lông, vết nám) và nếp nhăn trán, đuôi mắt; tăng độ tán xạ dưới da (SSS) cho da hơi hồng, bớt trắng.",
+     "Thay khối tóc bằng tóc hạt hoặc hair card có sợi tơ ở chân tóc, búi thấp kiểu phụ nữ quê; chỉnh màu sang muối tiêu.",
+     "Thêm độ ẩm cho mắt (lớp tear line), ánh phản chiếu và bóng đổ trong hốc mắt.",
+     "Thêm mô phỏng vải hoặc bản đồ nếp nhăn cho áo bà ba; đổi chân trần thành dép tổ ong."
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A17",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Sai tuổi và sai giới: khuôn mặt giống phụ nữ trung niên khoảng 50 tuổi. Không có má hóp, da chùng hay đồi mồi của cụ ông 78 tuổi.",
+     "Mép mũ tóc tạo một đường cứng cắt ngang trán ngay trên lông mày, lộ rõ đường nối lưới. Vùng thái dương trông như đội tóc giả.",
+     "Có cụm hạt tóc trắng lơ lửng sau tai và cổ như nhiễu, không bám vào đầu.",
+     "Tóc trắng toát phẳng như sơn nhựa, có các vệt đen như vết bút.",
+     "Da cam đỏ đều như thoa phấn nền. Râu lún phún chỉ là một lớp mờ ở cằm.",
+     "Dáng không 'frail': vai rộng, thân đầy. Áo đen có ngực hơi nhô, mang hình thể nữ.",
+     "Quần trắng quá sạch, tay cong cứng, chân trần."
+    ],
+    "fixes": [
+     "Dùng lưới mặt nam lão hóa: gò má nhô, má hóp, cổ gầy có yết hầu và nếp da chùng; thêm đồi mồi.",
+     "Xóa đường nối mũ tóc, làm chân tóc mờ dần; tóc thưa, hói đỉnh, có độ trong suốt.",
+     "Dọn các hạt tóc lơ lửng (kiểm tra nhóm đỉnh và trọng số).",
+     "Thu nhỏ vai và thân, làm phẳng ngực; đổi sang áo dài the hoặc bà ba bạc màu, có khăn đóng nếu là người giữ đình."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A18",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 2,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 2,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Râu hỏng nặng: hai mảng râu trắng mọc từ hai bên mũi, có khe hở ở giữa. Râu che hoàn toàn miệng, trông như hai chiếc chổi dán lên mặt.",
+     "Râu che miệng nên không đánh giá được biểu cảm sợ hãi và khẩu hình 'a'; biểu cảm chỉ còn thể hiện qua mắt.",
+     "Mặt gần như trùng với A17: cùng mũ tóc, cùng đường nối cắt ngang trán, cùng tông da cam. Gương mặt vẫn mang nét nữ trung niên, không ra cụ ông 84 tuổi.",
+     "Áo trắng có mảnh vạt như chiếc ống rời quấn quanh hông. Nhìn nghiêng thấy rõ khe hở và mép dày như bìa giấy.",
+     "Tóc khối nhựa, không có búi tó của cụ đồ.",
+     "Không có đặc điểm nghề nghiệp: thiếu khăn xếp, áo the đen và râu dê thanh mảnh."
+    ],
+    "fixes": [
+     "Làm lại râu bằng hệ hạt tóc mọc từ cằm và mép, dài và thưa kiểu râu dê; không phủ lên môi; dùng bộ tạo kiểu clump và frizz.",
+     "Dựng lại mặt nam gầy, xương lộ, có mí mắt chùng.",
+     "Đổi trang phục thành áo the đen, quần trắng, khăn xếp; bỏ mảnh vạt rời hoặc nối vào thân áo bằng mô phỏng vải.",
+     "Thêm búi tó sau gáy."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A19",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 5,
+     "da_vat_lieu": 6,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 6,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Da có nếp nhăn trán và đuôi mắt khá tốt nhưng vẫn trông khoảng 65 tuổi, chưa đến 76; má còn đầy, cổ chưa chùng.",
+     "Thiếu dấu hiệu bà cụ ăn trầu: răng trắng đều, môi không thâm đỏ.",
+     "Tóc khối nhựa giống A16, vân nét vẽ chéo, đuôi tóc cứng như nhựa ở ô nghiêng.",
+     "Mắt hơi đục, thiếu độ ẩm. Ở ô sợ hãi đêm, mắt tối như hai hốc đen.",
+     "Dáng chưa 'frail': không còng lưng, vai ngang.",
+     "Trang phục trùng gần y hệt A16 và A20. Đi giày thể thao xám không hợp nhân vật."
+    ],
+    "fixes": [
+     "Tăng lão hóa: làm má hóp, cổ chùng, môi mỏng, thêm đồi mồi.",
+     "Nhuộm đen răng hoặc làm răng thâm, môi đỏ trầu; thêm vệt trầu ở khóe miệng. Đây là điểm kinh dị rất tốt khi bà cười.",
+     "Cho dáng còng lưng, đầu đưa ra trước; tóc búi củ tỏi, có khăn mỏ quạ.",
+     "Đổi sang áo bà ba nâu sồng bạc màu, có miếng vá; đổi giày thành dép."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A20",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 6,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 6,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Sai tuổi: mặt tròn, má đầy, trông khoảng 70 tuổi, không phải cụ bà 85 tuổi.",
+     "Gần như trùng với A19: cùng khuôn mặt, kiểu tóc, quần áo và giày; chỉ khác chút độ tròn của mặt.",
+     "Tóc mũ nhựa trắng, vân nét vẽ chéo, đuôi tóc cứng.",
+     "Mắt thiếu độ ẩm, tròng xám như búp bê.",
+     "Thân không gầy yếu, dáng thẳng, không có gậy chống.",
+     "Răng trắng đều, quá đẹp so với tuổi 85."
+    ],
+    "fixes": [
+     "Đẩy lão hóa mạnh: hốc mắt sâu, mí sụp, môi móm do rụng răng, cằm nhọn, da mỏng lộ gân xanh.",
+     "Thay bằng hàm răng thưa, mất vài chiếc, ố vàng.",
+     "Tạo hình thể còng hẳn, tay khẳng khiu; thêm gậy tre.",
+     "Đổi trang phục khác A19 (áo cánh trắng ngà cũ, khăn vấn) và tóc thưa lộ da đầu."
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một vài lưới mặt gốc. Các nhân vật nữ (A16, A19, A20) gần như là cùng một người ở các mức lão hóa khác nhau. Hai nhân vật nam (A17, A18) bị lỗi giới tính: mặt vẫn nữ tính, thiếu xương hàm và cấu trúc nam lão hóa. Tóc toàn lô là khối mũ nhựa với vân nét vẽ chéo, lộ đường nối ở chân tóc; đây là lỗi lớn nhất kéo điểm xuống mức game cũ. Mắt thiếu lớp ẩm và ánh phản chiếu. Tay cứng ở tư thế mặc định. Quần áo không có nếp vải và lặp lại giữa các nhân vật. Ánh sáng đèn dầu cho mặt khá ổn và tạo không khí. Chưa diễn viên nào đạt mức 7 (đủ dùng cho phim YouTube chất lượng cao). Ưu tiên sửa: (1) hệ tóc hạt, (2) mặt nam riêng cho A17 và A18, (3) râu của A18, (4) phân biệt rõ A19 và A20, (5) lão hóa đúng tuổi 76 đến 85.",
+  "faces_too_similar": [
+   [
+    "A17",
+    "A18"
+   ],
+   [
+    "A19",
+    "A20"
+   ],
+   [
+    "A16",
+    "A19"
+   ],
+   [
+    "A16",
+    "A20"
+   ]
+  ]
+ }
+}

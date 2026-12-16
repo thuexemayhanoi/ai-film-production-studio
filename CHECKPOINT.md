@@ -61,7 +61,20 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 2. Dựng HQ `studio/virtual/hq/mh_actor.py` (MakeHuman/MPFB CC0): áo bà ba/áo dài rộng/vạt váy sinh từ thân, giày CC0, nón lá, sừng D14, FX ma (alpha viền Fresnel, phát sáng, mắt trắng/đen, không mặt), da bớt sáp + rám nắng, răng người lớn, hiệu chỉnh chiều cao thật, **tóc sợi** `hair_strands.py` (Curves + Principled Hair mọc theo tấm tóc CC0).
 3. `run_batch.py N`: dựng → 8 ảnh (4 mặt, đầu 3/4, toàn thân ngày/nghiêng/đêm) → bảng 1536×1464 → Claude Vision chấm 13 tiêu chí → QA_PASS chỉ khi mọi tiêu chí ≥ 7 (null = chưa đạt; chuyển động/đạo cụ/nhất quán không chấm được từ ảnh tĩnh). `gen_docs.py` → `CAST_BIBLE.md`, `profiles/<ID>.md`, `CAST_MASTER_MATRIX.xlsx` (CAST, QA_SCORES, BATCHES, API_COST).
 4. Kết quả trung thực: lô 1 qua 3 vòng (`qa/batch_01_r1`, `_r2`, `batch_01`) và lô 2 đều **QA_FAILED**, điểm 2–6. Lỗi hệ thống Vision nêu: chung lưới gốc MakeHuman, dáng khó đọc dưới áo rộng, tóc khối (đã thay bằng tóc sợi sau lô 2), da nhựa, răng nhỏ.
+5. Vòng 4 (lô 3 `qa/batch_03_r2`, lô 4 `qa/batch_04_r1`) vẫn QA_FAILED (2–6). Vision bắt được các lỗi hệ thống sau, **đã sửa ở vòng 5**:
+   - tóc bạc ra vàng hoe: melanin thấp trong Cycles luôn ngả vàng. Nay trộn sợi đen melanin với sợi bạc tô màu trực tiếp theo tỉ lệ tuổi, mỗi loại một đối tượng Curves riêng (Cycles không đọc `material_index`);
+   - `braid01` thực chất là bob mái lệch che mắt. Nay nữ từ 40 tuổi để `ponytail01` (búi sau);
+   - râu shader trông như vết bầm. Nay dùng **râu sợi thật** `hq/facial_hair.py`: hệ hạt lông mọc trên da nên đi theo shape key khẩu hình; các loại lởm chởm, ria, chòm cằm, râu dài theo vai trong `FACIAL`;
+   - màng xám bạc ở đỉnh đầu. Nay sợi đen nhám hơn, IOR 1,30, và hướng sợi không dựng ngược;
+   - tay xòe cứng. Nay ngón tay khép tự nhiên bằng `Retarget.curl_fingers`, trục X cục bộ;
+   - mặt giống nhau. Nay σ modifier 0,55 → 0,72 với 30 hạng mục, nét nam mạnh hơn.
+
+   Bẫy hệ hạt đã gặp:
+   - phải cấu hình đủ thông số trước khi gắn vào modifier;
+   - độ dài sợi = độ lớn vận tốc. Setter `hair_length` không co `object_align_factor`. Hệ số thực đo 0,30;
+   - đặt modifier ngay sau Armature, trước Subdivision;
+   - mặt trước chỉ nằm trước tâm mắt khoảng 1–2 cm.
 ## Tiếp tục
 - Lô chạy nền: `/opt/hqwork/cast/run_all.sh` (bỏ lô đã có `qa.json`), log `/opt/hqwork/cast/batchNN.log`, tiến độ `/opt/hqwork/cast/progress.txt`. Luôn chạy `chrt -i 0` VÀ `echo 19 > /proc/$$/autogroup` (Linux autogroup chia CPU theo phiên trước khi xét nice/SCHED_IDLE; thiếu bước này phim HQ chậm một nửa).
-- Sau lô 10: chạy lại lô 1–3 với mẫu cuối (đổi tên thư mục cũ thành `_rN`), `gen_docs.py`, commit.
+- Vòng 5 chạy theo thứ tự lô 4 3 5 6 7 8 9 10 1 2 (lô cũ đã đổi tên `_rN`). Sau mỗi lô: `gen_docs.py`, commit, push.
 - Phim HQ (CP07-V3) **ĐÃ XONG**: 720 khung `/opt/hqwork/final900` → clip `/opt/hqwork/clip/HQ_A_30s.mp4` (ngoài Git). QA kỹ thuật PASS (−13,9 LUFS, −1,7 dBTP, BT.709, 720 khung). Đây là upscale 1600×900→1080p, không phải gốc 1080p. Vision 13 hạng mục: 4–6, 5 hạng mục null → **chưa đạt mục tiêu V3** (xem `runs/CP07-V3-hq/README.md`). Không sản xuất 400 phim khi chưa có Tổng Thống duyệt.

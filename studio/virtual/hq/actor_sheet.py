@@ -26,7 +26,9 @@ eye = (rig.matrix_world @ rig.pose.bones["eye.L"].head + rig.matrix_world @ rig.
 import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from hq_rig import Retarget
 for pb in rig.pose.bones: pb.rotation_mode = "QUATERNION"
-Retarget(rig).relaxed(arm_out_deg=8, elbow_deg=12)  # tay buông sát thân hơn (vòng 2)
+_rt = Retarget(rig)
+_rt.relaxed(arm_out_deg=8, elbow_deg=12)  # tay buông sát thân hơn (vòng 2)
+_rt.curl_fingers()  # vòng 5: ngón tay khép tự nhiên
 
 
 def look(o, at):

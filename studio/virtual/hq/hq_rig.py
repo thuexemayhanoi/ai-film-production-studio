@@ -114,6 +114,19 @@ class Retarget:
                 d[f"{k}{s}_2"] = d[f"hand{s}"] @ Matrix.Rotation(math.radians(25), 3, "X")
         self.apply_deltas(d, Vector((0, 0, 0)))
 
+    def curl_fingers(self, base=8, mid=15, tip=11, thumb=6):
+        """Ngón tay khép tự nhiên (vòng 5: tay xòe cứng kiểu A-pose). Trục X cục bộ của xương ngón MakeHuman
+        là trục gập (đã thử X/Z trên A11). Ngón út gập hơn ngón trỏ một chút như bàn tay thả lỏng thật."""
+        for s in ("L", "R"):
+            for f in range(1, 6):
+                for seg, ang in ((1, base), (2, mid), (3, tip)):
+                    pb = self.rig.pose.bones.get(f"finger{f}-{seg}.{s}")
+                    if pb is None:
+                        continue
+                    a = thumb if f == 1 else ang * (1 + 0.12 * (f - 2))
+                    pb.rotation_mode = "XYZ"
+                    pb.rotation_euler.x += math.radians(a)
+
     def apply_deltas(self, delta, off):
         rz3 = RZ.to_3x3(); rz3i = rz3.inverted()
         pose_mat = {}

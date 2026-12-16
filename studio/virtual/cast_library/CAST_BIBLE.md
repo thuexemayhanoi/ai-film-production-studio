@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 35, QA_FAILED 15
+Trạng thái: PLANNED 30, QA_FAILED 20
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -25,11 +25,11 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 | [A13](profiles/A13.md) | `CO_TRUNG` | Cô Trung (vợ trưởng thôn) | F | 45 | average | nội trợ, bán tạp hóa | Đoan Trang -1.0 | QA_FAILED |
 | [A14](profiles/A14.md) | `A14` | Chị Hạnh | F | 40 | slim | thợ may | Ngọc Linh +0.0 | QA_FAILED |
 | [A15](profiles/A15.md) | `A15` | Cô Nga | F | 50 | heavy | bán bún sáng | Thùy Dung +0.0 | QA_FAILED |
-| [A16](profiles/A16.md) | `ME` | Mẹ (mẹ của Mai) | F | 58 | average | người mẹ goá | Ngọc Huyền +0.0 | PLANNED |
-| [A17](profiles/A17.md) | `ONG_LAO` | Ông Tư (ông lão) | M | 78 | frail | cụ già giữ đình | Thiền Tâm Đức +0.0 | PLANNED |
-| [A18](profiles/A18.md) | `A18` | Cụ Lộc | M | 84 | frail | cụ đồ dạy chữ Hán ngày xưa | Thiền Tâm Đức -1.2 | PLANNED |
-| [A19](profiles/A19.md) | `A19` | Bà Năm | F | 76 | frail | bà cụ trầu cau | Kim Thanh +0.0 | PLANNED |
-| [A20](profiles/A20.md) | `A20` | Cụ Thìn | F | 85 | frail | bà cụ biết chuyện làng | Kim Thanh -1.0 | PLANNED |
+| [A16](profiles/A16.md) | `ME` | Mẹ (mẹ của Mai) | F | 58 | average | người mẹ goá | Ngọc Huyền +0.0 | QA_FAILED |
+| [A17](profiles/A17.md) | `ONG_LAO` | Ông Tư (ông lão) | M | 78 | frail | cụ già giữ đình | Thiền Tâm Đức +0.0 | QA_FAILED |
+| [A18](profiles/A18.md) | `A18` | Cụ Lộc | M | 84 | frail | cụ đồ dạy chữ Hán ngày xưa | Thiền Tâm Đức -1.2 | QA_FAILED |
+| [A19](profiles/A19.md) | `A19` | Bà Năm | F | 76 | frail | bà cụ trầu cau | Kim Thanh +0.0 | QA_FAILED |
+| [A20](profiles/A20.md) | `A20` | Cụ Thìn | F | 85 | frail | bà cụ biết chuyện làng | Kim Thanh -1.0 | QA_FAILED |
 
 ## Nhóm B · Trẻ em, thiếu niên
 
