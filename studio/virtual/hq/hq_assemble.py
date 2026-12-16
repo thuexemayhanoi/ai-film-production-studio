@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--to", dest="f1", type=int, required=True); ap.add_argument("--film-dir", required=True)
     ap.add_argument("--out", required=True); ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--grain", type=int, default=4, help="độ hạt phim (0 = tắt)")
+    ap.add_argument("--vignette", type=float, default=0.0, help="tối viền kiểu ống kính cũ (rad, vd. 0.5; 0 = tắt)")
     a = ap.parse_args()
     fd, out = Path(a.film_dir), Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     E0 = json.loads((fd / "gen" / "edl.json").read_text(encoding="utf-8")); fps = E0["fps"]; F = E0["format"]
@@ -76,7 +77,8 @@ def main():
         if s["start_f"] >= a.f0 and s["end_f"] <= a.f1:
             edl_subs.append({**s, "start_f": s["start_f"] - a.f0, "end_f": s["end_f"] - a.f0})
     srt = out.with_suffix(".srt"); srt.write_text(unicodedata.normalize("NFC", "\n\n".join(subs) + "\n"), encoding="utf-8")
-    vf = f"scale={W}:{H}:flags=lanczos" + (f",noise=alls={a.grain}:allf=t" if a.grain else "") + ",format=yuv420p"
+    vf = (f"scale={W}:{H}:flags=lanczos" + (f",vignette=angle={a.vignette}" if a.vignette else "")
+          + (f",noise=alls={a.grain}:allf=t" if a.grain else "") + ",format=yuv420p")
     sh(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-start_number", str(a.f0),
         "-i", str(Path(a.frames) / "hq_%06d.png"), "-i", str(aud),
         "-vf", vf, "-r", str(fps), "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",

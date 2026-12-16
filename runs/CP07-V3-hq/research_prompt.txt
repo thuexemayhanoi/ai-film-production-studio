@@ -1,0 +1,11 @@
+Bạn là giám đốc kỹ thuật VFX. Studio phim kinh dị Việt Nam chạy CPU-only (4 vCPU, 15 GB RAM, không GPU, không API trả phí ngoài Claude).
+Pipeline hiện tại: engine Three.js giải chuyển động/máy quay (người thủ tục, khớp xương đơn giản) -> bake từng khung -> Blender 5.3 bpy (pip) + Cycles CPU 6 spp + OIDN.
+Diễn viên: MakeHuman/MPFB2 (CC0), shape key ARKit 52 + viseme Meta, tóc mesh ponytail01, áo bà ba sinh từ lưới thân (không mô phỏng vải), khẩu hình từ G2P tiếng Việt.
+Vật liệu: Poly Haven CC0 thay 16 vật liệu set low-poly. Sương thể tích đang tắt vì chậm. Không có hiệu ứng ma. Cây cối vẫn là mô hình engine cách điệu.
+Đo: 1600x900 6 spp ~15-20 s/khung; 30 s phim = 3-4 giờ.
+Mục tiêu: mọi hạng mục >= 7/10 (kiến trúc, cây, nội thất, khuôn mặt, hình thể-trang phục, biểu cảm, chuyển động, khẩu hình Việt, ánh sáng, hiệu ứng kinh dị, góc máy, âm thanh, liên tục).
+
+Hãy đưa ra kế hoạch nâng cấp CỤ THỂ, xếp theo (tăng điểm)/(giờ công + giờ CPU), chỉ dùng phần mềm/tài sản có giấy phép rõ ràng cho dùng thương mại (ghi giấy phép, nêu rủi ro nếu không chắc).
+Cho mỗi hạng mục: (a) thay đổi đề xuất, (b) repo/thư viện/tài sản cụ thể, (c) chi phí CPU ước tính trên máy trên, (d) điểm kỳ vọng thực tế, (e) cái gì CPU-only KHÔNG làm được và cần GPU/render farm.
+Đặc biệt: chuyển động tự nhiên (nguồn mocap được phép thương mại, retarget sang rig MakeHuman), vải (Blender cloth bake trên CPU có khả thi không), tóc, sương rẻ (mist pass + composite), hiệu ứng ma trong compositor, cây (Sapling / Poly Haven / geometry nodes).
+Viết tiếng Việt, gọn, dạng bảng + gạch đầu dòng, tối đa ~1200 từ. Không bịa tên repo; nếu không chắc tên chính xác thì nói rõ.
