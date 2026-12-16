@@ -53,7 +53,7 @@ def hair_material(name, rgb):
         hb.inputs["Melanin Redness"].default_value = 0.02 if grey else 0.04
         if grey and "Tint" in hb.inputs:
             hb.inputs["Tint"].default_value = (0.78, 0.78, 0.8, 1)
-        hb.inputs["Roughness"].default_value = 0.38
+        hb.inputs["Roughness"].default_value = 0.46  # ít lấp lánh nhiễu ở đỉnh đầu
         hb.inputs["Radial Roughness"].default_value = 0.4
         hb.inputs["Random Roughness"].default_value = 0.2
         if "Random Color" in hb.inputs:
@@ -150,7 +150,7 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
     rad = []
     for s in strands:
         n = len(s)
-        rad += [0.00028 * (1 - 0.7 * i / (n - 1)) for i in range(n)]  # thon về ngọn
+        rad += [0.0004 * (1 - 0.6 * i / (n - 1)) for i in range(n)]  # thon về ngọn
     hc.attributes["radius"].data.foreach_set("value", rad)
     ob = bpy.data.objects.new(hair_obj.name + ".strands", hc)
     bpy.context.scene.collection.objects.link(ob)

@@ -264,7 +264,6 @@
     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.3,
     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
     "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-    "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
     "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
     "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
     "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -392,7 +391,7 @@
    "eyebrows": "eyebrow008",
    "height_m": 1.66,
    "eyelashes": "eyelashes01",
-   "hair": "short03",
+   "hair": "short02",
    "hair_tint": [
     0.035,
     0.028,
@@ -468,7 +467,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.6,
    "eyelashes": "eyelashes02",
-   "hair": "bob02",
+   "hair": "long01",
    "hair_tint": [
     0.035,
     0.028,
@@ -614,7 +613,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.62,
    "eyelashes": "eyelashes02",
-   "hair": "bob01",
+   "hair": "braid01",
    "hair_tint": [
     0.035,
     0.028,
@@ -781,7 +780,7 @@
    "eyebrows": "eyebrow002",
    "height_m": 1.7,
    "eyelashes": "eyelashes01",
-   "hair": "short03",
+   "hair": "short01",
    "hair_tint": [
     0.035,
     0.028,
@@ -832,7 +831,6 @@
     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
     "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-    "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
     "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
     "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
     "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -955,7 +953,7 @@
    "eyebrows": "eyebrow007",
    "height_m": 1.55,
    "eyelashes": "eyelashes02",
-   "hair": "bob02",
+   "hair": "braid01",
    "hair_tint": [
     0.035,
     0.028,
@@ -1109,7 +1107,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.54,
    "eyelashes": "eyelashes02",
-   "hair": "bob01",
+   "hair": "ponytail01",
    "hair_tint": [
     0.035,
     0.028,
@@ -1276,7 +1274,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.48,
    "eyelashes": "eyelashes02",
-   "hair": "bob01",
+   "hair": "braid01",
    "hair_tint": [
     0.326,
     0.323,
@@ -1714,7 +1712,7 @@
    "eyebrows": "eyebrow009",
    "height_m": 1.62,
    "eyelashes": "eyelashes01",
-   "hair": "short03",
+   "hair": "short04",
    "hair_tint": [
     0.035,
     0.028,
@@ -2087,7 +2085,7 @@
    "eyebrows": "eyebrow004",
    "height_m": 1.5,
    "eyelashes": "eyelashes02",
-   "hair": "bob02",
+   "hair": "ponytail01",
    "hair_tint": [
     0.201,
     0.197,
@@ -2222,7 +2220,6 @@
     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
     "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-    "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
     "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
     "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
     "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -2261,7 +2258,7 @@
    "eyebrows": "eyebrow007",
    "height_m": 1.53,
    "eyelashes": "eyelashes02",
-   "hair": "bob01",
+   "hair": "braid01",
    "hair_tint": [
     0.118,
     0.112,
@@ -2385,7 +2382,6 @@
     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.3,
     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
     "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-    "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
     "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
     "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
     "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -2508,7 +2504,7 @@
    "eyebrows": "eyebrow009",
    "height_m": 1.74,
    "eyelashes": "eyelashes01",
-   "hair": "short03",
+   "hair": "short04",
    "hair_tint": [
     0.035,
     0.028,
@@ -2583,7 +2579,7 @@
    "eyebrows": "eyebrow005",
    "height_m": 1.63,
    "eyelashes": "eyelashes02",
-   "hair": "bob02",
+   "hair": "ponytail01",
    "hair_tint": [
     0.035,
     0.028,
@@ -2626,7 +2622,6 @@
     "head/head-age-decr|head-age-incr": 0.583,
     "chin/chin-width-decr|chin-width-incr": -0.15,
     "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-    "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
     "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
     "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
     "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,

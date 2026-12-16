@@ -169,7 +169,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01/A01_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A01_sheet.jpg"
    },
    "history": [
     [
@@ -291,7 +291,6 @@
      "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.3,
      "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
      "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
      "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
      "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
      "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -367,7 +366,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01/A02_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A02_sheet.jpg"
    },
    "history": [
     [
@@ -571,7 +570,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01/A03_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A03_sheet.jpg"
    },
    "history": [
     [
@@ -647,7 +646,7 @@
     "eyebrows": "eyebrow008",
     "height_m": 1.66,
     "eyelashes": "eyelashes01",
-    "hair": "short03",
+    "hair": "short02",
     "hair_tint": [
      0.035,
      0.028,
@@ -760,7 +759,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01/A04_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A04_sheet.jpg"
    },
    "history": [
     [
@@ -904,7 +903,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01/A05_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A05_sheet.jpg"
    },
    "history": [
     [
@@ -980,7 +979,7 @@
     "eyebrows": "eyebrow010",
     "height_m": 1.6,
     "eyelashes": "eyelashes02",
-    "hair": "bob02",
+    "hair": "long01",
     "hair_tint": [
      0.035,
      0.028,
@@ -1096,7 +1095,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_02/A06_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_02_r1/A06_sheet.jpg"
    },
    "history": [
     [
@@ -1256,7 +1255,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_02/A07_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_02_r1/A07_sheet.jpg"
    },
    "history": [
     [
@@ -1308,7 +1307,7 @@
     "eyebrows": "eyebrow010",
     "height_m": 1.62,
     "eyelashes": "eyelashes02",
-    "hair": "bob01",
+    "hair": "braid01",
     "hair_tint": [
      0.035,
      0.028,
@@ -1420,7 +1419,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_02/A08_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_02_r1/A08_sheet.jpg"
    },
    "history": [
     [
@@ -1540,7 +1539,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_02/A09_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_02_r1/A09_sheet.jpg"
    },
    "history": [
     [
@@ -1723,7 +1722,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_02/A10_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_02_r1/A10_sheet.jpg"
    },
    "history": [
     [
@@ -1775,7 +1774,7 @@
     "eyebrows": "eyebrow002",
     "height_m": 1.7,
     "eyelashes": "eyelashes01",
-    "hair": "short03",
+    "hair": "short01",
     "hair_tint": [
      0.035,
      0.028,
@@ -1826,7 +1825,6 @@
      "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
      "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
      "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
      "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
      "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
      "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -1854,9 +1852,74 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/A11.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 14:30",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Sai tuổi và giới: khuôn mặt mịn, trẻ, trông như thiếu niên hoặc phụ nữ, không ra đàn ông 42 tuổi làm nghề mộc",
+     "Không có râu, không có vết nắng, nếp nhăn hay da sạm của thợ làm tay chân",
+     "Dáng không athletic: vai hẹp, tay mảnh, ngực hơi nhô kiểu nữ",
+     "Tóc mái lệch che một mắt kiểu emo/anime, sai bối cảnh nông thôn Việt; khối tóc liền như mũ bảo hiểm, mép tóc cứng",
+     "Da nhựa, tán xạ dưới da phẳng, không có lỗ chân lông",
+     "Biểu cảm sợ: chỉ một mắt mở to, miệng nhe răng cứng, răng nhỏ thưa trông như răng giả",
+     "Khẩu hình 'a' gần như không mở hàm, chỉ thấy lưỡi chạm răng",
+     "Cổ áo bị rách/răng cưa ở mép, nghi lỗi mesh",
+     "Tay xòe cứng trong tư thế A-pose, ngón tay tách đều nhau"
+    ],
+    "fixes": [
+     "Đổi preset sang mặt nam trung niên: hàm vuông, xương gò má rõ, râu lún phún, nếp nhăn trán và đuôi mắt",
+     "Tăng cơ vai, cánh tay, ngực; bỏ shape ngực nữ",
+     "Đổi tóc thành tóc ngắn húi cua hoặc rẽ ngôi gọn, dùng hair particles thay mesh khối",
+     "Thêm texture da sạm nắng, roughness và normal map lỗ chân lông",
+     "Tăng độ mở hàm cho viseme 'a'; làm lại bộ răng đều và ố vàng"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_03_r1/A11_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 12:46",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 12:49",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 14:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "A12",
@@ -1966,9 +2029,71 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/A12.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 14:30",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 2,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Không ra ông 55 tuổi: mặt trông như phụ nữ trung niên, nếp nhăn quá ít, không có tóc bạc",
+     "Tóc như mũ chụp: viền chân tóc cắt cứng ôm mặt, đỉnh đầu có nhiễu trắng lấm tấm (artifact)",
+     "Áo cánh trắng cài cúc kiểu nữ; thân có ngực nhô, không phải dáng đàn ông slim",
+     "Không có nét cán bộ về hưu (áo sơ mi hoặc áo đại cán, kính, dáng nghiêm)",
+     "Fear tương đối được ở phần mắt và lông mày, nhưng miệng nhe răng thưa trông giả",
+     "Khẩu hình 'a' mở quá ít",
+     "Tay A-pose cứng, xòe ngón"
+    ],
+    "fixes": [
+     "Đổi sang mặt nam: hàm và cổ dày hơn, có yết hầu, lông mày rậm, tóc muối tiêu, đường chân tóc hói nhẹ",
+     "Sửa shader tóc để bỏ nhiễu ở đỉnh đầu; làm viền chân tóc mềm bằng alpha hoặc particle",
+     "Thay áo bằng sơ mi nam cổ đứng màu nhạt, quần âu; bỏ shape ngực",
+     "Thêm đồi mồi, nếp nhăn sâu và chảy da cổ cho tuổi 55"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_03_r1/A12_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 12:46",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 12:51",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 14:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "A13",
@@ -2005,7 +2130,7 @@
     "eyebrows": "eyebrow007",
     "height_m": 1.55,
     "eyelashes": "eyelashes02",
-    "hair": "bob02",
+    "hair": "braid01",
     "hair_tint": [
      0.035,
      0.028,
@@ -2071,9 +2196,70 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/CO_TRUNG.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 14:30",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 3,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc bob lệch che kín một mắt: không hợp vai bà nội trợ bán tạp hóa, đồng thời làm mất một nửa biểu cảm",
+     "Tóc khối liền như mũ nhựa, không có sợi lẻ, đỉnh đầu có highlight nhiễu",
+     "Mặt đêm gần như bị tóc che tối hoàn toàn, không đọc được cảm xúc",
+     "Fear yếu: chỉ thấy một mắt, miệng nhe răng kiểu nhăn",
+     "Da nhựa trắng bệch, nếp mũi má vẽ nông",
+     "Mặt trùng base mesh với A11 và A15 (mũi, miệng, cằm gần như y hệt)"
+    ],
+    "fixes": [
+     "Đổi tóc thành búi thấp hoặc tóc ngang vai kẹp gọn, để lộ cả hai mắt",
+     "Tách khóa tóc, thêm sợi bay",
+     "Chỉnh shape mặt cho đầy đặn hơn, má phúng, cằm đôi nhẹ",
+     "Riêng cảnh ma mới dùng tóc xõa che mặt, làm thành biến thể"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_03_r1/A13_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 12:46",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 12:56",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 14:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "A14",
@@ -2176,9 +2362,71 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/A14.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 14:30",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Diễn viên khá nhất lô nhưng vẫn thấy rõ là CG: da nhựa, không có tán xạ dưới da tự nhiên",
+     "Mặt trông già hơn 40 một chút ở vùng nếp mũi má, trong khi trán lại quá phẳng mịn",
+     "Tóc dài bết thành dải khối, mép tóc ôm mặt cứng; nhìn nghiêng thấy tóc như tấm phẳng",
+     "Fear: mắt trợn tốt nhưng miệng chỉ nhe răng, răng thưa giả",
+     "Khẩu hình 'a': lưỡi thè ra giữa hai hàm răng, sai âm",
+     "Áo xanh có các mảng tối ở hông, nghi xuyên mesh hoặc lỗ vải",
+     "Tay A-pose cứng"
+    ],
+    "fixes": [
+     "Làm tóc bằng particle hoặc strand, thêm sợi tơ, giảm độ bóng kiểu nhựa",
+     "Sửa viseme 'a': hạ hàm, lưỡi nằm thấp",
+     "Kiểm tra và sửa lỗ hoặc mảng đen ở vạt áo",
+     "Thêm SSS và micro-normal cho da"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_03_r1/A14_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 12:46",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 13:41",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 14:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "A15",
@@ -2215,7 +2463,7 @@
     "eyebrows": "eyebrow010",
     "height_m": 1.54,
     "eyelashes": "eyelashes02",
-    "hair": "bob01",
+    "hair": "ponytail01",
     "hair_tint": [
      0.035,
      0.028,
@@ -2288,9 +2536,71 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/A15.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 14:30",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 2,
+     "da_vat_lieu": 4,
+     "mat": 1,
+     "toc": 2,
+     "trang_phuc": 4,
+     "bieu_cam": 2,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Tóc che toàn bộ phần mặt trên, không thấy mắt ở mọi ô, nên không thể chấm mắt và biểu cảm",
+     "Hồ sơ 'heavy' nhưng thân hình mảnh, eo nhỏ, ngực nhô: sai hoàn toàn",
+     "Mặt trẻ, không ra người 50 tuổi bán bún",
+     "Tóc bob khối như mũ bảo hiểm, đỉnh đầu có nhiễu trắng",
+     "Vạt áo nâu có các lỗ hoặc mảng đen ở hông và đuôi áo (xuyên mesh hoặc thủng vải), thấy rõ ở ô nghiêng",
+     "Đầu hơi cúi lệch so với thân trong ô toàn thân",
+     "Mặt trùng base với A11 và A13"
+    ],
+    "fixes": [
+     "Đổi tóc thành búi hoặc kẹp tóc gọn, để lộ toàn mặt",
+     "Tăng shape thân heavy: bụng, eo, cánh tay, cằm đôi, má xệ",
+     "Thêm nếp nhăn tuổi 50 và da sạm vì dậy sớm làm bếp; mặc áo bà ba hoặc áo cánh có tạp dề",
+     "Sửa lỗ trên áo, kiểm tra cloth collision"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_03_r1/A15_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 12:46",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 14:29",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 14:30",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "A16",
@@ -2554,7 +2864,7 @@
     "eyebrows": "eyebrow010",
     "height_m": 1.48,
     "eyelashes": "eyelashes02",
-    "hair": "bob01",
+    "hair": "braid01",
     "hair_tint": [
      0.326,
      0.323,
@@ -3160,7 +3470,7 @@
     "eyebrows": "eyebrow009",
     "height_m": 1.62,
     "eyelashes": "eyelashes01",
-    "hair": "short03",
+    "hair": "short04",
     "hair_tint": [
      0.035,
      0.028,
@@ -3673,7 +3983,7 @@
     "eyebrows": "eyebrow004",
     "height_m": 1.5,
     "eyelashes": "eyelashes02",
-    "hair": "bob02",
+    "hair": "ponytail01",
     "hair_tint": [
      0.201,
      0.197,
@@ -3836,7 +4146,6 @@
      "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
      "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.35,
      "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
      "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
      "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
      "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -3903,7 +4212,7 @@
     "eyebrows": "eyebrow007",
     "height_m": 1.53,
     "eyelashes": "eyelashes02",
-    "hair": "bob01",
+    "hair": "braid01",
     "hair_tint": [
      0.118,
      0.112,
@@ -4055,7 +4364,6 @@
      "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.3,
      "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.2,
      "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
      "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
      "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
      "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
@@ -4234,7 +4542,7 @@
     "eyebrows": "eyebrow009",
     "height_m": 1.74,
     "eyelashes": "eyelashes01",
-    "hair": "short03",
+    "hair": "short04",
     "hair_tint": [
      0.035,
      0.028,
@@ -4337,7 +4645,7 @@
     "eyebrows": "eyebrow005",
     "height_m": 1.63,
     "eyelashes": "eyelashes02",
-    "hair": "bob02",
+    "hair": "ponytail01",
     "hair_tint": [
      0.035,
      0.028,
@@ -4380,7 +4688,6 @@
      "head/head-age-decr|head-age-incr": 0.583,
      "chin/chin-width-decr|chin-width-incr": -0.15,
      "torso/torso-vshape-decr|torso-vshape-incr": 0.9,
-     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
      "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9,
      "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
      "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,

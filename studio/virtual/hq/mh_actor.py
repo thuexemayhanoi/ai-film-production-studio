@@ -666,6 +666,123 @@ def apply_fx(aid, rig, body, spec):
     print(f"[fx] {aid}: {fx}")
 
 
+def add_stubble(body, rig, strength=0.5):
+    """Râu lún phún (nam trưởng thành): thuộc tính màu đỉnh 'hq_stubble' vùng cằm/mép/má dưới/tóc mai + chấm voronoi,
+    trộn shader tối xanh xám lên da. Không dùng tài sản ngoài."""
+    groups = {g.index: g.name for g in body.vertex_groups}
+    mw = body.matrix_world
+    eye = (rig.matrix_world @ rig.data.bones["eye.L"].head_local + rig.matrix_world @ rig.data.bones["eye.R"].head_local) / 2
+    hv = []
+    # vị trí sau shape key (macro tuổi/giới làm mặt dịch xuống so với lưới gốc): tắt modifier để giữ chỉ số đỉnh
+    state = [(m, m.show_viewport) for m in body.modifiers]
+    for m, _ in state:
+        m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); em = body.evaluated_get(dg).to_mesh()
+    pos = [mw @ v.co for v in em.vertices]
+    body.evaluated_get(dg).to_mesh_clear()
+    for m, sv in state:
+        m.show_viewport = sv
+    for v in body.data.vertices:
+        w = sum(g.weight for g in v.groups if groups.get(g.group, "").startswith(("head", "jaw")))
+        if w > 0.5:
+            hv.append((v.index, pos[v.index]))
+    if not hv:
+        return
+    d = max(0.07, max(p.z for _, p in hv) - eye.z)  # mắt ở giữa đầu: mắt→đỉnh ≈ mắt→cằm
+    attr = body.data.color_attributes.new("hq_stubble", "FLOAT_COLOR", "POINT")
+    vals = [0.0] * len(body.data.vertices)
+    for i, p in hv:
+        rz = (eye.z - p.z) / d  # 0 ở mắt, 1 ở cằm
+        ax = abs(p.x)
+        if p.y > eye.y + 0.06:  # sau tai
+            continue
+        k = 0.0
+        if 0.42 < rz < 1.25:
+            k = min(1.0, (rz - 0.42) / 0.1)
+            if rz > 1.08:
+                k *= max(0.0, 1 - (rz - 1.08) / 0.17)
+            lip = ax < 0.026 and 0.6 < rz < 0.86 and p.y < eye.y - 0.06  # môi
+            if lip:
+                k = 0.0
+            if ax > 0.065 and rz < 0.75:
+                k *= 0.5
+        vals[i] = k
+    # làm mềm mép (trung bình láng giềng) để không thành mảng loang
+    nb = [[] for _ in body.data.vertices]
+    for e in body.data.edges:
+        a, b = e.vertices; nb[a].append(b); nb[b].append(a)
+    hidx = [i for i, _ in hv]
+    for _ in range(3):
+        vals = vals[:]
+        new = {i: (vals[i] * 2 + sum(vals[j] for j in nb[i])) / (2 + len(nb[i])) for i in hidx if nb[i]}
+        for i, v in new.items():
+            vals[i] = v
+    attr.data.foreach_set("color", [c for k in vals for c in (k, k, k, 1.0)])
+    for slot in body.material_slots:
+        mat = slot.material
+        if not mat or not mat.node_tree:
+            continue
+        nt = mat.node_tree
+        out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+        if not out or not out.inputs["Surface"].is_linked:
+            continue
+        src = out.inputs["Surface"].links[0].from_socket
+        ca = nt.nodes.new("ShaderNodeAttribute"); ca.attribute_name = "hq_stubble"; ca.attribute_type = "GEOMETRY"
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 2600.0
+        nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+        dots = nt.nodes.new("ShaderNodeMapRange"); dots.inputs["From Min"].default_value = 0.42; dots.inputs["From Max"].default_value = 0.12
+        nt.links.new(vo.outputs["Distance"], dots.inputs["Value"])
+        fac = nt.nodes.new("ShaderNodeMath"); fac.operation = "MULTIPLY"; fac.use_clamp = True
+        nt.links.new(ca.outputs["Fac"], fac.inputs[0]); fac.inputs[1].default_value = strength
+        col = nt.nodes.new("ShaderNodeMix"); col.data_type = "RGBA"
+        nt.links.new(dots.outputs["Result"], col.inputs["Factor"])
+        col.inputs[6].default_value = (0.13, 0.115, 0.11, 1)   # nền: da sạm xanh chân râu
+        col.inputs[7].default_value = (0.025, 0.025, 0.028, 1)  # chấm râu
+        dk = nt.nodes.new("ShaderNodeBsdfDiffuse"); nt.links.new(col.outputs[2], dk.inputs["Color"])
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(fac.outputs[0], mx.inputs[0]); nt.links.new(src, mx.inputs[1]); nt.links.new(dk.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
+        break
+
+
+def darken_socks(spec):
+    """Giày CC0 có tất liền lưới (dải texture góc phải trên): gán vật liệu vải sẫm cho các mặt thuộc vùng UV tất."""
+    sh = spec.get("shoes")
+    if not sh:
+        return
+    for o in bpy.data.objects:
+        if o.type != "MESH" or not o.name.endswith("." + sh) or not o.data.uv_layers:
+            continue
+        uv = o.data.uv_layers.active.data
+        tex_name = ""
+        for slot in o.material_slots:
+            for n in (slot.material.node_tree.nodes if slot.material and slot.material.node_tree else []):
+                if n.type == "TEX_IMAGE" and n.image and "diffuse" in n.image.name:
+                    tex_name = n.image.name
+        A = None
+        if tex_name:
+            img = bpy.data.images[tex_name]; w, h = img.size
+            import numpy as _np
+            px = _np.empty(w * h * 4, dtype=_np.float32); img.pixels.foreach_get(px); A = px.reshape(h, w, 4)
+        socks = []
+        for poly in o.data.polygons:
+            us = [uv[li].uv for li in poly.loop_indices]
+            u = sum(x.x for x in us) / len(us); v = sum(x.y for x in us) / len(us)
+            if A is not None:
+                c = A[int((v % 1) * (A.shape[0] - 1)), int((u % 1) * (A.shape[1] - 1))]
+                lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+                if lum > 0.35:  # tất sáng; da giày tối
+                    socks.append(poly)
+        if not socks:
+            continue
+        o.data.materials.append(fabric_material(o.name + "_socks", (0.03, 0.028, 0.026)))
+        idx = len(o.data.materials) - 1
+        for poly in socks:
+            poly.material_index = idx
+        print(f"[mh_actor] tất sẫm: {len(socks)} mặt trên {o.name}")
+
+
 def build(aid, spec):
     t0 = time.time()
     for o in list(bpy.data.objects):
@@ -713,6 +830,10 @@ def build(aid, spec):
     if spec.get("hat"):
         add_hat(aid, rig, spec["hat"])
     apply_fx(aid, rig, body, spec)
+    darken_socks(spec)
+    fx = spec.get("fx") or {}
+    if spec["macro"]["gender"] > 0.5 and spec["macro"]["age"] >= 0.45 and not fx.get("faceless") and not fx.get("alpha"):
+        add_stubble(body, rig, 1.0 if spec["macro"]["age"] > 0.52 else 0.8)
     rig["hq_actor"] = aid
     rig["hq_spec"] = json.dumps(spec)
     rig["hq_eye_z"] = float(((rig.matrix_world @ rig.data.bones["eye.L"].head_local).z))

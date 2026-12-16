@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 40, QA_FAILED 10
+Trạng thái: PLANNED 35, QA_FAILED 15
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -20,11 +20,11 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 | [A08](profiles/A08.md) | `A08` | Thảo | F | 27 | average | y tá trạm xá | Mai Anh -0.3 | QA_FAILED |
 | [A09](profiles/A09.md) | `CHU_TRUNG` | Chú Trung | M | 48 | stocky | trưởng thôn | Phạm Tuyên +0.0 | QA_FAILED |
 | [A10](profiles/A10.md) | `A10` | Bác Hùng | M | 52 | heavy | chủ quán nước đầu làng | Quang Sơn +0.0 | QA_FAILED |
-| [A11](profiles/A11.md) | `A11` | Anh Sáu | M | 42 | athletic | thợ mộc | Minh Đức +0.0 | PLANNED |
-| [A12](profiles/A12.md) | `A12` | Chú Bình | M | 55 | slim | cán bộ xã về hưu | Đức Trí +0.0 | PLANNED |
-| [A13](profiles/A13.md) | `CO_TRUNG` | Cô Trung (vợ trưởng thôn) | F | 45 | average | nội trợ, bán tạp hóa | Đoan Trang -1.0 | PLANNED |
-| [A14](profiles/A14.md) | `A14` | Chị Hạnh | F | 40 | slim | thợ may | Ngọc Linh +0.0 | PLANNED |
-| [A15](profiles/A15.md) | `A15` | Cô Nga | F | 50 | heavy | bán bún sáng | Thùy Dung +0.0 | PLANNED |
+| [A11](profiles/A11.md) | `A11` | Anh Sáu | M | 42 | athletic | thợ mộc | Minh Đức +0.0 | QA_FAILED |
+| [A12](profiles/A12.md) | `A12` | Chú Bình | M | 55 | slim | cán bộ xã về hưu | Đức Trí +0.0 | QA_FAILED |
+| [A13](profiles/A13.md) | `CO_TRUNG` | Cô Trung (vợ trưởng thôn) | F | 45 | average | nội trợ, bán tạp hóa | Đoan Trang -1.0 | QA_FAILED |
+| [A14](profiles/A14.md) | `A14` | Chị Hạnh | F | 40 | slim | thợ may | Ngọc Linh +0.0 | QA_FAILED |
+| [A15](profiles/A15.md) | `A15` | Cô Nga | F | 50 | heavy | bán bún sáng | Thùy Dung +0.0 | QA_FAILED |
 | [A16](profiles/A16.md) | `ME` | Mẹ (mẹ của Mai) | F | 58 | average | người mẹ goá | Ngọc Huyền +0.0 | PLANNED |
 | [A17](profiles/A17.md) | `ONG_LAO` | Ông Tư (ông lão) | M | 78 | frail | cụ già giữ đình | Thiền Tâm Đức +0.0 | PLANNED |
 | [A18](profiles/A18.md) | `A18` | Cụ Lộc | M | 84 | frail | cụ đồ dạy chữ Hán ngày xưa | Thiền Tâm Đức -1.2 | PLANNED |

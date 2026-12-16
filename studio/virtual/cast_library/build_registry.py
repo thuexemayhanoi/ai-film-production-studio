@@ -152,7 +152,7 @@ BUILD = {"slim": (0.36, 0.30), "average": (0.5, 0.5), "stocky": (0.78, 0.74), "h
          "frail": (0.22, 0.22), "athletic": (0.92, 0.42)}  # (muscle, weight) — vòng 2: nới rộng để dáng đọc được
 # modifier thân theo dáng (cộng thêm, MakeHuman target CC0)
 BUILD_MODS = {  # vòng 3: mạnh hơn — áo bà ba rộng che thân, dáng phải đọc qua vai, cổ, tay, mặt
-    "athletic": {"torso/torso-vshape-decr|torso-vshape-incr": 0.9, "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
+    "athletic": {"torso/torso-vshape-decr|torso-vshape-incr": 0.9,  # không tăng cơ ngực: dưới áo rộng trông như ngực nữ
                  "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9, "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
                  "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
                  "arms/r-upperarm-shoulder-muscle-decr|r-upperarm-shoulder-muscle-incr": 0.8,
@@ -178,6 +178,18 @@ BROW_F = ["eyebrow005", "eyebrow006", "eyebrow007", "eyebrow010", "eyebrow011", 
 def brow_for(cid, sex, want):
     pool = BROW_M if sex == "M" else BROW_F
     return want if want in pool else pool[_rng(cid + "brow").randrange(len(pool))]
+
+
+FRINGE = {"short03", "bob01", "bob02"}  # tóc mái lệch che mắt (Vision: phá biểu cảm, sai bối cảnh làng quê)
+HAIR_M = ["short01", "short02", "short04"]
+HAIR_F = ["ponytail01", "braid01", "long01"]
+
+
+def hair_for(cid, sex, y, grp, want):
+    if not want or grp == "D" or want not in FRINGE:
+        return want
+    pool = HAIR_M if sex == "M" else (["braid01", "ponytail01"] if y >= 40 else HAIR_F)
+    return pool[_rng(cid + "hair").randrange(len(pool))]
 
 
 def shoes_for(cid, sex, y, grp, look):
@@ -287,6 +299,7 @@ def hq_spec(row, look):
                       "weight": wei, "height": round(height_macro(h, sex, y), 3), "proportions": 0.5},
             "skin": skin_for(sex, y), "eyes": "high-poly", "eye_mat": "brown",
             "eyebrows": brow_for(cid, sex, look.get("brow", "")), "height_m": h, "eyelashes": "eyelashes02" if sex == "F" else "eyelashes01"}
+    look = dict(look, hair=hair_for(cid, sex, y, grp, look.get("hair")))
     if look.get("hair"):
         g = look.get("hair_grey", 0.0)
         base = (0.035, 0.028, 0.024)

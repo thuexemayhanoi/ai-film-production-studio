@@ -1,0 +1,211 @@
+{
+ "batch": "batch_03_r1",
+ "when": "2026-12-16 14:29",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A11": 172.2,
+  "A12": 161.9,
+  "A13": 281.1,
+  "A14": 2718.2,
+  "A15": 2851.8
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "5ccb80725e26",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A11",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Sai tuổi và giới: khuôn mặt mịn, trẻ, trông như thiếu niên hoặc phụ nữ, không ra đàn ông 42 tuổi làm nghề mộc",
+     "Không có râu, không có vết nắng, nếp nhăn hay da sạm của thợ làm tay chân",
+     "Dáng không athletic: vai hẹp, tay mảnh, ngực hơi nhô kiểu nữ",
+     "Tóc mái lệch che một mắt kiểu emo/anime, sai bối cảnh nông thôn Việt; khối tóc liền như mũ bảo hiểm, mép tóc cứng",
+     "Da nhựa, tán xạ dưới da phẳng, không có lỗ chân lông",
+     "Biểu cảm sợ: chỉ một mắt mở to, miệng nhe răng cứng, răng nhỏ thưa trông như răng giả",
+     "Khẩu hình 'a' gần như không mở hàm, chỉ thấy lưỡi chạm răng",
+     "Cổ áo bị rách/răng cưa ở mép, nghi lỗi mesh",
+     "Tay xòe cứng trong tư thế A-pose, ngón tay tách đều nhau"
+    ],
+    "fixes": [
+     "Đổi preset sang mặt nam trung niên: hàm vuông, xương gò má rõ, râu lún phún, nếp nhăn trán và đuôi mắt",
+     "Tăng cơ vai, cánh tay, ngực; bỏ shape ngực nữ",
+     "Đổi tóc thành tóc ngắn húi cua hoặc rẽ ngôi gọn, dùng hair particles thay mesh khối",
+     "Thêm texture da sạm nắng, roughness và normal map lỗ chân lông",
+     "Tăng độ mở hàm cho viseme 'a'; làm lại bộ răng đều và ố vàng"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A12",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 2,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Không ra ông 55 tuổi: mặt trông như phụ nữ trung niên, nếp nhăn quá ít, không có tóc bạc",
+     "Tóc như mũ chụp: viền chân tóc cắt cứng ôm mặt, đỉnh đầu có nhiễu trắng lấm tấm (artifact)",
+     "Áo cánh trắng cài cúc kiểu nữ; thân có ngực nhô, không phải dáng đàn ông slim",
+     "Không có nét cán bộ về hưu (áo sơ mi hoặc áo đại cán, kính, dáng nghiêm)",
+     "Fear tương đối được ở phần mắt và lông mày, nhưng miệng nhe răng thưa trông giả",
+     "Khẩu hình 'a' mở quá ít",
+     "Tay A-pose cứng, xòe ngón"
+    ],
+    "fixes": [
+     "Đổi sang mặt nam: hàm và cổ dày hơn, có yết hầu, lông mày rậm, tóc muối tiêu, đường chân tóc hói nhẹ",
+     "Sửa shader tóc để bỏ nhiễu ở đỉnh đầu; làm viền chân tóc mềm bằng alpha hoặc particle",
+     "Thay áo bằng sơ mi nam cổ đứng màu nhạt, quần âu; bỏ shape ngực",
+     "Thêm đồi mồi, nếp nhăn sâu và chảy da cổ cho tuổi 55"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A13",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 3,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc bob lệch che kín một mắt: không hợp vai bà nội trợ bán tạp hóa, đồng thời làm mất một nửa biểu cảm",
+     "Tóc khối liền như mũ nhựa, không có sợi lẻ, đỉnh đầu có highlight nhiễu",
+     "Mặt đêm gần như bị tóc che tối hoàn toàn, không đọc được cảm xúc",
+     "Fear yếu: chỉ thấy một mắt, miệng nhe răng kiểu nhăn",
+     "Da nhựa trắng bệch, nếp mũi má vẽ nông",
+     "Mặt trùng base mesh với A11 và A15 (mũi, miệng, cằm gần như y hệt)"
+    ],
+    "fixes": [
+     "Đổi tóc thành búi thấp hoặc tóc ngang vai kẹp gọn, để lộ cả hai mắt",
+     "Tách khóa tóc, thêm sợi bay",
+     "Chỉnh shape mặt cho đầy đặn hơn, má phúng, cằm đôi nhẹ",
+     "Riêng cảnh ma mới dùng tóc xõa che mặt, làm thành biến thể"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A14",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Diễn viên khá nhất lô nhưng vẫn thấy rõ là CG: da nhựa, không có tán xạ dưới da tự nhiên",
+     "Mặt trông già hơn 40 một chút ở vùng nếp mũi má, trong khi trán lại quá phẳng mịn",
+     "Tóc dài bết thành dải khối, mép tóc ôm mặt cứng; nhìn nghiêng thấy tóc như tấm phẳng",
+     "Fear: mắt trợn tốt nhưng miệng chỉ nhe răng, răng thưa giả",
+     "Khẩu hình 'a': lưỡi thè ra giữa hai hàm răng, sai âm",
+     "Áo xanh có các mảng tối ở hông, nghi xuyên mesh hoặc lỗ vải",
+     "Tay A-pose cứng"
+    ],
+    "fixes": [
+     "Làm tóc bằng particle hoặc strand, thêm sợi tơ, giảm độ bóng kiểu nhựa",
+     "Sửa viseme 'a': hạ hàm, lưỡi nằm thấp",
+     "Kiểm tra và sửa lỗ hoặc mảng đen ở vạt áo",
+     "Thêm SSS và micro-normal cho da"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A15",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 2,
+     "da_vat_lieu": 4,
+     "mat": 1,
+     "toc": 2,
+     "trang_phuc": 4,
+     "bieu_cam": 2,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Tóc che toàn bộ phần mặt trên, không thấy mắt ở mọi ô, nên không thể chấm mắt và biểu cảm",
+     "Hồ sơ 'heavy' nhưng thân hình mảnh, eo nhỏ, ngực nhô: sai hoàn toàn",
+     "Mặt trẻ, không ra người 50 tuổi bán bún",
+     "Tóc bob khối như mũ bảo hiểm, đỉnh đầu có nhiễu trắng",
+     "Vạt áo nâu có các lỗ hoặc mảng đen ở hông và đuôi áo (xuyên mesh hoặc thủng vải), thấy rõ ở ô nghiêng",
+     "Đầu hơi cúi lệch so với thân trong ô toàn thân",
+     "Mặt trùng base với A11 và A13"
+    ],
+    "fixes": [
+     "Đổi tóc thành búi hoặc kẹp tóc gọn, để lộ toàn mặt",
+     "Tăng shape thân heavy: bụng, eo, cánh tay, cằm đôi, má xệ",
+     "Thêm nếp nhăn tuổi 50 và da sạm vì dậy sớm làm bếp; mặc áo bà ba hoặc áo cánh có tạp dề",
+     "Sửa lỗ trên áo, kiểm tra cloth collision"
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Lô này dưới chuẩn: phần lớn ở mức 3-5, chỉ A14 tiệm cận mức dùng được. Lỗi chung: (1) Cả 5 diễn viên dùng chung một base mặt, cùng mũi, miệng, bộ răng thưa nhỏ; đổi tóc nên chỉ khác bề ngoài. (2) Hai vai nam A11 và A12 trông như nữ hoặc ái nam ái nữ, có ngực nhô; đây là lỗi nghiêm trọng nhất. (3) Ba diễn viên có tóc mái lệch che mắt kiểu anime, phá biểu cảm và sai bối cảnh làng quê Việt. (4) Cả lô dùng chung quần đen lửng, tất trắng, giày đen và tư thế A-pose tay xòe cứng. (5) Da nhựa, thiếu SSS và lỗ chân lông; tóc dạng mesh khối bóng, có nhiễu ở đỉnh đầu. (6) Viseme 'a' sai ở tất cả: hàm mở ít, lưỡi chạm răng. (7) Ánh sáng đêm đèn dầu có hướng tốt, nhưng mặt bị phủ cam đồng đều, thiếu fill lạnh, và tóc che mất mặt. Cần làm lại base mesh riêng cho từng người và tạo shape giới tính, tuổi đúng hồ sơ trước khi tinh chỉnh chất liệu.",
+  "faces_too_similar": [
+   [
+    "A11",
+    "A13"
+   ],
+   [
+    "A11",
+    "A15"
+   ],
+   [
+    "A13",
+    "A15"
+   ],
+   [
+    "A12",
+    "A14"
+   ]
+  ]
+ }
+}
