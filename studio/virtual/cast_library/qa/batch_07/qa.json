@@ -1,0 +1,217 @@
+{
+ "batch": "batch_07",
+ "when": "2026-12-16 22:17",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "C05": 114.4,
+  "C06": 98.9,
+  "C07": 102.3,
+  "C08": 116.3,
+  "C09": 113.0
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "ee9240ee3a57",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "C05",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt trông khoảng 25 tuổi, không ra 38 tuổi phong sương; da quá mịn, không có nếp nhăn do nắng gió sông nước",
+     "Da hơi nhựa/sáp, thiếu lỗ chân lông và độ đỏ không đều, màu quá trắng hồng so với người đánh cá dầm nắng",
+     "Dáng gầy, vai hẹp, không ra athletic; tay áo phồng như nhựa, không có nếp vải thật",
+     "Râu lún phún là texture phẳng dán lên da, ở góc 3/4 thấy rõ viền mờ",
+     "Mặt sợ hãi: răng là một khối chữ nhật trắng phẳng, môi không kéo căng, trán nhăn yếu; mắt mở to kiểu cartoon",
+     "Khẩu hình 'a' chỉ thấy 2 răng cửa trên, khoang miệng hồng phẳng, không thấy lưỡi",
+     "Nón lá mịn như nhựa ép, không có gân lá và vành tre, đặt lơ lửng trên đầu, không có quai",
+     "Tay xòe cứng tư thế A-pose, ngón tay cong đều như ma-nơ-canh",
+     "Cảnh đêm: đèn dầu chiếu đều cả mặt nhưng nón đen kịt, thiếu ánh dội, mắt không có ánh phản chiếu ngọn lửa"
+    ],
+    "fixes": [
+     "Tăng tuổi bằng nếp nhăn đuôi mắt, rãnh mũi má, da sạm nâu đỏ, thêm đốm nắng",
+     "Tăng SSS kèm roughness map có lỗ chân lông; giảm độ hồng của da",
+     "Tăng khối vai và cẳng tay, cho áo bạc màu sờn rách có nếp gấp mô phỏng cloth",
+     "Dùng râu dạng hair particle thay cho texture",
+     "Sửa shape key fear: kéo môi dưới xuống và ngang (risorius), nâng mí trên vừa phải, thêm nếp trán ngang",
+     "Làm nón có texture lá với gân và vành tre, thêm quai, cho nón chạm vào đầu",
+     "Thêm catchlight cho mắt ở cảnh đêm"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "C06",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 5,
+     "da_vat_lieu": 6,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Tuổi tương đối khớp nhờ rãnh mũi má và nếp nhăn má, nhưng nét mặt hơi nam tính, cằm và cổ to vuông",
+     "Lông mày vẽ mảnh và sắc như kẻ chì, trông giả",
+     "Tóc bết sát đầu như vỏ cứng, đuôi tóc bên hông là một khối dải cứng; tóc mái phía trước lộ viền da đầu",
+     "Áo nâu ôm thân như cao su, không có nếp, thân trên như một khối",
+     "Mang giày thể thao xám hiện đại, không hợp người lái đò bến sông (lẽ ra đi chân trần hoặc dép)",
+     "Mặt sợ hãi: răng là khối phẳng, môi không có độ dày khi mở",
+     "Khẩu hình 'a': hàm hạ nhưng má không biến dạng theo, thiếu lưỡi",
+     "Thân hình mập ở cổ nhưng tay mảnh, tỉ lệ không đều"
+    ],
+    "fixes": [
+     "Làm mềm xương hàm và cổ cho nữ tính hơn, thêm da chảy xệ nhẹ ở cổ đúng tuổi 52",
+     "Dùng lông mày dạng hair strand thưa, có lấm tấm bạc",
+     "Làm lại tóc búi thấp kiểu đàn bà miền Tây bằng particle hair, thêm sợi bạc",
+     "Thay giày bằng chân trần hoặc dép tổ ong; cho áo bà ba thật với nếp và vết ố nước",
+     "Thêm lưỡi, làm răng có hình khối riêng, hơi ngả vàng"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "C07",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt tròn bầu bĩnh, da căng, trông khoảng 28-30 tuổi, sai hẳn 47 tuổi nông dân",
+     "Lông mày đậm vẽ cong nét đều như hoạt hình",
+     "Mặt gần như cùng base với C05 và C09; trang phục (nón và áo) giống hệt C05",
+     "Tóc dưới nón là vài mảng card thưa, mai tóc như dán",
+     "Da trắng mịn, không có dấu nắng ruộng; tay chân sạch, không bùn",
+     "Cẳng chân có vết đen lạ gần mắt cá, như lỗi texture hoặc mesh xuyên",
+     "Dáng không athletic, bụng phẳng mềm, tay xòe cứng",
+     "Mặt sợ hãi ít khác biệt, môi giữ hình nguyên, răng khối phẳng"
+    ],
+    "fixes": [
+     "Đẽo lại xương má và hốc mắt, thêm nếp nhăn trán, đuôi mắt và rãnh má sâu; da sạm cháy nắng",
+     "Thay lông mày bằng hair strand rậm lởm chởm",
+     "Tách base mặt khỏi C05/C09 bằng tỉ lệ mũi, hàm và mắt khác hẳn",
+     "Kiểm tra UV và mesh ở cẳng chân; thêm bùn đất ở chân, áo sờn bạc",
+     "Đổi trang phục thành áo nâu hoặc áo bà ba, ống quần xắn cao, thêm khăn rằn"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "C08",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc bạc là một khối vỏ mũ với sọc đen trắng như vẽ, viền chân tóc cứng lộ đường cắt rõ",
+     "Một sợi tóc hoặc card đâm ngang ra ngoài cạnh tai phải, thấy ở mọi góc mặt",
+     "Râu bạc là một viền halo mờ quanh hàm như lông tơ, không ra râu thật, trông như lỗi alpha",
+     "Mặt chưa ra 66 tuổi: da căng sáng, thiếu đồi mồi, mắt không trũng, mí không sụp",
+     "Lông mày đen sắc nét, trái với tóc bạc",
+     "Đồ đen ôm thân như cao su, không có nếp; giày da hiện đại",
+     "Cảnh đêm: tóc chuyển xám xanh, lông mày đen đậm như vẽ, mặt cam bệt",
+     "Dáng slim tạm được nhưng vai đứng thẳng, không có lưng còng của người già"
+    ],
+    "fixes": [
+     "Làm lại tóc bằng particle hair, thưa ở đỉnh đầu, lộ da đầu, chân tóc mềm",
+     "Xóa hoặc sửa hair card lạc ở tai",
+     "Làm râu bạc bằng particle, ngắn lởm chởm, bỏ viền halo",
+     "Thêm đồi mồi, nếp nhăn sâu, mí sụp, má hóp; lông mày bạc rậm dài",
+     "Cho áo bà ba đen bạc màu có nếp và vá; đổi sang dép; cho dáng hơi còng"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "C09",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 2,
+     "trang_phuc": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Tóc là một khối mũ bảo hiểm mái lệch che một mắt, mép tóc có mảng xám như lỗi texture, nhìn rõ là mesh đặc",
+     "Mặt trông khoảng 25 tuổi, cùng base với C05 và C07",
+     "Không có dáng stocky: người mảnh, vai hẹp, tay mảnh",
+     "Trang phục áo dài tay xanh rêu kiểu thường phục, hoàn toàn không ra đồng phục bảo vệ nhà máy (thiếu quân phục, logo, thắt lưng, đèn pin, dùi cui)",
+     "Da mặt hơi bóng nhựa vùng má, bên mặt dưới tóc có viền sáng",
+     "Cảnh đêm: tay có vật tối không rõ (có thể lỗi bóng hoặc mesh); tóc hóa thành khối đen phẳng",
+     "Mặt sợ hãi có trán nhăn và mắt to, nhưng miệng là khối răng phẳng"
+    ],
+    "fixes": [
+     "Thay hoàn toàn tóc: tóc ngắn húi cua bằng particle",
+     "Tăng khối thân: cổ to, vai rộng, bụng nhô; mặt bè, cằm vuông",
+     "Mặc đồng phục bảo vệ xanh hoặc xanh than có cầu vai, phù hiệu, mũ kepi, thắt lưng, đèn pin",
+     "Tách base mặt rõ ràng khỏi C05/C07",
+     "Kiểm tra vật thể ở tay trong cảnh đêm"
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Cả lô ở mức CG game khoảng 2012-2015, chưa đạt ngưỡng 7. Lỗi hệ thống: (1) răng trong fear/viseme là khối phẳng, không có lưỡi, môi không có độ dày; (2) mắt fear mở tròn kiểu cartoon, thiếu catchlight; (3) vải như cao su, không mô phỏng nếp; (4) tay A-pose xòe cứng; (5) da nhựa trắng hồng, không đúng người lao động sông nước hay ruộng đồng; (6) nón lá như nhựa ép, lơ lửng, không quai; (7) tóc dạng vỏ mũ hoặc card thưa, nhất là C08 và C09; (8) tuổi bị trẻ hóa, nhất là C05, C07 và C09. Ánh sáng đèn dầu có mood nhưng phẳng, nón và tóc bị đen kịt, thiếu fill lạnh từ trăng. C06 là diễn viên khá nhất về độ khớp tuổi.",
+  "faces_too_similar": [
+   [
+    "C05",
+    "C07"
+   ],
+   [
+    "C05",
+    "C09"
+   ],
+   [
+    "C07",
+    "C09"
+   ]
+  ]
+ }
+}
