@@ -119,7 +119,13 @@ export function buildBody(profile, { quality = 'high' } = {}) {
     mats[key] || (mats[key] = new THREE.MeshStandardMaterial(Object.assign(
       { color: new THREE.Color(color), roughness: rough, metalness: 0 }, extra || {})));
   const skinC = P.skin || '#c9936c';
-  const hairC = hairP.color || '#1b1410';
+  // tuổi: tóc pha bạc theo nhóm tuổi (hair.grey 0..1 ghi đè)
+  const AGE_GREY = { middle_aged: 0.15, older_adult: 0.35, elder: 0.7 };
+  const greyK = clamp(num(hairP.grey, AGE_GREY[P.age_group] || 0), 0, 1);
+  const hairC = '#' + new THREE.Color(hairP.color || '#1b1410').lerp(new THREE.Color('#9a968f'), greyK).getHexString();
+  const headwear = P.headwear && P.headwear.style && P.headwear.style !== 'none' ? P.headwear : null;
+  const facialHair = P.facial_hair && P.facial_hair !== 'none' ? String(P.facial_hair) : null;
+  const longRobe = ['ao_tang', 'ao_dai_nam'].includes((outfit.shirt && outfit.shirt.style) || '');
   const shirtC = (outfit.shirt && outfit.shirt.color) || '#5a3a26';
   const shirtStyle = (outfit.shirt && outfit.shirt.style) || 'ao_ba_ba';
   const trouC = (outfit.trousers && outfit.trousers.color) || '#1d1a1a';
@@ -228,8 +234,9 @@ export function buildBody(profile, { quality = 'high' } = {}) {
   for (const y of [0.122, 0.085, 0.048, 0.011, -0.026, -0.063, -0.1]) button(torso, profR(chProf, y) * H, y * H, 0.64);
 
   // ---- tà áo: hai mảnh trước/sau, xẻ hai bên ----
-  const flapLen = 0.095 * H, fr0 = 0.094 * H, fr1 = 0.102 * H;
-  const babaa = shirtStyle === 'ao_ba_ba';
+  // áo dài nam / áo tang: tà dài tới gối, xẻ hai bên (mảnh trước/sau theo đùi khi bước)
+  const flapLen = (longRobe ? 0.27 : 0.095) * H, fr0 = (longRobe ? 0.108 : 0.094) * H, fr1 = (longRobe ? 0.125 : 0.102) * H;
+  const babaa = shirtStyle === 'ao_ba_ba' || longRobe;
   const mkFlap = (name, th0, thL) => {
     const g = grp(name, pelvis, 0, 0.012 * H, 0);
     const geo = new THREE.CylinderGeometry(fr0, fr1, flapLen, Math.max(6, LAT >> 1), 1, true, th0, thL);
@@ -237,9 +244,10 @@ export function buildBody(profile, { quality = 'high' } = {}) {
     add(g, geo, mShirtD).scale.set(W, 1, 0.72);
     return g;
   };
-  const flapF = babaa ? mkFlap('flapF', 0.6 * PI, 0.8 * PI) : mkFlap('hem', 0, 2 * PI);
-  const flapB = babaa ? mkFlap('flapB', -0.4 * PI, 0.8 * PI) : null;
-  button(flapF, fr0 + (fr1 - fr0) * (0.025 / 0.095), -0.025 * H, 0.72);
+  const flapW = longRobe ? 0.94 : 0.8; // áo dài: hai vạt gần kín, chỉ xẻ hẹp hai bên
+  const flapF = babaa ? mkFlap('flapF', (1 - flapW / 2) * PI, flapW * PI) : mkFlap('hem', 0, 2 * PI);
+  const flapB = babaa ? mkFlap('flapB', -flapW / 2 * PI, flapW * PI) : null;
+  if (!longRobe) button(flapF, fr0 + (fr1 - fr0) * (0.025 / 0.095), -0.025 * H, 0.72);
 
   // ---- cổ ----
   const neckGeo = new THREE.CylinderGeometry(0.03 * H, 0.034 * H, 0.08 * H, RAD, 1, true);
@@ -311,7 +319,7 @@ export function buildBody(profile, { quality = 'high' } = {}) {
     // đường chân tóc: trán cao giữa, hạ dần ở thái dương, vòng trên tai, thấp ở gáy
     const hairT = (x, z) => {
       const ax = Math.abs(x), front = smooth01(0.15, -0.8, z), back = smooth01(0.0, 0.75, z);
-      const tFront = 0.50 - 0.32 * smooth01(0.25, 0.75, ax);
+      const tFront = (hairP.style === 'receding' ? 0.78 : 0.50) - 0.32 * smooth01(0.25, 0.75, ax);
       const tSide = 0.10 - 0.25 * smooth01(-0.1, 0.5, z);
       return front * tFront + (1 - front) * (back * -0.52 + (1 - back) * tSide);
     };
@@ -322,7 +330,8 @@ export function buildBody(profile, { quality = 'high' } = {}) {
       for (let i = 0; i < p.count; i++) {
         _hv.set(p.getX(i), p.getY(i), p.getZ(i)).normalize();
         const t = hairT(_hv.x, _hv.z);
-        const k = 0.97 + (0.04 + 0.035 * Math.max(0, _hv.y)) * smooth01(t - 0.015, t + 0.2, _hv.y); // mỏng ở mép, dày dần lên đỉnh (tóc chải ngược)
+        const thick = hairP.style === 'short_crop' || hairP.style === 'receding' ? 0.45 : 1;
+        const k = 0.97 + thick * (0.04 + 0.035 * Math.max(0, _hv.y)) * smooth01(t - 0.015, t + 0.2, _hv.y); // mỏng ở mép, dày dần lên đỉnh (tóc chải ngược)
         const v = surf(_hv.x, _hv.y, _hv.z, k);
         p.setXYZ(i, v[0], v[1], v[2]);
       }
@@ -368,6 +377,7 @@ export function buildBody(profile, { quality = 'high' } = {}) {
   const re = 0.0072 * H;
   const eyes = {}, lids = {};
   const brows = grp('brows', head);
+  const browRest = {};
   const sk = skullG.position;
   for (const [side, s] of [['L', -1], ['R', 1]]) {
     const sp = surf(s * 0.31, 0.10, -0.95);
@@ -390,6 +400,7 @@ export function buildBody(profile, { quality = 'high' } = {}) {
     const bp = surf(s * 0.30, 0.25, -0.93, 1.004);
     const br = add(brows, cap(0.0017 * H, 0.019 * H, hi ? 6 : 4, 2), mHair, [sk.x + bp[0] - s * 0.0095 * H, sk.y + bp[1], sk.z + bp[2]], false);
     br.rotation.set(0, -s * 0.28, s * (PI / 2 + 0.07)); // đầu trong hơi cao → nét hiền
+    browRest[side] = { mesh: br, y: br.position.y, x: br.position.x, rz: br.rotation.z };
   }
   // lỗ mũi: hai chấm tối nhỏ dưới đầu mũi
   for (const s of [-1, 1]) {
@@ -406,6 +417,56 @@ export function buildBody(profile, { quality = 'high' } = {}) {
   add(lipU, cap(0.002 * H, 0.0135 * H, hi ? 8 : 5, 2), mLip, [-0.00675 * H, 0, 0], false).rotation.z = PI / 2;
   const lipD = grp('lipD', mouth, 0, -0.0023 * H, 0.0004 * H);
   add(lipD, cap(0.0024 * H, 0.011 * H, hi ? 8 : 5, 2), mLip, [-0.0055 * H, 0, 0], false).rotation.z = PI / 2;
+
+  // ---- râu (màu tóc đã pha bạc); râu cằm gắn vào môi dưới nên đi theo hàm khi nói ----
+  if (facialHair) {
+    const mBeard = M('beard', hairC, 0.85);
+    if (['mustache', 'goatee', 'beard_short', 'beard_long_grey'].includes(facialHair)) {
+      const mu = grp('mustache', mouth, 0, 0.0062 * H, 0.0002 * H);
+      for (const s2 of [-1, 1]) {
+        const c = add(mu, cap(0.0016 * H, 0.009 * H, hi ? 6 : 4, 2), mBeard, [s2 * 0.0052 * H, -0.0006 * H, 0], false);
+        c.rotation.z = s2 * (PI / 2 - 0.32);
+      }
+    }
+    if (facialHair !== 'mustache') {
+      const long = facialHair === 'beard_long_grey', short = facialHair === 'beard_short';
+      const ch = grp('beardChin', lipD, 0, -0.012 * H, 0.0008 * H);
+      const bw = (short ? 0.026 : long ? 0.019 : 0.011) * H, bh = (long ? 0.04 : short ? 0.016 : 0.014) * H;
+      ell(ch, bw, bh, (long ? 0.013 : 0.009) * H, mBeard, [0, -(long ? 0.022 : 0.004) * H, 0.004 * H], SS, false);
+      if (long) ell(ch, 0.011 * H, 0.03 * H, 0.009 * H, mBeard, [0, -0.052 * H, 0.008 * H], SS, false); // chòm dưới thon
+      if (short) for (const s2 of [-1, 1]) ell(ch, 0.007 * H, 0.02 * H, 0.011 * H, mBeard, [s2 * 0.028 * H, 0.012 * H, 0.012 * H], SS, false);
+    }
+  }
+
+  // ---- khăn / nón đội đầu ----
+  if (headwear) {
+    const st = headwear.style;
+    if (st === 'khan_tang') {
+      // dải vải xô trắng quấn trán, hai đuôi buông sau gáy
+      const mT = M('khanTang', headwear.color || '#ece6d6', 0.95), mTD = M('khanTangD', headwear.color || '#ece6d6', 0.95, { side: THREE.DoubleSide });
+      const band = add(skullG, new THREE.TorusGeometry(R * 0.93, R * 0.075, hi ? 6 : 4, hi ? 36 : 16), mT, [0, 0.3 * R, 0.03 * R]);
+      band.rotation.x = PI / 2 + 0.28; band.scale.set(0.86, 1.0, 1.0);
+      for (const s2 of [-1, 1]) {
+        const tl = add(skullG, new THREE.PlaneGeometry(0.022 * H, 0.15 * H), mTD, [s2 * 0.012 * H, 0.0, 0.98 * R]);
+        tl.geometry.translate(0, -0.06 * H, 0); tl.rotation.set(0.18, s2 * 0.12, s2 * 0.08);
+      }
+    } else if (st === 'khan_xep') {
+      // khăn xếp: các vòng cuộn chồng lên nhau quanh đầu
+      const mX = M('khanXep', headwear.color || '#1c1a18', 0.8);
+      for (let i = 0; i < 4; i++) {
+        const ring = add(skullG, new THREE.TorusGeometry(R * (1.0 + 0.012 * i), R * 0.1, hi ? 6 : 4, hi ? 32 : 14), mX, [0, (0.32 + 0.14 * i) * R, 0.02 * R]);
+        ring.rotation.x = PI / 2 + 0.22; ring.scale.set(0.92, 1.1, 1);
+      }
+      ell(skullG, R * 0.86, R * 0.36, R * 0.95, mX, [0, 0.82 * R, 0.03 * R]);
+    } else if (st === 'non_la') {
+      // nón lá: nón chóp đường kính 0.40 m, quai dưới cằm
+      const mN = M('nonLa', headwear.color || '#d8c48e', 0.85, { side: THREE.DoubleSide });
+      const cone = add(skullG, new THREE.ConeGeometry(0.2, 0.15, hi ? 32 : 14, 1, true), mN, [0, R * 0.95 + 0.04, 0]);
+      cone.rotation.x = -0.06;
+      const strap = add(skullG, new THREE.TorusGeometry(R * 1.05, 0.0015 * H, 3, hi ? 20 : 10, PI), M('nonQuai', '#efe9e0', 0.7), [0, -0.2 * R, -0.1 * R]);
+      strap.rotation.set(0, PI / 2, PI);
+    }
+  }
 
   // ---- tay ----
   const arms = [];
@@ -581,7 +642,22 @@ export function buildBody(profile, { quality = 'high' } = {}) {
     const ey = pose.eyes || {};
     const eYaw = clamp(num(ey.yaw), -35, 35) * DEG, ePit = clamp(num(ey.pitch), -25, 25) * DEG;
     const blink = clamp(num(ey.blink), 0, 1);
-    const lidOpen = 0.5 + ePit * 0.5, lidClosed = -0.62;
+    // biểu cảm: trộn các nét (lông mày, mí, khóe miệng); thiếu pose.face = trung tính như cũ
+    const fc = pose.face || {};
+    const FX = { neutral: [0, 0, 0, 0, 0, 0], fear: [0.9, 0.5, 0.35, 0, 0.15, 0.1], sad: [0.6, -0.5, -0.12, 0, -0.35, 0],
+      angry: [-0.8, 0.6, -0.22, 0.4, -0.2, 0], surprise: [0.7, 0.9, 0.4, 0, 0, 0.3], suspicious: [-0.3, 0.1, -0.28, 0, -0.1, 0],
+      calm: [0.0, -0.1, -0.1, 0, 0.12, 0] }; // [nâng đầu trong mày, nâng đuôi mày, mở mí, chau, khóe miệng, hàm]
+    const fv = [0, 0, 0, 0, 0, 0];
+    const mixIn = (ex, a) => { const r = FX[ex]; if (!r) return; for (let i = 0; i < 6; i++) fv[i] += r[i] * clamp(num(a), 0, 1); };
+    if (fc.expr) mixIn(fc.expr, fc.amount ?? 1);
+    if (fc.blend) for (const ex in fc.blend) mixIn(ex, fc.blend[ex]);
+    for (const [sd2, s2] of [['L', -1], ['R', 1]]) {
+      const b = browRest[sd2]; if (!b) continue;
+      b.mesh.position.y = b.y + (0.5 * (fv[0] + fv[1]) * 0.0055 - fv[3] * 0.0025) * H;
+      b.mesh.position.x = b.x + s2 * fv[3] * 0.0026 * H;
+      b.mesh.rotation.z = b.rz + s2 * (fv[0] - fv[1]) * 0.34;
+    }
+    const lidOpen = 0.5 + ePit * 0.5 + fv[2] * 0.7, lidClosed = -0.62;
     for (const sd2 of ['L', 'R']) {
       eyes[sd2].rotation.set(ePit, eYaw, 0, 'YXZ');
       lids[sd2].rotation.set(lidOpen + (lidClosed - lidOpen) * blink, 0, 0);
@@ -589,11 +665,12 @@ export function buildBody(profile, { quality = 'high' } = {}) {
 
     // miệng
     const mo = pose.mouth || {};
-    const op = clamp(num(mo.open), 0, 1), wd = clamp(num(mo.wide), 0, 1);
+    const op = clamp(num(mo.open) + fv[5] * 0.35, 0, 1), wd = clamp(num(mo.wide) + Math.max(0, fv[4]) * 0.5, 0, 1);
     const sx = 1 + 0.25 * wd;
     lipU.scale.x = sx; lipD.scale.x = sx;
     lipU.position.y = (0.0021 + op * 0.0016) * H;
     lipD.position.y = -(0.0023 + op * 0.009) * H;
+    lipD.rotation.z = 0; lipU.rotation.x = 0; lipD.position.z = 0.0004 * H - Math.min(0, fv[4]) * 0.0012 * H; // khóe miệng hạ (buồn/giận): môi dưới chìm
     cavity.scale.set(0.011 * H * sx, (0.0004 + op * 0.0085) * H, 0.005 * H); if (teeth) teeth.visible = op > 0.12;
     cavity.position.y = -op * 0.0045 * H;
 

@@ -2,13 +2,13 @@
  "quality": "preview",
  "steps": {
   "voice": 1.18,
-  "plan": 0.03,
-  "cues": 2.13,
-  "render": 66.87,
-  "assemble": 8.58,
-  "qa": 3.18,
-  "contact": 1.23
+  "plan": 0.02,
+  "cues": 2.23,
+  "render": 74.91,
+  "assemble": 10.61,
+  "qa": 3.84,
+  "contact": 1.38
  },
- "total_s": 83.2,
- "written_at": "2026-12-16T07:19:09+00:00"
+ "total_s": 94.17,
+ "written_at": "2026-12-16T07:44:18+00:00"
 }

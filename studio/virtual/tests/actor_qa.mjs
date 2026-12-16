@@ -68,8 +68,11 @@ for (let i = 0; i < probes.length; i++) {
 check('Q_lamp_place', lampErr <= 1, { max_cm: +lampErr.toFixed(3) });
 check('Q_lamp_handover_no_pop', jump <= 1, { jump_cm: +jump.toFixed(3), at: jumpAt });
 const last = probes[probes.length - 1];
-check('Q_door_end_state', last.door.latched === false && Math.abs(last.door.open_deg - 85) < 0.5, last.door);
-if (ids.includes('MAI')) check('Q_end_mark_MAI', d2(last.actors.actors.MAI.pos, anchors.stand) <= 0.05, { dist_m: +d2(last.actors.actors.MAI.pos, anchors.stand).toFixed(3) });
+// hai kiểm tra kịch bản riêng của cảnh mẫu A04 (Mai mở cửa vào nhà); shot khác khai báo shot.qa_expect hoặc bỏ qua
+const isA04 = /A04/.test(String(shot.shot_id || shotPath));
+const ex = shot.qa_expect || (isA04 ? { door: { open_deg: 85, latched: false }, mai_at_stand: true } : {});
+if (ex.door) check('Q_door_end_state', last.door.latched === !!ex.door.latched && Math.abs(last.door.open_deg - ex.door.open_deg) < 0.5, last.door);
+if (ex.mai_at_stand && ids.includes('MAI')) check('Q_end_mark_MAI', d2(last.actors.actors.MAI.pos, anchors.stand) <= 0.05, { dist_m: +d2(last.actors.actors.MAI.pos, anchors.stand).toFixed(3) });
 check('Q_page_errors', errs.length === 0, { errors: errs.slice(0, 5) });
 R.ok = R.checks.every((c) => c.ok);
 fs.writeFileSync(outPath, JSON.stringify(R, null, 1));

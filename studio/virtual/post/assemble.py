@@ -100,8 +100,18 @@ def main():
     srt.write_text('\n'.join(lines), encoding='utf-8')
     # 4) video H.264 yuv420p BT.709 + AAC 48 kHz, faststart
     mp4 = out / f"{E['edit_id']}.mp4"
+    # nhãn chữ in thẳng vào hình (ví dụ "Truyện hư cấu"): hiện trong [start_f, end_f), mờ vào/ra 0,4 s
+    vf_lab = ''
+    font = next((f for f in (os.environ.get('VD_FONT', ''), '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') if f and os.path.exists(f)), None)
+    for lab in E.get('labels', []):
+        a0, a1 = lab['start_f'] - E['frames'][0], lab['end_f'] - E['frames'][0]
+        t = lab['text'].replace('\\', '\\\\').replace("'", '’').replace('%', '\\%').replace(':', '\\:')
+        fs = max(18, F['height'] // 30); y = f'h-{fs * 3}' if lab.get('pos', 'bottom') == 'bottom' else f'{fs * 2}'
+        fade = f"if(lt(n,{a0}+10),(n-{a0})/10,if(gt(n,{a1}-10),({a1}-n)/10,1))"
+        vf_lab += (f",drawtext={'fontfile=' + font + ':' if font else ''}text='{t}':fontsize={fs}:fontcolor=white:alpha='{fade}':"
+                   f"box=1:boxcolor=black@0.45:boxborderw={fs // 3}:x=(w-text_w)/2:y={y}:enable='between(n,{a0},{a1 - 1})'")
     sh(['ffmpeg', '-y', '-hide_banner', '-nostdin', '-framerate', str(fps), '-i', str(seq / '%06d.png'), '-i', str(master),
-        '-vf', f"scale={F['width']}:{F['height']}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        '-vf', f"scale={F['width']}:{F['height']}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p" + vf_lab,
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-t', f'{dur:.4f}', '-movflags', '+faststart', str(mp4)])
     shutil.rmtree(seq)

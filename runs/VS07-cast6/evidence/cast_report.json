@@ -1,0 +1,308 @@
+{
+ "full": [
+  {
+   "id": "ANH_TRE",
+   "expr": null,
+   "triangles": 41620,
+   "height": 1.7
+  },
+  {
+   "id": "CHU_TRUNG",
+   "expr": null,
+   "triangles": 42692,
+   "height": 1.68
+  },
+  {
+   "id": "CO_TRUNG",
+   "expr": null,
+   "triangles": 43288,
+   "height": 1.55
+  },
+  {
+   "id": "MAI",
+   "expr": null,
+   "triangles": 43288,
+   "height": 1.58
+  },
+  {
+   "id": "ME",
+   "expr": null,
+   "triangles": 45398,
+   "height": 1.52
+  },
+  {
+   "id": "ONG_LAO",
+   "expr": null,
+   "triangles": 44848,
+   "height": 1.6
+  }
+ ],
+ "errors": [],
+ "faces": [
+  [
+   {
+    "id": "ANH_TRE",
+    "expr": "neutral",
+    "triangles": 41620,
+    "height": 1.7
+   },
+   {
+    "id": "ANH_TRE",
+    "expr": "fear",
+    "triangles": 41620,
+    "height": 1.7
+   },
+   {
+    "id": "ANH_TRE",
+    "expr": "sad",
+    "triangles": 41620,
+    "height": 1.7
+   },
+   {
+    "id": "ANH_TRE",
+    "expr": "angry",
+    "triangles": 41620,
+    "height": 1.7
+   },
+   {
+    "id": "ANH_TRE",
+    "expr": "surprise",
+    "triangles": 41620,
+    "height": 1.7
+   },
+   {
+    "id": "ANH_TRE",
+    "expr": "suspicious",
+    "triangles": 41620,
+    "height": 1.7
+   },
+   {
+    "id": "ANH_TRE",
+    "expr": "calm",
+    "triangles": 41620,
+    "height": 1.7
+   }
+  ],
+  [
+   {
+    "id": "CHU_TRUNG",
+    "expr": "neutral",
+    "triangles": 42692,
+    "height": 1.68
+   },
+   {
+    "id": "CHU_TRUNG",
+    "expr": "fear",
+    "triangles": 42692,
+    "height": 1.68
+   },
+   {
+    "id": "CHU_TRUNG",
+    "expr": "sad",
+    "triangles": 42692,
+    "height": 1.68
+   },
+   {
+    "id": "CHU_TRUNG",
+    "expr": "angry",
+    "triangles": 42692,
+    "height": 1.68
+   },
+   {
+    "id": "CHU_TRUNG",
+    "expr": "surprise",
+    "triangles": 42692,
+    "height": 1.68
+   },
+   {
+    "id": "CHU_TRUNG",
+    "expr": "suspicious",
+    "triangles": 42692,
+    "height": 1.68
+   },
+   {
+    "id": "CHU_TRUNG",
+    "expr": "calm",
+    "triangles": 42692,
+    "height": 1.68
+   }
+  ],
+  [
+   {
+    "id": "CO_TRUNG",
+    "expr": "neutral",
+    "triangles": 43288,
+    "height": 1.55
+   },
+   {
+    "id": "CO_TRUNG",
+    "expr": "fear",
+    "triangles": 43288,
+    "height": 1.55
+   },
+   {
+    "id": "CO_TRUNG",
+    "expr": "sad",
+    "triangles": 43288,
+    "height": 1.55
+   },
+   {
+    "id": "CO_TRUNG",
+    "expr": "angry",
+    "triangles": 43288,
+    "height": 1.55
+   },
+   {
+    "id": "CO_TRUNG",
+    "expr": "surprise",
+    "triangles": 43288,
+    "height": 1.55
+   },
+   {
+    "id": "CO_TRUNG",
+    "expr": "suspicious",
+    "triangles": 43288,
+    "height": 1.55
+   },
+   {
+    "id": "CO_TRUNG",
+    "expr": "calm",
+    "triangles": 43288,
+    "height": 1.55
+   }
+  ],
+  [
+   {
+    "id": "MAI",
+    "expr": "neutral",
+    "triangles": 43288,
+    "height": 1.58
+   },
+   {
+    "id": "MAI",
+    "expr": "fear",
+    "triangles": 43288,
+    "height": 1.58
+   },
+   {
+    "id": "MAI",
+    "expr": "sad",
+    "triangles": 43288,
+    "height": 1.58
+   },
+   {
+    "id": "MAI",
+    "expr": "angry",
+    "triangles": 43288,
+    "height": 1.58
+   },
+   {
+    "id": "MAI",
+    "expr": "surprise",
+    "triangles": 43288,
+    "height": 1.58
+   },
+   {
+    "id": "MAI",
+    "expr": "suspicious",
+    "triangles": 43288,
+    "height": 1.58
+   },
+   {
+    "id": "MAI",
+    "expr": "calm",
+    "triangles": 43288,
+    "height": 1.58
+   }
+  ],
+  [
+   {
+    "id": "ME",
+    "expr": "neutral",
+    "triangles": 45398,
+    "height": 1.52
+   },
+   {
+    "id": "ME",
+    "expr": "fear",
+    "triangles": 45398,
+    "height": 1.52
+   },
+   {
+    "id": "ME",
+    "expr": "sad",
+    "triangles": 45398,
+    "height": 1.52
+   },
+   {
+    "id": "ME",
+    "expr": "angry",
+    "triangles": 45398,
+    "height": 1.52
+   },
+   {
+    "id": "ME",
+    "expr": "surprise",
+    "triangles": 45398,
+    "height": 1.52
+   },
+   {
+    "id": "ME",
+    "expr": "suspicious",
+    "triangles": 45398,
+    "height": 1.52
+   },
+   {
+    "id": "ME",
+    "expr": "calm",
+    "triangles": 45398,
+    "height": 1.52
+   }
+  ],
+  [
+   {
+    "id": "ONG_LAO",
+    "expr": "neutral",
+    "triangles": 44848,
+    "height": 1.6
+   },
+   {
+    "id": "ONG_LAO",
+    "expr": "fear",
+    "triangles": 44848,
+    "height": 1.6
+   },
+   {
+    "id": "ONG_LAO",
+    "expr": "sad",
+    "triangles": 44848,
+    "height": 1.6
+   },
+   {
+    "id": "ONG_LAO",
+    "expr": "angry",
+    "triangles": 44848,
+    "height": 1.6
+   },
+   {
+    "id": "ONG_LAO",
+    "expr": "surprise",
+    "triangles": 44848,
+    "height": 1.6
+   },
+   {
+    "id": "ONG_LAO",
+    "expr": "suspicious",
+    "triangles": 44848,
+    "height": 1.6
+   },
+   {
+    "id": "ONG_LAO",
+    "expr": "calm",
+    "triangles": 44848,
+    "height": 1.6
+   }
+  ]
+ ],
+ "ok": true
+}

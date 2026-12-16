@@ -494,6 +494,9 @@ def make_edl(film: Film, durs: dict) -> dict:
                          'text': unicodedata.normalize('NFC', ln['text'])})
     return {'schema': 'studio.edl/1', 'edit_id': film.edit_id, 'film_id': film.id, 'fps': film.fps,
             'frames': [film.f0, film.f1], 'format': fmt, 'segments': segments, 'subtitles': subs,
+            'labels': [{'text': unicodedata.normalize('NFC', str(l['text'])), 'start_f': int(l.get('start_f', film.f0)),
+                        'end_f': int(l.get('end_f', film.f0 + 4 * film.fps)), 'pos': l.get('pos', 'bottom')}
+                       for l in film.d.get('labels', [])],
             'sound': rel(film.gen / 'sound.json')}
 
 

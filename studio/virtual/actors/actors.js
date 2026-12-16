@@ -856,12 +856,14 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
       if (hL && hL.reachW > rw) { rw = hL.reachW; rpos = hL.pos; rside = -1; }
       if (hR && hR.reachW > rw) { rw = hR.reachW; rpos = hR.pos; rside = 1; }
       const [yaw, pitch] = lookAngles(A, lf, low, lows, rpos, rw);
-      const headYaw = clamp(yaw * 0.8, -70, 70), eyeYaw = clamp(yaw - headYaw, -30, 30);
+      // nhìn ra sau quá 60°: vặn thân trên (ngực + cột sống) gánh bớt, cổ không vặn quá giới hạn người thật
+      const lookTw = Math.sign(yaw) * clamp((Math.abs(yaw) - 60) * 0.55, 0, 35);
+      const headYaw = clamp((yaw - lookTw) * 0.8, -70, 70), eyeYaw = clamp(yaw - lookTw - headYaw, -30, 30);
       const headPitch = clamp(pitch * 0.75, -40, 35), eyePitch = clamp(pitch - headPitch, -20, 20);
       const walkK = low.moving && low.seg && low.seg.type === 'walk' ? 1 : 0.3;
       const pose = {
         pelvis: { pos: low.pelvis, heading: low.heading, roll: low.roll, pitch: 0 },
-        spine: { lean: low.lean + 8 * rw, twist: 6 * rside * rw, side: 2 * rside * rw },
+        spine: { lean: low.lean + 8 * rw, twist: 6 * rside * rw + lookTw, side: 2 * rside * rw },
         feet: { L: { pos: [fL.x, fL.y, fL.z], heading: fL.h, pitch: fL.pitch }, R: { pos: [fR.x, fR.y, fR.z], heading: fR.h, pitch: fR.pitch } },
         hands: { L: hL ? { pos: hL.pos, palm: hL.palm } : null, R: hR ? { pos: hR.pos, palm: hR.palm } : null },
         armSwing: { L: hL ? 0 : 14 * low.legPhase * walkK, R: hR ? 0 : -14 * low.legPhase * walkK },

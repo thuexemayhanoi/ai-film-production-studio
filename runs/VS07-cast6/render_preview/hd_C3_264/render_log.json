@@ -22,18 +22,18 @@
   },
   "timing": {
     "startup_s": [
-      0.639,
-      0.648,
-      0.668
+      0.703,
+      0.699,
+      0.685
     ],
-    "startup_max_s": 0.668,
-    "avg_frame_s": 0.309,
-    "wall_per_frame_s": 0.109,
-    "total_s": 15.74,
-    "render_wall_s": 15.74
+    "startup_max_s": 0.703,
+    "avg_frame_s": 0.384,
+    "wall_per_frame_s": 0.135,
+    "total_s": 19.43,
+    "render_wall_s": 19.43
   },
   "memory": {
-    "node_rss_peak_mb": 184.5,
+    "node_rss_peak_mb": 166.9,
     "browser_main_rss_peak_mb": null,
     "browser_tree_rss_peak_mb": null,
     "ps_available": null
@@ -44,8 +44,8 @@
     "skipped": 0
   },
   "stats": {
-    "triangles": 80272,
-    "meshes": 1036
+    "triangles": 81156,
+    "meshes": 1047
   },
   "versions": {
     "three": "0.170.0",
@@ -55,6 +55,6 @@
     "platform": "linux-x64"
   },
   "video": null,
-  "started_at": "2026-12-16T07:18:18.217Z",
-  "finished_at": "2026-12-16T07:18:33.958Z"
+  "started_at": "2026-12-16T07:43:17.779Z",
+  "finished_at": "2026-12-16T07:43:37.210Z"
 }
