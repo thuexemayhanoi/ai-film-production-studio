@@ -1,0 +1,225 @@
+{
+ "batch": "batch_08",
+ "when": "2026-12-16 22:29",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "C10": 108.2,
+  "D01": 128.7,
+  "D02": 112.2,
+  "D03": 130.3,
+  "D04": 119.3
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "def3eaa424ea",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "C10",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Nếp nhăn mũi-má và trán quá sâu, trông 45-50 tuổi thay vì 33",
+     "Mắt nhỏ, mống mắt đục, thiếu độ ẩm và phản chiếu, nhìn vô hồn",
+     "Ở cổ áo có mảng da hoặc lỗi lưới lộ ra hình răng cưa, nghi da xuyên qua áo sơ mi",
+     "Váy cứng như ống, không có nếp vải, gấu váy phồng như nhựa",
+     "Tất trắng với giày thể thao đi cùng váy công sở không hợp vai điều tra viên",
+     "Dáng người trung bình, vai và tay mềm, không ra dáng athletic",
+     "Biểu cảm sợ hãi: mắt trợn tròn quá mức, răng nghiến thành hàng đều như răng giả, trông hài hơn sợ",
+     "Khẩu hình 'a' chỉ thấy 2 răng cửa trên, không có răng dưới và lưỡi, khoang miệng phẳng",
+     "Cảnh đêm: tóc bị bệt đen mất chi tiết, mặt bị cháy màu cam",
+     "Tay buông thõng, ngón tay hơi cong cứng"
+    ],
+    "fixes": [
+     "Giảm normal map nếp nhăn 50-70%, làm trẻ vùng mắt và má",
+     "Thêm lớp cornea có khúc xạ, tăng specular và catchlight cho mắt",
+     "Sửa vùng cổ áo: thêm shrinkwrap hoặc xóa lưới da bên dưới áo, đóng kín cổ áo",
+     "Mô phỏng vải (cloth sim) cho váy, đổi sang quần tây và giày bốt hoặc giày da",
+     "Tăng cơ vai, tay và core cho đúng dáng athletic",
+     "Giảm shape key trợn mắt, thêm co môi ngang và nâng lông mày giữa",
+     "Làm lại khoang miệng: răng dưới, lưỡi, AO trong miệng",
+     "Thêm đèn rim lạnh để tách tóc khỏi nền đêm"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "D01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Da trắng phấn phẳng, không có lỗ chân lông và SSS, trông như tượng thạch cao hoặc nhựa",
+     "Tóc dạng mảng card bóng loáng, viền cứng, có vệt trong suốt và xám quanh tóc (lỗi alpha), lộ rõ tóc giả",
+     "Hàm vuông, má phẳng, không ra thiếu nữ 22 tuổi",
+     "Mắt xám xanh nhạt, mờ, thiếu chiều sâu",
+     "Áo và váy là hai khối rời: lộ khe hở và gờ ở eo, nhìn nghiêng thấy rõ khe hở",
+     "Vải dày như nỉ, váy hình ống, không có độ rủ mỏng của áo trắng ma nữ",
+     "Cảnh đêm: lông mày phát sáng trắng bất thường, mặt bị cam hóa làm mất chất ma",
+     "Biểu cảm sợ hãi và khẩu hình dùng chung shape key, răng lộ như hàng răng giả"
+    ],
+    "fixes": [
+     "Thêm texture da có chi tiết, SSS xanh xám, gân máu nhẹ quanh mắt cho chất ma",
+     "Đổi sang hair particle hoặc hair curves, sửa blend mode alpha, giảm độ bóng",
+     "Gọt cằm và hàm thon, làm má mềm hơn",
+     "Hợp nhất áo và váy thành một váy liền hoặc che kín đường nối eo",
+     "Dùng vải mỏng, có chuyển động rủ",
+     "Sửa vật liệu lông mày, dùng đèn lạnh xanh lục thay ánh cam ấm"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "D02",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Lọn tóc phủ mặt là các dải phẳng như băng dính đen, viền cứng",
+     "Hai bên má bị tách thành mảng trắng phẳng phía sau lọn tóc, lỗi shading hoặc bóng, trông như mặt nạ ghép",
+     "Tóc chỉ phủ vài sợi, không che mặt đúng kiểu ma tóc phủ mặt",
+     "Mắt đen hốc tạo được cảm giác rợn nhưng viền mi vẫn quá 'người sống'",
+     "Cùng lưới mặt với D01, D03, D04",
+     "Áo và váy rời, khe hở ở eo, váy ống cứng",
+     "Da nhựa trắng phẳng"
+    ],
+    "fixes": [
+     "Làm tóc mái dày bằng hair curves, ướt và bết, che 60-80% mặt",
+     "Sửa normal hoặc shadow cho các lọn tóc trước mặt, bỏ mảng trắng",
+     "Biến dạng khuôn mặt riêng: gò má hóp, môi tái, quầng mắt",
+     "Gộp trang phục thành một khối, thêm vết bẩn và ẩm ướt"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "D03",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt trùng gần như hoàn toàn với D01 và D02, chỉ đổi màu mắt",
+     "Da trắng nhựa, không có chi tiết",
+     "Váy đỏ một màu phẳng như cao su, không có nếp, độ bóng hay chất lụa",
+     "Đường nối eo hở, nhìn nghiêng thấy rõ mảng trắng ở eo",
+     "Tay trắng bệch tách màu so với mặt ở cảnh đêm",
+     "Biểu cảm sợ hãi dùng chung template, oán hồn nhưng lại có vẻ sợ hãi thay vì đe dọa"
+    ],
+    "fixes": [
+     "Tạo khuôn mặt riêng: mặt dài hơn, môi mỏng, mắt xếch",
+     "Đổi sang chất lụa đỏ đậm có sheen, thêm sim vải, vá khe eo",
+     "Làm biểu cảm oán hận riêng: nhếch môi, cau mày, đầu cúi",
+     "Đồng bộ màu da tay và mặt"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "D04",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 2,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Khăn vấn hoặc mấn là khối nhựa đỏ bóng như bát úp, bị tóc xuyên qua",
+     "Tóc ngắn lởm chởm như mảng card, đuôi ngựa phía sau tách rời, không khớp với kiểu cô dâu",
+     "Trang phục trùng với D03 (váy đỏ ống), không có áo dài cưới, khăn vấn hay trang sức, không đọc được là cô dâu",
+     "Mắt nâu người sống, không có dấu hiệu chết",
+     "Khe hở eo, váy cứng",
+     "Mặt cùng lưới với D01, D02, D03"
+    ],
+    "fixes": [
+     "Làm áo dài cưới đỏ hoặc trắng có hoa văn thêu, khăn vấn bằng vải có nếp, cài trâm",
+     "Búi tóc dài truyền thống bằng hair curves",
+     "Thêm dấu hiệu tử khí: môi thâm, mắt đục trắng, vết trang điểm cưới loang",
+     "Khuôn mặt riêng, trẻ hơn, mềm hơn"
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Toàn bộ dàn diễn viên ở mức CG game cũ (4-5 điểm), chưa đạt ngưỡng 7. Có lỗi hệ thống dùng chung cho cả lô: (1) cùng một bộ shape key cho biểu cảm sợ hãi và khẩu hình 'a', với răng dạng hàng giả, thiếu răng dưới và lưỡi; (2) trang phục ma là hai khối áo và váy rời có khe hở ở eo; (3) da ma trắng phấn không có SSS và chi tiết; (4) tóc dạng card bóng có lỗi alpha; (5) ánh sáng đêm là đèn cam hắt dưới cằm làm mặt ma trông ấm và sống, tóc bệt đen. Bốn ma nữ dùng chung một khuôn mặt, chỉ đổi màu mắt và tóc. C10 có texture da tốt hơn nhưng bị già so với tuổi và có lỗi xuyên lưới ở cổ áo. Nhân vật nào cũng tay buông cứng, ngón cong đều.",
+  "faces_too_similar": [
+   [
+    "D01",
+    "D02"
+   ],
+   [
+    "D01",
+    "D03"
+   ],
+   [
+    "D01",
+    "D04"
+   ],
+   [
+    "D02",
+    "D03"
+   ],
+   [
+    "D02",
+    "D04"
+   ],
+   [
+    "D03",
+    "D04"
+   ]
+  ]
+ }
+}
