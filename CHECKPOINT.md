@@ -38,3 +38,16 @@ Thoại nhiều nhân vật: `python3 voice_director/vd.py render …` theo `voi
 6. Actions **hết hạn mức thanh toán** sau run 49120030369 (job bị từ chối: "recent account payments have failed or your spending limit needs to be increased"). Âm thanh + ghép chạy trên máy phiên (đã mở huggingface.co cho môi trường).
 ## Phiên sau
 Duyệt hình bằng `mode: stills` trước mọi render dài. Phim kế tiếp: thêm khẩu hình/chớp mắt (face rig MPFB), gập gối khi đi, giảm s/khung (ít mẫu hơn, bỏ fill thừa) trước khi làm tập dài. Không render khi chưa xử lý hạn mức Actions.
+
+# CHECKPOINT · CP07 · Phim trường 3D số STUDIO-01 "Làng Bãi Dâu" (2026-12-16)
+Nhánh `claude/affectionate-knuth-miwpwe`. Kiến trúc: `studio/virtual/docs/ARCHITECTURE.md`. Máy phiên 4 vCPU / 15 GB, không GPU.
+## Đã nghiệm thu
+1. **VS00 kiểm kê**: không có Blender/bpy trên máy phiên, Actions hết hạn mức (CP06) ⇒ chọn một engine Three.js r170 cho cả trình xem lẫn render CPU (Chromium SwiftShader WebGL2 PASS). Một nguồn thế giới: `sets/STUDIO-01/set.json` (schema `studio.set/1`, v1.0.0, seed 1642).
+2. **VS01**: cổng làng, đường gạch, giếng, đa, tre, sân, nhà ba gian với cửa then nhấc (bản lề tây, mở vào), bàn, ghế, bàn thờ, đèn dầu. Clip sân → nhà 240 khung render 29,7 s (3 job, 0,108 s/khung, RSS node 164 MB), 240/240 khung. Bằng chứng `runs/VS01-studio01/evidence/`.
+3. **VS02**: clip trọn tuyến cổng → giếng → sân → nhà 480 khung, 48 s. Trình xem tiếng Việt (đi bộ có va chạm, khảo sát, ngày/đêm, mở cửa E, về điểm an toàn, Lưu/Mở cảnh `studio.scene/1`). `viewer_walk_test.mjs` 7/7 PASS: Q03 cửa đóng chặn / mở / qua ngưỡng, Q02 dừng ở tường, lưu-mở khớp, từ chối cảnh hỏng, 39 khối va chạm có ID. Bằng chứng `runs/VS02-route/`.
+4. **Đạo diễn lần diễn**: `studio/virtual/director/performance.py` (20 unittest OK) bắt lỗi LAMP_STILL_OWNED, DOOR_LATCHED_PASS, CAMERA_ANCHOR_MISSING, UNKNOWN_ACTION kèm film/scene/frame/cách sửa.
+5. Chi phí: runtime studio **0 USD**. Claude API dùng làm trợ lý viết code theo yêu cầu chủ dự án: 6,68 USD theo sổ (8 lượt, gồm 1,32 USD lượt bị cắt vì hết max_tokens) + 1 lượt bị dừng sau 30 phút không ghi sổ.
+## Chưa xong
+VS03 diễn viên (MAI, Mẹ: đi không trượt chân, mở cửa, cầm/đặt đèn, nhìn, chớp mắt, khẩu hình), VS04 phim A 60 s + B 20 s + 3 góc máy + âm thanh, VS05–VS07. Stage đã chờ `studio/virtual/actors/actors.js` (`createActors(world, shot, opts)` → `{solve, apply}`).
+## Phiên sau
+Chạy `node studio/virtual/tests/viewer_walk_test.mjs` trước khi sửa engine. Render dài: `still` trước, rồi `shot --jobs 3 --resume`. Nếu Opus API làm trợ lý: effort medium, `--max-tokens 128000`, chia module < 600 dòng.

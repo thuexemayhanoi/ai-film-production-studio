@@ -46,3 +46,13 @@
 | Thoại ma | VieNeu v3 Turbo preset (Phạm Tuyên, Đoan Trang) + hậu kỳ whisper/shaky | Không v2/0.3B (NC), không clone giọng |
 | Nhạc, SFX, dân gian | SuperCollider 3.13 NRT: 180 cue gốc + `horror_score.py` | Nhạc không lấn thoại (≥ 13 dB); im lặng ≤ −40 dBFS trước cú hù; không dùng sample đi kèm bản cài SC |
 | Nhạc AI | Stable Audio 3 Small: **BLOCKED_OWNER_DECISION** (gated HF token + Community License < 1 triệu USD). ACE-Step 1.5, VoxCPM2, MOSS-TTS tiếng Việt: BLOCKED phần cứng runner 7 GB | Không tự đăng ký license hay thêm token thay chủ dự án |
+
+## Bổ sung CP07 · Phim trường 3D số (Three.js CPU, STUDIO-01)
+Đọc `studio/virtual/docs/ARCHITECTURE.md` trước khi sửa engine hoặc làm phim trong làng Bãi Dâu.
+| Việc | Công cụ đã chạy thật | Quy tắc bắt buộc |
+|---|---|---|
+| Thế giới / bối cảnh | `sets/<ID>/set.json` + `studio/virtual/world/build.js` | Một nguồn dữ liệu; Z lên trong dữ liệu, chỉ đổi trục trong `core.js`; collider `rot` radian, có `id` |
+| Xem, đi, kiểm tra | `studio/virtual/viewer/index.html` | Chạy `tests/viewer_walk_test.mjs` sau mỗi thay đổi engine (phải 7/7 PASS) |
+| Render phim | `render/render.mjs shot … --jobs 3 --resume` | `still` trước; mp4/khung hình không vào Git; giữ `render_log.json` (sha256 set/shot) |
+| Lần diễn | `director/performance.py check` | Không render khi còn lỗi; lỗi phải có film/scene/frame/cách sửa |
+| Đổi set đã khóa | tăng `set_version` | Không ghi đè run cũ; mở run mới |
