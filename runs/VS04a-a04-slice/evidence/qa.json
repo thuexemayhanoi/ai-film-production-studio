@@ -1,0 +1,110 @@
+{
+ "mp4": "runs/VS04a-a04-slice/out/A04_SLICE_V1.mp4",
+ "ok": true,
+ "checks": [
+  {
+   "check": "codec",
+   "result": "PASS",
+   "value": "h264",
+   "want": "h264"
+  },
+  {
+   "check": "size",
+   "result": "PASS",
+   "value": "1920x1080",
+   "want": "1920x1080"
+  },
+  {
+   "check": "fps",
+   "result": "PASS",
+   "value": 24.0,
+   "want": 24
+  },
+  {
+   "check": "frames",
+   "result": "PASS",
+   "value": 360,
+   "want": 360
+  },
+  {
+   "check": "pix_fmt",
+   "result": "PASS",
+   "value": "yuv420p",
+   "want": "yuv420p"
+  },
+  {
+   "check": "bt709",
+   "result": "PASS",
+   "value": {
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   },
+   "want": "bt709 ×3"
+  },
+  {
+   "check": "audio",
+   "result": "PASS",
+   "value": "aac 48000 Hz 2ch",
+   "want": "aac 48000 Hz 2ch"
+  },
+  {
+   "check": "av_duration",
+   "result": "PASS",
+   "value": {
+    "video": 15.0,
+    "audio": 15.0
+   },
+   "want": "≤ 1,5 khung"
+  },
+  {
+   "check": "loudness",
+   "result": "PASS",
+   "value": -14.0,
+   "want": "-14.0 ± 0,5 LUFS"
+  },
+  {
+   "check": "true_peak",
+   "result": "PASS",
+   "value": -2.7,
+   "want": "≤ -1.5 dBTP"
+  },
+  {
+   "check": "no_black",
+   "result": "PASS",
+   "value": [],
+   "want": "không đoạn đen ≥ 0,25 s"
+  },
+  {
+   "check": "sync_foley",
+   "result": "PASS",
+   "value": {
+    "max_offset_frames": 0.0,
+    "offsets": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "want": "≤ 2 khung"
+  },
+  {
+   "check": "sync_sub_A04_L01",
+   "result": "PASS",
+   "value": 0.0,
+   "want": "phụ đề lệch thoại ≤ 2 khung"
+  },
+  {
+   "check": "srt_nfc",
+   "result": "PASS",
+   "value": 53,
+   "want": "NFC, khớp kịch bản"
+  }
+ ]
+}

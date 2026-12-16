@@ -95,6 +95,17 @@
    "actor": "MAI",
    "action": "look_at",
    "target": "CHAIR_01"
+  },
+  {
+   "frames": [
+    312,
+    359
+   ],
+   "actor": "MAI",
+   "action": "say",
+   "text": "Mẹ ơi... con về rồi.",
+   "line_id": "A04_L01",
+   "audio": "runs/VS04a-a04-slice/audio/mai_A04_L01.wav"
   }
  ],
  "cameras": {

@@ -1,0 +1,43 @@
+{
+  "id": "A04_SLICE_V1",
+  "fps": 24,
+  "duration_s": 15.0,
+  "cues": "../../../runs/VS04a-a04-slice/cues_A04.json",
+  "ambience": {
+    "type": "night_village",
+    "gain_keys": [
+      [
+        0,
+        -27
+      ],
+      [
+        5.6,
+        -27
+      ],
+      [
+        7.0,
+        -35
+      ],
+      [
+        15,
+        -35
+      ]
+    ]
+  },
+  "footstep_db": -20,
+  "latch_db": -17,
+  "creak_db": -21,
+  "lamp_db": -18,
+  "dialogue": [
+    {
+      "line_id": "A04_L01",
+      "actor": "MAI",
+      "wav": "../../../runs/VS04a-a04-slice/audio/mai_A04_L01.wav",
+      "start_s": 13.0,
+      "gain_db": 0,
+      "room": true,
+      "wet": 0.16,
+      "pan": 0.05
+    }
+  ]
+}

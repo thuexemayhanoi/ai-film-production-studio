@@ -1,0 +1,11 @@
+2306de0e95a30b6dfcc36143f369ff6028ea6f4fa623eb7b8ce9a8e5d0bc05e0  evidence/contact_a04_slice.jpg
+e2b67c1884848400774d4e63cbfa7c537f6b50ed61a39e1fe130a1f482a94d1a  evidence/qa.json
+bc637c8c95ec0ec7227a1ccaeaee70213ecb1f11564d6aafbb2a5126da7fbf9f  evidence/split_3cam_sync.jpg
+785b4835c6d54cb7d40d75c29903053dc520c217e52262fed1f7a01fa62a2a98  evidence/subtitles.srt
+e1f0da6642246cef50d304b34b29ac65dc603299a11b5d9de6e6cd03443830a4  cues_A04.json
+2882a4f9df5dd0149354b9ce3613e660922091d8c3cd488f0af063c927418c32  ../../films/BAIDAU_A60/edit/A04_slice.edl.json
+d901eb7ce653339706f30d4fce544e51641bb552b4d7b30c7b384668a8263957  ../../films/BAIDAU_A60/edit/A04_sound.json
+d8169b4e8d7b19ac5bed9828f4d0acda46bf5d0fe5b338e6299049edff063706  ../../films/BAIDAU_A60/audio/A04_lipsync.json
+# ngoài Git: c8f0d9c49bf362fe4b99f93e42968919a3d3632717424dbcc41bd72997da9e0f  out/A04_SLICE_V1.mp4
+# ngoài Git: 90611fe4a7138db9b7d70a172ba3aabd4bc63e78bc67c4f9200b0b5c85b9d61f  out/master.wav
+# ngoài Git: 89fcc2422df353db96f468320e8130eff57d12087a50a8555a3bbcf3a48c7e46  audio/mai_A04_L01.wav

@@ -16,3 +16,8 @@ runs/VS*/**/*.mp4
 runs/VS*/**/frames_*/
 runs/VS*/stills/
 runs/VS*/closeups/
+runs/VS*/hd_*/
+runs/VS*/**/*.wav
+runs/VS*/**/*_vieneu/
+runs/VS*/audio/say.err
+runs/VS*/out/

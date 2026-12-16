@@ -1,0 +1,114 @@
+{
+ "schema": "studio.cues/1",
+ "shot": "A04_CAM_FOLLOW",
+ "fps": 24,
+ "frames": [
+  0,
+  360
+ ],
+ "footfalls": [
+  {
+   "frame": 12,
+   "actor": "MAI",
+   "foot": "R",
+   "pos": [
+    0.1914819628197957,
+    17.55227819308491,
+    0.18162
+   ],
+   "floor": "brick"
+  },
+  {
+   "frame": 27,
+   "actor": "MAI",
+   "foot": "L",
+   "pos": [
+    0.008518037180204302,
+    17.607721806915087,
+    0.18162
+   ],
+   "floor": "brick"
+  },
+  {
+   "frame": 139,
+   "actor": "MAI",
+   "foot": "R",
+   "pos": [
+    0.16506750762301034,
+    18.130367293896114,
+    0.21162
+   ],
+   "floor": "tile"
+  },
+  {
+   "frame": 163,
+   "actor": "MAI",
+   "foot": "L",
+   "pos": [
+    0.24801368007278463,
+    18.76875246991193,
+    0.21162
+   ],
+   "floor": "tile"
+  },
+  {
+   "frame": 187,
+   "actor": "MAI",
+   "foot": "R",
+   "pos": [
+    0.6792974693080719,
+    19.24951297285817,
+    0.21162
+   ],
+   "floor": "tile"
+  },
+  {
+   "frame": 211,
+   "actor": "MAI",
+   "foot": "L",
+   "pos": [
+    0.763139580485547,
+    19.889908841398533,
+    0.21162
+   ],
+   "floor": "tile"
+  },
+  {
+   "frame": 235,
+   "actor": "MAI",
+   "foot": "R",
+   "pos": [
+    0.936860419514453,
+    19.81009115860147,
+    0.21162
+   ],
+   "floor": "tile"
+  }
+ ],
+ "door": [
+  {
+   "frame": 47,
+   "kind": "latch_lift"
+  },
+  {
+   "frame": 72,
+   "kind": "latch_free"
+  },
+  {
+   "frame": 74,
+   "kind": "swing_start"
+  },
+  {
+   "frame": 120,
+   "kind": "swing_end"
+  }
+ ],
+ "lamp": [
+  {
+   "frame": 300,
+   "kind": "handover",
+   "from": "MAI.right_hand",
+   "to": "TABLE_01.top_lamp"
+  }
+ ]
+}

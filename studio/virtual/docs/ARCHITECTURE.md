@@ -9,6 +9,11 @@ sets/<SET_ID>/set.json  ──►  world/build.js (core + village + house)  ─�
        │                     actors/actors.js (VS03)                            ├─► viewer/ (đi, khảo sát, lưu/mở cảnh)
 films/<FILM>/shots/*.json ─► camera/timeline.js evalShot(frame) ─────────────────┴─► render/stage.html + render.mjs → PNG → H.264 BT.709
 director/performance.py: kiểm & biên dịch lần diễn (studio.performance/1) trước khi render
+
+Hậu kỳ (VS04a):
+thoại VieNeu (.wav) ─► post/sound.py lipsync ─► films/<FILM>/audio/<SC>_lipsync.json ─► actors (khẩu hình)
+stage.html probeFrame ─► post/export_cues.mjs ─► cues.json (bước chân, then, bản lề, đèn — theo khung)
+edit/<SC>.edl.json + hd_<CAM>_<start>/ ─► post/assemble.py (mix sound.py → master −14 LUFS → SRT → H.264+AAC) ─► post/film_qa.py
 ```
 
 ## Hợp đồng bất biến
@@ -21,6 +26,8 @@ director/performance.py: kiểm & biên dịch lần diễn (studio.performance/
 | Thời gian | khung 24 fps; khoảng `[đầu, cuối)`; không `Math.random`/`Date` (rng mulberry32 theo FNV(id)+seed) |
 | Shot | `studio.shot/1`: `frames`, `lighting`, `camera.keys` (Hermite, Catmull-Rom ở giữa, tiếp tuyến 0 ở hai đầu, `hold`), `door`, `lamp`, `actors` (VS03) |
 | Cảnh lưu | `studio.scene/1`: vị trí/hướng người xem, cửa, ánh sáng; thế giới luôn dựng lại từ set.json |
+| EDL | `studio.edl/1`: các đoạn `[đầu, cuối)` liền nhau theo khung toàn cảnh; mỗi đoạn một máy; render đúng dải đó vào `hd_<CAM>_<đầu>` |
+| Âm thanh | 48 kHz; cue lấy từ bộ giải, không gõ tay; giao khi lệch ≤ 2 khung, −14 ± 0,5 LUFS, ≤ −1,5 dBTP |
 | Phiên bản | đổi set.json sau khi khóa phim ⇒ tăng `set_version`; render_log ghi sha256 set + shot |
 
 ## Thư mục
@@ -33,6 +40,10 @@ director/performance.py: kiểm & biên dịch lần diễn (studio.performance/
 | `render/render.mjs` | CLI `shot`/`still`, nhiều job, `--resume`, ghi PNG nguyên tử, `render_log.json`, ffmpeg H.264 BT.709 |
 | `viewer/` | giao diện tiếng Việt: Đi trong làng / Khảo sát / Làm phim; URL `?mode=walk&light=night&q=low&at=DOOR_01` |
 | `director/performance.py` | kiểm lần diễn: đèn còn trong tay, đi qua cửa cài then, anchor camera thiếu, hành động lạ |
+| `post/sound.py` | `lipsync` (RMS → độ mở miệng theo khung) và `mix --spec` (foley tổng hợp: bước chân theo vật liệu, then, bản lề, đèn, nền đêm, phòng vang) |
+| `post/export_cues.mjs` | dò từng khung qua bộ giải, xuất `studio.cues/1` |
+| `post/assemble.py` | `studio.edl/1` → ghép khung, mix, master (gain đo ebur128 + limiter 192 kHz), SRT NFC, H.264 CRF18 BT.709 + AAC 48 kHz |
+| `post/film_qa.py` | kiểm file giao: codec, khung, màu, độ to, true peak, khung đen, đồng bộ foley/phụ đề bằng onset |
 | `tests/` | `smoke_stage.mjs`, `viewer_walk_test.mjs` (7 kiểm tra), `shots/` |
 
 ## Mở rộng nhiều năm

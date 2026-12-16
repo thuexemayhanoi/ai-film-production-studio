@@ -247,6 +247,26 @@
         21.5,
         0.15
       ]
+    },
+    {
+      "frames": [
+        312,
+        359
+      ],
+      "actor": "MAI",
+      "action": "say",
+      "text": "Mẹ ơi... con về rồi.",
+      "line_id": "A04_L01",
+      "audio": "runs/VS04a-a04-slice/audio/mai_A04_L01.wav",
+      "index": 6,
+      "frames_local": [
+        312,
+        359
+      ],
+      "frames_film": [
+        768,
+        815
+      ]
     }
   ],
   "attachments": [

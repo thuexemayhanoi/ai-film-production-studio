@@ -1,0 +1,15 @@
+{
+  "schema": "studio.edl/1",
+  "edit_id": "A04_SLICE_V1",
+  "film_id": "BAIDAU_A60",
+  "fps": 24,
+  "frames": [0, 360],
+  "format": {"width": 1920, "height": 1080, "fps": 24, "pix_fmt": "yuv420p", "color": "bt709", "audio_rate": 48000, "lufs": -14.0, "true_peak": -1.5},
+  "segments": [
+    {"cam": "CAM_FOLLOW", "shot": "films/BAIDAU_A60/shots/A04_CAM_FOLLOW.json", "frames": [0, 112], "why": "tới cửa, nhấc then, đẩy cửa (theo sau vai phải, thấy đèn)"},
+    {"cam": "CAM_INSIDE", "shot": "films/BAIDAU_A60/shots/A04_CAM_INSIDE.json", "frames": [112, 300], "why": "ngược góc khi bước qua ngưỡng; thấy đặt đèn trọn vẹn"},
+    {"cam": "CAM_FOLLOW", "shot": "films/BAIDAU_A60/shots/A04_CAM_FOLLOW.json", "frames": [300, 360], "why": "mặt MAI quay về ghế, nói câu thoại"}
+  ],
+  "subtitles": [{"start_f": 312, "end_f": 362, "text": "Mẹ ơi... con về rồi."}],
+  "sound": "films/BAIDAU_A60/edit/A04_sound.json"
+}

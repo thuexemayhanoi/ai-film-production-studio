@@ -56,3 +56,5 @@
 | Render phim | `render/render.mjs shot … --jobs 3 --resume` | `still` trước; mp4/khung hình không vào Git; giữ `render_log.json` (sha256 set/shot) |
 | Lần diễn | `director/performance.py check` | Không render khi còn lỗi; lỗi phải có film/scene/frame/cách sửa |
 | Đổi set đã khóa | tăng `set_version` | Không ghi đè run cũ; mở run mới |
+| Diễn viên | `actors/actors.js` + `tests/actor_qa.mjs` | Tư thế là hàm thuần của khung; QA 8/8 (trượt chân ≤ 2 cm, tay ≤ 1 cm) trước khi render |
+| Thoại, âm thanh, dựng | `post/sound.py`, `post/export_cues.mjs`, `post/assemble.py`, `post/film_qa.py` | Cue lấy từ bộ giải, không gõ tay; giao khi film_qa PASS hết (−14 ±0,5 LUFS, ≤ −1,5 dBTP, lệch ≤ 2 khung); giọng là preset, không nhân bản người thật |
