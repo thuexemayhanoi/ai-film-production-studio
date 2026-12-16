@@ -93,6 +93,7 @@ window.stage = {
     return { frame, door: st.door, lamp_at: st.lamp ? st.lamp.at : null, lamp_pos: [lp.x, -lp.z, lp.y], actors: st.actorsDebug || null };
   },
   canvasPNG() { return renderer.domElement.toDataURL('image/png'); },
+  fxAt(frame) { return world.fxAt(frame); },
   get world() { return world; },
 };
 window.stageReady = true;

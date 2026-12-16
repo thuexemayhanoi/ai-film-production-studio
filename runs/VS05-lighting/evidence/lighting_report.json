@@ -1,0 +1,145 @@
+{
+ "ok": true,
+ "deterministic": true,
+ "errors": [],
+ "shots": [
+  {
+   "preset": "night_oil_lamp",
+   "view": "yard",
+   "frame": 0,
+   "file": "night_oil_lamp_yard_f0.png",
+   "bytes": 435715
+  },
+  {
+   "preset": "night_oil_lamp",
+   "view": "porch",
+   "frame": 0,
+   "file": "night_oil_lamp_porch_f0.png",
+   "bytes": 255092
+  },
+  {
+   "preset": "day_morning",
+   "view": "yard",
+   "frame": 0,
+   "file": "day_morning_yard_f0.png",
+   "bytes": 535395
+  },
+  {
+   "preset": "day_morning",
+   "view": "porch",
+   "frame": 0,
+   "file": "day_morning_porch_f0.png",
+   "bytes": 357446
+  },
+  {
+   "preset": "night_moonless_horror",
+   "view": "yard",
+   "frame": 0,
+   "file": "night_moonless_horror_yard_f0.png",
+   "bytes": 404140
+  },
+  {
+   "preset": "night_moonless_horror",
+   "view": "porch",
+   "frame": 0,
+   "file": "night_moonless_horror_porch_f0.png",
+   "bytes": 271396
+  },
+  {
+   "preset": "night_storm",
+   "flash_frames": [
+    99,
+    100,
+    101,
+    297,
+    298,
+    299,
+    413,
+    414
+   ]
+  },
+  {
+   "preset": "night_storm",
+   "view": "yard",
+   "frame": 0,
+   "file": "night_storm_yard_f0.png",
+   "bytes": 412475
+  },
+  {
+   "preset": "night_storm",
+   "view": "yard",
+   "frame": 99,
+   "file": "night_storm_yard_f99.png",
+   "bytes": 635296
+  },
+  {
+   "preset": "night_storm",
+   "flash_frames": [
+    99,
+    100,
+    101,
+    297,
+    298,
+    299,
+    413,
+    414
+   ]
+  },
+  {
+   "preset": "night_storm",
+   "view": "porch",
+   "frame": 0,
+   "file": "night_storm_porch_f0.png",
+   "bytes": 262713
+  },
+  {
+   "preset": "dusk_folk",
+   "view": "yard",
+   "frame": 0,
+   "file": "dusk_folk_yard_f0.png",
+   "bytes": 420463
+  },
+  {
+   "preset": "dusk_folk",
+   "view": "porch",
+   "frame": 0,
+   "file": "dusk_folk_porch_f0.png",
+   "bytes": 282231
+  },
+  {
+   "preset": "night_cinematic_dark",
+   "view": "yard",
+   "frame": 0,
+   "file": "night_cinematic_dark_yard_f0.png",
+   "bytes": 471252
+  },
+  {
+   "preset": "night_cinematic_dark",
+   "flicker_range": [
+    0.724,
+    1.175
+   ]
+  },
+  {
+   "preset": "night_cinematic_dark",
+   "view": "porch",
+   "frame": 0,
+   "file": "night_cinematic_dark_porch_f0.png",
+   "bytes": 419905
+  },
+  {
+   "preset": "night_cinematic_dark",
+   "view": "porch",
+   "frame": 209,
+   "file": "night_cinematic_dark_porch_f209.png",
+   "bytes": 430674
+  },
+  {
+   "preset": "night_cinematic_dark",
+   "view": "porch",
+   "frame": 287,
+   "file": "night_cinematic_dark_porch_f287.png",
+   "bytes": 402176
+  }
+ ]
+}
