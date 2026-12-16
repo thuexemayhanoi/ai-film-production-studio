@@ -1,0 +1,220 @@
+{
+ "batch": "batch_05",
+ "when": "2026-12-16 19:47",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "B01": 170.1,
+  "B02": 118.4,
+  "B03": 98.3,
+  "B04": 128.6,
+  "B05": 121.9
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "a951643616e3",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "B01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt tròn phúng phính, má xệ, cằm đôi, trông như em bé hoặc người lớn béo, không khớp cậu bé 7 tuổi dáng slim và nghịch ngợm",
+     "Đỉnh đầu có búi tóc lởm chởm dựng ngược, rõ là lỗi hair particle",
+     "Tóc dạng mũ trùm, viền chân tóc trán cứng như vẽ",
+     "Thân áo có hai gò ngực nhô lên, dùng mesh cơ thể nữ cho bé trai",
+     "Cổ áo phồng thành ống tròn dày như phao, không giống vải",
+     "Da mịn như nhựa, không có lỗ chân lông hay đỏ hồng tự nhiên của trẻ con",
+     "Mắt đục, phẳng, thiếu độ ẩm và phản chiếu",
+     "Khẩu hình 'a' nhỏ và tròn, chỉ lộ vài răng cửa trên, môi dày cứng",
+     "Tay A-pose cứng, ngón xòe đều"
+    ],
+    "fixes": [
+     "Giảm độ béo mặt và má, thu gọn cằm, kéo dài nhẹ mặt cho đúng 7 tuổi",
+     "Chải lại hair particle ở đỉnh đầu, thêm clump và độ rối tự nhiên",
+     "Làm phẳng ngực mesh nam trẻ em, chạy lại cloth sim cổ áo",
+     "Thêm SSS, roughness map và micro-normal cho da",
+     "Thêm lớp cornea có độ bóng ướt",
+     "Mở rộng hàm và lưỡi cho viseme 'a'"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B02",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Nón lá lơ lửng trên đầu, có khe hở với tóc, không có quai, không đè lên tóc",
+     "Nón là hình nón hình học trơn, vân tròn đều gây moiré, không thấy lá và nan tre",
+     "Mặt trông già hơn 9 tuổi, nét hơi nữ tính, thiếu vẻ rám nắng của trẻ chăn trâu",
+     "Da quá trắng và sạch so với nghề chăn trâu",
+     "Áo xanh có gò ngực nhô, viền gấu áo cứng",
+     "Ô 3/4 bị nón che gần hết, không đánh giá được tóc",
+     "Ban đêm mặt trên của nón đen kịt, mặt dưới cam gắt, trông như vật thể dán vào",
+     "Cổ áo phồng dạng ống"
+    ],
+    "fixes": [
+     "Hạ nón xuống ôm đầu, thêm quai, nén tóc bên dưới",
+     "Làm texture lá nón có nan, độ trong mờ và vết bẩn",
+     "Tô da sạm nắng, thêm bùn và vết xước",
+     "Bỏ gò ngực mesh, rách nhẹ và bạc màu áo",
+     "Thêm fill ánh sáng nhẹ trên nón ban đêm"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B03",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc nhìn trực diện như mũ dán sát sọ, giống bé trai; chỉ góc nghiêng mới thấy đuôi ngựa, lệch hình dung",
+     "Ô 3/4 tóc bóng cứng như helmet, chân tóc thái dương cắt thẳng",
+     "Mặt tương đối đúng tuổi, có tàn nhang, nhưng da vẫn nhựa",
+     "Áo hồng có gò ngực, không hợp bé 6 tuổi",
+     "Cổ áo phồng dày như phao",
+     "Fear chỉ lộ hàng răng dưới và đỉnh răng, ban đêm răng xám đen",
+     "Mắt thiếu bóng ướt, viền mắt cứng",
+     "Tay cứng, ngón xòe"
+    ],
+    "fixes": [
+     "Thêm tóc mái hoặc tóc con trước trán, làm đuôi ngựa thấy được từ chính diện",
+     "Giảm độ bóng tóc, thêm sợi lòa xòa",
+     "Làm phẳng ngực, may áo rộng kiểu trẻ quê",
+     "Sửa shader răng và độ sáng khoang miệng ban đêm"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "B04",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Mặt và thân trông như thiếu nữ 14-16 tuổi, không phải bé 10 tuổi",
+     "Tỷ lệ cơ thể dài và người lớn, chân dài",
+     "Mặt gần như trùng B01, B03 về mắt, mũi, miệng",
+     "Tóc dày như khối, đường ngôi và đỉnh đầu bóng nhựa",
+     "Áo trắng có gò ngực và túi giả phẳng",
+     "Ban đêm hốc mắt tối sâu, có hiệu ứng rợn (điểm cộng) nhưng da vẫn nhựa",
+     "Khẩu hình 'a' cứng, môi không co giãn"
+    ],
+    "fixes": [
+     "Thu nhỏ đầu và thân, rút ngắn chân, làm mặt trẻ hơn",
+     "Tách sợi tóc, thêm tóc con và độ rối",
+     "Đổi áo bà ba cũ, sờn vai do bế em",
+     "Khai thác mạnh tạo hình tóc dài che mặt cho cảnh ma"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "B05",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Tóc vuốt ngược, hai mảng mái hai bên rủ thẳng như tấm, đầu tóc cắt phẳng cứng (thấy rõ ở 3/4)",
+     "Chân tóc trán hình góc vuông nhân tạo",
+     "Mặt phúng phính, nét hơi nữ, chưa ra học sinh nam 15 tuổi gầy",
+     "Áo trắng có gò ngực rõ ở góc nghiêng, sai giới",
+     "Tai có chấm lạ như khuyên tai",
+     "Da nhựa, mặt đều màu",
+     "Tay A-pose cứng"
+    ],
+    "fixes": [
+     "Làm lại tóc kiểu đầu học sinh cắt ngắn, tách sợi",
+     "Gọt gò má, hốc má, cằm vuông hơn, thêm mụn tuổi dậy thì",
+     "Dùng mesh thân nam, áo sơ mi trắng học sinh có cổ, sơ vin",
+     "Xóa artifact ở tai"
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mặt, chỉ khác tóc. Biểu cảm fear và viseme 'a' được copy y hệt giữa các diễn viên, không có cá tính. Mọi diễn viên, kể cả bé trai 7 và 9 tuổi, đều có gò ngực trên áo do dùng chung mesh hoặc cloth nữ. Áo dùng chung một mẫu (hàng cúc, túi, cổ phồng dạng ống), chỉ đổi màu. Da nhựa, thiếu SSS và chi tiết vi mô. Mắt đục, không có cornea ướt. Răng ban đêm xám. Tóc kiểu helmet. Tay A-pose cứng. Tuổi chưa phân hóa: 6 tuổi và 15 tuổi chênh nhau rất ít về tỷ lệ đầu và thân. Ánh sáng đèn dầu ban đêm khá ổn, ô night_fear có không khí rợn. Nhìn chung ở mức CG game cũ (khoảng 4/10), chưa đạt mức 7 để dùng cho phim YouTube chất lượng cao.",
+  "faces_too_similar": [
+   [
+    "B01",
+    "B03"
+   ],
+   [
+    "B01",
+    "B04"
+   ],
+   [
+    "B03",
+    "B04"
+   ],
+   [
+    "B01",
+    "B05"
+   ],
+   [
+    "B02",
+    "B05"
+   ]
+  ]
+ }
+}
