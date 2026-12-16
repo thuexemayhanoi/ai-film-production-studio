@@ -1,0 +1,55 @@
+# ANIMATION_LIBRARY · Thư viện diễn xuất dùng chung (STUDIO-01)
+
+Cập nhật 2026-12-16. Mọi diễn viên HQ dùng **chung một khung xương** MakeHuman `default` (163 xương, có ngón tay, mắt, hàm).
+Chuyển động được giải ở engine Three.js (`studio/virtual/actors/actors.js`, tư thế là hàm thuần của khung) rồi retarget sang
+rig HQ (`studio/virtual/hq/hq_rig.py: Retarget`) khi render Cycles. Vì vậy **một lần diễn dùng được cho cả 50 diễn viên**
+(rig được co theo chiều cao mắt từng người).
+
+Trạng thái: **READY** = có code + đã render thật + QA tự động; **PARTIAL** = có nhưng chưa QA hoặc chưa đủ tự nhiên;
+**PLANNED** = chưa làm (ghi đường làm). Không đánh dấu READY khi chưa render và kiểm tra.
+
+## A. Thân và di chuyển
+| Động tác | Trạng thái | Nguồn / bằng chứng | Ghi chú, đường nâng cấp |
+|---|---|---|---|
+| Đứng (idle, thở) | READY | `actors.js` 'idle' + `breath`; VS03 | Thở/dồn trọng tâm còn đều, chưa ngẫu nhiên |
+| Đi (walk_to, theo đường) | READY | `actors.js` 'walk_to'; `tests/actor_qa.mjs` trượt chân 0 cm | Dáng đi thủ tục, gối gập ít → nâng cấp bằng mocap CMU |
+| Ngồi / đứng dậy | PARTIAL | 'sit', 'stand_up' | Chưa QA va chạm ghế cho thân HQ đầy đặn |
+| Quay người, quay đầu, nhìn quanh | READY | 'turn_to', 'look_at' (vặn thân khi ngoảnh, commit fa7319d) | — |
+| Chạy, bỏ chạy | PLANNED | — | CMU mocap (chạy) → retarget BVH sang rig `default`; QA trượt chân |
+| Cúi, quỳ, nằm | PLANNED | — | Tư thế khoá (pose library) + IK chân chạm sàn |
+| Bò, kéo lê chân, đi lén | PLANNED | — | Mocap + chỉnh tay; cần QA xuyên sàn |
+| Lùi lại, giật mình, run rẩy | PLANNED | — | Lớp cộng (additive) trên đi/đứng: giật vai, run tay tần số 6–9 Hz |
+
+## B. Tương tác đạo cụ
+| Động tác | Trạng thái | Nguồn / bằng chứng | Ghi chú |
+|---|---|---|---|
+| Mở cửa (đẩy/kéo), đóng cửa | READY | 'push_open', 'pull_open', 'close'; QA Q03 cửa chặn/mở/qua ngưỡng | — |
+| Cài then / nhấc then | READY | 'latch', 'unlatch'; `performance.py` bắt DOOR_LATCHED_PASS | — |
+| Cầm đèn dầu, đặt, nhặt, đưa, nhận | READY | 'pick', 'place', 'give', 'receive'; tay–đích ≤ 0,7 cm (VS03) | HQ: đèn không bị quần/vạt áo chắn (shadow linking, commit bd29572) |
+| Cầm nến | PLANNED | — | Dùng lại logic đèn (`lamp`) với đạo cụ nến + nguồn sáng nhỏ |
+| Chỉ tay, cử chỉ | PARTIAL | 'gesture', 'reach' | Bàn tay mới có tư thế ngón cơ bản |
+| Gánh đòn gánh | PARTIAL | `body.js` 'carrying_pole' | Lần diễn Mẹ chưa QA |
+
+## C. Mặt: biểu cảm, khẩu hình, mắt
+| Hạng mục | Trạng thái | Nguồn | Ghi chú |
+|---|---|---|---|
+| 52 face unit ARKit + 15 viseme Meta | READY (mọi diễn viên HQ) | MPFB `FaceService` (CC0) trong `mh_actor.py` | Bảng nghiệm thu mỗi diễn viên có mặt sợ + viseme "a" |
+| Sợ, buồn, giận, trung tính | READY | `actor_sheet.py` EXPR | Cường độ còn nhẹ (Vision chấm biểu cảm) |
+| Khóc, cười, hoảng loạn | PLANNED | — | Thêm EXPR + nước mắt (vật liệu ướt) |
+| Khẩu hình tiếng Việt theo âm vị | READY (thử nghiệm) | `studio/virtual/hq/vi_visemes.py` (G2P Việt → viseme) + đường bao âm | Cần nghe-nhìn đối chiếu từng câu; "Mai" từng bị đọc lệch thanh |
+| Chớp mắt, nhìn theo | READY | 'blink', `eyes` trong bake | — |
+
+## D. Ma và siêu nhiên
+| Hiệu ứng | Trạng thái | Nguồn | Ghi chú |
+|---|---|---|---|
+| Ma trong suốt theo viền (Fresnel) | READY (vật liệu) | `mh_actor.py: apply_fx` (`fx.alpha`), D01, D04–D07, D10, D11 | Giữa mặt đặc, viền mờ; không lộ khoang miệng |
+| Da tái, mắt trắng/đen, phát sáng lạnh | READY (vật liệu) | `fx.skin_tint`, `fx.eye`, `fx.emit` | — |
+| Không mặt (D08) | READY (vật liệu/shape key) | `fx.faceless` | Mặt nhắm kín, giấu mày/mi; chưa xoá hẳn đường nét |
+| Bóng đen (D09) | READY (vật liệu) | `fx.shadow` | Cần sương/ngược sáng để đọc được hình |
+| Biến dạng (D13), sừng quỷ hư cấu (D14) | READY (hình) | modifier cực trị, `add_horns` | — |
+| Xuất hiện / biến mất | PARTIAL | engine 'appear', 'disappear' (bật/tắt) | Cần mờ dần theo khung ở `hq_render.py` (hòa lớp) |
+| Bay lơ lửng, di chuyển giật cục bất thường | PLANNED | — | Lệch gốc rig theo hàm khung (nhấp nhô 2–4 cm, nhảy khung 1–2 frame) |
+
+## Kiểm tra bắt buộc trước khi dùng trong phim
+`node studio/virtual/tests/actor_qa.mjs` (trượt chân ≤ 2 cm, tay ≤ 1 cm, đặt đèn, thân cách vật ≥ 0,2 m) và
+`python3 studio/virtual/director/performance.py check` cho từng lần diễn. Với rig HQ: render 1 khung mỗi cảnh trước (`hq_render.py --frames`).

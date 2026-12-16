@@ -204,7 +204,7 @@ print(f"[hq] diễn viên HQ: {list(RIGS)}")
 _noblock = bpy.data.collections.new("hq_lamp_noblock"); sc.collection.children.link(_noblock)
 for R in RIGS.values():
     for o in R["objs"]:
-        if o.name.endswith(".trousers"):
+        if o.name.endswith((".trousers", ".skirt")):
             _noblock.objects.link(o)
 LAMP.light_linking.blocker_collection = _noblock
 for co in _noblock.collection_objects:

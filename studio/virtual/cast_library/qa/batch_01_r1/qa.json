@@ -1,0 +1,221 @@
+{
+ "batch": "batch_01_r1",
+ "when": "2026-12-16 10:42",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A01": 132.9,
+  "A02": 131.6,
+  "A03": 127.0,
+  "A04": 126.8,
+  "A05": 124.3
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "438552cad1a4",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt tròn, bầu bĩnh như thiếu niên 14-16 tuổi, không giống thanh niên 24 tuổi",
+     "Da mịn đều như nhựa/sáp, thiếu lỗ chân lông, thiếu đốm sắc tố, thiếu đỏ ửng ở mũi, má, tai",
+     "Lông mày như vẽ bằng một nét mảnh, không có sợi",
+     "Biểu cảm sợ chỉ có miệng hé, lông mày và mi trên gần như không đổi, mắt không mở to",
+     "Răng nhỏ, thưa, lợi đỏ bất thường; viền trong môi đen cứng ở khẩu hình 'a'",
+     "Tóc như mũ bảo hiểm, khối đặc, không có sợi tách ở đường chân tóc",
+     "Ảnh đêm: hốc mắt đen đặc, mất tròng mắt, bóng mũi gắt như mặt nạ",
+     "Toàn thân A-pose cứng, ngón tay xòe đều, chân trần đứng thẳng như ma-nơ-canh",
+     "Áo dài tay xanh than không có nếp nhăn ở khuỷu tay và nách"
+    ],
+    "fixes": [
+     "Tăng tuổi khuôn mặt: thu gọn má, làm rõ xương hàm và gò má, thêm râu lún phún",
+     "Thêm texture da có lỗ chân lông, subsurface scattering vừa phải, roughness map",
+     "Lông mày dạng hair card hoặc particle",
+     "Thêm blendshape sợ hãi: nâng brow inner, mở mi trên rộng, căng cơ cổ",
+     "Sửa răng và lợi theo tỷ lệ người lớn; thêm vòm miệng và lưỡi có shading thay cho khoảng đen",
+     "Tóc dùng hair particle hoặc card, có tóc con",
+     "Thêm eye catchlight và fill light nhẹ cho cảnh đêm",
+     "Đổi sang tư thế nghỉ tự nhiên, gập nhẹ ngón tay, đi dép tổ ong hoặc dép lào"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A02",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Khuôn mặt gần như trùng A01, chỉ khác rất nhẹ",
+     "Trông như học sinh cấp 2, không phải sinh viên 21 tuổi",
+     "Hồ sơ ghi athletic nhưng thân hình mảnh y hệt A01, vai và tay không có cơ",
+     "Áo cộc tay lộ ống tay áo trong màu đen ở bắp tay, trông như lỗi layer hoặc xuyên vải",
+     "Cổ áo xám hiện thành vòng cứng ở cận mặt",
+     "Da nhựa, thiếu chi tiết",
+     "Sợ hãi yếu, chủ yếu chỉ là há miệng",
+     "Đêm: mắt thành hốc đen"
+    ],
+    "fixes": [
+     "Đổi cấu trúc mặt: mặt dài hơn, cằm vuông, sống mũi cao hơn",
+     "Tăng shape key cơ bắp vai, ngực, bắp tay; tăng chiều rộng vai",
+     "Xóa lớp áo trong hoặc làm áo thun có tay rõ ràng; thêm cloth sim",
+     "Thêm da rám nắng nhẹ để khác biệt với A01",
+     "Như A01 về da, mắt, răng"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A03",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 3,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mái tóc dày che kín một mắt, kiểu emo không hợp thợ xây 27 tuổi",
+     "Tóc là một khối đặc bóng như nhựa, không có sợi",
+     "Mặt vẫn là base chung với A01 và A02, quá non so với 27 tuổi",
+     "Hồ sơ stocky nhưng thân mảnh, không chắc nịch, tay không thô",
+     "Da quá trắng mịn, không có dấu nắng gió của thợ xây",
+     "Chỉ thấy một mắt nên biểu cảm sợ bị mất phân nửa",
+     "Đêm: mái che thành mảng tối lớn, mất đọc mặt",
+     "Áo cộc tay lộ ống tay áo trong ở bắp tay, lặp lỗi A02"
+    ],
+    "fixes": [
+     "Đổi sang tóc ngắn cắt cua hoặc húi cao",
+     "Mặt rộng, hàm bạnh, da sạm, có nếp nhăn khóe mắt, râu cằm",
+     "Tăng khối lượng thân: bụng, vai dày, cổ to, bàn tay to",
+     "Thêm vết bẩn xi măng, mồ hôi lên áo; tay thô ráp",
+     "Nếu giữ mái che mắt cho hiệu ứng kinh dị thì dùng hair card bán trong suốt"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A04",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt khác biệt hơn nhờ lông mày cong đậm, nhưng lông mày tỉa cong như nữ, hơi lệch giới",
+     "Da trắng mịn, không hợp người chạy xe ôm phơi nắng",
+     "Áo dài tay be có cổ, trông giống áo bà ba nữ",
+     "Sợ hãi khá hơn (lông mày nhướng) nhưng mắt vẫn chưa mở to",
+     "Khẩu hình 'a' có khoang miệng đen cứng",
+     "Thân và tư thế giống hệt các diễn viên khác",
+     "Đêm: hốc mắt đen, mất ánh mắt"
+    ],
+    "fixes": [
+     "Lông mày thẳng, dày, rậm tự nhiên hơn",
+     "Da rám nắng, có vết cháy nắng ở cổ và tay, thêm mụn nhẹ tuổi 19",
+     "Đổi sang áo thun hoặc áo khoác gió, quần jean, dép lê",
+     "Thêm tỷ lệ cơ thể gầy, gò vai khác các diễn viên còn lại"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A05",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Giới tính đọc được, tuổi khoảng 20-25 khá hợp hồ sơ",
+     "Trán rất cao và rộng, đường chân tóc vuốt ngược trông như mũ",
+     "Tóc đuôi ngựa là khối đặc, không có sợi rời",
+     "Da sứ trắng bệt kiểu nhựa; cảnh đêm lại tạo cảm giác ma khá tốt",
+     "Miệng khi sợ và khi 'a' không thấy rõ răng trên, lòng miệng đen trống",
+     "Mặt sợ hãi thiếu căng ở trán và mi",
+     "Áo xanh than dùng chung mẫu với A01, chỉ khác bó ngực",
+     "Tay vẫn A-pose, chân trần cứng"
+    ],
+    "fixes": [
+     "Hạ đường chân tóc, thêm tóc mái thưa hoặc tóc con",
+     "Hair particle cho đuôi ngựa và tóc rủ hai bên mặt",
+     "Thêm texture da có tàn nhang nhẹ, quầng mắt thâm (mệt vì chăm mẹ)",
+     "Sửa khoang miệng có răng trên rõ, lưỡi và vòm miệng có shading",
+     "Trang phục riêng: áo bộ hoa ở nhà, quần lửng, dép nhựa"
+    ],
+    "distinct_face": true
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mesh mặt và thân, chỉ thay tóc và màu áo. Ba nam A01, A02, A03 gần như cùng khuôn mặt, đều trông như thiếu niên 14-16 tuổi, sai tuổi hồ sơ. Các dáng athletic và stocky không được thể hiện: mọi thân hình đều slim giống nhau. Vật liệu da kiểu sáp hoặc nhựa, thiếu micro-detail. Lông mày dạng nét vẽ. Tóc dạng khối mesh. Biểu cảm sợ hãi yếu, chủ yếu chỉ mở miệng; vùng trán và mi không đổi. Lòng miệng đen, răng nhỏ thưa. Ánh sáng đèn dầu ban đêm có không khí nhưng mắt thành hốc đen. Toàn thân A-pose, tay xòe cứng, ai cũng đi chân trần và mặc cùng một quần đen. Tổng thể ở mức CG game cũ (khoảng 4/10), chưa đủ chuẩn 7 cho phim YouTube chất lượng cao.",
+  "faces_too_similar": [
+   [
+    "A01",
+    "A02"
+   ],
+   [
+    "A01",
+    "A03"
+   ],
+   [
+    "A02",
+    "A03"
+   ],
+   [
+    "A01",
+    "A04"
+   ]
+  ]
+ }
+}

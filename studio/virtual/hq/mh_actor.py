@@ -20,7 +20,7 @@ import time
 import bpy
 import bmesh
 import addon_utils
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = pathlib.Path(__file__).resolve().parent
 ASSETS = pathlib.Path(os.environ.get("STUDIO_ASSETS", "/opt/studio_assets"))
@@ -55,6 +55,8 @@ def make_mhm(aid, spec):
         name = spec.get(kind, {"teeth": "teeth_base", "tongue": "tongue01"}.get(kind))
         if name:
             L.append(f"{kind} {name} {uuid_of(kind, name)}")
+    for cl in spec.get("mh_clothes", []):  # quần áo MakeHuman CC0 (vd. đồng phục bảo vệ) thay cho áo/quần sinh từ thân
+        L.append(f"clothes {cl} {uuid_of('clothes', cl)}")
     L.append(f"skinMaterial skins/{spec['skin']}/{spec['skin']}.mhmat")
     L.append(f"eyesMaterial eyes/materials/{spec.get('eye_mat', 'brown')}.mhmat")
     L.append("skeleton default.mhskel")
@@ -179,7 +181,17 @@ def make_outfit(aid, rig, body, outfit):
     out = []
     global TROUSER_BVH
     TROUSER_BVH = None
-    for part in ("trousers", "shirt"):  # quần trước: áo phải phủ ngoài cạp/mông quần
+    sh = outfit.get("shirt", {}); tr = outfit.get("trousers", {})
+    z_knee = (jw["lowerleg01.L"].z + jw["lowerleg01.R"].z) / 2 if "lowerleg01.L" in jw else z_crotch - 0.40
+    z_hem = {"hip": z_crotch - 0.01, "knee": z_knee - 0.06, "calf": (z_knee + z_ankle) / 2,
+             "ankle": z_ankle + 0.07}[sh.get("hem", "hip")]
+    robe = z_hem < z_crotch - 0.02
+    short_sleeve = sh.get("sleeve", "long") == "short"
+    t_len = tr.get("length", "long")
+    z_tr_bot = {"long": z_ankle + 0.035, "calf": (z_knee + z_ankle) / 2, "knee": z_knee - 0.04,
+                "shorts": z_knee + 0.10, "none": 9.0}[t_len]
+    parts = [p for p in ("trousers", "shirt") if not (p == "trousers" and t_len == "none")]
+    for part in parts:  # quần trước: áo phải phủ ngoài cạp/mông quần
         bm = bmesh.new(); bm.from_mesh(me)
         dl = bm.verts.layers.deform.active
         keep = set()
@@ -191,9 +203,14 @@ def make_outfit(aid, rig, body, outfit):
             z = v.co.z
             if wn > 0.35:
                 continue
-            if part == "shirt" and (ws > 0.45 or (wt > 0.15 and z > z_crotch - 0.01)) and z > z_crotch - 0.01:
+            if part == "shirt" and short_sleeve:
+                wl = sum(w for gi, w in d.items() if groups.get(gi, "").startswith("lowerarm"))
+                if wl > 0.35:
+                    continue
+            z_cut = z_crotch - 0.01 if robe else z_hem  # áo dài: thân áo tới hông, vạt dựng riêng (add_skirt)
+            if part == "shirt" and (ws > 0.45 or (wt > 0.15 and z > z_cut)) and z > z_cut:
                 keep.add(v.index)
-            if part == "trousers" and (wt > 0.4 or (z < z_waist + 0.07 and ws < 0.95)) and z < z_waist + 0.07 and z > z_ankle + 0.035 and wn < 0.2:
+            if part == "trousers" and (wt > 0.4 or (z < z_waist + 0.07 and ws < 0.95)) and z < z_waist + 0.07 and z > z_tr_bot and wn < 0.2:
                 keep.add(v.index)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context="VERTS")
         # bỏ mảnh vụn, giữ thân áo/quần chính
@@ -241,19 +258,81 @@ def make_outfit(aid, rig, body, outfit):
         col = hex_rgb(outfit.get(part, {}).get("color", "#5a4a3a"))
         ob.data.materials.append(fabric_material(f"{aid}_{part}_fabric", col))
         out.append(ob)
+    if robe:
+        out.append(add_skirt(aid, rig, body, me, groups, jw, z_crotch, z_hem, hex_rgb(sh.get("color", "#5a4a3a"))))
     bpy.data.meshes.remove(me)
-    out.sort(key=lambda o: o.name.endswith('trousers'))  # [áo, quần]
-    add_buttons(aid, out[0], jw, z_crotch)
+    out.sort(key=lambda o: (o.name.endswith('trousers'), o.name.endswith('skirt')))  # [áo, vạt, quần]
+    if sh.get("buttons", True):
+        add_buttons(aid, out[0], jw, z_crotch)
     # che thân dưới quần áo (tránh da xuyên qua khi cử động): ẩn đỉnh có trọng số vùng áo/quần cao, trừ cổ/tay/chân
     vg = body.vertex_groups.new(name="hq_covered")
     for v in body.data.vertices:
         ws = bone_w(v, groups, BONES_SHIRT); wt = bone_w(v, groups, BONES_TROUSER); wn = bone_w(v, groups, BONES_NO)
         z = v.co.z
-        if wn < 0.05 and ((ws > 0.85 and z > z_crotch + 0.08) or (wt > 0.9 and z_ankle + 0.12 < z < z_waist - 0.03)):
+        if short_sleeve and bone_w(v, groups, ("lowerarm",)) > 0.2:
+            continue
+        legs_hidden = (t_len != "none" and z_tr_bot + 0.085 < z < z_waist - 0.03) or (robe and z_hem + 0.10 < z < z_waist - 0.03)
+        if wn < 0.05 and ((ws > 0.85 and z > z_crotch + 0.08) or (wt > 0.9 and legs_hidden)):
             vg.add([v.index], 1.0, "REPLACE")
     mk = body.modifiers.new("hq_cover", "MASK"); mk.vertex_group = "hq_covered"; mk.invert_vertex_group = True
     body.modifiers.move(len(body.modifiers) - 1, 0)  # mask trước armature/subsurf
     return out
+
+
+def add_skirt(aid, rig, body, me, groups, jw, z_crotch, z_hem, rgb, seg=48, step=0.04):
+    """Vạt áo dài (áo nhà sư, áo ma, áo cô dâu): loft các vòng bao lồi hai chân theo tầng, rủ không thu vào,
+    xòe dần; bắt đầu trong gấu thân áo (không khe hở). Trọng số: hông -> trung bình hai đùi (không tách đôi khi bước)."""
+    excl = ("upperarm", "lowerarm", "wrist", "finger", "metacarpal", "thumb", "hand")
+    pts = []
+    for v in me.vertices:
+        wa = sum(g.weight for g in v.groups if groups.get(g.group, "").startswith(excl))
+        if wa < 0.05:
+            pts.append(v.co.copy())
+    z_top = z_crotch + 0.07
+    nz = max(2, int((z_top - z_hem) / step) + 1)
+    rings, prev = [], None
+    for i in range(nz):
+        z = z_top - (z_top - z_hem) * i / (nz - 1)
+        sl = [(p.x, p.y) for p in pts if abs(p.z - z) < 0.025]
+        hull = _hull(sl) if len(sl) >= 6 else None
+        cx = sum(p[0] for p in hull) / len(hull) if hull else 0.0
+        cy = sum(p[1] for p in hull) / len(hull) if hull else 0.0
+        t = i / (nz - 1)
+        rr = []
+        for k in range(seg):
+            th = 2 * math.pi * k / seg; d = (math.cos(th), math.sin(th))
+            R = (_ray_hull((cx, cy), d, hull) if hull else None) or (prev[k] if prev else 0.16)
+            rr.append(R + 0.028 + 0.05 * t)
+        for _ in range(4):  # làm tròn theo vòng
+            rr = [(rr[k - 1] + 2 * rr[k] + rr[(k + 1) % seg]) / 4 for k in range(seg)]
+        if prev:  # vải rủ: không thu vào nhỏ hơn vòng trên
+            rr = [max(rr[k], prev[k]) for k in range(seg)]
+        prev = rr
+        rings.append([(cx + rr[k] * math.cos(2 * math.pi * k / seg), cy + rr[k] * math.sin(2 * math.pi * k / seg), z)
+                      for k in range(seg)])
+    bm = bmesh.new()
+    vv = [[bm.verts.new(p) for p in ring] for ring in rings]
+    for i in range(len(vv) - 1):
+        for k in range(seg):
+            bm.faces.new((vv[i][k], vv[i][(k + 1) % seg], vv[i + 1][(k + 1) % seg], vv[i + 1][k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    cm = bpy.data.meshes.new(f"{aid}.skirt"); bm.to_mesh(cm); bm.free()
+    ob = bpy.data.objects.new(f"{aid}.skirt", cm); bpy.context.scene.collection.objects.link(ob); ob.parent = rig
+    cm.polygons.foreach_set("use_smooth", [True] * len(cm.polygons))
+    gp = ob.vertex_groups.new(name="pelvis.L"); gq = ob.vertex_groups.new(name="pelvis.R")
+    gl = ob.vertex_groups.new(name="upperleg01.L"); gr = ob.vertex_groups.new(name="upperleg01.R")
+    for v in cm.vertices:
+        t = max(0.0, min(1.0, (z_top - v.co.z) / 0.40))
+        if t < 1:
+            gp.add([v.index], 0.5 * (1 - t), "REPLACE"); gq.add([v.index], 0.5 * (1 - t), "REPLACE")
+        if t > 0:
+            gl.add([v.index], 0.5 * t, "REPLACE"); gr.add([v.index], 0.5 * t, "REPLACE")
+    sol = ob.modifiers.new("solid", "SOLIDIFY"); sol.thickness = 0.004; sol.offset = 1
+    am = ob.modifiers.new("rig", "ARMATURE"); am.object = rig
+    ss = ob.modifiers.new("subd", "SUBSURF"); ss.levels = 1; ss.render_levels = 1
+    ob.data.materials.append(fabric_material(f"{aid}_skirt_fabric", rgb))
+    print(f"[skirt] {aid}: {nz} vòng x {seg}, z {z_hem:.2f}-{z_top:.2f}")
+    return ob
 
 
 def push_out(verts, bvh, clear, max_dist=None):
@@ -447,6 +526,133 @@ def eye_tone(spec):
                 print(f"[eye_tone] {mat.name} hsv={hsv}")
 
 
+def add_hat(aid, rig, kind):
+    """Nón lá: chóp nón dựng thủ tục (lá cọ đan = vân sọc + bump), gắn xương đầu."""
+    if kind != "non_la":
+        return None
+    hb = rig.data.bones["head"]
+    top = rig.matrix_world @ hb.tail_local
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.235, radius2=0.004, depth=0.17,
+                                    location=(top.x, top.y + 0.01, top.z - 0.035))
+    hat = bpy.context.object; hat.name = f"{aid}.non_la"
+    sol = hat.modifiers.new("solid", "SOLIDIFY"); sol.thickness = 0.003
+    mat = bpy.data.materials.new(f"{aid}_non_la"); mat.use_nodes = True; nt = mat.node_tree
+    b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.7
+    tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = "RINGS"; wv.inputs["Scale"].default_value = 60.0; wv.inputs["Distortion"].default_value = 0.6
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.42, 0.33, 0.17, 1); ramp.color_ramp.elements[1].color = (0.68, 0.58, 0.36, 1)
+    nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.3
+    nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    hat.data.materials.append(mat)
+    hat.parent = rig; hat.parent_type = "BONE"; hat.parent_bone = "head"
+    hat.matrix_parent_inverse = (rig.matrix_world @ Matrix.Translation(hb.tail_local)).inverted()
+    return hat
+
+
+def add_horns(aid, rig):
+    """Sừng cho quỷ dân gian HƯ CẤU (không mô phỏng tượng/thần linh có thật)."""
+    hb = rig.data.bones["head"]
+    top = rig.matrix_world @ hb.tail_local
+    mat = bpy.data.materials.new(f"{aid}_horn"); mat.use_nodes = True
+    b = mat.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (0.06, 0.05, 0.04, 1)
+    b.inputs["Roughness"].default_value = 0.45
+    out = []
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.022, radius2=0.002, depth=0.13,
+                                        location=(top.x + sx * 0.055, top.y - 0.02, top.z - 0.01),
+                                        rotation=(math.radians(-20), math.radians(sx * 25), 0))
+        h = bpy.context.object; h.name = f"{aid}.horn{sx}"; h.data.materials.append(mat)
+        h.parent = rig; h.parent_type = "BONE"; h.parent_bone = "head"
+        h.matrix_parent_inverse = (rig.matrix_world @ Matrix.Translation(hb.tail_local)).inverted()
+        out.append(h)
+    return out
+
+
+def _tint_material(mat, rgb=None, alpha=None, emit=None, black=False):
+    if mat is None or mat.node_tree is None:
+        return
+    nt = mat.node_tree
+    outn = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+    if outn is None or not outn.inputs["Surface"].is_linked:
+        return
+    src = outn.inputs["Surface"].links[0].from_socket
+    if black:  # bóng đen: hấp thụ gần hết, viền mờ nhẹ
+        bs = nt.nodes.new("ShaderNodeBsdfDiffuse"); bs.inputs["Color"].default_value = (0.004, 0.004, 0.005, 1)
+        src = bs.outputs[0]
+    if rgb is not None:  # nhân màu: đưa qua emission-free mix bằng Mix Shader với diffuse màu đích
+        dif = nt.nodes.new("ShaderNodeBsdfPrincipled"); dif.inputs["Base Color"].default_value = (*rgb, 1)
+        dif.inputs["Roughness"].default_value = 0.6
+        mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs["Fac"].default_value = 0.55
+        nt.links.new(src, mx.inputs[1]); nt.links.new(dif.outputs[0], mx.inputs[2]); src = mx.outputs[0]
+    if emit is not None:
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*emit[:3], 1)
+        em.inputs["Strength"].default_value = emit[3]
+        ad = nt.nodes.new("ShaderNodeAddShader"); nt.links.new(src, ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
+        src = ad.outputs[0]
+    if alpha is not None:
+        # trong suốt theo VIỀN (Fresnel/facing): giữa mặt gần đặc (không lộ khoang miệng của lưới MakeHuman),
+        # viền người mờ như bóng ma. fac = 1 - alpha_edge * facing^1.6 (0 = trong suốt, 1 = đặc)
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+        pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 1.6
+        nt.links.new(lw.outputs["Facing"], pw.inputs[0])
+        mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = min(1.0, alpha * 3.5)
+        nt.links.new(pw.outputs[0], mu.inputs[0])
+        inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+        inv.use_clamp = True; nt.links.new(mu.outputs[0], inv.inputs[1])
+        mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(inv.outputs[0], mx.inputs["Fac"])
+        nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(src, mx.inputs[2]); src = mx.outputs[0]
+        if hasattr(mat, "surface_render_method"):
+            mat.surface_render_method = "BLENDED"
+    nt.links.new(src, outn.inputs["Surface"])
+
+
+def apply_fx(aid, rig, body, spec):
+    """Hiệu ứng nhân vật siêu nhiên nướng vào vật liệu/hình (thấy được ở mọi renderer đọc .blend)."""
+    fx = spec.get("fx") or {}
+    if not fx:
+        return
+    objs = [o for o in bpy.data.objects if o.name.startswith(aid + ".") and o.type == "MESH"]
+    kb = body.data.shape_keys.key_blocks if body.data.shape_keys else {}
+    if fx.get("faceless"):  # ma không mặt: nhắm kín mắt, giấu mày/mi, môi khép phẳng
+        for o in objs:
+            if any(t in o.name.lower() for t in ("eyebrow", "eyelash", "high-poly", "low-poly")):
+                o.hide_render = True; o.hide_viewport = True
+        for k in ("eyeBlinkLeft", "eyeBlinkRight", "mouthClose", "mouthPressLeft", "mouthPressRight"):
+            if k in kb:
+                kb[k].value = 1.0; kb[k].slider_max = max(kb[k].slider_max, 1.0)
+    if fx.get("eye") == "white":
+        spec_hsv = [0.5, 0.0, 1.6]
+        eye_tone(dict(spec, eye_hsv=spec_hsv))
+    elif fx.get("eye") == "black":
+        eye_tone(dict(spec, eye_hsv=[0.5, 0.0, 0.03]))
+    if fx.get("horns"):
+        add_horns(aid, rig)
+        objs = [o for o in bpy.data.objects if o.name.startswith(aid + ".") and o.type == "MESH"]
+    if fx.get("alpha"):  # ma trong suốt: không lộ răng/lưỡi/khoang miệng qua da
+        for o in objs:
+            if any(t in o.name.lower() for t in ("teeth", "tongue")):
+                o.hide_render = True; o.hide_viewport = True
+    seen = set()
+    for o in objs:
+        for sl in o.material_slots:
+            m = sl.material
+            if not m or m.name in seen:
+                continue
+            seen.add(m.name)
+            is_skin = o == body
+            a = fx.get("alpha")
+            if a and not is_skin and "hair" not in m.name.lower() and not any(t in o.name for t in ("high-poly", "eyebrow", "eyelash")):
+                a = round(a * 0.5, 3)  # vải đặc hơn da: không lộ chân/thân bên trong áo
+            _tint_material(m, rgb=fx.get("skin_tint") if is_skin else fx.get("cloth_tint"),
+                           alpha=a, emit=fx.get("emit"), black=fx.get("shadow", False))
+    rig["hq_fx"] = json.dumps(fx)
+    print(f"[fx] {aid}: {fx}")
+
+
 def build(aid, spec):
     t0 = time.time()
     for o in list(bpy.data.objects):
@@ -465,7 +671,10 @@ def build(aid, spec):
     skin_detail(body)
     if os.environ.get("HQ_EYE_TONE", "1") != "0":
         eye_tone(spec)
-    clothes = make_outfit(aid, rig, body, spec.get("outfit", {}))
+    clothes = make_outfit(aid, rig, body, spec.get("outfit", {})) if not spec.get("mh_clothes") else []
+    if spec.get("hat"):
+        add_hat(aid, rig, spec["hat"])
+    apply_fx(aid, rig, body, spec)
     rig["hq_actor"] = aid
     rig["hq_spec"] = json.dumps(spec)
     rig["hq_eye_z"] = float(((rig.matrix_world @ rig.data.bones["eye.L"].head_local).z))

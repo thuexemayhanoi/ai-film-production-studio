@@ -1,0 +1,4629 @@
+{
+ "schema": "studio.cast_registry/1",
+ "studio": "STUDIO-01",
+ "count": 50,
+ "statuses": [
+  "PLANNED",
+  "BUILT",
+  "RENDERED",
+  "QA_FAILED",
+  "QA_PASS"
+ ],
+ "pass_rule": "QA_PASS chỉ khi MỌI tiêu chí >= 7/10 (không lấy trung bình), có ảnh render và đánh giá Vision",
+ "actors": [
+  {
+   "cast_id": "A01",
+   "actor_id": "ANH_TRE",
+   "name": "Anh Tuấn (chàng trai trẻ)",
+   "group": "A",
+   "sex": "M",
+   "age": 24,
+   "height_m": 1.7,
+   "build": "slim",
+   "role": "thanh niên làng, đi làm xa về",
+   "persona": "thẳng thắn, liều",
+   "legacy_film_id": true,
+   "spec_locked": true,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Hải Đăng",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 10128336
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.4777,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.633,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.365,
+     "head/head-trans-down|head-trans-up": 0.044,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": -0.072,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.133,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": 0.536,
+     "head/head-trans-backward|head-trans-forward": -0.475,
+     "head/head-scale-vert-decr|head-scale-vert-incr": -0.085,
+     "eyes/l-eye-push1-in|l-eye-push1-out": 0.547,
+     "eyes/r-eye-push1-in|r-eye-push1-out": 0.547,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 0.256,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.256,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": 0.003,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": 0.003,
+     "mouth/mouth-angles-down|mouth-angles-up": -0.004,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.016,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.016,
+     "head/head-angle-in|head-angle-out": -0.141,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": 0.463,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": 0.463,
+     "eyebrows/eyebrows-angle-down|eyebrows-angle-up": -0.232,
+     "ears/l-ear-trans-backward|l-ear-trans-forward": -0.406,
+     "ears/r-ear-trans-backward|r-ear-trans-forward": -0.406,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": -0.26,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": -0.26
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#39424c",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#23211f",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/ANH_TRE.blend"
+   },
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 10:43",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt tròn, bầu bĩnh như thiếu niên 14-16 tuổi, không giống thanh niên 24 tuổi",
+     "Da mịn đều như nhựa/sáp, thiếu lỗ chân lông, thiếu đốm sắc tố, thiếu đỏ ửng ở mũi, má, tai",
+     "Lông mày như vẽ bằng một nét mảnh, không có sợi",
+     "Biểu cảm sợ chỉ có miệng hé, lông mày và mi trên gần như không đổi, mắt không mở to",
+     "Răng nhỏ, thưa, lợi đỏ bất thường; viền trong môi đen cứng ở khẩu hình 'a'",
+     "Tóc như mũ bảo hiểm, khối đặc, không có sợi tách ở đường chân tóc",
+     "Ảnh đêm: hốc mắt đen đặc, mất tròng mắt, bóng mũi gắt như mặt nạ",
+     "Toàn thân A-pose cứng, ngón tay xòe đều, chân trần đứng thẳng như ma-nơ-canh",
+     "Áo dài tay xanh than không có nếp nhăn ở khuỷu tay và nách"
+    ],
+    "fixes": [
+     "Tăng tuổi khuôn mặt: thu gọn má, làm rõ xương hàm và gò má, thêm râu lún phún",
+     "Thêm texture da có lỗ chân lông, subsurface scattering vừa phải, roughness map",
+     "Lông mày dạng hair card hoặc particle",
+     "Thêm blendshape sợ hãi: nâng brow inner, mở mi trên rộng, căng cơ cổ",
+     "Sửa răng và lợi theo tỷ lệ người lớn; thêm vòm miệng và lưỡi có shading thay cho khoảng đen",
+     "Tóc dùng hair particle hoặc card, có tóc con",
+     "Thêm eye catchlight và fill light nhẹ cho cảnh đêm",
+     "Đổi sang tư thế nghỉ tự nhiên, gập nhẹ ngón tay, đi dép tổ ong hoặc dép lào"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r1/A01_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 10:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 10:33",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 10:43",
+     "QA_FAILED"
+    ]
+   ]
+  },
+  {
+   "cast_id": "A02",
+   "actor_id": "A02",
+   "name": "Khánh",
+   "group": "A",
+   "sex": "M",
+   "age": 21,
+   "height_m": 1.68,
+   "build": "athletic",
+   "role": "sinh viên về quê nghỉ hè",
+   "persona": "tò mò, hay đùa",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Xuân Vĩnh",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 6962895
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.4107,
+     "muscle": 0.72,
+     "weight": 0.45,
+     "height": 0.567,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow001",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-square": 0.361,
+     "nose/nose-trans-in|nose-trans-out": -0.168,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": -0.019,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.204,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": 0.127,
+     "mouth/mouth-angles-down|mouth-angles-up": -0.133,
+     "cheek/l-cheek-bones-decr|l-cheek-bones-incr": 0.297,
+     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.297,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": 0.158,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": -0.6,
+     "nose/nose-base-down|nose-base-up": 0.119,
+     "chin/chin-height-decr|chin-height-incr": -0.386,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 0.531,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.531,
+     "head/head-age-decr|head-age-incr": -0.17,
+     "head/head-trans-down|head-trans-up": -0.093,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": 0.307,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": 0.307,
+     "mouth/mouth-scale-depth-decr|mouth-scale-depth-incr": -0.189,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.218,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.218
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#5a6a72",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2c2a28",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A02.blend"
+   },
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 10:43",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Khuôn mặt gần như trùng A01, chỉ khác rất nhẹ",
+     "Trông như học sinh cấp 2, không phải sinh viên 21 tuổi",
+     "Hồ sơ ghi athletic nhưng thân hình mảnh y hệt A01, vai và tay không có cơ",
+     "Áo cộc tay lộ ống tay áo trong màu đen ở bắp tay, trông như lỗi layer hoặc xuyên vải",
+     "Cổ áo xám hiện thành vòng cứng ở cận mặt",
+     "Da nhựa, thiếu chi tiết",
+     "Sợ hãi yếu, chủ yếu chỉ là há miệng",
+     "Đêm: mắt thành hốc đen"
+    ],
+    "fixes": [
+     "Đổi cấu trúc mặt: mặt dài hơn, cằm vuông, sống mũi cao hơn",
+     "Tăng shape key cơ bắp vai, ngực, bắp tay; tăng chiều rộng vai",
+     "Xóa lớp áo trong hoặc làm áo thun có tay rõ ràng; thêm cloth sim",
+     "Thêm da rám nắng nhẹ để khác biệt với A01",
+     "Như A01 về da, mắt, răng"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r1/A02_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 10:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 10:35",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 10:43",
+     "QA_FAILED"
+    ]
+   ]
+  },
+  {
+   "cast_id": "A03",
+   "actor_id": "A03",
+   "name": "Đạt",
+   "group": "A",
+   "sex": "M",
+   "age": 27,
+   "height_m": 1.72,
+   "build": "stocky",
+   "role": "thợ xây",
+   "persona": "ít nói, gan",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quốc Tuấn",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 8430301
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.5154,
+     "muscle": 0.6,
+     "weight": 0.62,
+     "height": 0.7,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow009",
+    "eyelashes": "eyelashes01",
+    "hair": "short03",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-diamond": 0.304,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": -0.158,
+     "ears/l-ear-trans-backward|l-ear-trans-forward": -0.181,
+     "ears/r-ear-trans-backward|r-ear-trans-forward": -0.181,
+     "head/head-angle-in|head-angle-out": -0.314,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.124,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": 0.051,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": 0.022,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": 0.022,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.314,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.314,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.165,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": 0.065,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": 0.065,
+     "cheek/l-cheek-bones-decr|l-cheek-bones-incr": -0.372,
+     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": -0.372,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": 0.387,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": 0.387,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": 0.498,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": 0.498,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 0.414,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.414,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.07,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.07,
+     "nose/nose-width1-decr|nose-width1-incr": -0.23,
+     "head/head-trans-backward|head-trans-forward": 0.085
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#4b4a3c",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#3b3a35",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A03.blend"
+   },
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 10:43",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 3,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mái tóc dày che kín một mắt, kiểu emo không hợp thợ xây 27 tuổi",
+     "Tóc là một khối đặc bóng như nhựa, không có sợi",
+     "Mặt vẫn là base chung với A01 và A02, quá non so với 27 tuổi",
+     "Hồ sơ stocky nhưng thân mảnh, không chắc nịch, tay không thô",
+     "Da quá trắng mịn, không có dấu nắng gió của thợ xây",
+     "Chỉ thấy một mắt nên biểu cảm sợ bị mất phân nửa",
+     "Đêm: mái che thành mảng tối lớn, mất đọc mặt",
+     "Áo cộc tay lộ ống tay áo trong ở bắp tay, lặp lỗi A02"
+    ],
+    "fixes": [
+     "Đổi sang tóc ngắn cắt cua hoặc húi cao",
+     "Mặt rộng, hàm bạnh, da sạm, có nếp nhăn khóe mắt, râu cằm",
+     "Tăng khối lượng thân: bụng, vai dày, cổ to, bàn tay to",
+     "Thêm vết bẩn xi măng, mồ hôi lên áo; tay thô ráp",
+     "Nếu giữ mái che mắt cho hiệu ứng kinh dị thì dùng hair card bán trong suốt"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r1/A03_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 10:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 10:38",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 10:43",
+     "QA_FAILED"
+    ]
+   ]
+  },
+  {
+   "cast_id": "A04",
+   "actor_id": "A04",
+   "name": "Phong",
+   "group": "A",
+   "sex": "M",
+   "age": 19,
+   "height_m": 1.66,
+   "build": "slim",
+   "role": "phụ quán, chạy xe ôm",
+   "persona": "nhút nhát",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Adam bựa",
+    "pitch_semitones": -0.5,
+    "post": "none",
+    "seed": 1605596
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.3661,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow003",
+    "eyelashes": "eyelashes01",
+    "hair": "short01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-square": 0.455,
+     "nose/nose-hump-decr|nose-hump-incr": -0.296,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": 0.159,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": 0.159,
+     "head/head-scale-vert-decr|head-scale-vert-incr": 0.417,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.181,
+     "nose/nose-nostrils-width-decr|nose-nostrils-width-incr": 0.175,
+     "nose/nose-curve-concave|nose-curve-convex": 0.114,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": -0.118,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": -0.118,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": 0.565,
+     "ears/l-ear-shape-pointed|l-ear-shape-triangle": 0.49,
+     "ears/r-ear-shape-pointed|r-ear-shape-triangle": 0.49,
+     "nose/nose-point-down|nose-point-up": 0.538,
+     "nose/nose-width1-decr|nose-width1-incr": -0.316,
+     "head/head-angle-in|head-angle-out": -0.451,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": -0.299,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": -0.6,
+     "head/head-trans-down|head-trans-up": 0.286,
+     "chin/chin-cleft-decr|chin-cleft-incr": 0.011
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#7a6a55",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#24221f",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A04.blend"
+   },
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 10:43",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt khác biệt hơn nhờ lông mày cong đậm, nhưng lông mày tỉa cong như nữ, hơi lệch giới",
+     "Da trắng mịn, không hợp người chạy xe ôm phơi nắng",
+     "Áo dài tay be có cổ, trông giống áo bà ba nữ",
+     "Sợ hãi khá hơn (lông mày nhướng) nhưng mắt vẫn chưa mở to",
+     "Khẩu hình 'a' có khoang miệng đen cứng",
+     "Thân và tư thế giống hệt các diễn viên khác",
+     "Đêm: hốc mắt đen, mất ánh mắt"
+    ],
+    "fixes": [
+     "Lông mày thẳng, dày, rậm tự nhiên hơn",
+     "Da rám nắng, có vết cháy nắng ở cổ và tay, thêm mụn nhẹ tuổi 19",
+     "Đổi sang áo thun hoặc áo khoác gió, quần jean, dép lê",
+     "Thêm tỷ lệ cơ thể gầy, gò vai khác các diễn viên còn lại"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r1/A04_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 10:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 10:40",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 10:43",
+     "QA_FAILED"
+    ]
+   ]
+  },
+  {
+   "cast_id": "A05",
+   "actor_id": "MAI",
+   "name": "Mai",
+   "group": "A",
+   "sex": "F",
+   "age": 22,
+   "height_m": 1.58,
+   "build": "slim",
+   "role": "con gái út, ở nhà chăm mẹ",
+   "persona": "hiền, cảnh giác",
+   "legacy_film_id": true,
+   "spec_locked": true,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Trúc Ly",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 759339
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.47,
+     "muscle": 0.45,
+     "weight": 0.42,
+     "height": 0.38,
+     "proportions": 0.6
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "ponytail01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#3d4654"
+     },
+     "trousers": {
+      "color": "#1d1a18"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/MAI.blend"
+   },
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 10:43",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Giới tính đọc được, tuổi khoảng 20-25 khá hợp hồ sơ",
+     "Trán rất cao và rộng, đường chân tóc vuốt ngược trông như mũ",
+     "Tóc đuôi ngựa là khối đặc, không có sợi rời",
+     "Da sứ trắng bệt kiểu nhựa; cảnh đêm lại tạo cảm giác ma khá tốt",
+     "Miệng khi sợ và khi 'a' không thấy rõ răng trên, lòng miệng đen trống",
+     "Mặt sợ hãi thiếu căng ở trán và mi",
+     "Áo xanh than dùng chung mẫu với A01, chỉ khác bó ngực",
+     "Tay vẫn A-pose, chân trần cứng"
+    ],
+    "fixes": [
+     "Hạ đường chân tóc, thêm tóc mái thưa hoặc tóc con",
+     "Hair particle cho đuôi ngựa và tóc rủ hai bên mặt",
+     "Thêm texture da có tàn nhang nhẹ, quầng mắt thâm (mệt vì chăm mẹ)",
+     "Sửa khoang miệng có răng trên rõ, lưỡi và vòm miệng có shading",
+     "Trang phục riêng: áo bộ hoa ở nhà, quần lửng, dép nhựa"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_01_r1/A05_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 10:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 10:42",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 10:43",
+     "QA_FAILED"
+    ]
+   ]
+  },
+  {
+   "cast_id": "A06",
+   "actor_id": "A06",
+   "name": "Lan",
+   "group": "A",
+   "sex": "F",
+   "age": 25,
+   "height_m": 1.6,
+   "build": "average",
+   "role": "cô giáo trường làng",
+   "persona": "điềm tĩnh, lý trí",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Đoan Trang",
+    "pitch_semitones": 0.6,
+    "post": "none",
+    "seed": 9844438
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.633,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "bob02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-square": 0.562,
+     "head/head-angle-in|head-angle-out": -0.016,
+     "eyes/l-eye-height1-decr|l-eye-height1-incr": -0.488,
+     "eyes/r-eye-height1-decr|r-eye-height1-incr": -0.488,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": 0.001,
+     "chin/chin-prominent-decr|chin-prominent-incr": 0.226,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.458,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.458,
+     "eyes/l-eye-trans-down|l-eye-trans-up": 0.269,
+     "eyes/r-eye-trans-down|r-eye-trans-up": 0.269,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": -0.556,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": 0.068,
+     "nose/nose-base-down|nose-base-up": -0.045,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.185,
+     "nose/nose-greek-decr|nose-greek-incr": -0.101,
+     "nose/nose-curve-concave|nose-curve-convex": 0.452,
+     "nose/nose-trans-in|nose-trans-out": 0.05,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": -0.305,
+     "chin/chin-bones-decr|chin-bones-incr": -0.097,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": -0.444,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": -0.444
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#e6e1d3",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#1e1c1a",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A06.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A07",
+   "actor_id": "A07",
+   "name": "Hà",
+   "group": "A",
+   "sex": "F",
+   "age": 20,
+   "height_m": 1.56,
+   "build": "slim",
+   "role": "công nhân may",
+   "persona": "nhanh nhảu, dễ hoảng",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Trân",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 13266325
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.3884,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "braid01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-triangular": 0.648,
+     "head/head-scale-depth-decr|head-scale-depth-incr": 0.078,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.507,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.507,
+     "ears/l-ear-scale-vert-decr|l-ear-scale-vert-incr": -0.413,
+     "ears/r-ear-scale-vert-decr|r-ear-scale-vert-incr": -0.413,
+     "forehead/forehead-temple-decr|forehead-temple-incr": 0.12,
+     "head/head-trans-down|head-trans-up": 0.453,
+     "ears/l-ear-rot-backward|l-ear-rot-forward": 0.287,
+     "ears/r-ear-rot-backward|r-ear-rot-forward": 0.287,
+     "mouth/mouth-trans-backward|mouth-trans-forward": 0.153,
+     "cheek/l-cheek-volume-decr|l-cheek-volume-incr": -0.085,
+     "cheek/r-cheek-volume-decr|r-cheek-volume-incr": -0.085,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": 0.001,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": 0.516,
+     "nose/nose-point-width-decr|nose-point-width-incr": -0.331,
+     "ears/l-ear-shape-pointed|l-ear-shape-triangle": -0.013,
+     "ears/r-ear-shape-pointed|r-ear-shape-triangle": -0.013,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": -0.196,
+     "head/head-fat-decr|head-fat-incr": -0.179,
+     "nose/nose-width1-decr|nose-width1-incr": 0.22,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.033
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#8a4b55",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2a2622",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A07.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A08",
+   "actor_id": "A08",
+   "name": "Thảo",
+   "group": "A",
+   "sex": "F",
+   "age": 27,
+   "height_m": 1.62,
+   "build": "average",
+   "role": "y tá trạm xá",
+   "persona": "bình tĩnh, tốt bụng",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Mai Anh",
+    "pitch_semitones": -0.3,
+    "post": "none",
+    "seed": 5670114
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5154,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.7,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow012",
+    "eyelashes": "eyelashes02",
+    "hair": "bob01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.634,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": -0.001,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": 0.332,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": -0.6,
+     "chin/chin-height-decr|chin-height-incr": -0.133,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": -0.261,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": -0.261,
+     "cheek/l-cheek-volume-decr|l-cheek-volume-incr": 0.236,
+     "cheek/r-cheek-volume-decr|r-cheek-volume-incr": 0.236,
+     "ears/l-ear-shape-square|l-ear-shape-round": -0.367,
+     "ears/r-ear-shape-square|r-ear-shape-round": -0.367,
+     "nose/nose-point-down|nose-point-up": 0.258,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": -0.06,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.06,
+     "forehead/forehead-trans-backward|forehead-trans-forward": -0.343,
+     "ears/l-ear-wing-decr|l-ear-wing-incr": -0.064,
+     "ears/r-ear-wing-decr|r-ear-wing-incr": -0.064,
+     "nose/nose-width1-decr|nose-width1-incr": 0.016,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": -0.6,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": -0.6,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": 0.132,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": 0.132,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": -0.419,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": -0.419,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": -0.228
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#d9dfe2",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#3a4048",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A08.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A09",
+   "actor_id": "CHU_TRUNG",
+   "name": "Chú Trung",
+   "group": "A",
+   "sex": "M",
+   "age": 48,
+   "height_m": 1.68,
+   "build": "stocky",
+   "role": "trưởng thôn",
+   "persona": "nghiêm, giấu chuyện",
+   "legacy_film_id": true,
+   "spec_locked": true,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Phạm Tuyên",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 11465033
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.68,
+     "muscle": 0.55,
+     "weight": 0.6,
+     "height": 0.42,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow009",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hair_tint": [
+     0.03,
+     0.026,
+     0.024
+    ],
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#4a4436"
+     },
+     "trousers": {
+      "color": "#2a2826"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/CHU_TRUNG.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A10",
+   "actor_id": "A10",
+   "name": "Bác Hùng",
+   "group": "A",
+   "sex": "M",
+   "age": 52,
+   "height_m": 1.65,
+   "build": "heavy",
+   "role": "chủ quán nước đầu làng",
+   "persona": "xởi lởi, mê tín",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quang Sơn",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 11549049
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.7077,
+     "muscle": 0.45,
+     "weight": 0.85,
+     "height": 0.467,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.569,
+     "eyes/l-eye-push1-in|l-eye-push1-out": -0.6,
+     "eyes/r-eye-push1-in|r-eye-push1-out": -0.6,
+     "head/head-fat-decr|head-fat-incr": 0.6,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": 0.35,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.023,
+     "head/head-scale-vert-decr|head-scale-vert-incr": 0.058,
+     "chin/chin-bones-decr|chin-bones-incr": -0.082,
+     "chin/chin-width-decr|chin-width-incr": -0.206,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.089,
+     "mouth/mouth-trans-in|mouth-trans-out": -0.118,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 0.314,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.314,
+     "eyes/l-eye-trans-down|l-eye-trans-up": -0.468,
+     "eyes/r-eye-trans-down|r-eye-trans-up": -0.468,
+     "ears/l-ear-rot-backward|l-ear-rot-forward": 0.186,
+     "ears/r-ear-rot-backward|r-ear-rot-forward": 0.186,
+     "mouth/mouth-lowerlip-height-decr|mouth-lowerlip-height-incr": 0.446,
+     "chin/chin-prognathism-decr|chin-prognathism-incr": -0.239,
+     "nose/nose-width1-decr|nose-width1-incr": -0.539,
+     "ears/l-ear-wing-decr|l-ear-wing-incr": -0.509,
+     "ears/r-ear-wing-decr|r-ear-wing-incr": -0.509
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#6b5a3f",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2d2a25",
+      "length": "calf"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A10.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A11",
+   "actor_id": "A11",
+   "name": "Anh Sáu",
+   "group": "A",
+   "sex": "M",
+   "age": 42,
+   "height_m": 1.7,
+   "build": "athletic",
+   "role": "thợ mộc",
+   "persona": "cục tính",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Minh Đức",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 3679868
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6308,
+     "muscle": 0.72,
+     "weight": 0.45,
+     "height": 0.633,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow006",
+    "eyelashes": "eyelashes01",
+    "hair": "short03",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.311,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.323,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.323,
+     "head/head-angle-in|head-angle-out": -0.6,
+     "eyes/l-eye-height1-decr|l-eye-height1-incr": 0.379,
+     "eyes/r-eye-height1-decr|r-eye-height1-incr": 0.379,
+     "nose/nose-greek-decr|nose-greek-incr": -0.297,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": -0.185,
+     "head/head-trans-down|head-trans-up": -0.1,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": 0.104,
+     "head/head-scale-vert-decr|head-scale-vert-incr": 0.057,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": 0.282,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": 0.202,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": 0.202,
+     "chin/chin-prognathism-decr|chin-prognathism-incr": 0.505,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.258,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.265,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": -0.035,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": -0.035,
+     "nose/nose-width1-decr|nose-width1-incr": -0.484,
+     "nose/nose-width2-decr|nose-width2-incr": 0.448
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#3e4a3a",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2a2724",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A11.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A12",
+   "actor_id": "A12",
+   "name": "Chú Bình",
+   "group": "A",
+   "sex": "M",
+   "age": 55,
+   "height_m": 1.63,
+   "build": "slim",
+   "role": "cán bộ xã về hưu",
+   "persona": "cẩn trọng",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Đức Trí",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 15190275
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.7308,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.4,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow008",
+    "eyelashes": "eyelashes01",
+    "hair": "short01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-invertedtriangular": 0.466,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": 0.376,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.053,
+     "nose/nose-curve-concave|nose-curve-convex": -0.113,
+     "head/head-scale-vert-decr|head-scale-vert-incr": -0.207,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.05,
+     "nose/nose-flaring-decr|nose-flaring-incr": 0.056,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": -0.005,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": -0.005,
+     "ears/l-ear-trans-backward|l-ear-trans-forward": 0.415,
+     "ears/r-ear-trans-backward|r-ear-trans-forward": 0.415,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": 0.319,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": -0.281,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": -0.438,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": -0.438,
+     "chin/chin-prominent-decr|chin-prominent-incr": -0.19,
+     "nose/nose-hump-decr|nose-hump-incr": -0.235,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": 0.052,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": 0.052,
+     "head/head-age-decr|head-age-incr": 0.042,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.174,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.174
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#c9c3b4",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#3a3631",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A12.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A13",
+   "actor_id": "CO_TRUNG",
+   "name": "Cô Trung (vợ trưởng thôn)",
+   "group": "A",
+   "sex": "F",
+   "age": 45,
+   "height_m": 1.55,
+   "build": "average",
+   "role": "nội trợ, bán tạp hóa",
+   "persona": "lo âu, thương người",
+   "legacy_film_id": true,
+   "spec_locked": true,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Đoan Trang",
+    "pitch_semitones": -1.0,
+    "post": "none",
+    "seed": 14188135
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.6538,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.467,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow007",
+    "eyelashes": "eyelashes02",
+    "hair": "bob02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.678,
+     "chin/chin-prognathism-decr|chin-prognathism-incr": 0.487,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": -0.254,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": -0.254,
+     "nose/nose-trans-backward|nose-trans-forward": -0.466,
+     "ears/l-ear-shape-square|l-ear-shape-round": -0.206,
+     "ears/r-ear-shape-square|r-ear-shape-round": -0.206,
+     "head/head-trans-backward|head-trans-forward": -0.237,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": 0.071,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": 0.071,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": 0.269,
+     "mouth/mouth-cupidsbow-decr|mouth-cupidsbow-incr": -0.473,
+     "chin/chin-bones-decr|chin-bones-incr": -0.6,
+     "nose/nose-trans-down|nose-trans-up": 0.4,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": -0.375,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": 0.353,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": 0.353,
+     "chin/chin-height-decr|chin-height-incr": -0.33,
+     "head/head-age-decr|head-age-incr": 0.067,
+     "eyes/l-eye-eyefold-concave|l-eye-eyefold-convex": -0.049,
+     "eyes/r-eye-eyefold-concave|r-eye-eyefold-convex": -0.049,
+     "ears/l-ear-trans-down|l-ear-trans-up": -0.046,
+     "ears/r-ear-trans-down|r-ear-trans-up": -0.046
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#5b3a3a",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#1c1a18",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/CO_TRUNG.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A14",
+   "actor_id": "A14",
+   "name": "Chị Hạnh",
+   "group": "A",
+   "sex": "F",
+   "age": 40,
+   "height_m": 1.57,
+   "build": "slim",
+   "role": "thợ may",
+   "persona": "sắc sảo",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Linh",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 8648685
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.6154,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.533,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.392,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.074,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": 0.386,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.103,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": 0.268,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.105,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": 0.065,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": 0.065,
+     "nose/nose-compression-compress|nose-compression-uncompress": 0.264,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": 0.051,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": -0.153,
+     "nose/nose-curve-concave|nose-curve-convex": 0.004,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": 0.348,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": -0.057,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": -0.057,
+     "nose/nose-hump-decr|nose-hump-incr": -0.291,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.039,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.039,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": -0.531,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": -0.531,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": -0.6
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#2f4a4f",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#1c1a18",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A14.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A15",
+   "actor_id": "A15",
+   "name": "Cô Nga",
+   "group": "A",
+   "sex": "F",
+   "age": 50,
+   "height_m": 1.54,
+   "build": "heavy",
+   "role": "bán bún sáng",
+   "persona": "ồn ào, tốt bụng",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thùy Dung",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 1572722
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.6923,
+     "muscle": 0.45,
+     "weight": 0.85,
+     "height": 0.433,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow002",
+    "eyelashes": "eyelashes02",
+    "hair": "bob01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.446,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": 0.039,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": 0.047,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": 0.047,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": 0.136,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": 0.136,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": -0.163,
+     "head/head-age-decr|head-age-incr": -0.596,
+     "chin/chin-prominent-decr|chin-prominent-incr": 0.013,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": -0.161,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": -0.498,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": -0.067,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": -0.067,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": 0.234,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": 0.234,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": -0.186,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": -0.186,
+     "nose/nose-point-down|nose-point-up": -0.188,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": 0.279,
+     "cheek/l-cheek-volume-decr|l-cheek-volume-incr": -0.5,
+     "cheek/r-cheek-volume-decr|r-cheek-volume-incr": -0.5,
+     "head/head-trans-down|head-trans-up": -0.112,
+     "forehead/forehead-trans-backward|forehead-trans-forward": 0.137
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#7a5c3a",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#201e1c",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A15.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A16",
+   "actor_id": "ME",
+   "name": "Mẹ (mẹ của Mai)",
+   "group": "A",
+   "sex": "F",
+   "age": 58,
+   "height_m": 1.52,
+   "build": "average",
+   "role": "người mẹ goá",
+   "persona": "dịu dàng, bí ẩn",
+   "legacy_film_id": true,
+   "spec_locked": true,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Huyền",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 15746686
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.78,
+     "muscle": 0.4,
+     "weight": 0.5,
+     "height": 0.3,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow007",
+    "eyelashes": "eyelashes01",
+    "hair": "ponytail01",
+    "hair_tint": [
+     0.16,
+     0.15,
+     0.14
+    ],
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#3e2a1e"
+     },
+     "trousers": {
+      "color": "#1a1816"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/ME.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A17",
+   "actor_id": "ONG_LAO",
+   "name": "Ông Tư (ông lão)",
+   "group": "A",
+   "sex": "M",
+   "age": 78,
+   "height_m": 1.6,
+   "build": "frail",
+   "role": "cụ già giữ đình",
+   "persona": "thông thái, ít lời",
+   "legacy_film_id": true,
+   "spec_locked": true,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thiền Tâm Đức",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 4701338
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.9,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.35,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.42,
+     0.41,
+     0.39
+    ],
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#2b2622"
+     },
+     "trousers": {
+      "color": "#d6cfbf"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/ONG_LAO.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A18",
+   "actor_id": "A18",
+   "name": "Cụ Lộc",
+   "group": "A",
+   "sex": "M",
+   "age": 84,
+   "height_m": 1.58,
+   "build": "frail",
+   "role": "cụ đồ dạy chữ Hán ngày xưa",
+   "persona": "chậm rãi, hay kể chuyện cũ",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thiền Tâm Đức",
+    "pitch_semitones": -1.2,
+    "post": "none",
+    "seed": 5528629
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.9538,
+     "muscle": 0.32,
+     "weight": 0.34,
+     "height": 0.233,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.367,
+     0.366,
+     0.365
+    ],
+    "modifiers": {
+     "head/head-triangular": 0.487,
+     "chin/chin-height-decr|chin-height-incr": -0.429,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": -0.118,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": -0.118,
+     "eyes/l-eye-push1-in|l-eye-push1-out": -0.065,
+     "eyes/r-eye-push1-in|r-eye-push1-out": -0.065,
+     "chin/chin-bones-decr|chin-bones-incr": 0.091,
+     "eyes/l-eye-height1-decr|l-eye-height1-incr": -0.124,
+     "eyes/r-eye-height1-decr|r-eye-height1-incr": -0.124,
+     "eyes/l-eye-eyefold-concave|l-eye-eyefold-convex": -0.207,
+     "eyes/r-eye-eyefold-concave|r-eye-eyefold-convex": -0.207,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.069,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.069,
+     "eyes/l-eye-height3-decr|l-eye-height3-incr": 0.074,
+     "eyes/r-eye-height3-decr|r-eye-height3-incr": 0.074,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.008,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.008,
+     "ears/l-ear-wing-decr|l-ear-wing-incr": -0.091,
+     "ears/r-ear-wing-decr|r-ear-wing-incr": -0.091,
+     "nose/nose-nostrils-width-decr|nose-nostrils-width-incr": -0.434,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.391,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.507,
+     "nose/nose-trans-backward|nose-trans-forward": -0.321,
+     "mouth/mouth-upperlip-height-decr|mouth-upperlip-height-incr": 0.024,
+     "nose/nose-curve-concave|nose-curve-convex": -0.214
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#d8d1c0",
+      "hem": "knee",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "color": "#d6cfbf",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A18.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A19",
+   "actor_id": "A19",
+   "name": "Bà Năm",
+   "group": "A",
+   "sex": "F",
+   "age": 76,
+   "height_m": 1.48,
+   "build": "frail",
+   "role": "bà cụ trầu cau",
+   "persona": "hiền, lẫn",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Kim Thanh",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 15685262
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.8923,
+     "muscle": 0.32,
+     "weight": 0.34,
+     "height": 0.233,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow002",
+    "eyelashes": "eyelashes02",
+    "hair": "bob01",
+    "hair_tint": [
+     0.326,
+     0.323,
+     0.322
+    ],
+    "modifiers": {
+     "head/head-oval": 0.43,
+     "mouth/mouth-dimples-in|mouth-dimples-out": -0.066,
+     "nose/nose-width2-decr|nose-width2-incr": 0.124,
+     "eyes/l-eye-trans-in|l-eye-trans-out": 0.162,
+     "eyes/r-eye-trans-in|r-eye-trans-out": 0.162,
+     "eyebrows/eyebrows-angle-down|eyebrows-angle-up": 0.226,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": -0.506,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.599,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.599,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": 0.054,
+     "ears/l-ear-rot-backward|l-ear-rot-forward": -0.211,
+     "ears/r-ear-rot-backward|r-ear-rot-forward": -0.211,
+     "mouth/mouth-angles-down|mouth-angles-up": 0.486,
+     "eyes/l-eye-trans-down|l-eye-trans-up": -0.106,
+     "eyes/r-eye-trans-down|r-eye-trans-up": -0.106,
+     "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.064,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.362,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.169,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.133,
+     "nose/nose-trans-backward|nose-trans-forward": -0.114,
+     "head/head-trans-in|head-trans-out": 0.236
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#3a2f28",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#151412",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A19.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "A20",
+   "actor_id": "A20",
+   "name": "Cụ Thìn",
+   "group": "A",
+   "sex": "F",
+   "age": 85,
+   "height_m": 1.45,
+   "build": "frail",
+   "role": "bà cụ biết chuyện làng",
+   "persona": "khó tính, linh cảm",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Kim Thanh",
+    "pitch_semitones": -1.0,
+    "post": "none",
+    "seed": 8505871
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.9615,
+     "muscle": 0.32,
+     "weight": 0.34,
+     "height": 0.133,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow007",
+    "eyelashes": "eyelashes02",
+    "hair": "braid01",
+    "hair_tint": [
+     0.388,
+     0.387,
+     0.386
+    ],
+    "modifiers": {
+     "head/head-triangular": 0.367,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": 0.293,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": -0.454,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": 0.193,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": 0.193,
+     "chin/chin-bones-decr|chin-bones-incr": -0.237,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": 0.284,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": 0.387,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": 0.387,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": 0.265,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": -0.173,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.178,
+     "forehead/forehead-trans-backward|forehead-trans-forward": 0.528,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": 0.068,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": 0.068,
+     "mouth/mouth-upperlip-height-decr|mouth-upperlip-height-incr": 0.134,
+     "eyes/l-eye-eyefold-concave|l-eye-eyefold-convex": 0.029,
+     "eyes/r-eye-eyefold-concave|r-eye-eyefold-convex": 0.029,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": 0.074,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": 0.074,
+     "eyebrows/eyebrows-trans-backward|eyebrows-trans-forward": -0.152,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": -0.216,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": -0.216
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#4a3c33",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#151412",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/A20.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "B01",
+   "actor_id": "B01",
+   "name": "Bé Tí",
+   "group": "B",
+   "sex": "M",
+   "age": 7,
+   "height_m": 1.2,
+   "build": "slim",
+   "role": "cậu bé nghịch ngợm",
+   "persona": "hiếu động",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quỳnh Anh",
+    "pitch_semitones": -2.0,
+    "post": "none",
+    "seed": 5683646
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.1125,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow001",
+    "eyelashes": "eyelashes01",
+    "hair": "short01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-triangular": 0.564,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": -0.207,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": -0.578,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": -0.578,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": 0.537,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.25,
+     "ears/l-ear-scale-vert-decr|l-ear-scale-vert-incr": -0.159,
+     "ears/r-ear-scale-vert-decr|r-ear-scale-vert-incr": -0.159,
+     "chin/chin-height-decr|chin-height-incr": -0.156,
+     "nose/nose-width3-decr|nose-width3-incr": -0.319,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": -0.243,
+     "eyes/l-eye-eyefold-concave|l-eye-eyefold-convex": -0.419,
+     "eyes/r-eye-eyefold-concave|r-eye-eyefold-convex": -0.419,
+     "nose/nose-width1-decr|nose-width1-incr": -0.6,
+     "nose/nose-nostrils-width-decr|nose-nostrils-width-incr": 0.051,
+     "mouth/mouth-angles-down|mouth-angles-up": -0.334,
+     "eyes/l-eye-trans-in|l-eye-trans-out": 0.336,
+     "eyes/r-eye-trans-in|r-eye-trans-out": 0.336,
+     "eyes/l-eye-bag-in|l-eye-bag-out": 0.122,
+     "eyes/r-eye-bag-in|r-eye-bag-out": 0.122,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": 0.031,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": 0.031,
+     "ears/l-ear-wing-decr|l-ear-wing-incr": -0.208,
+     "ears/r-ear-wing-decr|r-ear-wing-incr": -0.208
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#b8a46a",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#3a3f46",
+      "length": "shorts"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/B01.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "B02",
+   "actor_id": "B02",
+   "name": "Cu Bin",
+   "group": "B",
+   "sex": "M",
+   "age": 9,
+   "height_m": 1.3,
+   "build": "average",
+   "role": "cậu bé chăn trâu",
+   "persona": "gan, hay chọc",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quỳnh Anh",
+    "pitch_semitones": -2.5,
+    "post": "none",
+    "seed": 1625250
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.15,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow003",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.424,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.015,
+     "mouth/mouth-lowerlip-height-decr|mouth-lowerlip-height-incr": 0.232,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.461,
+     "chin/chin-height-decr|chin-height-incr": -0.068,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": -0.146,
+     "chin/chin-width-decr|chin-width-incr": 0.6,
+     "ears/l-ear-scale-vert-decr|l-ear-scale-vert-incr": 0.084,
+     "ears/r-ear-scale-vert-decr|r-ear-scale-vert-incr": 0.084,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": 0.054,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.195,
+     "cheek/l-cheek-volume-decr|l-cheek-volume-incr": 0.002,
+     "cheek/r-cheek-volume-decr|r-cheek-volume-incr": 0.002,
+     "nose/nose-width3-decr|nose-width3-incr": 0.186,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": -0.038,
+     "nose/nose-width2-decr|nose-width2-incr": -0.254,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.064,
+     "ears/l-ear-trans-down|l-ear-trans-up": -0.174,
+     "ears/r-ear-trans-down|r-ear-trans-up": -0.174,
+     "nose/nose-nostrils-width-decr|nose-nostrils-width-incr": 0.118
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#6f7f86",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2c2a26",
+      "length": "knee"
+     }
+    },
+    "hat": "non_la"
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/B02.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "B03",
+   "actor_id": "B03",
+   "name": "Bé Na",
+   "group": "B",
+   "sex": "F",
+   "age": 6,
+   "height_m": 1.15,
+   "build": "slim",
+   "role": "bé gái út nhà Bác Hùng",
+   "persona": "ngây thơ",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quỳnh Anh",
+    "pitch_semitones": 0.5,
+    "post": "none",
+    "seed": 8210653
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.0938,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "ponytail01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.368,
+     "head/head-age-decr|head-age-incr": -0.156,
+     "nose/nose-trans-down|nose-trans-up": -0.289,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": 0.018,
+     "head/head-scale-horiz-decr|head-scale-horiz-incr": -0.189,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": 0.134,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": 0.6,
+     "head/head-angle-in|head-angle-out": -0.142,
+     "nose/nose-width1-decr|nose-width1-incr": 0.241,
+     "eyes/l-eye-trans-in|l-eye-trans-out": 0.327,
+     "eyes/r-eye-trans-in|r-eye-trans-out": 0.327,
+     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": -0.012,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": 0.432,
+     "nose/nose-trans-in|nose-trans-out": 0.356,
+     "eyes/l-eye-eyefold-concave|l-eye-eyefold-convex": 0.277,
+     "eyes/r-eye-eyefold-concave|r-eye-eyefold-convex": 0.277,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.262,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": -0.145,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": -0.145,
+     "head/head-trans-backward|head-trans-forward": 0.387
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#c98a8f",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#5a3d45",
+      "length": "shorts"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/B03.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "B04",
+   "actor_id": "B04",
+   "name": "Bé Thơ",
+   "group": "B",
+   "sex": "F",
+   "age": 10,
+   "height_m": 1.36,
+   "build": "slim",
+   "role": "chị cả trông em",
+   "persona": "chững chạc",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quỳnh Anh",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 15863397
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.1688,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow012",
+    "eyelashes": "eyelashes02",
+    "hair": "braid01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.435,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": -0.239,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": -0.239,
+     "nose/nose-trans-in|nose-trans-out": -0.045,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": -0.027,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": -0.027,
+     "ears/l-ear-shape-square|l-ear-shape-round": 0.268,
+     "ears/r-ear-shape-square|r-ear-shape-round": 0.268,
+     "nose/nose-curve-concave|nose-curve-convex": 0.6,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": -0.044,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": -0.044,
+     "head/head-fat-decr|head-fat-incr": 0.231,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": -0.392,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.203,
+     "eyebrows/eyebrows-trans-backward|eyebrows-trans-forward": -0.6,
+     "mouth/mouth-angles-down|mouth-angles-up": 0.442,
+     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": 0.452,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": 0.349,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": 0.349,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": 0.067,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": 0.031,
+     "nose/nose-greek-decr|nose-greek-incr": 0.413
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#e7e2d6",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2a2d38",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/B04.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "B05",
+   "actor_id": "B05",
+   "name": "Hiếu",
+   "group": "B",
+   "sex": "M",
+   "age": 15,
+   "height_m": 1.62,
+   "build": "slim",
+   "role": "học sinh lớp 9",
+   "persona": "cứng đầu, tò mò",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Xuân Vĩnh",
+    "pitch_semitones": 1.5,
+    "post": "none",
+    "seed": 9015636
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.2768,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "hair": "short03",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.615,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": -0.071,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": -0.042,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": -0.354,
+     "ears/l-ear-wing-decr|l-ear-wing-incr": -0.266,
+     "ears/r-ear-wing-decr|r-ear-wing-incr": -0.266,
+     "ears/l-ear-shape-square|l-ear-shape-round": -0.226,
+     "ears/r-ear-shape-square|r-ear-shape-round": -0.226,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.465,
+     "head/head-age-decr|head-age-incr": -0.042,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": -0.153,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": 0.091,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": 0.091,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.179,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": 0.6,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": 0.6,
+     "head/head-trans-backward|head-trans-forward": 0.385,
+     "eyes/l-eye-push2-in|l-eye-push2-out": 0.018,
+     "eyes/r-eye-push2-in|r-eye-push2-out": 0.018,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": 0.191,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": 0.191,
+     "nose/nose-trans-in|nose-trans-out": -0.53,
+     "nose/nose-trans-backward|nose-trans-forward": 0.407
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#eceae4",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2b3442",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/B05.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "B06",
+   "actor_id": "B06",
+   "name": "Ngân",
+   "group": "B",
+   "sex": "F",
+   "age": 14,
+   "height_m": 1.52,
+   "build": "slim",
+   "role": "học sinh lớp 8",
+   "persona": "nhạy cảm, hay nhìn thấy điều lạ",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Trân",
+    "pitch_semitones": 1.0,
+    "post": "none",
+    "seed": 7328235
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.2545,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.691,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": 0.202,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": -0.034,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": 0.061,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": 0.061,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": -0.006,
+     "forehead/forehead-trans-backward|forehead-trans-forward": -0.499,
+     "head/head-trans-down|head-trans-up": 0.179,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.126,
+     "eyebrows/eyebrows-angle-down|eyebrows-angle-up": -0.502,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.577,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.577,
+     "chin/chin-cleft-decr|chin-cleft-incr": -0.004,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.435,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.435,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.125,
+     "chin/chin-prognathism-decr|chin-prognathism-incr": -0.154,
+     "chin/chin-height-decr|chin-height-incr": -0.4,
+     "nose/nose-hump-decr|nose-hump-incr": 0.181,
+     "chin/chin-prominent-decr|chin-prominent-incr": -0.52
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#eceae4",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2b3442",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/B06.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C01",
+   "actor_id": "C01",
+   "name": "Thầy Cả (thầy cúng)",
+   "group": "C",
+   "sex": "M",
+   "age": 62,
+   "height_m": 1.64,
+   "build": "slim",
+   "role": "thầy cúng làng",
+   "persona": "uy nghiêm, đáng ngờ",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Minh Đức",
+    "pitch_semitones": -1.5,
+    "post": "none",
+    "seed": 5592555
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.7846,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.433,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.243,
+     0.239,
+     0.237
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.583,
+     "mouth/mouth-cupidsbow-decr|mouth-cupidsbow-incr": -0.072,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.29,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.29,
+     "nose/nose-hump-decr|nose-hump-incr": 0.069,
+     "mouth/mouth-trans-down|mouth-trans-up": -0.495,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.462,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": -0.104,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.104,
+     "nose/nose-curve-concave|nose-curve-convex": -0.08,
+     "forehead/forehead-temple-decr|forehead-temple-incr": 0.059,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": -0.081,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": -0.182,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": -0.182,
+     "chin/chin-prominent-decr|chin-prominent-incr": -0.03,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": -0.6,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.379,
+     "nose/nose-compression-compress|nose-compression-uncompress": 0.598,
+     "eyebrows/eyebrows-trans-backward|eyebrows-trans-forward": 0.043,
+     "chin/chin-bones-decr|chin-bones-incr": -0.6
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#20181a",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "color": "#d9d2c2",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C01.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C02",
+   "actor_id": "C02",
+   "name": "Sư Minh Tịnh (nhà sư)",
+   "group": "C",
+   "sex": "M",
+   "age": 46,
+   "height_m": 1.68,
+   "build": "slim",
+   "role": "sư trụ trì chùa làng",
+   "persona": "từ bi, điềm tĩnh",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thiện Minh",
+    "pitch_semitones": -0.5,
+    "post": "none",
+    "seed": 2843510
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6615,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.567,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow006",
+    "eyelashes": "eyelashes01",
+    "modifiers": {
+     "head/head-triangular": 0.507,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": 0.354,
+     "nose/nose-trans-in|nose-trans-out": 0.6,
+     "head/head-age-decr|head-age-incr": 0.043,
+     "forehead/forehead-temple-decr|forehead-temple-incr": 0.151,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": 0.157,
+     "nose/nose-width1-decr|nose-width1-incr": -0.585,
+     "head/head-trans-down|head-trans-up": 0.115,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.309,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.309,
+     "nose/nose-hump-decr|nose-hump-incr": -0.021,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": 0.175,
+     "nose/nose-width3-decr|nose-width3-incr": -0.345,
+     "nose/nose-point-down|nose-point-up": 0.101,
+     "nose/nose-flaring-decr|nose-flaring-incr": 0.21,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.139,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.139,
+     "eyes/l-eye-trans-in|l-eye-trans-out": 0.238,
+     "eyes/r-eye-trans-in|r-eye-trans-out": 0.238,
+     "mouth/mouth-angles-down|mouth-angles-up": 0.295
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#7a6448",
+      "hem": "calf",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "color": "#6e5c44",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C02.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C03",
+   "actor_id": "C03",
+   "name": "Chị Mận (bán hàng rong)",
+   "group": "C",
+   "sex": "F",
+   "age": 34,
+   "height_m": 1.56,
+   "build": "slim",
+   "role": "gánh hàng rong",
+   "persona": "lanh lợi",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Mỹ Duyên",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 11216954
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5692,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "ponytail01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-invertedtriangular": 0.667,
+     "nose/nose-trans-in|nose-trans-out": -0.28,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": 0.145,
+     "nose/nose-point-down|nose-point-up": -0.267,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": 0.062,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": 0.062,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": 0.099,
+     "nose/nose-volume-decr|nose-volume-incr": -0.172,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": 0.417,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.008,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": -0.055,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": -0.055,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": 0.364,
+     "nose/nose-hump-decr|nose-hump-incr": 0.033,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": 0.486,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": 0.486,
+     "head/head-trans-down|head-trans-up": -0.494,
+     "nose/nose-width2-decr|nose-width2-incr": -0.182,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.007,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": 0.432
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#7d5d6e",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#151412",
+      "length": "long"
+     }
+    },
+    "hat": "non_la"
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C03.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C04",
+   "actor_id": "C04",
+   "name": "Bà Tám (bán hàng chợ)",
+   "group": "C",
+   "sex": "F",
+   "age": 60,
+   "height_m": 1.5,
+   "build": "heavy",
+   "role": "sạp rau chợ phiên",
+   "persona": "chua ngoa, nhiều chuyện",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Kim Thanh",
+    "pitch_semitones": 0.8,
+    "post": "none",
+    "seed": 7981907
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.7692,
+     "muscle": 0.45,
+     "weight": 0.85,
+     "height": 0.3,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow002",
+    "eyelashes": "eyelashes02",
+    "hair": "bob02",
+    "hair_tint": [
+     0.201,
+     0.197,
+     0.194
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.475,
+     "nose/nose-curve-concave|nose-curve-convex": -0.435,
+     "nose/nose-flaring-decr|nose-flaring-incr": 0.067,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": -0.266,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": -0.266,
+     "head/head-scale-vert-decr|head-scale-vert-incr": -0.502,
+     "head/head-scale-horiz-decr|head-scale-horiz-incr": -0.472,
+     "head/head-trans-down|head-trans-up": -0.144,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": 0.09,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": 0.09,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.478,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": -0.234,
+     "eyes/l-eye-trans-down|l-eye-trans-up": 0.008,
+     "eyes/r-eye-trans-down|r-eye-trans-up": 0.008,
+     "chin/chin-bones-decr|chin-bones-incr": -0.405,
+     "mouth/mouth-cupidsbow-decr|mouth-cupidsbow-incr": 0.116,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.248,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 0.212,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.212,
+     "nose/nose-hump-decr|nose-hump-incr": 0.344,
+     "cheek/l-cheek-bones-decr|l-cheek-bones-incr": 0.204,
+     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.204
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#5d6a4a",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#151412",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C04.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C05",
+   "actor_id": "C05",
+   "name": "Anh Lực (đánh cá)",
+   "group": "C",
+   "sex": "M",
+   "age": 38,
+   "height_m": 1.69,
+   "build": "athletic",
+   "role": "người đánh cá sông",
+   "persona": "chất phác",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thái Sơn",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 16163774
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6,
+     "muscle": 0.72,
+     "weight": 0.45,
+     "height": 0.6,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow009",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-invertedtriangular": 0.626,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": -0.097,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": -0.198,
+     "ears/l-ear-shape-square|l-ear-shape-round": 0.236,
+     "ears/r-ear-shape-square|r-ear-shape-round": 0.236,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.417,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": 0.143,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": 0.238,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": 0.238,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.153,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.153,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.244,
+     "nose/nose-nostrils-width-decr|nose-nostrils-width-incr": 0.152,
+     "nose/nose-point-width-decr|nose-point-width-incr": 0.094,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": -0.171,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": 0.186,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": 0.315,
+     "nose/nose-compression-compress|nose-compression-uncompress": 0.189,
+     "chin/chin-cleft-decr|chin-cleft-incr": 0.355,
+     "head/head-fat-decr|head-fat-incr": 0.102
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#6a6150",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#3b3830",
+      "length": "knee"
+     }
+    },
+    "hat": "non_la"
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C05.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C06",
+   "actor_id": "C06",
+   "name": "Dì Sáu (lái đò)",
+   "group": "C",
+   "sex": "F",
+   "age": 52,
+   "height_m": 1.53,
+   "build": "average",
+   "role": "người lái đò bến sông",
+   "persona": "trầm, biết nhiều",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Huyền",
+    "pitch_semitones": -1.0,
+    "post": "none",
+    "seed": 825653
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.7077,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.4,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow007",
+    "eyelashes": "eyelashes02",
+    "hair": "bob01",
+    "hair_tint": [
+     0.118,
+     0.112,
+     0.109
+    ],
+    "modifiers": {
+     "head/head-square": 0.546,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": -0.174,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": -0.059,
+     "mouth/mouth-lowerlip-height-decr|mouth-lowerlip-height-incr": 0.6,
+     "cheek/l-cheek-bones-decr|l-cheek-bones-incr": 0.385,
+     "cheek/r-cheek-bones-decr|r-cheek-bones-incr": 0.385,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.193,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.193,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": -0.075,
+     "eyes/l-eye-trans-down|l-eye-trans-up": 0.11,
+     "eyes/r-eye-trans-down|r-eye-trans-up": 0.11,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": 0.01,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": 0.01,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.123,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": -0.078,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.078,
+     "eyes/l-eye-push1-in|l-eye-push1-out": -0.052,
+     "eyes/r-eye-push1-in|r-eye-push1-out": -0.052,
+     "mouth/mouth-dimples-in|mouth-dimples-out": -0.112,
+     "head/head-fat-decr|head-fat-incr": -0.367,
+     "eyes/l-eye-trans-in|l-eye-trans-out": 0.344,
+     "eyes/r-eye-trans-in|r-eye-trans-out": 0.344,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": -0.091,
+     "head/head-scale-vert-decr|head-scale-vert-incr": -0.484
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#4a3a2c",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#151412",
+      "length": "long"
+     }
+    },
+    "hat": "non_la"
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C06.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C07",
+   "actor_id": "C07",
+   "name": "Chú Mạnh (làm ruộng)",
+   "group": "C",
+   "sex": "M",
+   "age": 47,
+   "height_m": 1.66,
+   "build": "athletic",
+   "role": "nông dân",
+   "persona": "hiền lành",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Phạm Tuyên",
+    "pitch_semitones": -0.8,
+    "post": "none",
+    "seed": 7208666
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6692,
+     "muscle": 0.72,
+     "weight": 0.45,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow008",
+    "eyelashes": "eyelashes01",
+    "hair": "short01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.519,
+     "head/head-scale-depth-decr|head-scale-depth-incr": 0.41,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": 0.287,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": 0.328,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.369,
+     "head/head-trans-down|head-trans-up": -0.377,
+     "eyes/l-eye-push1-in|l-eye-push1-out": -0.358,
+     "eyes/r-eye-push1-in|r-eye-push1-out": -0.358,
+     "eyes/l-eye-bag-in|l-eye-bag-out": -0.176,
+     "eyes/r-eye-bag-in|r-eye-bag-out": -0.176,
+     "mouth/mouth-angles-down|mouth-angles-up": 0.31,
+     "mouth/mouth-lowerlip-height-decr|mouth-lowerlip-height-incr": -0.223,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": -0.258,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": -0.258,
+     "nose/nose-flaring-decr|nose-flaring-incr": -0.314,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": -0.484,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": -0.484,
+     "nose/nose-curve-concave|nose-curve-convex": 0.056,
+     "eyes/l-eye-height1-decr|l-eye-height1-incr": -0.298,
+     "eyes/r-eye-height1-decr|r-eye-height1-incr": -0.298,
+     "head/head-trans-in|head-trans-out": -0.033,
+     "eyes/l-eye-push2-in|l-eye-push2-out": 0.205,
+     "eyes/r-eye-push2-in|r-eye-push2-out": 0.205
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#57503f",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#2e2b26",
+      "length": "calf"
+     }
+    },
+    "hat": "non_la"
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C07.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C08",
+   "actor_id": "C08",
+   "name": "Ông Khuê (trông nghĩa trang)",
+   "group": "C",
+   "sex": "M",
+   "age": 66,
+   "height_m": 1.62,
+   "build": "slim",
+   "role": "người canh nghĩa địa",
+   "persona": "lầm lì, kỳ quặc",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quang Sơn",
+    "pitch_semitones": -1.5,
+    "post": "none",
+    "seed": 1657425
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.8154,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.367,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.305,
+     0.302,
+     0.301
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.416,
+     "mouth/mouth-lowerlip-height-decr|mouth-lowerlip-height-incr": 0.126,
+     "nose/nose-compression-compress|nose-compression-uncompress": 0.394,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.116,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.116,
+     "chin/chin-bones-decr|chin-bones-incr": 0.37,
+     "eyes/l-eye-height3-decr|l-eye-height3-incr": -0.14,
+     "eyes/r-eye-height3-decr|r-eye-height3-incr": -0.14,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.247,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": 0.129,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": 0.129,
+     "mouth/mouth-trans-in|mouth-trans-out": -0.16,
+     "head/head-trans-backward|head-trans-forward": -0.277,
+     "head/head-scale-vert-decr|head-scale-vert-incr": 0.228,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": -0.049,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": -0.049,
+     "ears/l-ear-rot-backward|l-ear-rot-forward": 0.299,
+     "ears/r-ear-rot-backward|r-ear-rot-forward": 0.299,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.13,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.13,
+     "eyebrows/eyebrows-angle-down|eyebrows-angle-up": -0.374,
+     "cheek/l-cheek-inner-decr|l-cheek-inner-incr": 0.6,
+     "cheek/r-cheek-inner-decr|r-cheek-inner-incr": 0.6,
+     "mouth/mouth-upperlip-middle-down|mouth-upperlip-middle-up": -0.6
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#2c2a28",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#24221f",
+      "length": "long"
+     }
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C08.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C09",
+   "actor_id": "C09",
+   "name": "Anh Cường (bảo vệ)",
+   "group": "C",
+   "sex": "M",
+   "age": 35,
+   "height_m": 1.74,
+   "build": "stocky",
+   "role": "bảo vệ đêm nhà máy",
+   "persona": "thực tế, không tin ma",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quốc Tuấn",
+    "pitch_semitones": -1.0,
+    "post": "none",
+    "seed": 4409555
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.5769,
+     "muscle": 0.6,
+     "weight": 0.62,
+     "height": 0.767,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow009",
+    "eyelashes": "eyelashes01",
+    "hair": "short03",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-round": 0.527,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.132,
+     "forehead/forehead-temple-decr|forehead-temple-incr": 0.293,
+     "nose/nose-greek-decr|nose-greek-incr": 0.315,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": 0.088,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": 0.088,
+     "eyes/l-eye-bag-in|l-eye-bag-out": -0.6,
+     "eyes/r-eye-bag-in|r-eye-bag-out": -0.6,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": -0.122,
+     "ears/l-ear-trans-down|l-ear-trans-up": -0.501,
+     "ears/r-ear-trans-down|r-ear-trans-up": -0.501,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": -0.131,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": -0.131,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": 0.03,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": -0.316,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.002,
+     "ears/l-ear-rot-backward|l-ear-rot-forward": -0.351,
+     "ears/r-ear-rot-backward|r-ear-rot-forward": -0.351,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.305,
+     "chin/chin-prominent-decr|chin-prominent-incr": 0.081,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": -0.297,
+     "chin/chin-height-decr|chin-height-incr": -0.156
+    },
+    "mh_clothes": [
+     "male_casualsuit01",
+     "shoes02"
+    ]
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C09.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "C10",
+   "actor_id": "C10",
+   "name": "Chị Vy (điều tra viên)",
+   "group": "C",
+   "sex": "F",
+   "age": 33,
+   "height_m": 1.63,
+   "build": "athletic",
+   "role": "điều tra viên hư cấu",
+   "persona": "sắc bén, hoài nghi",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Mai Anh",
+    "pitch_semitones": 0.0,
+    "post": "none",
+    "seed": 16421535
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5615,
+     "muscle": 0.72,
+     "weight": 0.45,
+     "height": 0.733,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow012",
+    "eyelashes": "eyelashes02",
+    "hair": "bob02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.657,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": 0.15,
+     "nose/nose-volume-decr|nose-volume-incr": -0.307,
+     "forehead/forehead-trans-backward|forehead-trans-forward": 0.14,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.527,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.527,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.143,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": 0.317,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": 0.317,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": 0.331,
+     "ears/l-ear-shape-square|l-ear-shape-round": 0.178,
+     "ears/r-ear-shape-square|r-ear-shape-round": 0.178,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": 0.097,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": 0.097,
+     "mouth/mouth-dimples-in|mouth-dimples-out": -0.168,
+     "head/head-age-decr|head-age-incr": 0.023,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": -0.113,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": 0.247,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": 0.247,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.457,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": 0.052,
+     "ears/l-ear-trans-backward|l-ear-trans-forward": 0.027,
+     "ears/r-ear-trans-backward|r-ear-trans-forward": 0.027
+    },
+    "mh_clothes": [
+     "female_elegantsuit01",
+     "shoes05"
+    ]
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/C10.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D01",
+   "actor_id": "D01",
+   "name": "Ma nữ áo trắng",
+   "group": "D",
+   "sex": "F",
+   "age": 22,
+   "height_m": 1.6,
+   "build": "slim",
+   "role": "hồn ma thiếu nữ",
+   "persona": "u uất",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Trúc Ly",
+    "pitch_semitones": -1.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 14016441
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.433,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.633,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-square": 0.438,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": -0.102,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": -0.119,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": -0.119,
+     "cheek/l-cheek-volume-decr|l-cheek-volume-incr": -0.416,
+     "cheek/r-cheek-volume-decr|r-cheek-volume-incr": -0.416,
+     "chin/chin-bones-decr|chin-bones-incr": 0.232,
+     "nose/nose-trans-backward|nose-trans-forward": 0.028,
+     "mouth/mouth-lowerlip-middle-down|mouth-lowerlip-middle-up": 0.176,
+     "ears/l-ear-trans-down|l-ear-trans-up": -0.075,
+     "ears/r-ear-trans-down|r-ear-trans-up": -0.075,
+     "nose/nose-volume-decr|nose-volume-incr": -0.067,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.259,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.259,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": -0.077,
+     "chin/chin-cleft-decr|chin-cleft-incr": 0.447,
+     "mouth/mouth-trans-in|mouth-trans-out": -0.461,
+     "nose/nose-width1-decr|nose-width1-incr": -0.511,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.16,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.16,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": -0.296,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": -0.296,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": 0.054
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#e8e6df",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "alpha": 0.22,
+     "skin_tint": [
+      0.62,
+      0.66,
+      0.7
+     ],
+     "emit": [
+      0.55,
+      0.65,
+      0.8,
+      0.12
+     ],
+     "eye": "white"
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D01.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D02",
+   "actor_id": "D02",
+   "name": "Ma nữ tóc dài",
+   "group": "D",
+   "sex": "F",
+   "age": 25,
+   "height_m": 1.62,
+   "build": "slim",
+   "role": "hồn ma tóc phủ mặt",
+   "persona": "im lặng, rình rập",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Đoan Trang",
+    "pitch_semitones": -2.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 10225929
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.7,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.474,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.324,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.324,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": 0.278,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": 0.278,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": 0.6,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": 0.459,
+     "mouth/mouth-trans-backward|mouth-trans-forward": 0.098,
+     "nose/nose-flaring-decr|nose-flaring-incr": -0.426,
+     "head/head-scale-vert-decr|head-scale-vert-incr": -0.189,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": -0.169,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": 0.076,
+     "nose/nose-width3-decr|nose-width3-incr": -0.153,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": 0.6,
+     "chin/chin-prominent-decr|chin-prominent-incr": -0.284,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.194,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.194,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": -0.459,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": -0.459,
+     "nose/nose-volume-decr|nose-volume-incr": 0.293,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": 0.189,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": 0.189
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#cfc9bb",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "skin_tint": [
+      0.58,
+      0.6,
+      0.62
+     ],
+     "eye": "black"
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D02.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D03",
+   "actor_id": "D03",
+   "name": "Ma nữ áo đỏ",
+   "group": "D",
+   "sex": "F",
+   "age": 24,
+   "height_m": 1.61,
+   "build": "slim",
+   "role": "oán hồn áo đỏ",
+   "persona": "giận dữ",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Trân",
+    "pitch_semitones": -1.5,
+    "post": "ghost_whisper_reverb",
+    "seed": 7112079
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.4777,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.667,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.481,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": -0.398,
+     "head/head-fat-decr|head-fat-incr": -0.566,
+     "mouth/mouth-dimples-in|mouth-dimples-out": -0.051,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.06,
+     "nose/nose-width3-decr|nose-width3-incr": 0.087,
+     "head/head-trans-in|head-trans-out": -0.034,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": -0.116,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": -0.073,
+     "ears/l-ear-trans-down|l-ear-trans-up": -0.129,
+     "ears/r-ear-trans-down|r-ear-trans-up": -0.129,
+     "head/head-age-decr|head-age-incr": 0.073,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.164,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": -0.383,
+     "eyes/l-eye-bag-in|l-eye-bag-out": 0.043,
+     "eyes/r-eye-bag-in|r-eye-bag-out": 0.043,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": -0.255,
+     "nose/nose-width2-decr|nose-width2-incr": -0.352,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.502,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.502
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#6e0d12",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "skin_tint": [
+      0.66,
+      0.64,
+      0.64
+     ],
+     "eye": "black",
+     "alpha": 0.1
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D03.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D04",
+   "actor_id": "D04",
+   "name": "Hồn ma cô dâu",
+   "group": "D",
+   "sex": "F",
+   "age": 21,
+   "height_m": 1.58,
+   "build": "slim",
+   "role": "cô dâu chết trước ngày cưới",
+   "persona": "buồn, níu kéo",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Trúc Ly",
+    "pitch_semitones": -0.5,
+    "post": "ghost_whisper_reverb",
+    "seed": 355621
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.4107,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.567,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow012",
+    "eyelashes": "eyelashes02",
+    "hair": "bob01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.426,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": 0.236,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": 0.088,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": 0.088,
+     "mouth/mouth-upperlip-width-decr|mouth-upperlip-width-incr": 0.6,
+     "nose/nose-trans-backward|nose-trans-forward": 0.409,
+     "eyes/l-eye-height3-decr|l-eye-height3-incr": -0.166,
+     "eyes/r-eye-height3-decr|r-eye-height3-incr": -0.166,
+     "nose/nose-point-down|nose-point-up": 0.371,
+     "head/head-trans-backward|head-trans-forward": 0.511,
+     "eyes/l-eye-corner1-down|l-eye-corner1-up": -0.429,
+     "eyes/r-eye-corner1-down|r-eye-corner1-up": -0.429,
+     "chin/chin-prominent-decr|chin-prominent-incr": -0.229,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.128,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": -0.312,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": -0.312,
+     "nose/nose-flaring-decr|nose-flaring-incr": 0.578,
+     "forehead/forehead-nubian-decr|forehead-nubian-incr": 0.077,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.16,
+     "mouth/mouth-lowerlip-middle-down|mouth-lowerlip-middle-up": -0.126,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": 0.083,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": 0.083
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#8e1a1c",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "alpha": 0.18,
+     "skin_tint": [
+      0.7,
+      0.7,
+      0.72
+     ],
+     "emit": [
+      0.8,
+      0.5,
+      0.45,
+      0.06
+     ]
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D04.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D05",
+   "actor_id": "D05",
+   "name": "Hồn ma ông lão",
+   "group": "D",
+   "sex": "M",
+   "age": 80,
+   "height_m": 1.58,
+   "build": "frail",
+   "role": "hồn ông cụ về nhà cũ",
+   "persona": "lặng lẽ, nhắc nhở",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thiền Tâm Đức",
+    "pitch_semitones": -2.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 7720288
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.9231,
+     "muscle": 0.32,
+     "weight": 0.34,
+     "height": 0.233,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.429,
+     0.429,
+     0.429
+    ],
+    "modifiers": {
+     "head/head-square": 0.574,
+     "nose/nose-point-width-decr|nose-point-width-incr": -0.486,
+     "nose/nose-septumangle-decr|nose-septumangle-incr": 0.357,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.334,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.334,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": 0.072,
+     "ears/l-ear-shape-pointed|l-ear-shape-triangle": 0.412,
+     "ears/r-ear-shape-pointed|r-ear-shape-triangle": 0.412,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.326,
+     "mouth/mouth-scale-depth-decr|mouth-scale-depth-incr": 0.318,
+     "eyebrows/eyebrows-trans-backward|eyebrows-trans-forward": -0.36,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.299,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.299,
+     "mouth/mouth-upperlip-ext-down|mouth-upperlip-ext-up": -0.174,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.323,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.323,
+     "nose/nose-greek-decr|nose-greek-incr": -0.258,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": 0.133,
+     "nose/nose-width3-decr|nose-width3-incr": 0.563,
+     "chin/chin-width-decr|chin-width-incr": 0.227,
+     "mouth/mouth-trans-down|mouth-trans-up": 0.143
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#e1ddd2",
+      "hem": "calf",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "color": "#e1ddd2",
+      "length": "long"
+     }
+    },
+    "fx": {
+     "alpha": 0.3,
+     "skin_tint": [
+      0.65,
+      0.68,
+      0.7
+     ],
+     "emit": [
+      0.6,
+      0.7,
+      0.85,
+      0.1
+     ]
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D05.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D06",
+   "actor_id": "D06",
+   "name": "Hồn ma bà lão",
+   "group": "D",
+   "sex": "F",
+   "age": 82,
+   "height_m": 1.46,
+   "build": "frail",
+   "role": "hồn bà cụ ngồi đầu giường",
+   "persona": "ám ảnh",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Kim Thanh",
+    "pitch_semitones": -2.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 4856942
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.9385,
+     "muscle": 0.32,
+     "weight": 0.34,
+     "height": 0.167,
+     "proportions": 0.5
+    },
+    "skin": "old_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow002",
+    "eyelashes": "eyelashes02",
+    "hair": "bob01",
+    "hair_tint": [
+     0.409,
+     0.408,
+     0.407
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.572,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.016,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.016,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": -0.192,
+     "head/head-age-decr|head-age-incr": -0.415,
+     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": 0.523,
+     "nose/nose-width1-decr|nose-width1-incr": -0.156,
+     "eyes/l-eye-bag-height-decr|l-eye-bag-height-incr": -0.047,
+     "eyes/r-eye-bag-height-decr|r-eye-bag-height-incr": -0.047,
+     "eyes/l-eye-trans-in|l-eye-trans-out": -0.316,
+     "eyes/r-eye-trans-in|r-eye-trans-out": -0.316,
+     "eyes/l-eye-push1-in|l-eye-push1-out": 0.36,
+     "eyes/r-eye-push1-in|r-eye-push1-out": 0.36,
+     "nose/nose-trans-down|nose-trans-up": 0.099,
+     "mouth/mouth-lowerlip-width-decr|mouth-lowerlip-width-incr": 0.142,
+     "nose/nose-compression-compress|nose-compression-uncompress": -0.001,
+     "nose/nose-hump-decr|nose-hump-incr": -0.021,
+     "mouth/mouth-angles-down|mouth-angles-up": -0.269,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.253,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": 0.096,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": 0.096,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": -0.068,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": -0.068
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#2e2924",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#151412",
+      "length": "long"
+     }
+    },
+    "fx": {
+     "alpha": 0.3,
+     "skin_tint": [
+      0.6,
+      0.62,
+      0.64
+     ],
+     "eye": "white"
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D06.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D07",
+   "actor_id": "D07",
+   "name": "Bóng ma trẻ em",
+   "group": "D",
+   "sex": "F",
+   "age": 7,
+   "height_m": 1.18,
+   "build": "slim",
+   "role": "hồn bé gái chết đuối",
+   "persona": "đòi chơi",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quỳnh Anh",
+    "pitch_semitones": -1.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 13902680
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.1125,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "bob02",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.344,
+     "head/head-scale-depth-decr|head-scale-depth-incr": 0.354,
+     "mouth/mouth-angles-down|mouth-angles-up": 0.157,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": 0.02,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": 0.02,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": -0.6,
+     "chin/chin-width-decr|chin-width-incr": -0.369,
+     "ears/l-ear-shape-square|l-ear-shape-round": 0.223,
+     "ears/r-ear-shape-square|r-ear-shape-round": 0.223,
+     "head/head-scale-vert-decr|head-scale-vert-incr": 0.002,
+     "cheek/l-cheek-inner-decr|l-cheek-inner-incr": -0.242,
+     "cheek/r-cheek-inner-decr|r-cheek-inner-incr": -0.242,
+     "nose/nose-curve-concave|nose-curve-convex": -0.098,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.325,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.325,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": 0.031,
+     "nose/nose-point-down|nose-point-up": 0.131,
+     "chin/chin-cleft-decr|chin-cleft-incr": 0.258,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.061,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.061,
+     "nose/nose-compression-compress|nose-compression-uncompress": -0.022,
+     "eyes/l-eye-bag-in|l-eye-bag-out": -0.034,
+     "eyes/r-eye-bag-in|r-eye-bag-out": -0.034
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#dcd8cf",
+      "hem": "knee",
+      "sleeve": "short",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "alpha": 0.35,
+     "skin_tint": [
+      0.6,
+      0.66,
+      0.7
+     ],
+     "eye": "black",
+     "emit": [
+      0.5,
+      0.6,
+      0.75,
+      0.08
+     ]
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D07.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D08",
+   "actor_id": "D08",
+   "name": "Ma không mặt",
+   "group": "D",
+   "sex": "F",
+   "age": 30,
+   "height_m": 1.6,
+   "build": "slim",
+   "role": "thực thể không mặt",
+   "persona": "câm lặng",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Mỹ Duyên",
+    "pitch_semitones": -3.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 4873404
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5385,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.633,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-triangular": 0.656,
+     "eyes/l-eye-height3-decr|l-eye-height3-incr": -0.063,
+     "eyes/r-eye-height3-decr|r-eye-height3-incr": -0.063,
+     "eyes/l-eye-push1-in|l-eye-push1-out": 0.265,
+     "eyes/r-eye-push1-in|r-eye-push1-out": 0.265,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.462,
+     "chin/chin-height-decr|chin-height-incr": -0.151,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.028,
+     "mouth/mouth-trans-down|mouth-trans-up": 0.0,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": -0.013,
+     "head/head-scale-depth-decr|head-scale-depth-incr": -0.6,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": -0.237,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": -0.237,
+     "nose/nose-trans-down|nose-trans-up": 0.17,
+     "chin/chin-bones-decr|chin-bones-incr": 0.416,
+     "nose/nose-volume-decr|nose-volume-incr": -0.454,
+     "eyes/l-eye-corner2-down|l-eye-corner2-up": -0.101,
+     "eyes/r-eye-corner2-down|r-eye-corner2-up": -0.101,
+     "mouth/mouth-upperlip-height-decr|mouth-upperlip-height-incr": 0.019,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": 0.264,
+     "head/head-trans-in|head-trans-out": -0.126
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#bdbab2",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "faceless": true,
+     "skin_tint": [
+      0.72,
+      0.72,
+      0.72
+     ]
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D08.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D09",
+   "actor_id": "D09",
+   "name": "Bóng đen hình người",
+   "group": "D",
+   "sex": "M",
+   "age": 35,
+   "height_m": 1.92,
+   "build": "slim",
+   "role": "bóng đen đứng cuối hành lang",
+   "persona": "không nói",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Minh Đức",
+    "pitch_semitones": -4.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 8065863
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.5769,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 1.0,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow001",
+    "eyelashes": "eyelashes01",
+    "modifiers": {
+     "head/head-triangular": 0.364,
+     "mouth/mouth-upperlip-volume-decr|mouth-upperlip-volume-incr": -0.141,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.122,
+     "head/head-scale-horiz-decr|head-scale-horiz-incr": 0.011,
+     "ears/l-ear-shape-pointed|l-ear-shape-triangle": 0.498,
+     "ears/r-ear-shape-pointed|r-ear-shape-triangle": 0.498,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.276,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.276,
+     "head/head-trans-backward|head-trans-forward": -0.11,
+     "head/head-trans-in|head-trans-out": -0.058,
+     "eyes/l-eye-push1-in|l-eye-push1-out": -0.078,
+     "eyes/r-eye-push1-in|r-eye-push1-out": -0.078,
+     "head/head-scale-depth-decr|head-scale-depth-incr": 0.008,
+     "ears/l-ear-scale-vert-decr|l-ear-scale-vert-incr": 0.58,
+     "ears/r-ear-scale-vert-decr|r-ear-scale-vert-incr": 0.58,
+     "forehead/forehead-trans-backward|forehead-trans-forward": 0.403,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": 0.302,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": 0.302,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": -0.345,
+     "ears/l-ear-lobe-decr|l-ear-lobe-incr": -0.351,
+     "ears/r-ear-lobe-decr|r-ear-lobe-incr": -0.351,
+     "nose/nose-trans-backward|nose-trans-forward": 0.328,
+     "mouth/mouth-lowerlip-ext-down|mouth-lowerlip-ext-up": -0.6
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#050505",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "shadow": true
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D09.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D10",
+   "actor_id": "D10",
+   "name": "Vong hồn bên sông",
+   "group": "D",
+   "sex": "F",
+   "age": 28,
+   "height_m": 1.58,
+   "build": "slim",
+   "role": "vong người chết đuối",
+   "persona": "lạnh, gọi tên",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Ngọc Linh",
+    "pitch_semitones": -2.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 10817561
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5231,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.567,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow011",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-square": 0.569,
+     "nose/nose-width1-decr|nose-width1-incr": -0.6,
+     "eyes/l-eye-trans-down|l-eye-trans-up": -0.6,
+     "eyes/r-eye-trans-down|r-eye-trans-up": -0.6,
+     "mouth/mouth-trans-in|mouth-trans-out": -0.109,
+     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": 0.531,
+     "nose/nose-scale-horiz-decr|nose-scale-horiz-incr": 0.227,
+     "head/head-trans-down|head-trans-up": 0.577,
+     "ears/l-ear-scale-decr|l-ear-scale-incr": -0.068,
+     "ears/r-ear-scale-decr|r-ear-scale-incr": -0.068,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.553,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.553,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": -0.2,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.2,
+     "chin/chin-height-decr|chin-height-incr": 0.015,
+     "mouth/mouth-trans-backward|mouth-trans-forward": -0.112,
+     "mouth/mouth-lowerlip-volume-decr|mouth-lowerlip-volume-incr": -0.015,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": -0.495,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": -0.495,
+     "ears/l-ear-rot-backward|l-ear-rot-forward": 0.214,
+     "ears/r-ear-rot-backward|r-ear-rot-forward": 0.214,
+     "ears/l-ear-shape-pointed|l-ear-shape-triangle": -0.054,
+     "ears/r-ear-shape-pointed|r-ear-shape-triangle": -0.054,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": -0.6
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#3b4740",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "alpha": 0.2,
+     "skin_tint": [
+      0.45,
+      0.58,
+      0.56
+     ],
+     "eye": "white",
+     "emit": [
+      0.3,
+      0.55,
+      0.5,
+      0.06
+     ]
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D10.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D11",
+   "actor_id": "D11",
+   "name": "Hồn ma cổ trang",
+   "group": "D",
+   "sex": "M",
+   "age": 40,
+   "height_m": 1.66,
+   "build": "average",
+   "role": "vong quan lại thời phong kiến (hư cấu)",
+   "persona": "kiêu, oán",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Đức Trí",
+    "pitch_semitones": -2.5,
+    "post": "ghost_whisper_reverb",
+    "seed": 14891880
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6154,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow006",
+    "eyelashes": "eyelashes01",
+    "hair": "short04",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-rectangular": 0.372,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": -0.326,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": -0.326,
+     "nose/nose-hump-decr|nose-hump-incr": 0.44,
+     "head/head-trans-backward|head-trans-forward": -0.262,
+     "eyes/l-eye-height3-decr|l-eye-height3-incr": -0.191,
+     "eyes/r-eye-height3-decr|r-eye-height3-incr": -0.191,
+     "mouth/mouth-scale-horiz-decr|mouth-scale-horiz-incr": 0.126,
+     "eyebrows/eyebrows-trans-backward|eyebrows-trans-forward": 0.364,
+     "eyes/l-eye-epicanthus-in|l-eye-epicanthus-out": -0.125,
+     "eyes/r-eye-epicanthus-in|r-eye-epicanthus-out": -0.125,
+     "nose/nose-scale-depth-decr|nose-scale-depth-incr": 0.051,
+     "eyes/l-eye-trans-in|l-eye-trans-out": 0.166,
+     "eyes/r-eye-trans-in|r-eye-trans-out": 0.166,
+     "eyes/l-eye-trans-down|l-eye-trans-up": -0.08,
+     "eyes/r-eye-trans-down|r-eye-trans-up": -0.08,
+     "eyes/l-eye-eyefold-angle-down|l-eye-eyefold-angle-up": 0.338,
+     "eyes/r-eye-eyefold-angle-down|r-eye-eyefold-angle-up": 0.338,
+     "mouth/mouth-scale-depth-decr|mouth-scale-depth-incr": 0.163,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.133,
+     "eyes/l-eye-bag-decr|l-eye-bag-incr": -0.253,
+     "eyes/r-eye-bag-decr|r-eye-bag-incr": -0.253,
+     "head/head-trans-in|head-trans-out": 0.042,
+     "ears/l-ear-flap-decr|l-ear-flap-incr": -0.288,
+     "ears/r-ear-flap-decr|r-ear-flap-incr": -0.288
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#1d2a44",
+      "hem": "ankle",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "alpha": 0.25,
+     "skin_tint": [
+      0.62,
+      0.64,
+      0.68
+     ],
+     "eye": "black"
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D11.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D12",
+   "actor_id": "D12",
+   "name": "Người bị nhập",
+   "group": "D",
+   "sex": "F",
+   "age": 30,
+   "height_m": 1.57,
+   "build": "slim",
+   "role": "người phụ nữ bị vong nhập",
+   "persona": "thất thường",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Thùy Dung",
+    "pitch_semitones": -2.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 6448530
+   },
+   "hq": {
+    "macro": {
+     "gender": 0.0,
+     "age": 0.5385,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "height": 0.533,
+     "proportions": 0.5
+    },
+    "skin": "young_asian_female",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow010",
+    "eyelashes": "eyelashes02",
+    "hair": "long01",
+    "hair_tint": [
+     0.035,
+     0.028,
+     0.024
+    ],
+    "modifiers": {
+     "head/head-oval": 0.617,
+     "chin/chin-prominent-decr|chin-prominent-incr": -0.288,
+     "head/head-fat-decr|head-fat-incr": 0.415,
+     "nose/nose-nostrils-angle-down|nose-nostrils-angle-up": -0.261,
+     "mouth/mouth-lowerlip-height-decr|mouth-lowerlip-height-incr": 0.531,
+     "nose/nose-width3-decr|nose-width3-incr": -0.211,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": -0.453,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": -0.453,
+     "eyes/l-eye-bag-in|l-eye-bag-out": -0.066,
+     "eyes/r-eye-bag-in|r-eye-bag-out": -0.066,
+     "mouth/mouth-laugh-lines-in|mouth-laugh-lines-out": -0.316,
+     "mouth/mouth-scale-depth-decr|mouth-scale-depth-incr": -0.052,
+     "nose/nose-scale-vert-decr|nose-scale-vert-incr": -0.6,
+     "head/head-angle-in|head-angle-out": 0.321,
+     "forehead/forehead-scale-vert-decr|forehead-scale-vert-incr": -0.056,
+     "eyebrows/eyebrows-angle-down|eyebrows-angle-up": -0.328,
+     "forehead/forehead-temple-decr|forehead-temple-incr": -0.057,
+     "mouth/mouth-trans-backward|mouth-trans-forward": 0.171,
+     "nose/nose-trans-backward|nose-trans-forward": -0.588
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#6b6157",
+      "hem": "hip",
+      "sleeve": "long",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#1a1816",
+      "length": "long"
+     }
+    },
+    "fx": {
+     "skin_tint": [
+      0.6,
+      0.6,
+      0.58
+     ],
+     "eye": "white"
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D12.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D13",
+   "actor_id": "D13",
+   "name": "Thực thể biến dạng",
+   "group": "D",
+   "sex": "M",
+   "age": 40,
+   "height_m": 2.05,
+   "build": "frail",
+   "role": "thực thể siêu nhiên méo mó",
+   "persona": "không người",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Minh Đức",
+    "pitch_semitones": -5.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 7515581
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6154,
+     "muscle": 0.2,
+     "weight": 0.15,
+     "height": 1.0,
+     "proportions": 0.0
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow001",
+    "eyelashes": "eyelashes01",
+    "modifiers": {
+     "head/head-square": 0.586,
+     "mouth/mouth-trans-in|mouth-trans-out": 0.386,
+     "mouth/mouth-lowerlip-middle-down|mouth-lowerlip-middle-up": 0.164,
+     "eyes/l-eye-height2-decr|l-eye-height2-incr": -0.347,
+     "eyes/r-eye-height2-decr|r-eye-height2-incr": -0.347,
+     "mouth/mouth-angles-down|mouth-angles-up": 0.236,
+     "eyes/l-eye-eyefold-down|l-eye-eyefold-up": -0.161,
+     "eyes/r-eye-eyefold-down|r-eye-eyefold-up": -0.161,
+     "mouth/mouth-cupidsbow-width-decr|mouth-cupidsbow-width-incr": 0.6,
+     "nose/nose-hump-decr|nose-hump-incr": -0.22,
+     "cheek/l-cheek-trans-down|l-cheek-trans-up": -0.388,
+     "cheek/r-cheek-trans-down|r-cheek-trans-up": -0.388,
+     "chin/chin-bones-decr|chin-bones-incr": 0.033,
+     "mouth/mouth-scale-vert-decr|mouth-scale-vert-incr": 0.23,
+     "eyes/l-eye-push1-in|l-eye-push1-out": 0.488,
+     "eyes/r-eye-push1-in|r-eye-push1-out": 0.488,
+     "eyes/l-eye-push2-in|l-eye-push2-out": -0.06,
+     "eyes/r-eye-push2-in|r-eye-push2-out": -0.06,
+     "nose/nose-width2-decr|nose-width2-incr": -0.078,
+     "head/head-back-scale-depth-decr|head-back-scale-depth-incr": -0.115,
+     "nose/nose-flaring-decr|nose-flaring-incr": 0.204,
+     "eyes/l-eye-scale-decr|l-eye-scale-incr": -0.311,
+     "eyes/r-eye-scale-decr|r-eye-scale-incr": -0.311,
+     "head/head-scale-vert-decr|head-scale-vert-incr": 0.9,
+     "neck/neck-scale-vert-decr|neck-scale-vert-incr": 1.0,
+     "head/head-scale-horiz-decr|head-scale-horiz-incr": -0.6,
+     "chin/chin-jaw-drop-decr|chin-jaw-drop-incr": 0.8
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_dai_rong",
+      "color": "#1b1a18",
+      "hem": "calf",
+      "sleeve": "long",
+      "buttons": false
+     },
+     "trousers": {
+      "length": "none"
+     }
+    },
+    "fx": {
+     "skin_tint": [
+      0.42,
+      0.42,
+      0.44
+     ],
+     "eye": "black"
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D13.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  },
+  {
+   "cast_id": "D14",
+   "actor_id": "D14",
+   "name": "Quỷ dân gian (hư cấu)",
+   "group": "D",
+   "sex": "M",
+   "age": 45,
+   "height_m": 1.85,
+   "build": "stocky",
+   "role": "quỷ hư cấu, không mô phỏng tín ngưỡng thật",
+   "persona": "hung, xảo",
+   "legacy_film_id": false,
+   "spec_locked": false,
+   "voice": {
+    "engine": "vieneu",
+    "preset": "Quang Sơn",
+    "pitch_semitones": -4.0,
+    "post": "ghost_whisper_reverb",
+    "seed": 2933041
+   },
+   "hq": {
+    "macro": {
+     "gender": 1.0,
+     "age": 0.6538,
+     "muscle": 0.6,
+     "weight": 0.62,
+     "height": 1.0,
+     "proportions": 0.5
+    },
+    "skin": "middleage_asian_male",
+    "eyes": "high-poly",
+    "eye_mat": "brown",
+    "eyebrows": "eyebrow009",
+    "eyelashes": "eyelashes01",
+    "modifiers": {
+     "head/head-invertedtriangular": 0.657,
+     "nose/nose-hump-decr|nose-hump-incr": -0.221,
+     "head/head-scale-vert-decr|head-scale-vert-incr": -0.374,
+     "head/head-fat-decr|head-fat-incr": -0.236,
+     "nose/nose-volume-decr|nose-volume-incr": -0.242,
+     "ears/l-ear-trans-down|l-ear-trans-up": 0.118,
+     "ears/r-ear-trans-down|r-ear-trans-up": 0.118,
+     "chin/chin-prominent-decr|chin-prominent-incr": 0.056,
+     "mouth/mouth-scale-depth-decr|mouth-scale-depth-incr": 0.076,
+     "ears/l-ear-scale-depth-decr|l-ear-scale-depth-incr": -0.6,
+     "ears/r-ear-scale-depth-decr|r-ear-scale-depth-incr": -0.6,
+     "chin/chin-cleft-decr|chin-cleft-incr": -0.053,
+     "chin/chin-height-decr|chin-height-incr": -0.114,
+     "nose/nose-curve-concave|nose-curve-convex": 0.081,
+     "head/head-trans-backward|head-trans-forward": 0.13,
+     "eyebrows/eyebrows-angle-down|eyebrows-angle-up": 0.326,
+     "eyebrows/eyebrows-trans-backward|eyebrows-trans-forward": 0.474,
+     "mouth/mouth-philtrum-volume-decr|mouth-philtrum-volume-incr": -0.195,
+     "eyebrows/eyebrows-trans-down|eyebrows-trans-up": -0.101
+    },
+    "outfit": {
+     "shirt": {
+      "style": "ao_ba_ba",
+      "color": "#2a1210",
+      "hem": "hip",
+      "sleeve": "short",
+      "buttons": true
+     },
+     "trousers": {
+      "color": "#1a0e0c",
+      "length": "knee"
+     }
+    },
+    "fx": {
+     "skin_tint": [
+      0.4,
+      0.08,
+      0.06
+     ],
+     "eye": "black",
+     "horns": true
+    }
+   },
+   "variants": {
+    "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
+    "hq": "$STUDIO_ASSETS/actors/D14.blend"
+   },
+   "status": "PLANNED",
+   "qa": {},
+   "history": []
+  }
+ ]
+}

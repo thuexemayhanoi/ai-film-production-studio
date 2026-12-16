@@ -13,6 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("actor"); ap.add_argument("--out", required=True)
 ap.add_argument("--samples", type=int, default=64); ap.add_argument("--res", default="960x540")
 ap.add_argument("--only", default="")
+ap.add_argument("--shots", default="", help="danh sách tên shot chính xác, phẩy (vd. face_neutral,body_day)")
 a = ap.parse_args([x for x in __import__("sys").argv[1:]])
 ASSETS = pathlib.Path(os.environ.get("STUDIO_ASSETS", "/opt/studio_assets"))
 OUT = pathlib.Path(a.out); OUT.mkdir(parents=True, exist_ok=True)
@@ -64,10 +65,11 @@ EXPR = {
     "viseme_aa": {"viseme_aa": 1.0}, "viseme_PP": {"viseme_PP": 1.0}, "viseme_O": {"viseme_O": 1.0},
 }
 FACE_KEYS = [k for k in kb if k.name[:1].islower() or k.name.startswith("viseme")]
+BASE = {k.name: k.value for k in FACE_KEYS}  # giá trị nướng sẵn (vd. ma không mặt nhắm mắt) được giữ
 
 
 def set_expr(d):
-    for k in FACE_KEYS: k.value = 0
+    for k in FACE_KEYS: k.value = BASE.get(k.name, 0)
     for k, v in d.items():
         if k in kb: kb[k].value = v
 
@@ -96,6 +98,7 @@ def rig_face():
 
 def shot(name, cam_loc, at, lens, fstop=None, focus=None):
     if a.only and a.only not in name: return
+    if a.shots and name not in a.shots.split(","): return
     cam.location = cam_loc; look(cam, at); cam.data.lens = lens
     cam.data.dof.use_dof = fstop is not None
     if fstop: cam.data.dof.aperture_fstop = fstop; cam.data.dof.focus_distance = focus or (Vector(at) - Vector(cam_loc)).length
@@ -108,9 +111,11 @@ rig_face()
 for nm, ex in EXPR.items():
     set_expr(ex); shot(f"face_{nm}", face_cam, face_at, 85, 2.8)
 set_expr(EXPR["neutral"])
-rig_day(); shot("body_day", Vector((-0.9, -4.3, 1.0)), Vector((0, 0, 0.85)), 45)
-shot("body_chest", Vector((-0.35, -1.5, 1.2)), Vector((0, 0, 1.1)), 70)
-shot("body_side", Vector((-3.6, -1.6, 1.15)), Vector((0, 0, 1.05)), 60)
-shot("body_back", Vector((0.8, 3.8, 1.2)), Vector((0, 0, 1.0)), 50)
-rig_night(); shot("body_night", Vector((-0.9, -4.3, 1.0)), Vector((0, 0, 0.85)), 45)
+K = max(0.55, eye.z / 1.50)  # khung toàn thân theo chiều cao (trẻ em, thực thể cao 2 m)
+V = lambda x, y, z: Vector((x * K, y * K, z * K))
+rig_day(); shot("body_day", V(-0.9, -4.3, 1.0), V(0, 0, 0.85), 45)
+shot("body_chest", V(-0.35, -1.5, 1.2), V(0, 0, 1.1), 70)
+shot("body_side", V(-3.6, -1.6, 1.15), V(0, 0, 1.05), 60)
+shot("body_back", V(0.8, 3.8, 1.2), V(0, 0, 1.0), 50)
+rig_night(); shot("body_night", V(-0.9, -4.3, 1.0), V(0, 0, 0.85), 45)
 set_expr(EXPR["fear"]); shot("face_night_fear", face_cam, face_at, 85, 2.8)
