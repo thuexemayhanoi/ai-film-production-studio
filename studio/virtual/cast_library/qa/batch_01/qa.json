@@ -1,0 +1,233 @@
+{
+ "batch": "batch_01",
+ "when": "2026-12-16 18:59",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A01": 84.2,
+  "A02": 83.5,
+  "A03": 85.1,
+  "A04": 81.5,
+  "A05": 76.8
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "4026b300948b",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt dùng chung base mesh với cả lô: mũi, môi, mắt gần như y hệt A03/A04",
+     "Da mịn như sáp, thiếu lỗ chân lông và subsurface, vùng má/trán bóng nhựa",
+     "Râu lún phún là texture phẳng, ranh giới ở cằm/quai hàm cứng",
+     "Tóc vuốt ngược dạng hair-card bết thành khối như mũ, mai tóc cắt gọn nhân tạo, đỉnh đầu có viền sáng răng cưa",
+     "Biểu cảm sợ hãi: lông mày cau xuống như đang giận thay vì nhướng lên, chỉ mắt trợn và môi hé",
+     "Khẩu hình 'a': chỉ thấy 2 răng cửa trên rời rạc, không có răng dưới và lưỡi, khoang miệng hồng phẳng",
+     "Ảnh đêm: răng bị tối xanh, mất sáng trong khoang miệng",
+     "Áo cúc giữa vai phồng, cổ khoét tròn rộng như áo nữ, ngực áo có gồ như núm",
+     "Toàn thân A-pose cứng, ngón tay xòe như vuốt, vai nhô vuông",
+     "Dáng slim đạt, nhưng gương mặt tròn non nên trông dưới 24 tuổi"
+    ],
+    "fixes": [
+     "Tạo shape key/sculpt riêng cho xương gò má, mũi, hàm để tách khỏi base chung",
+     "Bổ sung skin pore normal, roughness map biến thiên, tăng SSS radius vùng tai/mũi",
+     "Làm râu bằng particle hair ngắn thay texture",
+     "Dùng particle/curve hair rời sợi, thêm flyaway và mai tóc tự nhiên",
+     "Rig lông mày fear: inner brow raise + upper lid raise, kéo môi ngang (lip stretch)",
+     "Thêm răng dưới, lưỡi, ambient occlusion trong miệng; hiệu chỉnh vật liệu răng ban đêm",
+     "Thay áo bằng sơ mi nam cổ bẻ hoặc áo phông, bỏ chi tiết ngực",
+     "Đặt tư thế nghỉ thả tay, ngón tay cong tự nhiên"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A02",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Sai tuổi: mặt tròn bầu, không râu, tóc nấm nên trông như học sinh 14-16 tuổi, không ra sinh viên 21",
+     "Hồ sơ dáng athletic nhưng thân mềm, vai tròn, tay mảnh, không thấy cơ bắp",
+     "Tóc nấm dày cục như mũ bảo hiểm, mái cắt răng cưa sắc cạnh, có đường rẽ ngôi giữa cứng",
+     "Mặt cùng khuôn với cả lô, khác biệt chủ yếu do tóc",
+     "Da sáp, má hồng phẳng",
+     "Fear và viseme y hệt các diễn viên khác: 2 răng trên, không lưỡi",
+     "Giày thể thao họa tiết cam loang lổ trông như lỗi texture",
+     "Áo ngắn tay vai phồng, ngực áo nổi gồ, cổ rộng kiểu nữ"
+    ],
+    "fixes": [
+     "Kéo dài mặt, làm rõ xương hàm, thêm chút râu mép để lên tuổi 21",
+     "Tăng khối vai, ngực, bắp tay cho đúng athletic",
+     "Làm lại tóc bằng curve hair, mái lòa xòa mềm hơn, bỏ ngôi giữa cứng",
+     "Thay giày bằng dép tổ ong hoặc giày vải trơn",
+     "Dùng áo phông/sơ mi nam vừa người"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A03",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Hồ sơ dáng stocky nhưng body gần như giống hệt A01/A02, không hề to bè",
+     "Thợ xây 27 tuổi mà da trắng hồng, mịn, không rám nắng, không sẹo, không thô ráp",
+     "Đỉnh tóc có đốm trắng lốm đốm như artifact render/ánh sáng sai trên hair card",
+     "Râu quai nón tốt hơn A01 nhưng vẫn là texture phẳng",
+     "Lông mày fear nhướng khá hơn nhưng mặt vẫn đơ, không nhăn trán",
+     "Khẩu hình 'a' lỗi chung: thiếu răng dưới và lưỡi",
+     "Áo vai phồng kiểu nữ, quần ống lửng, giày cam lòe loẹt không hợp thợ xây"
+    ],
+    "fixes": [
+     "Tăng cân nặng, bụng, cổ dày, vai rộng, tay thô để đúng stocky",
+     "Thêm tan da, đốm nắng, nếp nhăn mắt, bàn tay chai sạn",
+     "Sửa vật liệu tóc: giảm specular, kiểm tra normal hair card đỉnh đầu",
+     "Trang phục áo ba lỗ/áo lao động sờn, bám vữa, dép nhựa hoặc ủng"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A04",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Mặt không râu, nét mềm, tóc vuốt ngược bóng khiến nhân vật trông nữ tính, giới tính mơ hồ",
+     "Tóc nâu vuốt bết với các vệt specular trắng như kem/dầu mỡ, viền tóc có quầng mờ trắng giả",
+     "Tóc mai thẳng đuột che tai như tấm phẳng",
+     "Mặt cùng khuôn với A01/A03",
+     "Fear: lông mày cau xuống, sai cơ",
+     "Viseme lỗi chung",
+     "Áo dài tay màu be vai phồng có gồ ngực rõ ở ảnh nghiêng, không hợp nam 19 tuổi chạy xe ôm",
+     "Hình ảnh không ăn khớp nghề phụ quán, xe ôm: quá sạch sẽ, không cháy nắng"
+    ],
+    "fixes": [
+     "Làm nét nam hơn: hàm vuông, yết hầu, lông mày dày, chút ria non",
+     "Thay kiểu tóc ngắn rối/undercut, giảm specular, bỏ halo",
+     "Áo phông nhàu, áo khoác gió, dép lê; da rám nắng cánh tay",
+     "Sửa shape key fear như A01"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A05",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc không nhất quán: ảnh mặt chính diện là tóc ngắn ôm sọ như mũ, ảnh nghiêng lại có đuôi ngựa dài",
+     "Chân tóc trán lởm chởm, ranh giới hair card thấy rõ, mặt 3/4 tóc như tấm dán",
+     "Áo vải mỏng lộ núm ngực rõ, không phù hợp nhân vật con gái chăm mẹ ở quê và gây mất tập trung",
+     "Mặt trắng bệch, môi nhạt, da sáp; mắt kẻ viền đậm trông như búp bê",
+     "Fear: răng lộ cả hàm nhưng cơ mặt không co, lông mày gần như không đổi",
+     "Viseme: khoang miệng rỗng, chỉ 2 răng trên",
+     "Mặt đêm: mắt tối hõm, răng xanh đen, ít nhiều tạo hiệu ứng ma nhưng do lỗi chứ không chủ ý",
+     "Bàn chân trần và tay cứng, ngón xòe"
+    ],
+    "fixes": [
+     "Thống nhất kiểu tóc: buộc đuôi ngựa thấy được từ chính diện (tóc vén, cột thấp), thêm tóc con",
+     "Thêm áo lót hoặc vải dày hơn, áo bà ba/áo phông rộng",
+     "Tăng SSS và màu môi, giảm viền mắt, thêm tàn nhang/khuyết điểm nhẹ",
+     "Sculpt fear đúng: nhướng mày trong, căng môi ngang, cổ căng",
+     "Nếu dùng làm ma: thiết kế riêng phiên bản tái nhợt có chủ đích thay vì dựa vào lỗi chiếu sáng"
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mesh đầu và một body, chỉ thay tóc/râu/áo nên gương mặt gần như sinh đôi; hồ sơ thể hình (athletic, stocky) không được thể hiện. Vật liệu da sáp, thiếu chi tiết lỗ chân lông, SSS yếu, nằm mức CG game khoảng 2012-2015. Shape key fear và viseme 'a' giống hệt nhau cho mọi người, fear sai cơ (cau mày), khoang miệng thiếu răng dưới và lưỡi. Một mẫu áo vai phồng kiểu nữ có lộ gồ ngực áp cho cả nam lẫn nữ. Tất cả đứng A-pose với ngón tay xòe như vuốt. Ánh sáng đêm đèn dầu có hướng tốt nhưng làm răng chuyển xanh đen và đổ bóng mũi quá gắt. Hiện chưa đạt ngưỡng 7 cho phim YouTube chất lượng cao.",
+  "faces_too_similar": [
+   [
+    "A01",
+    "A03"
+   ],
+   [
+    "A01",
+    "A04"
+   ],
+   [
+    "A03",
+    "A04"
+   ],
+   [
+    "A01",
+    "A02"
+   ],
+   [
+    "A02",
+    "A04"
+   ],
+   [
+    "A02",
+    "A03"
+   ],
+   [
+    "A04",
+    "A05"
+   ]
+  ]
+ }
+}
