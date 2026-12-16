@@ -1,0 +1,43 @@
+{
+ "schema": "studio.edl/1",
+ "edit_id": "HQ_A_30s",
+ "film_id": "BAIDAU_A60",
+ "fps": 24,
+ "frames": [
+  0,
+  720
+ ],
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "pix_fmt": "yuv420p",
+  "color": "bt709",
+  "audio_rate": 48000,
+  "lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "subtitles": [
+  {
+   "start_f": 470,
+   "end_f": 519,
+   "line_id": "A05_L01",
+   "text": "Mẹ ngồi đâu đấy ạ?"
+  },
+  {
+   "start_f": 592,
+   "end_f": 654,
+   "line_id": "A06_L01",
+   "text": "Mai ơi, ra đỡ mẹ với!"
+  }
+ ],
+ "source": {
+  "film_dir": "runs/VS04b-film-a60",
+  "frames": [
+   408,
+   1128
+  ],
+  "render": "1600x900",
+  "upscale": "1600x900 -> 1920x1080 lanczos"
+ }
+}

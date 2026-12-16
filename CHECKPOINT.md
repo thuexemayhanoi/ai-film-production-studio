@@ -64,4 +64,4 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 ## Tiếp tục
 - Lô chạy nền: `/opt/hqwork/cast/run_all.sh` (bỏ lô đã có `qa.json`), log `/opt/hqwork/cast/batchNN.log`, tiến độ `/opt/hqwork/cast/progress.txt`. Luôn chạy `chrt -i 0` VÀ `echo 19 > /proc/$$/autogroup` (Linux autogroup chia CPU theo phiên trước khi xét nice/SCHED_IDLE; thiếu bước này phim HQ chậm một nửa).
 - Sau lô 10: chạy lại lô 1–3 với mẫu cuối (đổi tên thư mục cũ thành `_rN`), `gen_docs.py`, commit.
-- Phim HQ (CP07-V3): `/opt/hqwork/run_final.sh` → `/opt/hqwork/final900` (1600×900, sẽ upscale lên 1080p, phải ghi rõ), có tiếp tục khung đã render. Xong thì `hq_assemble.py --frames /opt/hqwork/final900 --from 408 --to 1128 --film-dir runs/VS04b-film-a60`.
+- Phim HQ (CP07-V3) **ĐÃ XONG**: 720 khung `/opt/hqwork/final900` → clip `/opt/hqwork/clip/HQ_A_30s.mp4` (ngoài Git). QA kỹ thuật PASS (−13,9 LUFS, −1,7 dBTP, BT.709, 720 khung). Đây là upscale 1600×900→1080p, không phải gốc 1080p. Vision 13 hạng mục: 4–6, 5 hạng mục null → **chưa đạt mục tiêu V3** (xem `runs/CP07-V3-hq/README.md`). Không sản xuất 400 phim khi chưa có Tổng Thống duyệt.

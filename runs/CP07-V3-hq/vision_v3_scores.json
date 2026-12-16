@@ -1,0 +1,80 @@
+{
+ "scores": {
+  "kien_truc": {
+   "score": 6,
+   "ly_do": "Tường gạch trát bong, vách ván và cột gỗ trong bản Cycles có chất liệu thuyết phục hơn hẳn Three.js, nhưng không gian lặp lại, thiếu chiều sâu và chi tiết kết cấu như mái, xà hay khung cửa."
+  },
+  "cay_coi": {
+   "score": null,
+   "ly_do": "Không khung hình nào có cây cối hay ngoại cảnh nên không thể đánh giá."
+  },
+  "dao_cu": {
+   "score": 5,
+   "ly_do": "Chỉ có kệ gỗ, ghế, giường/phản và một vật như đèn mờ; đạo cụ thưa, hình khối đơn giản, thiếu chi tiết đời sống tạo không khí nhà cũ."
+  },
+  "khuon_mat": {
+   "score": 6,
+   "ly_do": "Mặt có tỉ lệ ổn và da mịn, nhưng trông như nhựa CG; mống mắt đỏ nâu thiếu tự nhiên, khuôn mặt MAI và ME khác biệt chưa rõ ngoài màu da và nếp nhăn nhẹ."
+  },
+  "than_hinh_trang_phuc": {
+   "score": 5,
+   "ly_do": "Áo bà ba cài cúc và quần đen đúng tinh thần, nhưng vải cứng như vỏ không nếp gấp, ngực lộ hình qua áo gây phản cảm, tay buông thẳng kiểu A-pose."
+  },
+  "bieu_cam": {
+   "score": 5,
+   "ly_do": "Fear và night_fear đọc được, còn sad và angry gần như giống neutral; miệng khi há chỉ là khe đen thô, lông mày và vùng mắt di chuyển rất ít."
+  },
+  "chuyen_dong": {
+   "score": null,
+   "ly_do": "Ảnh tĩnh không cho thấy chuyển động; chỉ thấy tư thế khá cứng, tay buông thẳng ở nhiều khung."
+  },
+  "khau_hinh_tieng_viet": {
+   "score": null,
+   "ly_do": "Có viseme aa/O/PP nhưng không thể kiểm tra độ khớp với thoại TTS qua ảnh tĩnh, và khung 30 giây không có cận cảnh đang nói."
+  },
+  "anh_sang": {
+   "score": 6,
+   "ly_do": "Ánh sáng ấm từ nguồn thực tế, đổ bóng và falloff có chất điện ảnh, nhưng vùng tối bị bóp đen nặng: các khung 5–6 và 10 gần như không đọc được, còn cận mặt khung 7 bị đánh phẳng."
+  },
+  "hieu_ung_kinh_di": {
+   "score": 4,
+   "ly_do": "Không khí u tối có gợi tò mò, nhưng 12 khung chỉ là một người đứng quay lưng hoặc nhìn thẳng; không có yếu tố đe dọa, hiện tượng lạ hay nhịp dọa."
+  },
+  "may_quay": {
+   "score": 4,
+   "ly_do": "Lạm dụng góc sau gáy, cột tiền cảnh che mất nửa khung, nhiều khung tối không rõ chủ thể; thiếu đa dạng cỡ cảnh và thiếu chủ đích dẫn mắt."
+  },
+  "am_thanh": {
+   "score": null,
+   "ly_do": "Thông số −13,9 LUFS và −1,7 dBTP hợp chuẩn phát online, nhưng không nghe được chất giọng TTS, độ hòa trộn nền và SFX, cũng như cảm giác không gian."
+  },
+  "lien_tuc": {
+   "score": 4,
+   "ly_do": "Màu áo nhảy giữa các cảnh: đen ở khung 1–6, xám sáng ở khung 7–9, lưng tối nhưng tay áo trắng ở khung 10–12, trong khi bảng tham chiếu là áo xanh; độ phơi sáng cũng giật giữa các shot."
+  }
+ },
+ "loi_lon_nhat": [
+  "Phơi sáng quá tối, bóp đen khiến nhiều khung không đọc được chủ thể hay hành động",
+  "Trang phục không liên tục về màu và chất giữa các shot, mâu thuẫn với bảng tham chiếu nhân vật",
+  "Thiếu hẳn khoảnh khắc kinh dị cụ thể; máy quay lặp lại góc sau gáy và bị cột che",
+  "Biểu cảm yếu: sad và angry gần như neutral, miệng chỉ là khe đen thô; vải áo cứng và lộ ngực"
+ ],
+ "sua_uu_tien": [
+  "Nâng exposure hoặc thêm đèn rim và fill mờ để giữ chi tiết vùng tối, đồng thời khóa một LUT và độ phơi sáng chung cho mọi shot",
+  "Khóa material trang phục thống nhất (áo xanh đậm theo tham chiếu), thêm lớp lót hoặc độ dày vải và cloth sim nhẹ cho nếp gấp",
+  "Viết lại shot list có beat dọa rõ ràng (bóng lạ, ME xuất hiện sau lưng, cận mặt fear), đa dạng cỡ cảnh và tránh để tiền cảnh che chủ thể"
+ ],
+ "_meta": {
+  "judge": "Claude Vision (tools/claude_api.py, claude-opus-5-5, effort medium)",
+  "cost_usd": 0.093,
+  "inputs": [
+   "clip_frames 12 khung (HQ_A_30s.mp4, ngoài Git)",
+   "ba_A04_470.jpg",
+   "ba_day_700.jpg",
+   "faces_MAI.jpg",
+   "body_MAI_ME.jpg"
+  ],
+  "clip": "1600x900 Cycles 6 spp -> upscale 1920x1080 (KHÔNG phải render gốc 1080p)",
+  "date": "2026-12-16"
+ }
+}
