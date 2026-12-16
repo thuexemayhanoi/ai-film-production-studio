@@ -6089,39 +6089,40 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 17:51",
+    "when": "2026-12-16 20:10",
     "scores": {
      "khuon_mat": 5,
      "hinh_the": 4,
      "da_vat_lieu": 5,
      "mat": 5,
-     "toc": 3,
-     "trang_phuc": 4,
+     "toc": 4,
+     "trang_phuc": 5,
      "bieu_cam": 5,
-     "khau_hinh": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 4
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Mặt trông khoảng 22-28 tuổi, không ra 38 tuổi phong sương; da mịn, thiếu nếp nhăn và cháy nắng của người đánh cá sông",
-     "Da hơi nhựa/sáp, thiếu lỗ chân lông và phản xạ dưới da, má và cằm láng đều",
-     "Nón lá quá to so với đầu, đội cao như đặt hờ, không có quai, vành không có độ dày nan lá; ở face_34 tóc gáy bị cắt phẳng thành mảng đen",
-     "Áo có lỗ thủng/mesh rách bất thường ở cổ áo bên phải (body_day, body_night), vai áo phồng cứng như khối",
-     "Dáng mảnh, vai hẹp, không ra athletic của người kéo lưới; tay buông A-pose cứng, ngón tay co đều",
-     "Biểu cảm sợ: chỉ mở mắt và nhe răng hàm trên, trán và lông mày gần như không chuyển động, giống cười gượng hơn là sợ",
-     "Khẩu hình 'a': lưỡi hồng quá bão hòa nhô lên sát răng, khoang miệng đen phẳng, hàm dưới mở ít",
-     "Râu lún phún dạng texture vẽ phẳng, không có độ nổi"
+     "Mặt trông khoảng 20-25 tuổi, không ra 38 tuổi phong sương của người đánh cá sông; da mặt quá sáng và mịn, thiếu sạm nắng",
+     "Dáng không athletic: vai hẹp, tay gầy, thân như mẫu mặc định",
+     "Nón lá là hình nón trơn với vân tròn đồng tâm quá đều (procedural), không có gân lá, vành nón mỏng như giấy, không có quai",
+     "Khẩu hình 'a' chỉ lộ 2 răng cửa trên, không thấy hàm răng đầy đủ, khoang miệng hồng nhựa",
+     "Biểu cảm sợ hãi: mắt mở to tròn, lòng trắng lộ đều quanh tròng, trông như búp bê; miệng nhe răng cứng",
+     "Cổ áo trong cận cảnh là một vòng dày như phao, không giống vải",
+     "Bàn tay co cứng kiểu vuốt, ngón đều nhau",
+     "Da hơi sáp/nhựa ở má và trán, râu lún phún là texture dán phẳng"
     ],
     "fixes": [
-     "Tăng tuổi: thêm nếp nhăn trán, chân chim, rãnh mũi má sâu; da sạm, cháy nắng, đốm sắc tố, môi khô nứt",
-     "Thêm SSS hợp lý, bump/normal lỗ chân lông, roughness map khác nhau cho trán, mũi, má",
-     "Hạ nón ôm đầu, thêm quai, mô phỏng nan lá; làm tóc bằng hair curves thay vì mesh phẳng",
-     "Sửa lỗ thủng cổ áo, cho vải bạc màu, ướt, sờn, dính bùn; xắn tay áo",
-     "Tăng cơ vai, cẳng tay và bắp chân; sửa ngón tay ở tư thế nghỉ tự nhiên",
-     "Thêm shape key nhướng mày trong, căng cơ cổ (platysma), lỗ mũi phồng cho biểu cảm sợ"
+     "Tăng tuổi: thêm nếp nhăn đuôi mắt, rãnh mũi-má, da sạm nâu, đốm nắng; giảm độ trắng albedo",
+     "Tăng morph cơ vai/ngực/cẳng tay cho dáng athletic",
+     "Làm lại nón lá: gân nan tre, lớp lá xếp chồng, vành dày, quai, độ mòn bẩn",
+     "Thêm hàm răng đầy đủ trên/dưới, lưỡi có SSS, giảm độ hồng bão hòa",
+     "Giảm blendshape mở mắt khi sợ ~30%, thêm nhíu mày trong, căng cơ cổ",
+     "Sửa geometry cổ áo, thêm nếp nhăn và độ dày vải thật",
+     "Thêm pose tay thả lỏng tự nhiên"
     ],
     "fails": [
      "khuon_mat",
@@ -6152,6 +6153,18 @@
     ],
     [
      "2026-12-16 17:51",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 19:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 20:01",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 20:10",
      "QA_FAILED"
     ]
    ]
@@ -6267,38 +6280,39 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 17:51",
+    "when": "2026-12-16 20:10",
     "scores": {
-     "khuon_mat": 4,
+     "khuon_mat": 6,
      "hinh_the": 5,
-     "da_vat_lieu": 5,
-     "mat": 1,
-     "toc": 4,
-     "trang_phuc": 5,
-     "bieu_cam": 3,
-     "khau_hinh": 5,
+     "da_vat_lieu": 6,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 6,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 5,
+     "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 4
+     "kha_nang_kinh_di": 6
     },
     "defects": [
-     "Nón lá đội quá thấp, che hoàn toàn mắt trong cả 4 ô mặt và face_34; không thể nghiệm thu mắt và biểu cảm sợ",
-     "Mặt tròn bầu, má phúng phính kiểu trẻ con; chỉ có nếp nhăn khóe miệng một bên nên trông lệch, chưa ra 52 tuổi",
-     "Da phẳng, nhạt, thiếu sạm nắng của người lái đò",
-     "Biểu cảm sợ chỉ thấy miệng nhe răng; nửa mặt dưới trông như nhăn nhó khó chịu",
-     "Tóc đuôi ngựa ở body_side trông như khối mesh dài, cứng, ít sợi; phần mái bị nón che hết",
-     "Trang phục: áo nâu dài tay tạm ổn kiểu bà ba, nhưng đi giày da kín không hợp người lái đò (nên chân trần hoặc dép); quần đen sạch sẽ, không nhàu, không ướt",
-     "Áo bó ở ngực, vạt dưới cắt răng cưa như lỗi mesh; vai phồng cứng",
-     "Tay buông cứng, ngón tay xòe đều"
+     "Tuổi khá khớp (nếp nhăn má, rãnh mũi-má), nhưng lông mày là nét kẻ mảnh sắc như vẽ chì, mất tự nhiên",
+     "Mặt có nét hơi nam tính, cằm và hàm vuông; khó nhận ra là phụ nữ khi đội nón",
+     "Tóc đuôi ngựa nhìn nghiêng là khối card cứng, dày bết, không có sợi rời",
+     "Khẩu hình 'a' chỉ 2 răng cửa, khoang miệng trống",
+     "Biểu cảm sợ: mắt trợn tròn kiểu búp bê, miệng nhe răng như cười gượng",
+     "Nón lá trơn procedural, không quai",
+     "Người lái đò lại đi giày thể thao đen hiện đại, không hợp bối cảnh bến sông",
+     "Cổ áo dày như vòng nhựa trong cận cảnh"
     ],
     "fixes": [
-     "Đẩy nón lên cao hoặc nghiêng ra sau để lộ mắt; quay lại toàn bộ ô mặt",
-     "Gọt gầy má, thêm nếp nhăn đối xứng, da chảy xệ nhẹ ở cằm và cổ, đốm nắng",
-     "Làm tóc búi thấp hoặc kẹp tóc bằng hair curves, có tóc bạc lẫn",
-     "Đổi sang bà ba nâu bạc màu, quần đen xắn ống, chân trần hoặc dép tổ ong; thêm khăn rằn",
-     "Thêm shape key mắt và mày cho biểu cảm sợ"
+     "Thay lông mày bằng hair card/texture lông mày mềm, thưa, có màu muối tiêu",
+     "Làm mềm đường hàm, thêm môi đầy hơn, tóc mai lộ ra dưới nón để rõ giới",
+     "Làm lại búi/đuôi tóc bằng particle hair, thêm tóc bạc lẫn và sợi rối",
+     "Thêm hàm răng, có thể răng ố/thiếu cho nhân vật lao động",
+     "Đổi giày thành dép tổ ong/chân trần",
+     "Thêm khăn rằn hoặc áo bà ba sờn bạc cho đúng nghề"
     ],
     "fails": [
      "khuon_mat",
@@ -6329,6 +6343,18 @@
     ],
     [
      "2026-12-16 17:51",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 19:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 20:03",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 20:10",
      "QA_FAILED"
     ]
    ]
@@ -6454,16 +6480,16 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 17:51",
+    "when": "2026-12-16 20:10",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 4,
      "da_vat_lieu": 5,
      "mat": 5,
-     "toc": 3,
-     "trang_phuc": 4,
+     "toc": 4,
+     "trang_phuc": 5,
      "bieu_cam": 5,
-     "khau_hinh": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 6,
@@ -6471,19 +6497,22 @@
      "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Gần như trùng khớp hoàn toàn với C05: cùng mặt, cùng nón, cùng áo có lỗ rách cổ; chỉ khác quần dài hơn và thêm vài nếp nhăn má",
-     "Mặt trông khoảng 25-30 tuổi, sai lệch lớn với 47 tuổi; không có dấu hiệu lao động ruộng đồng như da sạm, tay chai",
-     "Nón lá quá lớn, đặt hờ, không có quai; tóc dạng mảng cắt phẳng ở face_34",
-     "Lỗ thủng/lỗi mesh ở cổ áo phải; ống quần có mảng răng cưa ở mắt cá",
-     "Thân hình mảnh, không ra athletic; tay A-pose cứng",
-     "Da sáng, mịn, nhựa; râu là texture phẳng",
-     "Biểu cảm sợ và khẩu hình 'a' giống hệt C05"
+     "Mặt gần như cùng base với C05 (cùng mũi, mắt, râu), chỉ phình má; nhìn như anh em sinh đôi",
+     "Không ra 47 tuổi, da quá mịn và sáng cho nông dân dãi nắng",
+     "Mặt bầu tròn, khối đầu to so với thân, dáng không athletic",
+     "Đốm đen lạ ở cằm trong khung viseme (lỗi texture/râu)",
+     "Trang phục y hệt C05 (áo cộc nâu xám, quần lửng), không phân biệt nhân vật",
+     "Quần lửng mép dưới lởm chởm như lỗi mesh ở bắp chân",
+     "Khẩu hình 'a' chỉ 2 răng cửa",
+     "Biểu cảm sợ trông như cau có hơn sợ hãi",
+     "Tay cứng, co như vuốt"
     ],
     "fixes": [
-     "Thay mesh mặt riêng: gò má cao, hốc mắt sâu, mặt dài hơn; thêm nếp nhăn sâu, da nâu sạm",
-     "Đổi trang phục: áo bà ba vải thô màu khác, quần xắn gối dính bùn, khăn quấn cổ",
-     "Hạ nón và thêm quai; sửa lỗ cổ áo và viền ống quần",
-     "Tăng khối cơ tay và vai; cho bàn tay to, chai, móng bẩn"
+     "Đổi base mặt: mũi to bè hơn, gò má cao, mắt một mí sâu, nếp nhăn trán sâu",
+     "Da sạm đen, nứt nẻ, bùn đất ở tay chân",
+     "Đổi trang phục: áo bà ba sờn, quần xắn ống, khăn rằn vắt vai",
+     "Sửa mép quần, xóa đốm ở cằm",
+     "Điều chỉnh blendshape sợ: nâng lông mày trong, không chau mày"
     ],
     "fails": [
      "khuon_mat",
@@ -6514,6 +6543,18 @@
     ],
     [
      "2026-12-16 17:51",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 19:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 20:05",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 20:10",
      "QA_FAILED"
     ]
    ]
@@ -6638,16 +6679,16 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 17:51",
+    "when": "2026-12-16 20:10",
     "scores": {
-     "khuon_mat": 4,
-     "hinh_the": 4,
+     "khuon_mat": 5,
+     "hinh_the": 5,
      "da_vat_lieu": 4,
      "mat": 5,
      "toc": 2,
-     "trang_phuc": 4,
+     "trang_phuc": 5,
      "bieu_cam": 5,
-     "khau_hinh": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 5,
@@ -6655,20 +6696,22 @@
      "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Tóc bạc là mảng hair card dán như mũ bảo hiểm, sọc trắng đen thô, viền cứng sát thái dương; ở face_34 thấy rõ các card chồng nhau, tóc giả rõ ràng",
-     "Lông mày đen đậm, vẽ nét như kẻ chì, mâu thuẫn với tóc và râu bạc ở tuổi 66",
-     "Da cam bão hòa quá mức, như sáp nến; chưa đủ nếp nhăn và chảy xệ cho 66 tuổi, trông khoảng 50",
-     "Râu bạc lún phún như phủ bột trắng viền cằm, không có độ sợi",
-     "Dáng không ra slim; áo đen phồng, vai khối cứng, cổ áo có mép rách lỗi mesh",
-     "Body_night: mặt và tóc tối, nhòe, thiếu điểm nhấn; trang phục đen chìm hẳn vào nền",
-     "Mesh mặt cùng base với C05, C07, C09"
+     "Tóc bạc là một khối vỏ mũ bảo hiểm với vân sọc vẽ, viền cắt sắc quanh mặt, hoàn toàn giả",
+     "Râu bạc là một dải lông xù bám quanh viền hàm như viền lông, không mọc từ da",
+     "Da màu cam bão hòa, trông như sơn, thiếu đốm đồi mồi và độ chảy xệ tuổi 66",
+     "Mặt có nét hơi nữ, chưa đủ già cho 66 tuổi",
+     "Lông mày vẽ nét mảnh bạc như dán",
+     "Trong cảnh đêm tóc thành khối đen bóng, mất hình",
+     "Quần áo đen toàn bộ mất chi tiết trong đêm, thân như bóng phẳng",
+     "Khẩu hình 'a' chỉ 2 răng cửa, sợ hãi mắt tròn búp bê"
     ],
     "fixes": [
-     "Làm lại tóc bằng hair curves: mỏng, thưa, hói đỉnh, bạc không đều",
-     "Đổi lông mày sang bạc, thưa, rủ xuống",
-     "Giảm saturation da, thêm đốm đồi mồi, nếp nhăn sâu, má hóp, da cổ nhão",
-     "Gầy hơn: xương đòn và gò má lộ; áo bà ba cũ màu nâu xám, sờn",
-     "Thêm rim light và đèn dầu gần mặt cho cảnh đêm"
+     "Làm lại tóc bằng hair particle thưa, bạc lốm đốm, hói đỉnh/trán cao hợp tuổi",
+     "Làm râu mọc từ da, ngắn lởm chởm, màu muối tiêu",
+     "Giảm saturation da, thêm đốm đồi mồi, da chảy xệ má/cằm, nhăn cổ",
+     "Lông mày rậm bạc dài lòa xòa (rất hợp kinh dị)",
+     "Áo bà ba nâu bạc màu, có vết bẩn đất, thêm chi tiết vải để không mất trong đêm",
+     "Có thể thêm răng ố/thiếu để tăng chất kinh dị"
     ],
     "fails": [
      "khuon_mat",
@@ -6699,6 +6742,18 @@
     ],
     [
      "2026-12-16 17:51",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 19:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 20:07",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 20:10",
      "QA_FAILED"
     ]
    ]
@@ -6823,37 +6878,38 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 17:51",
+    "when": "2026-12-16 20:10",
     "scores": {
      "khuon_mat": 5,
-     "hinh_the": 4,
-     "da_vat_lieu": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 5,
      "mat": 5,
-     "toc": 4,
+     "toc": 3,
      "trang_phuc": 3,
      "bieu_cam": 5,
-     "khau_hinh": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 4
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Không có đồng phục bảo vệ: sơ mi xanh và quần jean thời trang, không cầu vai, phù hiệu, dùi cui hay đèn pin; sai nghề",
-     "Dáng thon, không ra stocky (thiếu bụng, cổ to, vai dày)",
-     "Da trắng bệch, phẳng như nhựa; mặt trông 20-25 tuổi, không ra 35",
-     "Tóc mái rẽ ngôi dạng mesh khối bóng, mép tóc phía trên trán cắt cứng có lớp lông tơ giả",
-     "Mesh mặt cùng base với C05 và C07: mũi, miệng, cằm, răng giống hệt",
-     "Body_day có vết loang trắng ở ống quần jean gần đầu gối",
-     "Biểu cảm sợ và khẩu hình 'a' copy y hệt các diễn viên khác"
+     "Tóc là khối vỏ bóng chải ngược với mép sợi xòe như mảnh card, che tai xuyên qua tai",
+     "Mặt cùng họ với C05/C07 (mắt, mũi, râu giống), thiếu nhận diện riêng",
+     "Dáng không stocky: vai hẹp, bụng phẳng, tay mảnh",
+     "Trang phục hoàn toàn sai nghề: áo dài tay xanh rêu kiểu nông dân, không đồng phục bảo vệ, không thắt lưng, không đèn pin/bộ đàm",
+     "Da mặt quá trắng và mịn, hơi sáp",
+     "Khẩu hình 'a' chỉ 2 răng cửa, có đốm đen ở cằm",
+     "Biểu cảm sợ mắt tròn búp bê",
+     "Trong cận cảnh 3/4 da má có vết như sẹo/lỗi texture"
     ],
     "fixes": [
-     "Đổi sang đồng phục bảo vệ xanh/xám có phù hiệu, thắt lưng, đèn pin, mũ kê-pi",
-     "Tăng khối: bụng, cổ, vai, mặt bầu hơn, cằm đôi nhẹ",
-     "Da ngăm hơn, thêm quầng thâm mắt (thức đêm), lỗ chân lông, dầu nhờn vùng chữ T",
-     "Kiểu tóc húi cua ngắn bằng hair curves",
-     "Xóa vết loang trên quần"
+     "Làm lại tóc cắt ngắn húi cua bằng particle hair",
+     "Tăng khối lượng: cổ dày, vai rộng, bụng nhô",
+     "Đổi trang phục: đồng phục bảo vệ xanh/xám, cầu vai, phù hiệu, thắt lưng, mũ kê-pi, đèn pin",
+     "Đổi base mặt: hàm vuông, mặt rộng, mí mắt nặng kiểu thức đêm, quầng thâm",
+     "Sửa texture má/cằm"
     ],
     "fails": [
      "khuon_mat",
@@ -6884,6 +6940,18 @@
     ],
     [
      "2026-12-16 17:51",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 19:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 20:09",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 20:10",
      "QA_FAILED"
     ]
    ]
