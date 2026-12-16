@@ -758,6 +758,9 @@ def build_morph(aid, body, rig, spec):
     fat, bulk, thin = min(1.0, fat), min(1.0, bulk), min(1.0, thin)
     bm = spec.get("build_morph", {}); fat = bm.get("fat", fat); bulk = bm.get("bulk", bulk); thin = bm.get("thin", thin)
     if fat + bulk + thin < 0.05: return
+    male = m["gender"] >= 0.5
+    # nam gầy: thon eo/bụng nhưng giữ vai (Vision lô 3: A12 thon cả vai -> đọc thành nữ)
+    thin_prof = (lambda rz: gs(rz - 0.3, 0.22)) if male else (lambda rz: gs(rz - 0.45, 0.5))
     B = lambda n: rig.matrix_world @ rig.data.bones[n].head_local
     hip, neck, head, sp3 = B("upperleg01.L").z, B("neck01"), B("head"), B("spine03")
     cx = (B("upperleg01.L").x + B("upperleg01.R").x) / 2
@@ -795,7 +798,7 @@ def build_morph(aid, body, rig, spec):
         elif -0.25 < rz < 1.02 and abs(dx) < 0.26:
             # thân: eo/hông rộng, bụng nhô, vai rộng
             d.x += dx * (0.13 * fat * gs(rz - 0.32, 0.32) + 0.06 * fat * gs(rz + 0.05, 0.18)
-                         + 0.09 * bulk * gs(rz - 0.9, 0.16) - 0.08 * thin * gs(rz - 0.45, 0.5))
+                         + 0.09 * bulk * gs(rz - 0.9, 0.16) - 0.08 * thin * thin_prof(rz))
             if p.y < sy + 0.02:  # bụng (mặt trước)
                 d.y -= (0.075 * fat * gs(rz - 0.28, 0.2) + 0.02 * bulk * gs(rz - 0.75, 0.12)) * gs(dx / 0.15, 1.0)
             else:  # lưng: hơi dày khi béo
