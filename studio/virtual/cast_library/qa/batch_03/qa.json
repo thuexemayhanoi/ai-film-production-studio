@@ -1,0 +1,200 @@
+{
+ "batch": "batch_03",
+ "when": "2026-12-16 21:31",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A11": 101.9,
+  "A12": 101.5,
+  "A13": 114.5,
+  "A14": 112.5,
+  "A15": 94.5
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "e8c704eb62b0",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A11",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt phúng phính, hàm vuông khối, trông trẻ hơn 42 tuổi. Thiếu nếp nhăn trán và đuôi mắt của thợ mộc làm nắng.",
+     "Da sáp nhựa, đều màu, không có lỗ chân lông hay vết rám nắng. Da quá trắng so với nghề lao động ngoài trời.",
+     "Tóc như mũ bảo hiểm úp khối, mái lệch dày cứng. Đỉnh đầu có vệt sáng bết, không thấy sợi tóc rời.",
+     "Dáng không ra athletic: vai và ngực bị áo che phồng, tay mảnh, không thấy cơ bắp.",
+     "Áo xanh rộng phồng như phao, cổ áo dày cứng. Giày có họa tiết rằn ri lạc tông với bối cảnh nông thôn.",
+     "Khẩu hình 'a' chỉ lộ 2 răng cửa trên, không có răng dưới, lưỡi hay độ sâu khoang miệng. Môi tròn như búp bê.",
+     "Mắt sợ hãi: tròng xám, lòng trắng lộ tròn quanh mắt, trông như mắt thủy tinh.",
+     "Tay chữ A cứng, các ngón xòe đều nhau."
+    ],
+    "fixes": [
+     "Tăng tuổi bằng nếp nhăn trán, rãnh mũi má và chân chim. Làm hàm gọn hơn, thêm xương gò má.",
+     "Dùng texture da rám nắng có SSS, bản đồ roughness theo vùng và vết đồi mồi.",
+     "Thay tóc bằng hair curves cắt ngắn gọn kiểu thợ, có tóc con lòa xòa.",
+     "Tăng cơ vai, cẳng tay và cổ. Dùng áo sát người hơn hoặc áo ba lỗ bạc màu.",
+     "Thêm răng dưới, lưỡi và bóng tối trong khoang miệng. Iris nâu sẫm, có caustic và độ ẩm."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A12",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 2,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "SAI GIỚI TÍNH: cơ thể có ngực nữ thấy rõ ở góc nghiêng và chính diện. Mặt tròn mềm, nữ tính, không ra đàn ông 55 tuổi.",
+     "Ria mép là texture lem bẩn, loang lổ ra môi và cằm, trông như vết bùn hoặc nấm mốc. Khi há miệng, ria biến dạng theo môi.",
+     "Tóc lởm chởm, đỉnh đầu có các mảnh trắng nhiễu (artifact hair cards). Viền tóc mai cụt.",
+     "Đầu nhỏ so với thân. Dáng slim nhưng vai xuôi kiểu nữ.",
+     "Áo trắng dài tay có độ phồng như áo nữ, không ra áo cán bộ về hưu (sơ mi hoặc áo đại cán).",
+     "Mặt đêm: mắt lồi đục, mặt bị biến dạng méo.",
+     "Đầu gối và hông nhìn nghiêng không có khối nam."
+    ],
+    "fixes": [
+     "Đổi base mesh sang nam: bỏ ngực, mở rộng vai, làm cổ có yết hầu, hàm góc cạnh.",
+     "Làm lại ria bằng hair particles muối tiêu, tách khỏi vùng môi.",
+     "Tóc ngắn hoa râm chải lật kiểu cán bộ, xóa các mảnh artifact.",
+     "Thêm nếp nhăn sâu, da chảy và đồi mồi đúng tuổi 55. Mặc sơ mi kẻ hoặc áo bộ đội cũ."
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A13",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Mặt gần như trùng A14 (cùng base: mắt, mũi, miệng, khung hàm).",
+     "Da trắng bệch, sáp. Nếp nhăn rãnh mũi má chỉ có một bên, lệch.",
+     "Tóc bob khối nặng, đuôi tóc cắt thẳng như tấm, phần dưới có sợi lòa xòa giả.",
+     "Khẩu hình 'a' thiếu răng dưới và lưỡi. Miệng há tròn như búp bê.",
+     "Áo đỏ mận cổ phồng, vải dày cứng, không có nếp nhăn tự nhiên.",
+     "Tay xòe cứng."
+    ],
+    "fixes": [
+     "Thay đổi tỉ lệ mặt: mặt to tròn hơn, má xệ kiểu chủ tạp hóa, mũi khác hẳn A14.",
+     "Tóc búi thấp hoặc kẹp càng cua cho hợp nội trợ, có tóc con.",
+     "Bổ sung răng dưới, lưỡi và AO trong miệng. Thêm màu da hơi vàng, có vết nám."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A14",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 7
+    },
+    "defects": [
+     "Mặt trùng gần hoàn toàn với A13, chỉ khác tóc.",
+     "Tóc dài nhìn nghiêng dính thành một tấm thẳng sau lưng, không có độ rủ hay tách sợi. Đỉnh đầu bết.",
+     "Da sáp trắng bệch, nếp nhăn má lệch một bên.",
+     "Ban đêm áo xanh cổ vịt bị chuyển thành xanh rêu, lệch màu.",
+     "Khẩu hình thiếu răng dưới và lưỡi.",
+     "Tay cứng."
+    ],
+    "fixes": [
+     "Tạo khuôn mặt riêng: mặt thon dài, gò má cao, mắt một mí rõ hơn.",
+     "Simulate tóc dài có tách lọn và rủ theo vai. Thêm tóc con và kẹp tóc thợ may.",
+     "Có thể đưa vai ma tóc dài vì hồ sơ kinh dị tốt nhất nhóm. Cần đổ bóng tóc lên mặt."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A15",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 4,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 6,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "LỖI TÓC KHÔNG NHẤT QUÁN: các góc chính diện và 3/4 là tóc ngắn, nhưng ô nghiêng lại hiện đuôi ngựa dài.",
+     "Dáng heavy không đạt: nhìn chính diện chỉ ở mức average, riêng bụng nhô ra ở góc nghiêng như bụng bầu.",
+     "Áo nâu vàng bó bụng, có nếp kéo căng giả.",
+     "Khẩu hình thiếu răng dưới và lưỡi. Mắt sợ hãi lộ lòng trắng tròn, trông như mắt thủy tinh.",
+     "Da có nếp nhăn tốt nhất nhóm nhưng vẫn hơi nhựa."
+    ],
+    "fixes": [
+     "Thống nhất kiểu tóc: búi gọn hoặc tóc ngắn cho cả mọi góc. Sửa visibility tóc trên các camera.",
+     "Tăng khối toàn thân: mặt có cằm đôi, tay to, hông rộng. Phân bố mỡ đều, không dồn ở bụng.",
+     "Áo bà ba hoặc áo lửng hoa có vết ố, thêm tạp dề cho người bán bún."
+    ],
+    "distinct_face": true
+   }
+  ],
+  "batch_notes": "Cả lô ở mức CG game khoảng 4–5/10, chưa đạt 7. Lỗi hệ thống: (1) A11, A13, A14 dùng chung khuôn mặt gốc; (2) khẩu hình 'a' giống hệt nhau, chỉ 2 răng trên, không lưỡi, không răng dưới; (3) mắt sợ hãi có tròng xám và lòng trắng lộ tròn, trông như búp bê; (4) da sáp trắng, không có SSS chuẩn, không hợp làn da người Việt lao động; (5) tay chữ A, ngón xòe cứng; (6) áo cổ dày cứng, cùng một template nút. A12 sai giới tính cơ thể, ria lem bẩn, cần làm lại. A15 bị lỗi tóc giữa các góc. Ánh sáng đèn dầu ban đêm là phần tốt nhất, tạo được bóng mũi đáng sợ.",
+  "faces_too_similar": [
+   [
+    "A13",
+    "A14"
+   ],
+   [
+    "A11",
+    "A13"
+   ],
+   [
+    "A11",
+    "A14"
+   ]
+  ]
+ }
+}
