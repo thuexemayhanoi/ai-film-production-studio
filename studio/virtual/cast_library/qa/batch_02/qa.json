@@ -1,0 +1,220 @@
+{
+ "batch": "batch_02",
+ "when": "2026-12-16 19:12",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A06": 133.1,
+  "A07": 145.3,
+  "A08": 156.4,
+  "A09": 119.8,
+  "A10": 131.7
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "17629492b8ea",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A06",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt tròn bầu, má phính, trông như 14-16 tuổi chứ không phải cô giáo 25 tuổi",
+     "Da nhẵn như nhựa/sáp, thiếu lỗ chân lông và SSS, màu trắng bệch đồng đều",
+     "Chân tóc trán lộ lớp tóc ngắn lưa thưa như lưới, đường chân tóc giả",
+     "Đỉnh đầu góc 3/4 có chùm sợi tóc trắng/xám sáng bất thường (lỗi shader hoặc hair card)",
+     "Tóc dài nhìn nghiêng là một mảng phẳng dính lưng, không có độ phồng, có nguy cơ xuyên áo",
+     "Mắt xám đục, không có độ ướt hay phản chiếu, nhìn vô hồn kiểu búp bê chứ không phải ma có chủ đích",
+     "Khẩu hình 'a' chỉ thấy 2 răng cửa trên, không có răng dưới và lưỡi, khoang miệng hồng phẳng, trông hoạt hình",
+     "Biểu cảm sợ: mắt trợn được nhưng lông mày nâng yếu, miệng chỉ hé ngang",
+     "Tư thế A-pose, tay cứng, ngón tay không có lực",
+     "Có vật thể/khối xám lạ gần tay trái ở hông (body_day)"
+    ],
+    "fixes": [
+     "Tăng tuổi khuôn mặt: thu gọn má, làm rõ xương gò má và hàm, thêm nếp mũi-má nhẹ",
+     "Thêm texture lỗ chân lông, roughness map biến thiên, SSS đỏ ấm ở tai và mũi",
+     "Làm lại chân tóc bằng mật độ sợi tăng dần, xử lý shader chùm tóc trắng ở đỉnh",
+     "Thêm độ ướt giác mạc, caustic mống mắt, màng nước ở mí dưới",
+     "Bổ sung răng dưới, lưỡi và khoang miệng tối dần vào trong",
+     "Thêm cloth sim/collision giữa tóc và áo, đổi pose sang tư thế nghỉ tự nhiên",
+     "Kiểm tra và xóa vật thể thừa ở tay trái"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A07",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt giống hệt A06 (cùng mesh, cùng tóc, cùng biểu cảm), chỉ khác màu áo",
+     "Hồ sơ ghi dáng slim nhưng thân hình giống hệt A06 dáng average, mặt vẫn bầu bĩnh",
+     "Da nhựa, trắng bệch, không có dấu vết của công nhân may (quầng thâm, da mệt mỏi)",
+     "Chân tóc trán dạng lưới thưa, giả",
+     "Tóc nhìn nghiêng là một mảng dài phẳng dính lưng",
+     "Khẩu hình 'a' thiếu răng dưới và lưỡi",
+     "Mắt đục, không có độ ướt",
+     "Áo hồng trông mới, phẳng, không có nếp nhăn hay độ cũ",
+     "Tay cứng kiểu A-pose"
+    ],
+    "fixes": [
+     "Tạo mesh mặt riêng: mặt dài và gầy hơn, gò má hóp, cằm nhọn",
+     "Giảm volume thân, vai và cánh tay cho đúng dáng slim",
+     "Thêm quầng mắt, da hơi xỉn và khô",
+     "Đổi kiểu tóc (buộc đuôi ngựa hoặc tóc ngắn) để phân biệt với A06 và A08",
+     "Làm cũ trang phục: vải bạc màu, nhăn, có chỉ thừa"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A08",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Gần như bản sao A06: cùng mặt, cùng tóc, cùng áo trắng, chỉ khác quần xanh",
+     "Trông trẻ hơn nhiều so với 27 tuổi",
+     "Trang phục không gợi nghề y tá trạm xá (không có áo blouse, mũ, phù hiệu)",
+     "Da nhựa, thiếu chi tiết",
+     "Chân tóc giả, đỉnh đầu có sợi sáng lạ",
+     "Khẩu hình 'a' kiểu hoạt hình, thiếu hàm dưới",
+     "Mắt vô hồn, không có độ ướt"
+    ],
+    "fixes": [
+     "Tạo mesh mặt riêng (mặt trái xoan, mắt khác, mũi cao hơn), tăng tuổi",
+     "Thay bằng áo blouse trắng hoặc áo y tá cũ có vết ố, rất mạnh cho tạo hình ma",
+     "Tóc búi gọn kiểu y tá",
+     "Làm lại shader da và mắt như A06"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A09",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt trông khoảng 30-35 tuổi, thiếu nếp nhăn trán, đuôi mắt và da chảy xệ của người 48 tuổi",
+     "Mặt vẫn mang nét base mềm, tròn, gần với base nữ",
+     "Tóc như mũ đất sét/helmet một khối, mái dày cứng, không có sợi",
+     "Dáng không stocky: vai hẹp, ngực mềm, thân thiếu khối cơ",
+     "Cổ áo răng cưa, rách lởm chởm (lỗi mesh hoặc xuyên)",
+     "Đi chân đất trong khi là trưởng thôn, thường phải có dép",
+     "Khẩu hình 'a' chỉ có 2 răng cửa",
+     "Râu lún phún ổn nhưng ranh giới với da hơi gắt"
+    ],
+    "fixes": [
+     "Thêm nếp nhăn trán, rãnh mũi-má sâu, túi mắt, đốm nắng, da sạm",
+     "Làm lại tóc bằng hair particles: ngắn, hoa râm, có sợi bạc",
+     "Tăng bề ngang vai, ngực và bụng, cổ to cho đúng dáng stocky",
+     "Sửa cổ áo, thêm dép tổ ong hoặc dép nhựa",
+     "Bổ sung răng dưới và lưỡi"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A10",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Hồ sơ ghi dáng heavy nhưng thân hình gầy hoặc trung bình, không có bụng hay mỡ",
+     "Mặt trông khoảng 40 tuổi, chưa đủ già cho 52",
+     "Tóc chải ngược với mảng mái rủ hai bên má như rèm, hình dạng lạ, không giống tóc thật",
+     "Nếp nhăn má chỉ có một bên (bất đối xứng do texture)",
+     "Da cam, nhựa, ánh specular bóng",
+     "Ống chân trái (body_day) có mảng da hoặc tối lỗi ở vùng gối và tất, nghi xuyên quần",
+     "Nhìn nghiêng có vật lạ màu đỏ/sáng gần tai",
+     "Cổ áo lởm chởm",
+     "Khẩu hình 'a' thiếu hàm dưới"
+    ],
+    "fixes": [
+     "Tăng khối bụng, cằm đôi, cổ và cánh tay cho đúng dáng heavy",
+     "Thêm tóc bạc thưa, hói trán, nếp nhăn đối xứng, đồi mồi",
+     "Bỏ mảng mái rủ hai bên, làm lại hair groom",
+     "Giảm saturation da, tăng roughness",
+     "Sửa collision quần và chân, xóa vật lạ ở tai",
+     "Có thể thêm khăn vắt vai hoặc áo ba lỗ cho đúng chủ quán nước"
+    ],
+    "distinct_face": true
+   }
+  ],
+  "batch_notes": "Lỗi lớn nhất của batch là ba diễn viên nữ A06, A07, A08 dùng chung một mesh mặt, một kiểu tóc và một bộ biểu cảm, chỉ đổi màu quần áo. Khán giả sẽ thấy ngay đây là cùng một người. Cả batch có chung các lỗi: da nhựa thiếu SSS và lỗ chân lông; mắt đục không có độ ướt; khẩu hình 'a' thiếu răng dưới và lưỡi; chân tóc dạng lưới; tư thế A-pose với tay cứng; cổ áo lởm chởm. Hình thể không khớp hồ sơ (slim, stocky, heavy gần như giống nhau), các nhân vật nam trẻ hơn tuổi ghi trong hồ sơ. Ánh sáng đèn dầu ban đêm là phần tốt nhất, tạo được không khí, nhưng mặt sợ vẫn mang cảm giác CG game. Mức hiện tại khoảng 4-5, chưa đạt ngưỡng 7 cho phim YouTube chất lượng cao.",
+  "faces_too_similar": [
+   [
+    "A06",
+    "A07"
+   ],
+   [
+    "A06",
+    "A08"
+   ],
+   [
+    "A07",
+    "A08"
+   ]
+  ]
+ }
+}
