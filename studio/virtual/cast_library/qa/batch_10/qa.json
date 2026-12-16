@@ -1,0 +1,206 @@
+{
+ "batch": "batch_10",
+ "when": "2026-12-16 22:53",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "D10": 123.9,
+  "D11": 111.2,
+  "D12": 113.3,
+  "D13": 76.8,
+  "D14": 86.4
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "111e0958a00f",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "D10",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 2,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Da bóng loáng như nhựa/sứ (specular quá cao), nhất là ở ô đêm: mặt như búp bê vinyl, không ra da người chết đuối",
+     "Mặt tròn, má phúng phính, trông như thiếu nữ 15-17 tuổi chứ không phải 28",
+     "Váy có các mảng bóng loáng rời rạc như nilon. Áo và váy là hai khối rời, hở một khe tối ở eo (thấy rõ ở body_day và body_side)",
+     "Tóc kết cụm thành dải, lộ da đầu và lộ đường mesh ở chân tóc. Ở góc 3/4 tóc trông như sợi nhựa",
+     "Tóc và trang phục đều khô, không có dấu hiệu ướt, bùn, rong rêu hay da tái tím. Chưa khớp hồ sơ vong chết đuối",
+     "Răng khi sợ hãi chỉ là một dải trắng phẳng, không có lợi. Khoang miệng ở khẩu hình 'a' hồng đều, thiếu chiều sâu",
+     "Mắt có tròng nhưng ánh nhìn vô hồn kiểu búp bê. Lông mi và chân mày vẽ mảnh, giả"
+    ],
+    "fixes": [
+     "Giảm specular, tăng roughness ở vùng không ướt. Thêm SSS màu xanh tím, vân tĩnh mạch và mảng thâm để ra da ngâm nước",
+     "Gầy mặt, hạ má, thêm nếp mũi má để mặt ra tuổi 28",
+     "Gộp áo váy thành một mesh hoặc cho chồng mép để bịt khe. Dùng shader vải ướt đồng nhất thay cho các mảng bóng ngẫu nhiên",
+     "Đổi sang tóc hair curves mật độ cao, cho bết dính và nhỏ giọt. Thêm vài sợi tóc dính lên mặt",
+     "Thêm nước nhỏ giọt, rong và bùn ở gấu váy, móng tay tím tái"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "D11",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 2,
+     "toc": 3,
+     "trang_phuc": 2,
+     "bieu_cam": 3,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 3,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Trang phục là váy dài xanh kiểu nữ, hoàn toàn không phải áo thụng hay áo gấm quan lại. Không có mũ cánh chuồn, đai hay bổ tử",
+     "Mũ là một đĩa xám phẳng như cái vung hoặc mũ beret, không ra khăn xếp hay mũ quan, lại lơ lửng trên đầu",
+     "Hốc mắt đen đặc, không có tròng hay mi mắt rõ, trông như lỗi thiếu texture mắt hơn là chủ đích",
+     "Mặt mềm, trắng bệch, nét nữ tính và trẻ. Không ra đàn ông 40 tuổi",
+     "Râu là particle thưa và lởm chởm, ở mép trông như nấm mốc. Có một lọn tóc màu cam lạc ở thái dương (rõ ở góc 3/4)",
+     "Tóc đuôi ngựa dài ở body_side lệch phong cách búi tó của quan lại",
+     "Ô đêm: trang phục chìm đen hoàn toàn, mất hết hình khối",
+     "Biểu cảm sợ hãi gần như không khác mặt trung tính. Áo và váy hở khe ở eo"
+    ],
+    "fixes": [
+     "Làm lại áo thụng hoặc áo gấm cổ giao tay rộng, có bổ tử, đai ngọc, mũ cánh chuồn. Màu đỏ thẫm hoặc lam đã phai mục",
+     "Tạo mắt thật có tròng đục trắng xám (mắt vong) thay cho hốc đen",
+     "Thêm xương gò má, nếp nhăn trán và quầng mắt cho đúng tuổi 40. Làm râu dày, chải gọn, có độ bạc",
+     "Xóa lọn tóc cam, búi tóc gọn trong khăn",
+     "Thêm fill hoặc rim light xanh trong cảnh đêm để giữ silhouette"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "D12",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 5,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Có lớp lông tơ particle mọc lổm chổm trên trán và chân tóc, trông như mốc hoặc lỗi hair emitter",
+     "Núm ngực lồi rõ xuyên qua áo (body_day, body_night), mất thẩm mỹ",
+     "Da trắng đều như phấn, không có lỗ chân lông hay biến thiên màu. Mặt trông trẻ hơn 30",
+     "Mắt đen hợp với người bị nhập nhưng là một khối đen phẳng, không có độ ẩm hay highlight nên trông giả",
+     "Răng khi sợ hãi là một dải mỏng lệch. Khẩu hình 'a' chỉ có 2 răng dưới lẻ loi",
+     "Trang phục đơn giản, chưa có dấu hiệu giằng xé của cảnh bị nhập. Vải mịn như cao su"
+    ],
+    "fixes": [
+     "Xóa hoặc giảm particle lông tơ trán, chỉnh lại density map chân tóc",
+     "Thêm áo lót hoặc tăng độ dày vải, smooth vùng ngực",
+     "Thêm texture da có tĩnh mạch nổi, quầng thâm mắt, môi khô nứt để tăng cảm giác bị nhập",
+     "Thêm lớp cornea bóng phủ trên mắt đen",
+     "Làm hàm răng đầy đủ, có lợi và lưỡi"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "D13",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": null,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Độ méo mó quá nhẹ (mắt lệch, chân mày lệch), trông như lỗi rig hơn là thực thể siêu nhiên",
+     "Đầu to, trán dô, mặt bầu như trẻ con, không ra nam 40 tuổi",
+     "Có chấm đỏ lạ ở cằm trong ô khẩu hình 'a' (artifact)",
+     "Áo và váy hở khe tối ở eo. Bàn tay chạm sát mép váy, nghi xuyên vải",
+     "Trang phục là áo và váy đen nữ tính, không có dấu hiệu thực thể biến dạng",
+     "Dáng chưa đủ gầy guộc (frail): tay và cổ vẫn bình thường",
+     "Da mịn như đất sét, không có texture"
+    ],
+    "fixes": [
+     "Đẩy biến dạng mạnh hơn và có chủ đích: chi dài bất thường, cổ vẹo, xương lồi, hàm lệch rõ",
+     "Thu nhỏ hộp sọ, làm xương mặt góc cạnh, da nhăn, hõm má",
+     "Xóa artifact đỏ ở cằm, kiểm tra lại vertex paint",
+     "Gắn kín áo váy, sửa collision tay–vải",
+     "Làm gầy tay chân thấy rõ xương, cho da xám xịt hoặc trong suốt lộ mạch máu"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "D14",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": null,
+     "trang_phuc": 3,
+     "bieu_cam": 6,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Sừng là hai khối cone xám trơn, không có texture, không có chân sừng hòa vào da. Trông như đạo cụ dán",
+     "Dáng không phải stocky: vai hẹp, người trung bình hơi gầy",
+     "Mặt hiền lành, giống người thường bị ép sừng lên. Không có yếu tố quỷ dữ",
+     "Trông khoảng 30-35 tuổi, chưa ra 45",
+     "Áo cộc tay và quần lửng như đồ ngủ hiện đại, không hợp quỷ dân gian hư cấu",
+     "Ô đêm: da bão hòa cam quá mức. Quần áo chìm đen mất chi tiết",
+     "Mắt xám đục nhưng phẳng, thiếu độ sâu"
+    ],
+    "fixes": [
+     "Làm sừng có vân xoắn, nứt, màu xương hoặc ngà, có gốc sừng nhô dưới da",
+     "Tăng khối vai, cổ, bụng cho đúng dáng stocky. Tay chân to thô",
+     "Biến đổi mặt: răng nanh, da sần sùi đỏ thẫm, gờ chân mày nặng, mắt vàng hoặc đỏ phát sáng nhẹ",
+     "Thêm nếp nhăn và lỗ chân lông lớn cho đúng tuổi 45",
+     "Thiết kế trang phục hư cấu: vải thô rách, khố hoặc giáp xương. Giảm saturation đèn đêm"
+    ],
+    "distinct_face": true
+   }
+  ],
+  "batch_notes": "Cả lô ở mức CG game cũ đến tầm trung (3-5), chưa diễn viên nào đạt mức 7 dùng được cho phim. Các lỗi hệ thống: (1) áo và váy tách rời hở khe ở eo xuất hiện ở D10, D11, D13, có vẻ dùng chung template quần áo; (2) da quá mịn hoặc quá bóng, thiếu texture lỗ chân lông và SSS. Riêng D14 có da khá nhất; (3) mặt tất cả đều trẻ hơn tuổi hồ sơ 5-15 năm; (4) trang phục không khớp vai diễn (quan lại mặc váy nữ, quỷ mặc đồ ngủ); (5) ô đêm đèn dầu cho quần áo tối chìm đen, cần fill hoặc rim light xanh; (6) răng và khoang miệng sơ sài. Không chấm được chuyển động, tương tác đạo cụ và nhất quán từ ảnh tĩnh. Tóc của D13 và D14 ghi null vì nhân vật trọc, không có tóc để đánh giá.",
+  "faces_too_similar": [
+   [
+    "D10",
+    "D12"
+   ],
+   [
+    "D13",
+    "D14"
+   ]
+  ]
+ }
+}
