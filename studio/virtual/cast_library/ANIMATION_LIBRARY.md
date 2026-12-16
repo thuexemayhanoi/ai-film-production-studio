@@ -14,6 +14,7 @@ Trạng thái: **READY** = có code + đã render thật + QA tự động; **PA
 | Đứng (idle, thở) | READY | `actors.js` 'idle' + `breath`; VS03 | Thở/dồn trọng tâm còn đều, chưa ngẫu nhiên |
 | Đi (walk_to, theo đường) | READY | `actors.js` 'walk_to'; `tests/actor_qa.mjs` trượt chân 0 cm | Dáng đi thủ tục, gối gập ít → nâng cấp bằng mocap CMU |
 | Ngồi / đứng dậy | PARTIAL | 'sit', 'stand_up' | Chưa QA va chạm ghế cho thân HQ đầy đặn |
+| Tay buông thả lỏng, ngón khép | READY (ảnh nghiệm thu) | `hq_rig.Retarget.curl_fingers` (vòng 5; trục X cục bộ, đã thử X/Z trên A11) | Chưa nối vào lần diễn Three.js: bake chưa có góc ngón riêng |
 | Quay người, quay đầu, nhìn quanh | READY | 'turn_to', 'look_at' (vặn thân khi ngoảnh, commit fa7319d) | — |
 | Chạy, bỏ chạy | PLANNED | — | CMU mocap (chạy) → retarget BVH sang rig `default`; QA trượt chân |
 | Cúi, quỳ, nằm | PLANNED | — | Tư thế khoá (pose library) + IK chân chạm sàn |
@@ -37,6 +38,7 @@ Trạng thái: **READY** = có code + đã render thật + QA tự động; **PA
 | Sợ, buồn, giận, trung tính | READY | `actor_sheet.py` EXPR | Cường độ còn nhẹ (Vision chấm biểu cảm) |
 | Khóc, cười, hoảng loạn | PLANNED | — | Thêm EXPR + nước mắt (vật liệu ướt) |
 | Khẩu hình tiếng Việt theo âm vị | READY (thử nghiệm) | `studio/virtual/hq/vi_visemes.py` (G2P Việt → viseme) + đường bao âm | Cần nghe-nhìn đối chiếu từng câu; "Mai" từng bị đọc lệch thanh |
+| Râu/ria đi theo khẩu hình | READY (ảnh viseme "a") | `hq/facial_hair.py`: hệ hạt lông mọc trên lưới da, đi theo shape key | Tóc đầu là Curves gắn xương đầu: đúng khi quay đầu, không biến dạng theo cơ mặt |
 | Chớp mắt, nhìn theo | READY | 'blink', `eyes` trong bake | — |
 
 ## D. Ma và siêu nhiên

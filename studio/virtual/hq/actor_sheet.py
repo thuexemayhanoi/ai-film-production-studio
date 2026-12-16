@@ -65,7 +65,7 @@ EXPR = {
             "eyeSquintLeft": 0.25, "eyeSquintRight": 0.25, "mouthPressLeft": 0.3, "mouthPressRight": 0.3},
     "angry": {"browDownLeft": 0.9, "browDownRight": 0.9, "noseSneerLeft": 0.45, "noseSneerRight": 0.45, "eyeSquintLeft": 0.4,
               "eyeSquintRight": 0.4, "mouthPressLeft": 0.5, "mouthPressRight": 0.5, "jawForward": 0.2},
-    "viseme_aa": {"viseme_aa": 1.0}, "viseme_PP": {"viseme_PP": 1.0}, "viseme_O": {"viseme_O": 1.0},
+    "viseme_aa": {"viseme_aa": 1.0, "jawOpen": 0.32},  # khớp hq_render: viseme + JAW_GAIN * jaw_open "viseme_PP": {"viseme_PP": 1.0}, "viseme_O": {"viseme_O": 1.0},
 }
 FACE_KEYS = [k for k in kb if k.name[:1].islower() or k.name.startswith("viseme")]
 BASE = {k.name: k.value for k in FACE_KEYS}  # giá trị nướng sẵn (vd. ma không mặt nhắm mắt) được giữ

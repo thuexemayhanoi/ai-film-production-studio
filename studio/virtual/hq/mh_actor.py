@@ -719,6 +719,8 @@ def add_stubble(body, rig, strength=0.5):
         for i, v in new.items():
             vals[i] = v
     attr.data.foreach_set("color", [c for k in vals for c in (k, k, k, 1.0)])
+    if strength <= 0:  # chỉ cần mốc mặt + vùng (tóc tơ chân tóc), không phủ shader chân râu
+        return
     for slot in body.material_slots:
         mat = slot.material
         if not mat or not mat.node_tree:
@@ -818,13 +820,13 @@ def build(aid, spec):
         hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
         add_strands(hob, rig, spec.get("hair_tint", [0.035, 0.028, 0.024]), seed=sum(map(ord, aid)))
     skin_detail(body, spec)
-    if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 12% quanh tâm
+    if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 22% quanh tâm (vòng 5: 12% vẫn 'răng trẻ em')
         for o in bpy.data.objects:
             if o.type == "MESH" and "teeth" in o.name.lower():
                 vs = o.data.vertices; c = sum((v.co for v in vs), Vector()) / max(1, len(vs))
-                for v in vs: v.co = c + (v.co - c) * 1.12
+                for v in vs: v.co = c + (v.co - c) * 1.22
                 for kb in (o.data.shape_keys.key_blocks if o.data.shape_keys else []):
-                    for d in kb.data: d.co = c + (d.co - c) * 1.12
+                    for d in kb.data: d.co = c + (d.co - c) * 1.22
     if os.environ.get("HQ_EYE_TONE", "1") != "0":
         eye_tone(spec)
     clothes = make_outfit(aid, rig, body, spec.get("outfit", {})) if not spec.get("mh_clothes") else []
@@ -842,6 +844,13 @@ def build(aid, spec):
             from hair_strands import grey_ratio
             add_facial_hair(body, rig, fh, grey_ratio(spec.get("facial_hair_tint") or spec.get("hair_tint")),
                             seed=sum(map(ord, aid)))
+    if spec.get("hair") and not fx.get("faceless") and os.environ.get("HQ_HAIRLINE", "1") != "0":
+        if "hq_face_frame" not in body:  # nữ/trẻ em chưa qua add_stubble: tính mốc mặt (không thêm shader râu)
+            add_stubble(body, rig, 0.0)
+        from facial_hair import add_hairline
+        from hair_strands import grey_ratio
+        hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
+        add_hairline(body, rig, hob, grey_ratio(spec.get("hair_tint")), seed=sum(map(ord, aid)) + 7)
     rig["hq_actor"] = aid
     rig["hq_spec"] = json.dumps(spec)
     rig["hq_eye_z"] = float(((rig.matrix_world @ rig.data.bones["eye.L"].head_local).z))

@@ -267,6 +267,9 @@ def build_visemes():
 build_visemes()
 
 
+JAW_GAIN = 0.32  # jawOpen tối đa khi âm "a" (cùng giá trị với actor_sheet viseme_aa)
+
+
 def face(aid, a, frame):
     R = RIGS[aid]; kb = R["kb"]
     vals = {}
@@ -280,6 +283,8 @@ def face(aid, a, frame):
     if vt:
         for v, w in vt.items():
             if v != "sil": vals["viseme_" + v] = w
+        # độ há hàm theo âm vị (vi_visemes.JAW_OPEN) cộng lên viseme: chỉ viseme thì "a" há quá ít (Vision lô 3)
+        vals["jawOpen"] = max(vals.get("jawOpen", 0), JAW_GAIN * vi_visemes.jaw_open(vt))
     else:
         mo = a.get("mouth") or {}
         o = float(mo.get("open") or 0)

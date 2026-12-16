@@ -1945,40 +1945,40 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 15:54",
+    "when": "2026-12-16 17:09",
     "scores": {
-     "khuon_mat": 3,
-     "hinh_the": 3,
-     "da_vat_lieu": 3,
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
      "mat": 4,
      "toc": 3,
-     "trang_phuc": 4,
-     "bieu_cam": 4,
-     "khau_hinh": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 5,
+     "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 3
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Khuôn mặt mềm, tròn, không râu, không nếp nhăn nên trông như phụ nữ hoặc thanh niên 25-30 tuổi, không ra đàn ông 42 tuổi làm thợ mộc",
-     "Dáng mảnh, vai hẹp, tay gầy, không có cơ bắp: sai hồ sơ athletic",
-     "Đỉnh tóc có mảng nhiễu trắng xám như tóc bị lỗi texture hoặc lộ mesh, tóc đúc khối như nhựa điêu khắc",
-     "Da mịn đều kiểu nhựa, thiếu lỗ chân lông và vết nắng của người lao động ngoài trời",
-     "Khi sợ hãi và nói 'a' chỉ lộ răng, môi gần như không có độ dày, khẩu hình cứng",
-     "Bàn tay xòe cứng kiểu A-pose, ngón tay tách đều",
-     "Cổ áo rách tua nhưng phần còn lại phẳng, sạch, không có bụi gỗ hay vết bẩn nghề mộc",
-     "Ô night_fear: nửa mặt cam rực, đều như sơn"
+     "Mặt trông khoảng 28-32 tuổi, thiếu nếp nhăn trán, đuôi mắt và rãnh mũi má của người thợ mộc 42 tuổi dãi nắng",
+     "Dáng không athletic: vai hẹp, cánh tay mảnh, ngực phẳng, không khác các diễn viên slim",
+     "Da mịn như nhựa, đều màu, sáng hồng, không có vết sạm nắng hay lỗ chân lông; râu lún phún chỉ là texture phẳng in lên da",
+     "Tóc như mũ bảo hiểm, khối vón cục; có các sợi tóc rời lơ lửng tách khỏi đầu sau tai (rõ ở face_neutral, face_34) và một vệt sáng lạ cạnh má ở body_side",
+     "Mắt đờ, không ướt, thiếu caruncle và độ ẩm mí; khi sợ thì lòng trắng xám đục",
+     "Khẩu hình 'a' mở quá nhỏ và lệch, răng nhỏ lưa thưa như răng trẻ con, lưỡi đỏ nhô ra",
+     "Cổ áo có vết khuyết răng cưa (lỗi mesh hoặc rách giả)",
+     "Giày sneaker họa tiết camo/xám lạc bối cảnh làng quê",
+     "Tay A-pose ngón xòe cứng, bàn tay to bất thường"
     ],
     "fixes": [
-     "Tăng giới tính nam: hàm vuông, xương mày nhô, cằm rộng, thêm râu lún phún",
-     "Thêm nếp nhăn trán, chân chim và vết nắng cho tuổi 42",
-     "Tăng khối cơ vai, cánh tay và cẳng tay",
-     "Sửa texture đỉnh tóc, dùng hair particles hoặc hair cards thay mesh đúc",
-     "Thêm SSS, roughness map và pore normal cho da",
-     "Tạo shape môi riêng cho khẩu hình",
-     "Làm bẩn áo, thêm mùn cưa và vết mồ hôi"
+     "Thêm sculpt/normal map tuổi 42: nếp trán, chân chim, rãnh mũi má sâu; texture da sạm nắng, đốm sắc tố",
+     "Tăng morph cơ vai, ngực, cẳng tay cho dáng athletic",
+     "Dùng hair particle hoặc hair card có alpha mịn, xóa sợi rời lơ lửng, thêm tóc mai và tóc gáy tự nhiên",
+     "Thêm SSS, roughness map, lỗ chân lông; râu dạng hair particle ngắn thay vì texture",
+     "Thay răng có kích thước người lớn, hơi ố; tăng biên độ hàm cho viseme 'a'",
+     "Sửa cổ áo, đổi sang dép tổ ong hoặc dép nhựa; tạo pose tay thả lỏng"
     ],
     "fails": [
      "khuon_mat",
@@ -1996,7 +1996,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_03_r2/A11_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_03/A11_sheet.jpg"
    },
    "history": [
     [
@@ -2021,6 +2021,18 @@
     ],
     [
      "2026-12-16 15:54",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 16:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:01",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 17:09",
      "QA_FAILED"
     ]
    ]
@@ -2144,36 +2156,37 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 15:54",
+    "when": "2026-12-16 17:09",
     "scores": {
-     "khuon_mat": 3,
-     "hinh_the": 4,
+     "khuon_mat": 4,
+     "hinh_the": 5,
      "da_vat_lieu": 3,
      "mat": 4,
-     "toc": 3,
-     "trang_phuc": 4,
-     "bieu_cam": 4,
-     "khau_hinh": 3,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 5,
+     "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 3
+     "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Gần như trùng mặt với A11 (cùng mesh, cùng tóc), chỉ khác áo",
-     "Trông khoảng 30 tuổi, nữ tính: hoàn toàn sai tuổi 55, không tóc bạc, không da chảy xệ",
-     "Tóc vẫn có mảng nhiễu trắng trên đỉnh, đen tuyền, không có tóc muối tiêu",
-     "Áo trắng cổ tròn rách giống áo bà ba, không ra cán bộ xã về hưu (sơ mi cổ đứng, quần âu)",
-     "Da nhựa, cổ không có nếp nhăn tuổi già",
-     "Tay cứng, ngón xòe",
-     "Răng lộ thẳng hàng như hàm giả khi sợ"
+     "Sai tuổi nghiêm trọng: mặt trông 30 tuổi, không có da chảy xệ, nếp nhăn hay tóc bạc của người 55 tuổi",
+     "Gần như cùng khuôn mặt với A11, chỉ khác áo và râu",
+     "Râu quanh miệng là mảng màu cam loang lổ như vết bẩn hoặc nấm da, không giống râu",
+     "Da nhựa, bóng, phẳng",
+     "Tóc giống A11, đen tuyền, khối dày; có sợi tóc rời thò xuống cằm ở face_34",
+     "Cổ áo có mảng đen khuyết; áo trắng sáng nhưng không có nếp nhăn vải thật",
+     "Răng nhỏ, thưa, khẩu hình 'a' yếu",
+     "Tay xòe cứng, hai tay giống hệt nhau"
     ],
     "fixes": [
-     "Tạo mặt riêng: má hóp, gò má cao, rãnh mũi má sâu, mí sụp, đốm đồi mồi",
-     "Tóc muối tiêu, có thể hói nhẹ, chải gọn kiểu cán bộ",
-     "Đổi sang sơ mi cổ bẻ bỏ thùng, quần âu, dép quai hậu",
-     "Thêm wrinkle map ở cổ và tay"
+     "Tạo khuôn mặt riêng: gò má hóp, má xệ, rãnh mũi má sâu, mí mắt sụp, cổ nhăn",
+     "Tóc muối tiêu và chân tóc lùi; cân nhắc kính gọng cũ hợp hình ảnh cán bộ hưu",
+     "Xóa texture râu cam, thay bằng râu lún phún bạc dạng particle hoặc cạo sạch",
+     "Áo sơ mi cán bộ có cổ bẻ, vải có nếp gấp; thêm aging texture da"
     ],
     "fails": [
      "khuon_mat",
@@ -2191,7 +2204,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_03_r2/A12_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_03/A12_sheet.jpg"
    },
    "history": [
     [
@@ -2216,6 +2229,18 @@
     ],
     [
      "2026-12-16 15:54",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 16:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:03",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 17:09",
      "QA_FAILED"
     ]
    ]
@@ -2334,36 +2359,37 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 15:54",
+    "when": "2026-12-16 17:09",
     "scores": {
-     "khuon_mat": 4,
-     "hinh_the": 4,
+     "khuon_mat": 5,
+     "hinh_the": 5,
      "da_vat_lieu": 4,
      "mat": 4,
-     "toc": 3,
+     "toc": 4,
      "trang_phuc": 5,
-     "bieu_cam": 4,
-     "khau_hinh": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 5,
+     "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 4
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Tóc bob khối như mũ bảo hiểm, rãnh khắc thô, dày bất thường, che một mắt nên trông như nhân vật anime chứ không phải vợ trưởng thôn quê",
-     "Tóc đè lên mặt mà không có bóng đổ mềm, mép tóc cứng",
-     "Ô fear: một mắt bị che nên biểu cảm mất một nửa",
-     "Cùng base mặt với A14 và A15 (mắt, mũi, nếp nhăn mũi má giống hệt)",
-     "Có nếp nhăn mũi má nhưng da vẫn bóng nhựa",
-     "Dáng trung bình nhưng ngực và hông giống hệt A14",
-     "Áo đỏ mận phẳng, mới, chưa có dấu vết sinh hoạt"
+     "Nếp nhăn mũi má chỉ có ở một bên mặt, lệch, trông như lỗi texture",
+     "Da trắng hồng, mịn như sứ, không hợp người bán tạp hóa 45 tuổi",
+     "Tóc vuốt sát như mũ nhựa, có highlight bóng nhân tạo; đuôi ngựa ở body_side cứng như một khối",
+     "Cùng base mặt với A14 và A15",
+     "Lông mày mảnh, vẽ phẳng; mắt khi sợ thành tròng xám đục",
+     "Áo có mảng tối thủng hoặc xuyên ở gấu áo bên trái",
+     "Lưỡi ở viseme 'a' thò quá nhiều, răng nhỏ",
+     "Mặt đêm nhìn ổn nhất nhưng hốc mắt đen kịt như hốc trống"
     ],
     "fixes": [
-     "Đổi sang tóc búi thấp hoặc tóc ngang vai kẹp sau, có sợi bay",
-     "Mở mắt ra khỏi tóc",
-     "Chỉnh mặt riêng: mặt vuông hơn, má đầy",
-     "Thêm tạp dề hoặc túi tiền bán tạp hóa"
+     "Làm nếp nhăn đối xứng tự nhiên, thêm vết sạm và tàn nhang",
+     "Tóc búi thấp kiểu phụ nữ quê, có tóc con và sợi bay; giảm specular",
+     "Đổi tỷ lệ mặt: hàm vuông hơn, má đầy, mũi khác để tách khỏi A14 và A15",
+     "Sửa clipping gấu áo; dùng áo bà ba hoặc áo cánh hoa nhỏ"
     ],
     "fails": [
      "khuon_mat",
@@ -2381,7 +2407,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_03_r2/A13_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_03/A13_sheet.jpg"
    },
    "history": [
     [
@@ -2406,6 +2432,18 @@
     ],
     [
      "2026-12-16 15:54",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 16:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:04",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 17:09",
      "QA_FAILED"
     ]
    ]
@@ -2521,36 +2559,36 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 15:54",
+    "when": "2026-12-16 17:09",
     "scores": {
-     "khuon_mat": 4,
+     "khuon_mat": 5,
      "hinh_the": 5,
      "da_vat_lieu": 4,
      "mat": 4,
-     "toc": 4,
+     "toc": 5,
      "trang_phuc": 5,
-     "bieu_cam": 4,
-     "khau_hinh": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 4,
+     "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 5
+     "kha_nang_kinh_di": 6
     },
     "defects": [
-     "Tóc dài thẳng là mesh khối, mép tóc cứng, ở góc 3/4 có vệt đen và nếp gãy như clipping",
-     "Mặt gần trùng A13 và A15",
-     "Da trắng bệch quá mức, bóng nhựa",
-     "Ô night: áo teal ngả xanh rêu bẩn, màu da cam gắt không hòa với nền xanh",
-     "Bàn tay xòe cứng",
-     "Thợ may nhưng không có thước dây, kim gài hay kính",
-     "Tóc dài đen là chất liệu tốt cho ma nữ nhưng chưa có sợi rời, chưa đủ lực"
+     "Mặt gần trùng A13 và A15, chỉ khác kiểu tóc",
+     "Nếp mũi má lệch một bên giống A13",
+     "Tóc dài thẳng có khối vón cục và bóng như nhựa; một sợi tóc vắt qua trán trông như vết xước",
+     "Áo xanh ngọc chuyển thành xanh rêu ở body_night, màu thay đổi quá mạnh",
+     "Mảng tối ở gấu áo (xuyên vải hoặc lỗi mesh)",
+     "Răng nhỏ, khẩu hình 'a' chủ yếu là lưỡi thò ra, hàm mở yếu",
+     "Da mịn phẳng, thiếu dấu vết nghề may (mắt mỏi, quầng thâm)"
     ],
     "fixes": [
-     "Dùng hair strands có sợi rời, flyaway quanh mặt",
-     "Làm khuôn mặt thon dài, cằm nhọn để phân biệt với A13/A15",
-     "Thêm phụ kiện nghề may",
-     "Cân lại white balance ánh đèn dầu"
+     "Đổi cấu trúc mặt: mặt dài, cằm nhọn, mắt một mí rõ hơn để có nhận diện riêng",
+     "Tóc dài cần sợi rời, ngọn thưa, giảm specular; tóc xõa che mặt có tiềm năng tốt cho cảnh ma",
+     "Thêm quầng thâm mắt, môi khô; có thể đeo thước dây hoặc kim găm trên áo",
+     "Sửa clipping và kiểm tra màu vải dưới ánh đèn ấm"
     ],
     "fails": [
      "khuon_mat",
@@ -2568,7 +2606,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_03_r2/A14_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_03/A14_sheet.jpg"
    },
    "history": [
     [
@@ -2593,6 +2631,18 @@
     ],
     [
      "2026-12-16 15:54",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 16:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:07",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 17:09",
      "QA_FAILED"
     ]
    ]
@@ -2718,35 +2768,36 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 15:54",
+    "when": "2026-12-16 17:09",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 3,
      "da_vat_lieu": 4,
      "mat": 4,
      "toc": 4,
-     "trang_phuc": 5,
-     "bieu_cam": 4,
-     "khau_hinh": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 5,
+     "anh_sang_ngay_dem": 6,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 4
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Hồ sơ dáng heavy nhưng thân hình mảnh như A14: sai hoàn toàn",
-     "Mặt cùng base với A13 và A14, chỉ đổi tóc",
-     "50 tuổi nhưng da căng, không có tóc bạc",
-     "Đuôi ngựa dài ở view nghiêng không khớp với view trước trông như tóc ngắn: dễ gây nhầm",
-     "Áo vàng nâu rách gấu, lộ khe hở ở eo khi nhìn nghiêng (nghi xuyên hoặc hở mesh)",
-     "Không có dấu hiệu nghề bán bún (khăn, tạp dề, nón)"
+     "Hồ sơ dáng heavy nhưng thân hình mảnh, giống hệt A13 và A14",
+     "Khuôn mặt và kiểu tóc gần như sao chép A13 (cùng đuôi ngựa, cùng nếp nhăn lệch)",
+     "Không ra tuổi 50: thiếu cằm đôi, má xệ, cổ nhăn",
+     "Áo nâu có lỗ hoặc mảng đen xuyên vải ở hông và gấu khi nhìn nghiêng",
+     "Da quá trắng mịn cho người bán bún dậy sớm, đứng bếp lửa",
+     "Tóc helmet bóng nhựa",
+     "Tay xòe cứng, chân đứng như ma-nơ-canh"
     ],
     "fixes": [
-     "Tăng khối bụng, cánh tay, cằm đôi, mặt tròn đầy",
-     "Thêm tóc bạc và nếp nhăn sâu",
-     "Kiểm tra cloth sim ở eo và gấu áo",
-     "Thêm tạp dề, khăn vắt vai, tay áo xắn"
+     "Tăng morph mập: bụng, eo, bắp tay, cổ dày, cằm đôi, mặt tròn",
+     "Tạo mặt riêng và tóc riêng (búi củ tỏi hoặc tóc ngắn uốn kiểu cô bán hàng)",
+     "Sửa xuyên vải; dùng áo bộ đồ bộ hoa văn, tạp dề, nón lá",
+     "Da sạm, nếp nhăn sâu, vết bóng mồ hôi"
     ],
     "fails": [
      "khuon_mat",
@@ -2764,7 +2815,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_03_r2/A15_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_03/A15_sheet.jpg"
    },
    "history": [
     [
@@ -2789,6 +2840,18 @@
     ],
     [
      "2026-12-16 15:54",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 16:59",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:08",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 17:09",
      "QA_FAILED"
     ]
    ]
