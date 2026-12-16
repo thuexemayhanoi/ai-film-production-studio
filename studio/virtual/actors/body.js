@@ -331,7 +331,7 @@ export function buildBody(profile, { quality = 'high' } = {}) {
         _hv.set(p.getX(i), p.getY(i), p.getZ(i)).normalize();
         const t = hairT(_hv.x, _hv.z);
         const thick = hairP.style === 'short_crop' || hairP.style === 'receding' ? 0.45 : 1;
-        const k = 0.97 + thick * (0.04 + 0.035 * Math.max(0, _hv.y)) * smooth01(t - 0.015, t + 0.2, _hv.y); // mỏng ở mép, dày dần lên đỉnh (tóc chải ngược)
+        const k = 0.97 + (0.04 + thick * 0.035 * Math.max(0, _hv.y)) * smooth01(t - 0.015, t + 0.2, _hv.y); // mỏng ở mép, dày dần lên đỉnh (tóc ngắn: đỉnh thấp hơn)
         const v = surf(_hv.x, _hv.y, _hv.z, k);
         p.setXYZ(i, v[0], v[1], v[2]);
       }
@@ -447,8 +447,8 @@ export function buildBody(profile, { quality = 'high' } = {}) {
       const band = add(skullG, new THREE.TorusGeometry(R * 0.93, R * 0.075, hi ? 6 : 4, hi ? 36 : 16), mT, [0, 0.3 * R, 0.03 * R]);
       band.rotation.x = PI / 2 + 0.28; band.scale.set(0.86, 1.0, 1.0);
       for (const s2 of [-1, 1]) {
-        const tl = add(skullG, new THREE.PlaneGeometry(0.022 * H, 0.15 * H), mTD, [s2 * 0.012 * H, 0.0, 0.98 * R]);
-        tl.geometry.translate(0, -0.06 * H, 0); tl.rotation.set(0.18, s2 * 0.12, s2 * 0.08);
+        const tl = add(skullG, new THREE.PlaneGeometry(0.022 * H, 0.15 * H), mTD, [s2 * 0.012 * H, -0.05 * R, 0.99 * R]);
+        tl.geometry.translate(0, -0.075 * H, 0); tl.rotation.set(0.12, s2 * 0.12, s2 * 0.06); // mép trên ngang dải khăn sau gáy
       }
     } else if (st === 'khan_xep') {
       // khăn xếp: các vòng cuộn chồng lên nhau quanh đầu

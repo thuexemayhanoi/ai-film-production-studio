@@ -962,5 +962,7 @@ export async function createActors(world, shot, { quality = 'high' } = {}) {
     return state;
   }
 
-  return { bodies, solve, apply, plan };
+  // HQ bake: tư thế đã giải (mặt, mắt, miệng) của khung cục bộ lf
+  const posesAt = (lf) => (cache.get(lf) || {}).poses || null;
+  return { bodies, solve, apply, plan, posesAt };
 }

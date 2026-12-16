@@ -28,6 +28,7 @@ const shot = async (name, opt) => {
 };
 const report = { full: await shot('cast_day.png', { profiles }), errors: errs };
 await shot('cast_night.png', { profiles, night: true });
+await shot('cast_back.png', { profiles, back: true });
 const EX = ['neutral', 'fear', 'sad', 'angry', 'surprise', 'suspicious', 'calm'];
 report.faces = [];
 for (const p of profiles) report.faces.push(await shot(`face_${p.id}.png`, { profiles: [p], mode: 'faces', exprs: EX, width: 1600, height: 420 }));

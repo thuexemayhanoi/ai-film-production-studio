@@ -94,6 +94,56 @@ window.stage = {
   },
   canvasPNG() { return renderer.domElement.toDataURL('image/png'); },
   fxAt(frame) { return world.fxAt(frame); },
+  // HQ (Blender Cycles): xuất thế giới tĩnh ra glTF, và "nướng" từng khung (camera, khớp diễn viên, mặt, vật động)
+  async exportGLB() {
+    const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+    const hidden = [];
+    world.scene.traverse((o) => { if ((o.isLight || o.name === 'SKY' || o.type === 'Sprite') && o.visible) { hidden.push(o); o.visible = false; } });
+    if (actors) for (const b of actors.bodies.values()) { if (b.root.visible) { hidden.push(b.root); b.root.visible = false; } }
+    const buf = await new GLTFExporter().parseAsync(world.scene, { binary: true, onlyVisible: true, maxTextureSize: 2048 });
+    for (const o of hidden) o.visible = true;
+    let bin = ''; const u8 = new Uint8Array(buf);
+    for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(bin);
+  },
+  bakeFrame(frame, shot = shotCache) {
+    const st = evalShot(shot, frame, world);
+    if (actors) actors.solve(st, frame);
+    world.setDoor(st.door.open_deg, st.door.latched, st.door.lift);
+    if (st.lamp && st.lamp.pos) world.lamp.position.copy(st.lamp.pos);
+    if (st.lamp) world.setLampLit(st.lamp.lit);
+    if (actors) actors.apply(st);
+    world.update(frame);
+    world.scene.updateMatrixWorld(true);
+    applyCamera(camera, st.camera, renderer); camera.updateMatrixWorld(true);
+    const M = (o) => Array.from(o.matrixWorld.elements);
+    const out = { frame, camera: { m: M(camera), fov: camera.fov, focal_mm: st.camera.focal_mm, aspect: camera.aspect, near: camera.near },
+      lighting: st.lighting || null, door: st.door, lamp: { lit: !!(st.lamp && st.lamp.lit), m: M(world.lamp) },
+      fx: world.fxAt ? world.fxAt(frame) : null, nodes: {}, actors: {} };
+    world.scene.traverse((o) => { if (o.name && /(_pivot|_leaf|_latch|_flame)$|^prop_/.test(o.name)) out.nodes[o.name] = M(o); });
+    if (world.lamp.name) out.nodes[world.lamp.name] = M(world.lamp);
+    if (actors) {
+      const poses = actors.posesAt(st.actorsDebug.lf) || {};
+      for (const [id, b] of actors.bodies) {
+        const J = {}; const seen = new Map();
+        b.root.traverse((o) => {
+          if (o === b.root || !o.isGroup) return;
+          let key = o.name; const side = /(L|R)$/.exec(o.parent?.name || '')?.[1] || '';
+          if (!key) key = (o.parent && o.parent.userData._bk ? o.parent.userData._bk : 'seg') + '_2';
+          else if (/^finger\d$/.test(key)) { let p = o.parent; while (p && !/^hand[LR]$/.test(p.name)) p = p.parent; key += p ? p.name.slice(-1) : side; }
+          if (seen.has(key)) key += '_' + seen.get(key); seen.set(key, (seen.get(key) || 0) + 1);
+          o.userData._bk = key;
+          const q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3();
+          o.matrixWorld.decompose(p, q, s);
+          J[key] = { q: [q.x, q.y, q.z, q.w], p: [p.x, p.y, p.z] };
+        });
+        const pz = poses[id] || {};
+        out.actors[id] = { visible: b.root.visible, root: M(b.root), H: b.dims.height, joints: J,
+          face: pz.face || null, mouth: pz.mouth || null, eyes: pz.eyes || null, breath: pz.breath ?? null };
+      }
+    }
+    return out;
+  },
   get world() { return world; },
 };
 window.stageReady = true;

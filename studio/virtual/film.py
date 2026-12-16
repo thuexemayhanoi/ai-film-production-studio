@@ -473,7 +473,7 @@ def make_shot(film: Film, s: dict, frames=None) -> dict:
     shot['camera'] = s['camera']
     if 'fill_light' in s:
         shot['fill_light'] = s['fill_light']
-    for k in ('exposure_scale', 'practical_scale'):
+    for k in ('exposure_scale', 'practical_scale', 'lighting_keys'):  # lighting_keys: [{f, preset}] đổi ánh sáng giữa cảnh
         if k in s:
             shot[k] = s[k]
     return shot
