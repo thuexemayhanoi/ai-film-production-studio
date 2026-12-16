@@ -6477,9 +6477,75 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/C10.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:05",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 5,
+     "khau_hinh": 5,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Trông già hơn hồ sơ: rãnh mũi má sâu và nếp nhăn má trái khiến nhân vật trông 40-45 tuổi, không phải 33",
+     "Tóc không khớp giữa các góc: ô mặt là tóc ngắn vuốt sát đầu, ô body_side lại có tóc đuôi ngựa dài",
+     "Tóc dạng mảng dán sát sọ như mũ bảo hiểm, đường chân tóc cứng; ô face_34 lộ rõ các thẻ tóc (hair card) và lóa trắng ở đỉnh đầu",
+     "Trang phục không hợp điều tra viên dáng athletic: sơ mi sọc ôm cứng, chân váy ống, tất trắng và giày thể thao trông như đồng phục văn phòng lắp ghép",
+     "Dáng athletic không thể hiện: thân hình bình thường, vai xuôi, đứng A-pose",
+     "Tay cứng, các ngón cong đều nhau như găng tay, khớp cổ tay gãy góc",
+     "Khẩu hình 'a' chỉ lộ hai răng cửa trên, không thấy răng dưới và lưỡi, khoang miệng nông",
+     "Biểu cảm sợ hãi: hàm răng hở đều như nhăn nhó, lông mày cụp xuống nên đọc thành giận hơn là sợ",
+     "Da có texture nhưng mặt vẫn bóng sáp, cổ và mặt lệch tông"
+    ],
+    "fixes": [
+     "Giảm độ sâu nếp nhăn và rãnh mũi má, làm căng da má và trẻ hóa vùng mắt",
+     "Thống nhất một kiểu tóc duy nhất (ví dụ đuôi ngựa) cho mọi góc quay; thêm các lọn tóc tơ (flyaway) ở chân tóc",
+     "Đổi trang phục: áo khoác gió hoặc sơ mi kaki, quần dài, giày bốt",
+     "Sculpt vai và cánh tay săn chắc hơn; tạo pose tay tự nhiên với các ngón cong khác nhau",
+     "Rig lưỡi và răng hàm dưới, làm sâu khoang miệng",
+     "Với biểu cảm sợ hãi: nâng phần trong của lông mày lên, kéo rộng môi theo chiều ngang"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_08/C10_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 17:52",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:55",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:05",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D01",
@@ -6602,9 +6668,73 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D01.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:05",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 2,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Da trắng đều như sứ hoặc thạch cao, không có lỗ chân lỗ chân lông hay mạch máu: đọc thành ma-nơ-canh chứ không phải hồn ma",
+     "Mắt xám xanh nhạt nhòe, lông mày gần như mất màu nên mặt phẳng, thiếu tiêu điểm",
+     "Khoang miệng ở ô sợ hãi và khẩu hình 'a' là một mảng tím xám phẳng, không có răng và lưỡi; lỗi rất nặng",
+     "Ô face_night_fear: mặt chuyển hẳn sang da người màu cam, mất chất ma; viền mi mắt phát sáng trắng lạ",
+     "Váy chia hai khối: áo và váy tách rời, có đường hở hoặc bậc rõ ở eo; nhìn ô body_side thấy váy như cái ống chụp ngoài",
+     "Vải không có nếp gấp vật lý, trông như khối nhựa; cổ áo dày như phao",
+     "Tóc có vệt đen cắt cứng và các thẻ tóc lộ ra ở ô face_34; tóc không tương tác với vai",
+     "Tay cứng, chân trần đặt như tượng"
+    ],
+    "fixes": [
+     "Dùng shader da có subsurface scattering lạnh, thêm mạch máu xanh, quầng thâm mắt và môi tái tím",
+     "Thêm răng, lưỡi và khoang miệng tối, ướt",
+     "Giữ tông da tái ngay cả dưới đèn dầu (dùng emission lạnh hoặc giảm SSS ấm)",
+     "Làm áo dài hoặc áo bà ba trắng liền một mảnh, mô phỏng vải (cloth sim) để có nếp rủ",
+     "Thêm lông mày đậm hoặc sẫm và viền mắt đỏ"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_08/D01_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 17:52",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 17:58",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:05",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D02",
@@ -6641,7 +6771,7 @@
     "eyebrows": "eyebrow010",
     "height_m": 1.62,
     "eyelashes": "eyelashes02",
-    "hair": "long01",
+    "hair": "braid01",
     "hair_tint": [
      0.035,
      0.028,
@@ -6721,9 +6851,73 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D02.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:05",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 6,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Sai hồ sơ: hồ sơ ghi 'tóc phủ mặt' nhưng tóc rẽ ngôi gọn sau tai, mặt lộ hoàn toàn",
+     "Gương mặt gần như trùng D01 và D03 (cùng mesh, cùng tỷ lệ)",
+     "Mắt đen kịt toàn phần có hiệu quả kinh dị, nhưng phẳng, không có độ ẩm hay phản chiếu nên trông như lỗ thủng dán lên",
+     "Da trắng sứ như nhựa, không có chi tiết",
+     "Ô sợ hãi: hàm răng hở đều như búp bê, không thấy căng cơ cổ và hàm",
+     "Trang phục là cùng mesh váy hai khối của D01, có bậc ở eo và váy dạng ống; ô body_side lộ mép áo trong eo bị hở",
+     "Tóc dài nhưng dày như tấm, ngọn tóc cắt cụt, thẻ tóc lộ ở đỉnh đầu",
+     "Ô đêm: da chuyển cam ấm, mất chất xác chết"
+    ],
+    "fixes": [
+     "Cho tóc ướt rủ phủ che 2/3 mặt, lộ một con mắt; mô phỏng tóc ướt bết dính",
+     "Thay đổi cấu trúc mặt (gò má, cằm, mũi) để khác D01 và D03",
+     "Thêm lớp specular ướt và viền đỏ quanh mắt đen",
+     "Thay bằng váy ngủ hoặc áo dài liền mảnh, vải ướt bám người",
+     "Thêm da nhăn nước, vết tím tái"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_08/D02_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 17:52",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:00",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:05",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D03",
@@ -6836,9 +7030,72 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D03.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:05",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Mặt và tóc gần như clone của D02, chỉ khác màu váy",
+     "Khoang miệng ở ô sợ hãi và khẩu hình 'a' là lỗ đen đặc, không có răng hay lưỡi; ô sợ hãi đọc thành ngạc nhiên, không phải oán hận",
+     "Váy đỏ là cùng mesh hai khối: bậc eo rõ, ô body_side thấy phần áo trên hở khỏi váy và tay xuyên gần mép váy",
+     "Màu đỏ phẳng, không có độ bóng hay chất liệu vải (lụa, gấm), nếp gấp giả",
+     "Da trắng sứ không có chi tiết; dưới đèn dầu mặt thành da người khỏe mạnh",
+     "Biểu cảm oán hồn không có: không nhíu mày, không có ánh nhìn căm hận",
+     "Cổ áo dày tròn như phao"
+    ],
+    "fixes": [
+     "Tạo khuôn mặt riêng: mặt dài hơn, cằm nhọn, gò má cao",
+     "Shader vải lụa hoặc satin đỏ có sheen, thêm vết loang máu hoặc bùn ở gấu váy",
+     "Sửa váy thành liền mảnh, chạy cloth sim",
+     "Thêm blendshape giận dữ và oán hận (nhíu mày, nhếch môi), thêm răng và lưỡi",
+     "Giữ da xanh tái dưới mọi nguồn sáng"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_08/D03_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 17:52",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:02",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:05",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D04",
@@ -6875,7 +7132,7 @@
     "eyebrows": "eyebrow004",
     "height_m": 1.58,
     "eyelashes": "eyelashes02",
-    "hair": "bob01",
+    "hair": "ponytail01",
     "hair_tint": [
      0.035,
      0.028,
@@ -6935,7 +7192,7 @@
     "outfit": {
      "shirt": {
       "style": "ao_dai_rong",
-      "color": "#8e1a1c",
+      "color": "#7a0f14",
       "hem": "ankle",
       "sleeve": "long",
       "buttons": false
@@ -6944,6 +7201,7 @@
       "length": "none"
      }
     },
+    "hat": "khan_van",
     "fx": {
      "alpha": 0.18,
      "skin_tint": [
@@ -6964,9 +7222,72 @@
     "rehearsal": "Three.js body.js (studio/virtual/cast/<ID>.json) hoặc HQ proxy, không SSS",
     "hq": "$STUDIO_ASSETS/actors/D04.blend"
    },
-   "status": "PLANNED",
-   "qa": {},
-   "history": []
+   "status": "QA_FAILED",
+   "qa": {
+    "when": "2026-12-16 18:05",
+    "scores": {
+     "khuon_mat": 2,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 1,
+     "toc": 3,
+     "trang_phuc": 2,
+     "bieu_cam": 2,
+     "khau_hinh": 3,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Không đọc được là cô dâu: không có áo dài cưới, khăn vấn, mấn đội đầu hay voan; chỉ mặc cùng váy đỏ của D03",
+     "Tóc bob ngắn dạng khối đặc như mũ bảo hiểm, che kín mắt ở mọi góc nên không thể đánh giá mặt và mắt; tóc kiểu hiện đại, sai bối cảnh cô dâu xưa",
+     "Ô face_34 chỉ thấy khối tóc, không thấy mặt; cổ áo bị vỡ thành mảng vuông lỗi geometry",
+     "Khoang miệng phẳng màu nâu, không có răng",
+     "Biểu cảm gần như không truyền tải được vì chỉ thấy miệng",
+     "Váy hai khối có bậc eo như D01-D03; chân trần không hợp cô dâu",
+     "Da nhựa trắng; dưới đèn dầu chuyển cam"
+    ],
+    "fixes": [
+     "Làm áo dài cưới đỏ hoặc trắng có hoa văn, khăn vấn hoặc mấn, voan rách hoặc ố",
+     "Tóc dài búi hoặc xõa rối, chỉ phủ một phần mặt; để lộ mắt và mặt ở ô face_34",
+     "Sửa geometry cổ áo",
+     "Trang điểm cô dâu phai: má hồng loang, môi đỏ nhòe, nước mắt đen",
+     "Thêm răng và lưỡi; tạo biểu cảm bi thương"
+    ],
+    "fails": [
+     "khuon_mat",
+     "hinh_the",
+     "da_vat_lieu",
+     "mat",
+     "toc",
+     "trang_phuc",
+     "bieu_cam",
+     "khau_hinh",
+     "chuyen_dong",
+     "tuong_tac_dao_cu",
+     "anh_sang_ngay_dem",
+     "nhat_quan",
+     "kha_nang_kinh_di"
+    ],
+    "judge": "Claude Vision (claude_api.py, effort medium)",
+    "evidence": "studio/virtual/cast_library/qa/batch_08/D04_sheet.jpg"
+   },
+   "history": [
+    [
+     "2026-12-16 17:52",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:04",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:05",
+     "QA_FAILED"
+    ]
+   ]
   },
   {
    "cast_id": "D05",

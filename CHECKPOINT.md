@@ -86,6 +86,8 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 
    Lô 7 (C05–C09) QA_FAILED (1–6). Sửa sau lô 7: nón lá nhỏ lại (R 0,21 m, nâng tối đa 3 cm, vành không che mắt); mày bạc theo tóc (`grey_brows`); rám nắng bớt cam; tuổi cảm nhận +0,07 macro từ 30–45 tuổi, da `middleage` từ 30, `old` từ 50; C09 đồng phục kaki; trẻ dưới 13 đi chân đất.
 
+   Lô 8 (C10, D01–D04) QA_FAILED (1–6). Sửa sau lô 8: ma trong suốt giữ răng/lưỡi (trước đây ẩn -> khoang miệng phẳng); D02 "tóc phủ mặt" dùng `braid01`; D04 cô dâu: búi + **khăn vấn** thủ tục (`add_khan_van`) + áo dài đỏ thẫm.
+
    Đã thử nhưng bỏ: lớp phủ bóng giác mạc (làm tròng nâu ngả xanh xám).
    Bẫy hệ hạt đã gặp:
    - phải cấu hình đủ thông số trước khi gắn vào modifier;

@@ -591,8 +591,38 @@ def link_mouth_keys(body):
     print(f"[mouth] {body.name}: {n} driver răng/lưỡi theo thân")
 
 
+def add_khan_van(aid, rig):
+    """Khăn vấn (khăn xếp quấn quanh đầu kiểu cô dâu xưa): vòng xuyến dẹt, vân xoắn chéo, gắn xương đầu."""
+    hb = rig.data.bones["head"]
+    top = rig.matrix_world @ hb.tail_local
+    eye = rig.matrix_world @ rig.data.bones["eye.L"].head_local
+    # ôm sát đầu ngang chân tóc trán (thử 1: đặt cao + to -> vòng hào quang lơ lửng)
+    zc = eye.z + (top.z - eye.z) * 0.52
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.07, minor_radius=0.024, major_segments=64, minor_segments=16,
+                                     location=(top.x, top.y + 0.022, zc), rotation=(math.radians(-20), 0, 0))
+    k = bpy.context.object; k.name = f"{aid}.khan_van"; k.scale = (1.0, 1.2, 1.3)  # dải vải dày ôm đầu, không phải vành dẹt
+    mat = bpy.data.materials.new(f"{aid}_khan_van"); mat.use_nodes = True; nt = mat.node_tree
+    b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.45
+    if "Sheen Weight" in b.inputs: b.inputs["Sheen Weight"].default_value = 0.4
+    tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"
+    wv.bands_direction = "DIAGONAL"; wv.inputs["Scale"].default_value = 9.0; wv.inputs["Distortion"].default_value = 1.5
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.25, 0.02, 0.03, 1); ramp.color_ramp.elements[1].color = (0.55, 0.08, 0.07, 1)
+    nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.4
+    nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    k.data.materials.append(mat)
+    k.parent = rig; k.parent_type = "BONE"; k.parent_bone = "head"
+    k.matrix_parent_inverse = (rig.matrix_world @ rig.pose.bones["head"].matrix @ Matrix.Translation((0, hb.length, 0))).inverted()
+    print(f"[hat] {aid}: khăn vấn")
+    return k
+
+
 def add_hat(aid, rig, kind):
     """Nón lá: chóp nón dựng thủ tục (lá cọ đan = vân sọc + bump), gắn xương đầu."""
+    if kind == "khan_van":
+        return add_khan_van(aid, rig)
     if kind != "non_la":
         return None
     hb = rig.data.bones["head"]
@@ -708,10 +738,8 @@ def apply_fx(aid, rig, body, spec):
     if fx.get("horns"):
         add_horns(aid, rig)
         objs = [o for o in bpy.data.objects if o.name.startswith(aid + ".") and o.type == "MESH"]
-    if fx.get("alpha"):  # ma trong suốt: không lộ răng/lưỡi/khoang miệng qua da
-        for o in objs:
-            if any(t in o.name.lower() for t in ("teeth", "tongue")):
-                o.hide_render = True; o.hide_viewport = True
+    # ma trong suốt: trước đây ẩn răng/lưỡi -> há miệng thành mảng tím xám phẳng (Vision lô 8: D01/D03/D04).
+    # Alpha chỉ mạnh ở viền (Fresnel), chính diện gần đặc: giữ răng/lưỡi, vật liệu nhận nửa alpha như vải.
     seen = set()
     for o in objs:
         for sl in o.material_slots:

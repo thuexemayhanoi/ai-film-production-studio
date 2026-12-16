@@ -3076,7 +3076,7 @@
    "eyebrows": "eyebrow010",
    "height_m": 1.62,
    "eyelashes": "eyelashes02",
-   "hair": "long01",
+   "hair": "braid01",
    "hair_tint": [
     0.035,
     0.028,
@@ -3254,7 +3254,7 @@
    "eyebrows": "eyebrow004",
    "height_m": 1.58,
    "eyelashes": "eyelashes02",
-   "hair": "bob01",
+   "hair": "ponytail01",
    "hair_tint": [
     0.035,
     0.028,
@@ -3314,7 +3314,7 @@
    "outfit": {
     "shirt": {
      "style": "ao_dai_rong",
-     "color": "#8e1a1c",
+     "color": "#7a0f14",
      "hem": "ankle",
      "sleeve": "long",
      "buttons": false
@@ -3323,6 +3323,7 @@
      "length": "none"
     }
    },
+   "hat": "khan_van",
    "fx": {
     "alpha": 0.18,
     "skin_tint": [

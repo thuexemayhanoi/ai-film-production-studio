@@ -118,11 +118,13 @@ LOOK = {
     "C10": dict(hair="bob02", brow="eyebrow012", mh_clothes=["female_elegantsuit01", "shoes05"]),
     "D01": dict(hair="long01", brow="eyebrow011", shirt=("#e8e6df", "ankle", "long"), trousers=None,
                 fx=dict(alpha=0.22, skin_tint=[0.62, 0.66, 0.70], emit=[0.55, 0.65, 0.8, 0.12], eye="white")),
-    "D02": dict(hair="long01", brow="eyebrow010", shirt=("#cfc9bb", "ankle", "long"), trousers=None,
+    "D02": dict(hair="braid01",  # lô 8: hồ sơ "tóc phủ mặt": braid01 là mái lệch che mắt
+                brow="eyebrow010", shirt=("#cfc9bb", "ankle", "long"), trousers=None,
                 fx=dict(skin_tint=[0.58, 0.60, 0.62], eye="black")),
     "D03": dict(hair="long01", brow="eyebrow011", shirt=("#6e0d12", "ankle", "long"), trousers=None,
                 fx=dict(skin_tint=[0.66, 0.64, 0.64], eye="black", alpha=0.1)),
-    "D04": dict(hair="bob01", brow="eyebrow012", shirt=("#8e1a1c", "ankle", "long"), trousers=None,
+    # lô 8: không đọc ra cô dâu, mái bob che mắt -> búi gọn + khăn vấn đỏ, áo dài đỏ thẫm
+    "D04": dict(hair="ponytail01", brow="eyebrow012", shirt=("#7a0f14", "ankle", "long"), trousers=None, hat="khan_van",
                 fx=dict(alpha=0.18, skin_tint=[0.7, 0.7, 0.72], emit=[0.8, 0.5, 0.45, 0.06])),
     "D05": dict(hair="short04", brow="eyebrow004", shirt=("#e1ddd2", "calf", "long"), trousers=("#e1ddd2", "long"), hair_grey=0.95,
                 fx=dict(alpha=0.3, skin_tint=[0.65, 0.68, 0.7], emit=[0.6, 0.7, 0.85, 0.1])),

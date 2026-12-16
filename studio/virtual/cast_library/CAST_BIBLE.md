@@ -2,7 +2,7 @@
 
 Sinh tự động bởi `gen_docs.py` từ `CAST_REGISTRY.json`. Không sửa tay; sửa `build_registry.py` rồi chạy lại.
 
-Trạng thái: PLANNED 15, QA_FAILED 35
+Trạng thái: PLANNED 10, QA_FAILED 40
 
 Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID, không nhân bản một mặt rồi đổi màu áo); tuổi, giới, dáng thể hiện bằng macro + modifier; trang phục nông thôn Bắc Bộ (áo bà ba, áo dài rộng, nón lá); ma và thực thể là hư cấu; giọng VieNeu khoá theo người, không giả giọng người thật.
 
@@ -55,16 +55,16 @@ Nguyên tắc: mặt riêng cho từng người (modifier tất định theo ID,
 | [C07](profiles/C07.md) | `C07` | Chú Mạnh (làm ruộng) | M | 47 | athletic | nông dân | Phạm Tuyên -0.8 | QA_FAILED |
 | [C08](profiles/C08.md) | `C08` | Ông Khuê (trông nghĩa trang) | M | 66 | slim | người canh nghĩa địa | Quang Sơn -1.5 | QA_FAILED |
 | [C09](profiles/C09.md) | `C09` | Anh Cường (bảo vệ) | M | 35 | stocky | bảo vệ đêm nhà máy | Quốc Tuấn -1.0 | QA_FAILED |
-| [C10](profiles/C10.md) | `C10` | Chị Vy (điều tra viên) | F | 33 | athletic | điều tra viên hư cấu | Mai Anh +0.0 | PLANNED |
+| [C10](profiles/C10.md) | `C10` | Chị Vy (điều tra viên) | F | 33 | athletic | điều tra viên hư cấu | Mai Anh +0.0 | QA_FAILED |
 
 ## Nhóm D · Ma, thực thể (hư cấu)
 
 | ID | ID phim | Tên | Giới | Tuổi | Dáng | Vai | Giọng | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| [D01](profiles/D01.md) | `D01` | Ma nữ áo trắng | F | 22 | slim | hồn ma thiếu nữ | Trúc Ly -1.0 | PLANNED |
-| [D02](profiles/D02.md) | `D02` | Ma nữ tóc dài | F | 25 | slim | hồn ma tóc phủ mặt | Đoan Trang -2.0 | PLANNED |
-| [D03](profiles/D03.md) | `D03` | Ma nữ áo đỏ | F | 24 | slim | oán hồn áo đỏ | Ngọc Trân -1.5 | PLANNED |
-| [D04](profiles/D04.md) | `D04` | Hồn ma cô dâu | F | 21 | slim | cô dâu chết trước ngày cưới | Trúc Ly -0.5 | PLANNED |
+| [D01](profiles/D01.md) | `D01` | Ma nữ áo trắng | F | 22 | slim | hồn ma thiếu nữ | Trúc Ly -1.0 | QA_FAILED |
+| [D02](profiles/D02.md) | `D02` | Ma nữ tóc dài | F | 25 | slim | hồn ma tóc phủ mặt | Đoan Trang -2.0 | QA_FAILED |
+| [D03](profiles/D03.md) | `D03` | Ma nữ áo đỏ | F | 24 | slim | oán hồn áo đỏ | Ngọc Trân -1.5 | QA_FAILED |
+| [D04](profiles/D04.md) | `D04` | Hồn ma cô dâu | F | 21 | slim | cô dâu chết trước ngày cưới | Trúc Ly -0.5 | QA_FAILED |
 | [D05](profiles/D05.md) | `D05` | Hồn ma ông lão | M | 80 | frail | hồn ông cụ về nhà cũ | Thiền Tâm Đức -2.0 | PLANNED |
 | [D06](profiles/D06.md) | `D06` | Hồn ma bà lão | F | 82 | frail | hồn bà cụ ngồi đầu giường | Kim Thanh -2.0 | PLANNED |
 | [D07](profiles/D07.md) | `D07` | Bóng ma trẻ em | F | 7 | slim | hồn bé gái chết đuối | Quỳnh Anh -1.0 | PLANNED |
