@@ -130,40 +130,41 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 11:20",
+    "when": "2026-12-16 18:41",
     "scores": {
-     "khuon_mat": 5,
-     "hinh_the": 5,
-     "da_vat_lieu": 5,
-     "mat": 5,
-     "toc": 4,
-     "trang_phuc": 5,
-     "bieu_cam": 5,
-     "khau_hinh": 5,
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 6,
+     "anh_sang_ngay_dem": 5,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 5
+     "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Lông mày mảnh, cong như kẻ chì nên mặt nữ tính, không ra thanh niên làng 24 tuổi",
-     "Mặt trung tính nhíu mày, khó chịu, không trung tính",
-     "Tóc vuốt ngược dẹt như sơn lên da đầu, không có sợi, viền tóc cứng",
-     "Da mịn bóng kiểu nhựa, thiếu lỗ chân lông và khuyết điểm của người lao động",
-     "Cổ áo hở, lộ lớp lót đen ở viền cổ, nghi xuyên vải và mesh hở",
-     "Tư thế A-pose cứng, ngón tay xòe đều, cổ tay gập gượng",
-     "Răng nhỏ, đều như răng trẻ con, khoang miệng thiếu chiều sâu",
-     "Mặt đêm ổn nhưng tròng mắt tối, bóng mũi gắt"
+     "Khuôn mặt dùng chung mesh gốc với A03: mắt, mũi, môi gần như trùng khớp. Chỉ khác ở râu và tóc.",
+     "Da mịn kiểu nhựa, thiếu lỗ chân lông và độ tán xạ dưới da (SSS) tự nhiên. Má và trán bóng đều.",
+     "Tóc vuốt ngược bết như mũ bảo hiểm. Mảng tóc bên thái dương là các tấm hair card cứng, rủ thẳng như tấm nhựa. Đường chân tóc mờ, lộ alpha.",
+     "Biểu cảm sợ hãi đọc thành giận: lông mày hạ và nhíu vào thay vì nhướn lên ở phía trong. Mắt trợn lộ tròng trắng quanh mống mắt trông như búp bê.",
+     "Khẩu hình 'a' chỉ lộ 2 răng cửa trên, không thấy răng dưới và lưỡi. Môi tròn như chữ O, trông như răng thỏ.",
+     "Ô đêm: răng xám xanh, không nhận ánh sáng đèn dầu. Bóng mũi quá gắt, cắt ngang mặt.",
+     "Cổ áo rộng bất thường, viền cổ có vết đen răng cưa (xuyên mesh hoặc rách). Áo phồng ở vai như độn.",
+     "Tay buông kiểu A-pose cứng. Ngón tay xòe như móng vuốt, không có tư thế thả lỏng.",
+     "Quần lửng cao trên mắt cá, giày đen thô. Trang phục tạm chấp nhận cho thanh niên làng đi làm xa về, nhưng vải không có nếp nhăn tự nhiên."
     ],
     "fixes": [
-     "Làm dày và hạ thẳng lông mày, thêm lông tơ",
-     "Thêm chân râu xanh, mụn, sạm nắng",
-     "Dùng tóc dạng hair card hoặc particle có sợi rời, chân tóc mỏng dần",
-     "Tăng roughness và độ biến thiên SSS, thêm bump lỗ chân lông",
-     "Sửa topology cổ áo, thêm độ dày vải và collision",
-     "Đưa tay về tư thế thả lỏng tự nhiên, ngón cong nhẹ",
-     "Tăng kích thước răng, thêm AO cho khoang miệng"
+     "Tách khuôn mặt khỏi A03 bằng shape key riêng: hàm, gò má, độ dày môi, khoảng cách mắt.",
+     "Thêm texture pore/roughness, giảm specular, tăng SSS radius cho da châu Á.",
+     "Thay tóc bằng particle hair hoặc groom có độ rối, kiểu cắt ngắn hai bên phổ biến ở thanh niên Việt.",
+     "Sửa shape key sợ hãi: AU1+AU2 (nhướn lông mày trong), AU20 (kéo môi ngang). Bỏ phần nhíu mày.",
+     "Khẩu hình 'a': hạ hàm, lộ răng dưới và lưỡi, môi trên ít nâng hơn.",
+     "Gán shader răng có SSS và nhận ánh sáng ấm. Thêm đèn fill yếu cho cảnh đêm.",
+     "Sửa viền cổ áo, chạy cloth sim để tạo nếp nhăn tự nhiên. Đặt tư thế tay thả lỏng, ngón hơi cong."
     ],
     "fails": [
      "khuon_mat",
@@ -181,7 +182,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A01_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01/A01_sheet.jpg"
    },
    "history": [
     [
@@ -218,6 +219,18 @@
     ],
     [
      "2026-12-16 11:20",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 18:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:33",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:41",
      "QA_FAILED"
     ]
    ]
@@ -346,36 +359,39 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 11:20",
+    "when": "2026-12-16 18:41",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 3,
-     "da_vat_lieu": 5,
-     "mat": 5,
-     "toc": 4,
-     "trang_phuc": 5,
-     "bieu_cam": 5,
-     "khau_hinh": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 6,
+     "anh_sang_ngay_dem": 5,
      "nhat_quan": null,
      "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Mặt tròn bầu bĩnh như trẻ 12-14 tuổi, sai tuổi 21",
-     "Hồ sơ ghi dáng athletic nhưng thân mềm, vai hẹp, tay gầy, không có cơ",
-     "Tóc úp như mũ bảo hiểm, khối đặc, không có sợi",
-     "Lông mày quá mảnh, nhạt",
-     "Cằm và hàm mờ, thiếu góc cạnh nam",
-     "Viền cổ áo hở, áo cộc tay phồng cứng như nhựa",
-     "Khẩu hình a: môi tròn kiểu O nhiều hơn a"
+     "Gần như giống hệt A04: cùng tóc, cùng mặt, chỉ khác màu áo. Không thể phân biệt hai nhân vật trên phim.",
+     "Mặt trông như thiếu niên 15-16 tuổi, hơi nữ tính. Không ra nam sinh viên 21 tuổi.",
+     "Hồ sơ ghi dáng athletic nhưng thân mềm, vai không rộng, không có cơ tay hay ngực. Thân hình giống hệt các diễn viên khác.",
+     "Tóc kiểu bát úp cứng như khối đặc. Ở góc 3/4 lộ rìa hair card lởm chởm, đứt đoạn, viền đen cứng ở mái.",
+     "Da nhựa, mịn quá mức.",
+     "Biểu cảm sợ hãi đọc thành giận (nhíu mày). Mắt trợn kiểu búp bê.",
+     "Khẩu hình 'a' chỉ có 2 răng cửa, không có răng dưới.",
+     "Giày hoa văn cam đỏ trông như texture lỗi, lạc tông nông thôn.",
+     "Cổ áo rách đen ở viền. Tay áo ngắn phồng. Tay buông cứng, ngón xòe."
     ],
     "fixes": [
-     "Kéo dài mặt, làm rõ xương hàm và gò má, giảm má phúng phính",
-     "Tăng vai, ngực, bắp tay qua shape key cơ thể athletic",
-     "Làm lại tóc có sợi, mái lệch tự nhiên",
-     "Thêm mô phỏng vải cho áo, nếp nhăn ở nách và khuỷu"
+     "Tăng khối cơ vai, cánh tay, ngực. Mở rộng vai và thu eo cho đúng dáng athletic.",
+     "Tạo cấu trúc mặt trưởng thành hơn: hàm vuông hơn, sống mũi cao hơn, giảm má bầu.",
+     "Đổi kiểu tóc để khác A04, ví dụ undercut hoặc tóc rẽ ngôi sinh viên. Sửa alpha của hair card.",
+     "Đổi giày sang dép tổ ong hoặc sneaker trơn.",
+     "Sửa shape key sợ hãi và khẩu hình như A01."
     ],
     "fails": [
      "khuon_mat",
@@ -393,7 +409,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A02_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01/A02_sheet.jpg"
    },
    "history": [
     [
@@ -430,6 +446,18 @@
     ],
     [
      "2026-12-16 11:20",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 18:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:36",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:41",
      "QA_FAILED"
     ]
    ]
@@ -564,36 +592,38 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 11:20",
+    "when": "2026-12-16 18:41",
     "scores": {
-     "khuon_mat": 6,
-     "hinh_the": 4,
-     "da_vat_lieu": 5,
-     "mat": 6,
-     "toc": 5,
-     "trang_phuc": 5,
-     "bieu_cam": 6,
-     "khau_hinh": 5,
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 6,
+     "anh_sang_ngay_dem": 5,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 5
+     "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Mặt nam tính nhất lô nhưng vẫn non, giống khoảng 20 tuổi, chưa ra 27",
-     "Dáng stocky của thợ xây không thể hiện: thân vẫn như các diễn viên nam khác",
-     "Da trắng sạch, không sạm nắng, không chai sạn, không hợp nghề thợ xây",
-     "Tóc ngắn khối đặc, viền gáy cứng",
-     "Quần áo quá mới, sạch, không bụi vữa",
-     "Răng trong cảnh sợ hở khe như răng sữa",
-     "Tay xòe cứng, ngón quá đều"
+     "Hồ sơ ghi dáng stocky nhưng body gần như giống A01/A02. Không thấy thân dày, cổ to, tay khỏe của thợ xây.",
+     "Mặt trùng mesh với A01. Râu lún phún là điểm khác biệt duy nhất.",
+     "Đỉnh tóc có đốm trắng lấm tấm như nhiễu hoặc lỗi alpha. Ở góc 3/4 tóc thành mảng đặc, đường viền chân tóc cắt cứng.",
+     "Da quá sạch, mịn, trắng so với người làm nghề thợ xây phơi nắng. Không có vết rám, sẹo hay độ thô.",
+     "Áo xanh rêu sạch, phẳng, không bụi bẩn hay sờn. Cổ áo bị rách đen.",
+     "Biểu cảm sợ hãi đọc thành giận. Khẩu hình 'a' chỉ lộ 2 răng.",
+     "Giày hoa văn cam lặp lại của A02.",
+     "Tay cứng, ngón xòe như móng vuốt."
     ],
     "fixes": [
-     "Tăng khối vai, cổ, bụng; tay to, đốt ngón thô",
-     "Thêm sạm nắng, nếp nhăn khóe mắt, râu lún phún",
-     "Làm bẩn và sờn trang phục, thêm vết xi măng",
-     "Thay bộ răng người lớn"
+     "Tăng chu vi thân, cổ, cánh tay. Làm vai dày, bụng hơi to.",
+     "Thêm tông da rám nắng, đỏ ở gò má, nếp nhăn mắt nhẹ.",
+     "Sửa shader tóc, loại bỏ đốm trắng (kiểm tra alpha và clamp fireflies).",
+     "Thêm vết bẩn xi măng và độ sờn cho áo quần. Đổi sang dép hoặc ủng lao động.",
+     "Chỉnh hình mặt khác A01: mũi to hơn, môi dày hơn, mặt vuông."
     ],
     "fails": [
      "khuon_mat",
@@ -611,7 +641,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A03_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01/A03_sheet.jpg"
    },
    "history": [
     [
@@ -648,6 +678,18 @@
     ],
     [
      "2026-12-16 11:20",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 18:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:37",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:41",
      "QA_FAILED"
     ]
    ]
@@ -687,11 +729,11 @@
     "eyebrows": "eyebrow008",
     "height_m": 1.66,
     "eyelashes": "eyelashes01",
-    "hair": "short02",
+    "hair": "short04",
     "hair_tint": [
-     0.035,
-     0.028,
-     0.024
+     0.11,
+     0.07,
+     0.045
     ],
     "modifiers": {
      "head/head-square": 0.594,
@@ -766,16 +808,16 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 11:20",
+    "when": "2026-12-16 18:41",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 4,
-     "da_vat_lieu": 5,
-     "mat": 3,
-     "toc": 2,
-     "trang_phuc": 5,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 4,
      "bieu_cam": 4,
-     "khau_hinh": 5,
+     "khau_hinh": 3,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 5,
@@ -783,18 +825,18 @@
      "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Tóc mái là một khối đặc, bóng như mũ nhựa, che hẳn một mắt: lỗi nghiêm trọng nhất lô",
-     "Che một mắt nên biểu cảm sợ chỉ đọc được nửa mặt",
-     "Mặt bầu, má phúng phính như trẻ con, không khớp dáng slim 19 tuổi",
-     "Trông như nữ hoặc trẻ em, không ra phụ quán chạy xe ôm",
-     "Giày có texture loang lổ, nhìn như lỗi map",
-     "Áo dài tay nâu rộng, vai phồng cứng"
+     "Bản sao của A02: cùng tóc bát úp, cùng mặt.",
+     "Tuổi 19 thì tạm khớp vì mặt trẻ, nhưng trông hơi nữ tính, ra giống con gái tóc ngắn.",
+     "Tóc khối đặc cứng. Rìa mái bị răng cưa, viền đen. Kiểu tóc không giống thanh niên chạy xe ôm.",
+     "Áo dài tay màu be phồng như áo len rộng, không hợp nghề phụ quán. Cổ áo có vết đen.",
+     "Da nhựa. Biểu cảm sợ hãi đọc thành giận. Khẩu hình 'a' lỗi răng như các diễn viên khác.",
+     "Giày họa tiết rằn ri xám trông như texture nhiễu.",
+     "Tay A-pose cứng, ngón xòe."
     ],
     "fixes": [
-     "Bỏ kiểu tóc này; dùng tóc ngắn có sợi, mái không che mắt",
-     "Gọt mặt gầy, gò má rõ",
-     "Sửa UV và texture giày",
-     "Phong cách bụi bặm hơn: áo thun bạc màu, dép tổ ong"
+     "Đổi tóc và hình mặt hoàn toàn khác A02: mặt gầy, gò má cao, tóc nhuộm hoặc vuốt keo kiểu trai phố huyện.",
+     "Đổi trang phục sang áo phông, quần short hoặc jean, dép lê. Có thể thêm áo khoác xe ôm.",
+     "Thêm cháy nắng ở cổ tay và mặt."
     ],
     "fails": [
      "khuon_mat",
@@ -812,7 +854,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A04_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01/A04_sheet.jpg"
    },
    "history": [
     [
@@ -849,6 +891,18 @@
     ],
     [
      "2026-12-16 11:20",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 18:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:39",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:41",
      "QA_FAILED"
     ]
    ]
@@ -910,36 +964,38 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 11:20",
+    "when": "2026-12-16 18:41",
     "scores": {
-     "khuon_mat": 6,
-     "hinh_the": 5,
-     "da_vat_lieu": 5,
-     "mat": 6,
-     "toc": 5,
-     "trang_phuc": 4,
-     "bieu_cam": 6,
-     "khau_hinh": 4,
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 4,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 3,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
-     "anh_sang_ngay_dem": 6,
+     "anh_sang_ngay_dem": 5,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 6
+     "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Nhìn chính diện tóc dán sát như đầu trọc, chỉ thấy đuôi ngựa ở góc nghiêng",
-     "Ngực in rõ hình qua áo, thiếu đồ lót: vải bám mesh như skin-tight, không hợp",
-     "Khẩu hình a: trong miệng là khoảng đen phẳng, thiếu lưỡi dưới và hàm dưới",
-     "Cảnh sợ: lợi đỏ thẫm lộ nhiều, răng nhỏ thưa, môi méo không cân",
-     "Da quá trắng hồng, mịn như búp bê",
-     "Mặt đêm: mắt thành hốc đen, mặt méo; dùng làm ma thì được nhưng không phải biểu cảm người"
+     "Tóc không nhất quán: ô mặt trước và góc 3/4 trông như tóc tém hoặc mũ bơi bết sát da đầu, nhưng ô nghiêng lại có tóc đuôi ngựa dài.",
+     "Chân tóc trán trong suốt, lộ da như vừa cạo. Tóc dính sát sọ như mũ.",
+     "Mặt trông già hơn 22 tuổi, mệt mỏi. Cấu trúc mặt vẫn là mesh chung của bộ nam, chỉ thu nhỏ lại.",
+     "Áo mỏng lộ đầu ngực, gây mất tập trung và không phù hợp. Áo rộng thùng thình, cổ áo phồng.",
+     "Đi chân trần trong ô ngày và đêm. Bàn chân tạm được nhưng thiếu chi tiết.",
+     "Biểu cảm sợ hãi đọc thành giận. Khẩu hình 'a' chỉ có 2 răng.",
+     "Ô đêm: răng tối đen xanh, mắt trũng đen. Tuy rùng rợn nhưng là do lỗi, không phải chủ đích.",
+     "Tay cứng, ngón xòe."
     ],
     "fixes": [
-     "Thêm tóc mai, tóc con và độ phồng phía trước",
-     "Thêm áo lót, tăng độ dày và độ rủ của vải",
-     "Sửa khoang miệng: hàm dưới, lưỡi, AO",
-     "Chỉnh shape key sợ cho cân đối, giảm lộ lợi",
-     "Thêm tàn nhang, quầng thâm mắt cho vai chăm mẹ"
+     "Đồng bộ tóc: dùng một groom có tóc dài buộc thấp, thấy rõ ở mọi góc. Sửa chân tóc trán.",
+     "Trẻ hóa mặt: mắt to hơn, giảm nếp mũi má, da hồng hơn.",
+     "Thêm lớp áo lót hoặc tăng độ dày vải. Đổi sang áo bà ba hoặc áo cotton mặc nhà phù hợp.",
+     "Thêm dép tổ ong hoặc dép nhựa.",
+     "Sửa shader răng và shape key biểu cảm."
     ],
     "fails": [
      "khuon_mat",
@@ -957,7 +1013,7 @@
      "kha_nang_kinh_di"
     ],
     "judge": "Claude Vision (claude_api.py, effort medium)",
-    "evidence": "studio/virtual/cast_library/qa/batch_01_r3/A05_sheet.jpg"
+    "evidence": "studio/virtual/cast_library/qa/batch_01/A05_sheet.jpg"
    },
    "history": [
     [
@@ -994,6 +1050,18 @@
     ],
     [
      "2026-12-16 11:20",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 18:31",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 18:40",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 18:41",
      "QA_FAILED"
     ]
    ]

@@ -432,11 +432,11 @@
    "eyebrows": "eyebrow008",
    "height_m": 1.66,
    "eyelashes": "eyelashes01",
-   "hair": "short02",
+   "hair": "short04",
    "hair_tint": [
-    0.035,
-    0.028,
-    0.024
+    0.11,
+    0.07,
+    0.045
    ],
    "modifiers": {
     "head/head-square": 0.594,

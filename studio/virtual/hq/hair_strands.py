@@ -55,6 +55,9 @@ def hair_material(name, rgb=None, white=False):
             hb.parametrization = "MELANIN"
             hb.inputs["Melanin"].default_value = 0.95
             hb.inputs["Melanin Redness"].default_value = 0.05
+            if rgb and rgb[0] > 0.07 and rgb[0] > rgb[2] * 1.8:  # tóc nhuộm nâu (A04): melanin thấp hơn, ngả đỏ
+                hb.inputs["Melanin"].default_value = 0.8
+                hb.inputs["Melanin Redness"].default_value = 0.45
             if "Random Color" in hb.inputs:
                 hb.inputs["Random Color"].default_value = 0.1
         # vòng 5: tóc đen nhám hơn, IOR thấp -> hết màng xám bạc ở đỉnh đầu (thử 3 bộ trên A11, chọn v3)

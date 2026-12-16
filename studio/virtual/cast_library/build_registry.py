@@ -85,7 +85,8 @@ C = [
 LOOK = {
     "A02": dict(hair="short02", brow="eyebrow001", shirt=("#5a6a72", "hip", "short"), trousers=("#2c2a28", "long")),
     "A03": dict(hair="short01", brow="eyebrow009", shirt=("#4b4a3c", "hip", "short"), trousers=("#3b3a35", "long")),
-    "A04": dict(hair="short03", brow="eyebrow003", shirt=("#7a6a55", "hip", "long"), trousers=("#24221f", "long")),
+    # lô 1 vòng 5: A02/A04 trùng tóc (short03 bị đổi ngẫu nhiên thành short02) -> short04 nhuộm nâu kiểu thanh niên xe ôm
+    "A04": dict(hair="short04", hair_tint=[0.11, 0.07, 0.045], brow="eyebrow003", shirt=("#7a6a55", "hip", "long"), trousers=("#24221f", "long")),
     "A01": dict(hair="short04", brow="eyebrow005", shirt=("#39424c", "hip", "long"), trousers=("#23211f", "long")),
     "A06": dict(hair="bob02", brow="eyebrow010", shirt=("#e6e1d3", "hip", "long"), trousers=("#1e1c1a", "long")),
     "A07": dict(hair="braid01", brow="eyebrow011", shirt=("#8a4b55", "hip", "short"), trousers=("#2a2622", "long")),
@@ -340,7 +341,7 @@ def hq_spec(row, look):
         g = look.get("hair_grey", 0.0)
         base = (0.035, 0.028, 0.024)
         spec["hair"] = look["hair"]
-        spec["hair_tint"] = [round(b + (0.45 - b) * g, 3) for b in base]
+        spec["hair_tint"] = look.get("hair_tint") or [round(b + (0.45 - b) * g, 3) for b in base]
     spec["modifiers"] = dict(face_modifiers(cid, sex=sex, y=y, build=build), **look.get("extra_mods", {}))
     if y < 12:
         # lô 9: bé 7 tuổi đọc ra thiếu niên (đầu nhỏ, chân dài, có eo) -> đầu to hơn, tỉ lệ thường không lý tưởng hoá

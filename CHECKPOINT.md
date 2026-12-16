@@ -92,6 +92,8 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
 
    Lô 10 (D10–D14) QA_FAILED (2–5): sai hồ sơ là lỗi chính. Sửa sau lô 10: D10 chết đuối `fx.wet`; D11 quan lại: búi tó + khăn xếp lĩnh đen, ma trong suốt nam nay mọc râu; D12 bị nhập: mắt đen, quầng mắt, nét mặt lệch (`fx.bake_keys`); D13 biến dạng thật trên lưới (`fx.warp`, `warp_head`: nửa mặt xệ, sọ lệch, hàm dài lệch, mắt/mày/răng theo cùng trường) + tay, ngón dài; khăn/nón dựng SAU fx (đặc, không nhận alpha ma).
 
+   Lô 1 vòng 5 QA_FAILED (3–5). Sửa: A04 tóc nâu nhuộm (khác A02); da dưới viền cổ áo không bị ẩn (hết hốc đen ở cổ); áo nam mượt vùng ngực sau khi rủ (hết núm in lên vải).
+
    Đã thử nhưng bỏ: lớp phủ bóng giác mạc (làm tròng nâu ngả xanh xám).
    Bẫy hệ hạt đã gặp:
    - phải cấu hình đủ thông số trước khi gắn vào modifier;

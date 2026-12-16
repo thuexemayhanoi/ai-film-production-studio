@@ -258,6 +258,15 @@ def make_outfit(aid, rig, body, outfit):
             if os.environ.get("HQ_DRAPE_STAGE", "9") != "0":
                 # nam: vải rủ thẳng từ ngực xuống (thu vào ít) -> không lộ chân ngực thành dáng ngực nữ (B05 vòng 5)
                 drape_loose(bm, dl, groups, jw, clear_t, taper=0.04 if outfit.get("_male") else 0.12)
+                if outfit.get("_male"):  # núm ngực in lên áo nam (lô 1 vòng 5): mượt vùng ngực trước rồi chỉ đẩy chỗ xuyên da
+                    zc0, zc1 = z_crotch + 0.20, jw["neck01"].z - 0.05
+                    chest = [v for v in bm.verts if v.is_valid and zc0 < v.co.z < zc1 and abs(v.co.x) < 0.17 and v.normal.y < -0.3]
+                    for k in range(14):
+                        bmesh.ops.smooth_vert(bm, verts=chest, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+                    for v in chest:
+                        loc, nrm, _, _ = BODY_BVH.find_nearest(v.co)
+                        if loc is not None and (v.co - loc).dot(nrm) < clear_t * 0.6:
+                            v.co = loc + nrm * clear_t * 0.6
         if part == "shirt" and TROUSER_BVH is not None:
             push_out([v for v in bm.verts if v.co.z < z_waist + 0.09], TROUSER_BVH, 0.010, max_dist=0.04)  # phủ hết cạp quần
         if part == "trousers":
@@ -295,13 +304,15 @@ def make_outfit(aid, rig, body, outfit):
         add_buttons(aid, out[0], jw, z_crotch)
     # che thân dưới quần áo (tránh da xuyên qua khi cử động): ẩn đỉnh có trọng số vùng áo/quần cao, trừ cổ/tay/chân
     vg = body.vertex_groups.new(name="hq_covered")
+    z_collar = jw["neck01"].z - 0.10 if "neck01" in jw else 9.0
     for v in body.data.vertices:
         ws = bone_w(v, groups, BONES_SHIRT); wt = bone_w(v, groups, BONES_TROUSER); wn = bone_w(v, groups, BONES_NO)
         z = zs[v.index] if zs else v.co.z
         if short_sleeve and bone_w(v, groups, ("lowerarm", "upperarm")) > 0.2:
             continue  # tay áo ngắn: giữ da cánh tay (nhìn vào lòng tay áo không thấy hốc đen)
         legs_hidden = (t_len != "none" and z_tr_bot + 0.085 < z < z_waist - 0.03) or (robe and z_hem + 0.10 < z < z_waist - 0.03)
-        if wn < 0.05 and ((ws > 0.85 and z > z_crotch + 0.08) or (wt > 0.9 and legs_hidden)):
+        # giữ da dưới viền cổ áo (lô 1 vòng 5: nhìn qua cổ áo thấy hốc đen vì da ngực trên đã bị ẩn)
+        if wn < 0.05 and ((ws > 0.85 and z_crotch + 0.08 < z < z_collar) or (wt > 0.9 and legs_hidden)):
             vg.add([v.index], 1.0, "REPLACE")
     mk = body.modifiers.new("hq_cover", "MASK"); mk.vertex_group = "hq_covered"; mk.invert_vertex_group = True
     body.modifiers.move(len(body.modifiers) - 1, 0)  # mask trước armature/subsurf
@@ -425,7 +436,7 @@ def drape_loose(bm, dl, groups, jw, clear_t, taper=0.12):
     bmesh.ops.dissolve_degenerate(bm, dist=0.0005, edges=bm.edges[:])
     torso = [v for v in torso if v.is_valid]
     # xoá u nhỏ (núm vú, xương đòn) trước khi bao lồi, nếu không bao lồi sẽ giữ chúng thành chóp nhọn
-    for k in range(10):
+    for k in range(28 if taper < 0.1 else 10):  # áo nam: mượt mạnh hơn, núm/ngực không in lên vải (lô 1 vòng 5)
         bmesh.ops.smooth_vert(bm, verts=torso, factor=0.6, use_axis_x=True, use_axis_y=True, use_axis_z=False)
     cx = sum(v.co.x for v in torso) / len(torso); cy = sum(v.co.y for v in torso) / len(torso)
     # (1) bao lồi theo lát 1.5 cm
