@@ -1,0 +1,49 @@
+{
+ "schema": "studio.hq.assets/1",
+ "note": "Tài sản ngoài Git. Tải bằng fetch_assets.py vào STUDIO_ASSETS (mặc định /opt/studio_assets). Poly Haven = CC0 (polyhaven.com/license). MakeHuman system assets = CC0 (makehumancommunity).",
+ "textures_1k": {
+  "roof_tile": "clay_roof_tiles_02",
+  "lime_wall": "damaged_plaster",
+  "brick_old": "mossy_brick",
+  "brick_yard": "brick_floor_003",
+  "earth": "brown_mud_dry",
+  "laterite": "red_laterite_soil_stones",
+  "grass": "sparse_grass",
+  "wood": "brown_planks_05",
+  "wood_dark": "dark_wood",
+  "bamboo": "bamboo_wall_02",
+  "rattan": "bamboo_veneer",
+  "stone": "rock_pitted_mossy",
+  "tile_floor": "terracotta_floor_tiles",
+  "moss": "forest_ground_04",
+  "_cloth_cotton": "rough_linen",
+  "_cloth_gauze": "cotton_jersey"
+ },
+ "hdris_1k": {
+  "night": "narrow_moonlit_road",
+  "night_dark": "moonless_golf",
+  "dusk": "rural_evening_road",
+  "morning": "ox_bridge_morning"
+ },
+ "models_1k": [
+  "chinese_tea_table",
+  "chinese_stool",
+  "folding_wooden_stool",
+  "bananas",
+  "shrub_01",
+  "shrub_02",
+  "fern_02",
+  "grass_medium_01",
+  "tree_small_02",
+  "dead_tree_trunk"
+ ],
+ "makehuman": {
+  "system_assets": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+  "packs": [
+   "https://files.makehumancommunity.org/functional/visemes02.zip",
+   "https://files.makehumancommunity.org/functional/faceunits01.zip"
+  ],
+  "mpfb2_git": "https://github.com/makehumancommunity/mpfb2",
+  "license_note": "System assets CC0. Gói faceunits01/visemes02: trang không ghi giấy phép riêng; MakeHuman công bố tài sản dự án là CC0 — kiểm tra lại trước khi phát hành công khai."
+ }
+}

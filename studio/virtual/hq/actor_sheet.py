@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Ảnh nghiệm thu diễn viên HQ: cận mặt (trung tính + biểu cảm), toàn thân ngày/đêm. Cycles CPU.
+Dùng: /opt/bpyenv/bin/python studio/virtual/hq/actor_sheet.py MAI --out DIR [--samples 64] [--res 960x540]"""
+import argparse
+import os
+import pathlib
+import time
+
+import bpy
+from mathutils import Vector
+
+ap = argparse.ArgumentParser()
+ap.add_argument("actor"); ap.add_argument("--out", required=True)
+ap.add_argument("--samples", type=int, default=64); ap.add_argument("--res", default="960x540")
+ap.add_argument("--only", default="")
+a = ap.parse_args([x for x in __import__("sys").argv[1:]])
+ASSETS = pathlib.Path(os.environ.get("STUDIO_ASSETS", "/opt/studio_assets"))
+OUT = pathlib.Path(a.out); OUT.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.open_mainfile(filepath=str(ASSETS / "actors" / f"{a.actor}.blend"))
+sc = bpy.context.scene
+rig = [o for o in bpy.data.objects if o.type == "ARMATURE"][0]
+body = [o for o in bpy.data.objects if o.name.endswith(".body")][0]
+eye = (rig.matrix_world @ rig.pose.bones["eye.L"].head + rig.matrix_world @ rig.pose.bones["eye.R"].head) / 2
+
+import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from hq_rig import Retarget
+for pb in rig.pose.bones: pb.rotation_mode = "QUATERNION"
+Retarget(rig).relaxed()
+
+
+def look(o, at):
+    o.rotation_euler = (Vector(at) - o.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def light(name, kind, loc, at, power, size=1.0, color=(1, 1, 1)):
+    ld = bpy.data.lights.new(name, kind); ld.energy = power; ld.color = color
+    if kind == "AREA": ld.size = size
+    o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o); o.location = loc; look(o, at); return o
+
+
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+bg = w.node_tree.nodes["Background"]
+bpy.ops.mesh.primitive_plane_add(size=30)
+floor = bpy.context.object
+fm = bpy.data.materials.new("floor"); fm.use_nodes = True
+fm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.09, 0.075, 0.06, 1)
+fm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
+floor.data.materials.append(fm)
+cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
+sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = a.samples; sc.cycles.use_denoising = True
+rx, ry = map(int, a.res.split("x")); sc.render.resolution_x = rx; sc.render.resolution_y = ry
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+kb = body.data.shape_keys.key_blocks
+for o in bpy.data.objects:  # chẩn đoán: HQ_HIDE=body,trousers ẩn bộ phận
+    if any(o.name.endswith("." + h) for h in os.environ.get("HQ_HIDE", "").split(",") if h): o.hide_render = True
+EXPR = {
+    "neutral": {"mouthClose": 0.15},
+    "fear": {"browInnerUp": 1, "browOuterUpLeft": 0.45, "browOuterUpRight": 0.45, "eyeWideLeft": 0.85, "eyeWideRight": 0.85,
+             "jawOpen": 0.22, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45},
+    "sad": {"browInnerUp": 0.75, "browDownLeft": 0.15, "browDownRight": 0.15, "mouthFrownLeft": 0.7, "mouthFrownRight": 0.7,
+            "eyeSquintLeft": 0.25, "eyeSquintRight": 0.25, "mouthPressLeft": 0.3, "mouthPressRight": 0.3},
+    "angry": {"browDownLeft": 0.9, "browDownRight": 0.9, "noseSneerLeft": 0.45, "noseSneerRight": 0.45, "eyeSquintLeft": 0.4,
+              "eyeSquintRight": 0.4, "mouthPressLeft": 0.5, "mouthPressRight": 0.5, "jawForward": 0.2},
+    "viseme_aa": {"viseme_aa": 1.0}, "viseme_PP": {"viseme_PP": 1.0}, "viseme_O": {"viseme_O": 1.0},
+}
+FACE_KEYS = [k for k in kb if k.name[:1].islower() or k.name.startswith("viseme")]
+
+
+def set_expr(d):
+    for k in FACE_KEYS: k.value = 0
+    for k, v in d.items():
+        if k in kb: kb[k].value = v
+
+
+def clear_lights():
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]: bpy.data.objects.remove(o)
+
+
+def rig_day():
+    clear_lights(); bg.inputs[0].default_value = (0.55, 0.65, 0.85, 1); bg.inputs[1].default_value = 0.6
+    s = light("sun", "SUN", eye + Vector((-3, -4, 5)), eye, 4.0, color=(1, 0.95, 0.88)); s.data.angle = 0.05
+
+
+def rig_night():
+    clear_lights(); bg.inputs[0].default_value = (0.05, 0.07, 0.12, 1); bg.inputs[1].default_value = 0.25
+    light("moon", "SUN", eye + Vector((3, 4, 6)), eye, 0.25, color=(0.6, 0.72, 1.0))
+    lp = light("lamp", "POINT", eye + Vector((-0.35, -0.45, -0.35)), eye, 18, color=(1.0, 0.58, 0.25)); lp.data.shadow_soft_size = 0.03
+
+
+def rig_face():
+    clear_lights(); bg.inputs[0].default_value = (0.02, 0.02, 0.025, 1); bg.inputs[1].default_value = 1
+    light("key", "AREA", eye + Vector((-0.9, -1.1, 0.5)), eye, 70, 0.9, (1, 0.9, 0.8))
+    light("fill", "AREA", eye + Vector((1.2, -0.9, 0)), eye, 12, 1.2, (0.8, 0.86, 1))
+    light("rim", "AREA", eye + Vector((0.5, 1.2, 0.6)), eye, 60, 0.5)
+
+
+def shot(name, cam_loc, at, lens, fstop=None, focus=None):
+    if a.only and a.only not in name: return
+    cam.location = cam_loc; look(cam, at); cam.data.lens = lens
+    cam.data.dof.use_dof = fstop is not None
+    if fstop: cam.data.dof.aperture_fstop = fstop; cam.data.dof.focus_distance = focus or (Vector(at) - Vector(cam_loc)).length
+    t = time.time(); sc.render.filepath = str(OUT / f"{a.actor}_{name}.png"); bpy.ops.render.render(write_still=True)
+    print(f"[sheet] {name} {time.time() - t:.1f}s")
+
+
+face_cam = eye + Vector((-0.10, -0.60, 0.0)); face_at = eye + Vector((0, 0, -0.035))
+rig_face()
+for nm, ex in EXPR.items():
+    set_expr(ex); shot(f"face_{nm}", face_cam, face_at, 85, 2.8)
+set_expr(EXPR["neutral"])
+rig_day(); shot("body_day", Vector((-0.9, -4.3, 1.0)), Vector((0, 0, 0.85)), 45)
+shot("body_chest", Vector((-0.35, -1.5, 1.2)), Vector((0, 0, 1.1)), 70)
+shot("body_side", Vector((-3.6, -1.6, 1.15)), Vector((0, 0, 1.05)), 60)
+shot("body_back", Vector((0.8, 3.8, 1.2)), Vector((0, 0, 1.0)), 50)
+rig_night(); shot("body_night", Vector((-0.9, -4.3, 1.0)), Vector((0, 0, 0.85)), 45)
+set_expr(EXPR["fear"]); shot("face_night_fear", face_cam, face_at, 85, 2.8)

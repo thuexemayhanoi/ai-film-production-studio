@@ -106,6 +106,21 @@ class T(unittest.TestCase):
         with self.assertRaises(ca.BudgetExceeded):
             self.go(FakeClient([]))
 
+    def test_image_attached_and_keyed(self):
+        png = pathlib.Path(self.tmp.name) / "a.png"
+        png.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 64)
+        c = FakeClient([FakeStream(["7/10"], "end_turn")])
+        rc, out, _ = self.go(c, image=[str(png)])
+        self.assertEqual(rc, 0)
+        blocks = c.calls[0]["messages"][0]["content"]
+        self.assertEqual(blocks[0]["type"], "image")
+        self.assertEqual(blocks[0]["source"]["media_type"], "image/png")
+        self.assertEqual(blocks[-1]["type"], "text")
+        png.write_bytes(b"\x89PNG\r\n\x1a\n" + b"1" * 64)  # ảnh khác -> không được lấy cache cũ
+        c2 = FakeClient([FakeStream(["5/10"], "end_turn")])
+        rc2, out2, _ = self.go(c2, image=[str(png)])
+        self.assertEqual(out2.strip(), "5/10")
+
     def test_success_then_cache_hit(self):
         c = FakeClient([FakeStream(["xin ", "chào"], "end_turn")])
         rc, out, _ = self.go(c)

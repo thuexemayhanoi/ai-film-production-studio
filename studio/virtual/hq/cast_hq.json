@@ -1,0 +1,129 @@
+{
+ "schema": "studio.hq.cast/1",
+ "note": "Diễn viên HQ dựng từ MakeHuman (CC0) qua MPFB2 trong Blender. Khóa theo id của studio/virtual/cast/<ID>.json; hệ cũ (body.js) không đổi.",
+ "actors": {
+  "MAI": {
+   "macro": {
+    "gender": 0.0,
+    "age": 0.47,
+    "muscle": 0.45,
+    "weight": 0.42,
+    "height": 0.38,
+    "proportions": 0.6
+   },
+   "skin": "young_asian_female",
+   "eyes": "high-poly",
+   "eye_mat": "brown",
+   "eyebrows": "eyebrow010",
+   "eyelashes": "eyelashes02",
+   "hair": "ponytail01",
+   "hair_tint": [
+    0.035,
+    0.028,
+    0.024
+   ],
+   "outfit": {
+    "shirt": {
+     "style": "ao_ba_ba",
+     "color": "#3d4654"
+    },
+    "trousers": {
+     "color": "#1d1a18"
+    }
+   }
+  },
+  "ME": {
+   "macro": {
+    "gender": 0.0,
+    "age": 0.78,
+    "muscle": 0.4,
+    "weight": 0.5,
+    "height": 0.3,
+    "proportions": 0.5
+   },
+   "skin": "middleage_asian_female",
+   "eyes": "high-poly",
+   "eye_mat": "brown",
+   "eyebrows": "eyebrow007",
+   "eyelashes": "eyelashes01",
+   "hair": "ponytail01",
+   "hair_tint": [
+    0.16,
+    0.15,
+    0.14
+   ],
+   "outfit": {
+    "shirt": {
+     "style": "ao_ba_ba",
+     "color": "#3e2a1e"
+    },
+    "trousers": {
+     "color": "#1a1816"
+    }
+   }
+  },
+  "ONG_LAO": {
+   "macro": {
+    "gender": 1.0,
+    "age": 0.9,
+    "muscle": 0.4,
+    "weight": 0.38,
+    "height": 0.35,
+    "proportions": 0.5
+   },
+   "skin": "old_asian_male",
+   "eyes": "high-poly",
+   "eye_mat": "brown",
+   "eyebrows": "eyebrow004",
+   "eyelashes": "eyelashes01",
+   "hair": "short04",
+   "hair_tint": [
+    0.42,
+    0.41,
+    0.39
+   ],
+   "outfit": {
+    "shirt": {
+     "style": "ao_ba_ba",
+     "color": "#2b2622"
+    },
+    "trousers": {
+     "color": "#d6cfbf"
+    }
+   }
+  },
+  "CHU_TRUNG": {
+   "macro": {
+    "gender": 1.0,
+    "age": 0.68,
+    "muscle": 0.55,
+    "weight": 0.6,
+    "height": 0.42,
+    "proportions": 0.5
+   },
+   "skin": "middleage_asian_male",
+   "eyes": "high-poly",
+   "eye_mat": "brown",
+   "eyebrows": "eyebrow009",
+   "eyelashes": "eyelashes01",
+   "hair": "short02",
+   "hair_tint": [
+    0.03,
+    0.026,
+    0.024
+   ],
+   "outfit": {
+    "shirt": {
+     "style": "ao_ba_ba",
+     "color": "#4a4436"
+    },
+    "trousers": {
+     "color": "#2a2826"
+    }
+   }
+  }
+ },
+ "notes": [
+  "V3: áo nâu #5a3a26 của engine dưới đèn dầu ấm đọc như da trần (ảnh t12 khung 420/790/1100). HQ đổi MAI sang áo bà ba chàm #3d4654, MẸ sang nâu sẫm #3e2a1e; engine giữ nguyên."
+ ]
+}

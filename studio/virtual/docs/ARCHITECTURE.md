@@ -60,3 +60,8 @@ node tests/viewer_walk_test.mjs
 python3 director/performance.py check director/fixtures/A04_valid.json
 ```
 Playwright cài toàn cục: nạp bằng `createRequire(import.meta.url)('playwright')`. Chromium cần `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
+
+## Nhánh HQ (V3): người tả thực + Cycles CPU
+`studio/virtual/hq/README.md`. Engine giải chuyển động/máy quay như cũ; `hq/bake.mjs` xuất dữ liệu từng khung + `world.glb`,
+`hq/hq_render.py` dựng lại bằng Blender Cycles với diễn viên MakeHuman (CC0). `stage.html` chỉ thêm `exportGLB()`/`bakeFrame()`,
+`actors.js` thêm `posesAt()`; đường render cũ không đổi.

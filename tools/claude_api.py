@@ -18,6 +18,7 @@ Mã thoát: 0 xong · 2 vượt ngân sách · 3 bị ngắt (chạy lại đún
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import json
@@ -179,8 +180,30 @@ def request_key(model: str, effort: str, system: str, content: str, max_tokens: 
 def count_input(client, model: str, system: str, messages: list) -> int:
     try:
         return int(client.messages.count_tokens(model=model, system=system, messages=messages).input_tokens)
-    except Exception:  # ước tính an toàn nếu không đếm được (≈ 2,5 ký tự/token cho tiếng Việt + code)
-        return int(sum(len(json.dumps(m, ensure_ascii=False)) for m in messages) / 2.5) + len(system)
+    except Exception:  # ước tính an toàn nếu không đếm được (≈ 2,5 ký tự/token cho tiếng Việt + code; ~1.600 token/ảnh)
+        n = 0
+        for m in messages:
+            c = m["content"]
+            for b in (c if isinstance(c, list) else [{"type": "text", "text": c}]):
+                n += 1600 * 2.5 if b.get("type") == "image" else len(b.get("text", ""))
+        return int(n / 2.5) + len(system)
+
+
+IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
+IMAGE_MAX_BYTES = 3_700_000  # base64 phải dưới 5 MB
+
+
+def image_block(path: str) -> tuple[dict, str]:
+    """Khối ảnh base64 cho Messages API và mã băm nội dung (để cache theo đúng ảnh)."""
+    p = pathlib.Path(path)
+    mt = IMAGE_TYPES.get(p.suffix.lower())
+    if not mt:
+        raise SystemExit(f"[API] {p}: chỉ nhận ảnh {', '.join(IMAGE_TYPES)}")
+    data = p.read_bytes()
+    if len(data) > IMAGE_MAX_BYTES:
+        raise SystemExit(f"[API] {p}: {len(data)} byte, quá {IMAGE_MAX_BYTES}; thu nhỏ ảnh trước (vd. JPEG 1600px)")
+    return ({"type": "image", "source": {"type": "base64", "media_type": mt, "data": base64.b64encode(data).decode("ascii")}},
+            hashlib.sha256(data).hexdigest()[:16])
 
 
 def stream_once(client, *, model, effort, system, messages, max_tokens, deadline, on_text):
@@ -223,7 +246,8 @@ def run(client, args, cfg: dict, sd: pathlib.Path, key_value: str | None, out=sy
     scan_secrets(args.prompt, "prompt", key_value)
     parts.append(args.prompt or "Xử lý nội dung trên.")
     content = "\n\n".join(parts)
-    rkey = request_key(args.model, args.effort, system, content, args.max_tokens)
+    imgs = [image_block(f) for f in getattr(args, "image", [])]
+    rkey = request_key(args.model, args.effort, system, content + "".join(f"\n<img {h}>" for _, h in imgs), args.max_tokens)
     today = dt.date.today().isoformat()
     rows = ledger(sd)
     cache_f, run_f = sd / "cache" / f"{rkey}.json", sd / "runs" / f"{rkey}.json"
@@ -250,7 +274,7 @@ def run(client, args, cfg: dict, sd: pathlib.Path, key_value: str | None, out=sy
     state = json.loads(run_f.read_text(encoding="utf-8")) if run_f.exists() else {"text": "", "turns": 0}
     if state["text"]:
         print(f"[API] chạy tiếp lượt bị ngắt {rkey} ({len(state['text'])} ký tự đã có)", file=err)
-    base_msgs = [{"role": "user", "content": content}]
+    base_msgs = [{"role": "user", "content": [b for b, _ in imgs] + [{"type": "text", "text": content}] if imgs else content}]
     deadline = time.monotonic() + args.timeout
     total = {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0, "usd": 0.0}
     model_used = args.model
@@ -367,6 +391,7 @@ def parse(argv=None):
     ap = argparse.ArgumentParser(description="Claude API cho việc viết code (khóa: biến môi trường CLAUDE_API_KEY)")
     ap.add_argument("prompt", nargs="*", help="Yêu cầu (bỏ trống thì đọc stdin)")
     ap.add_argument("-f", "--file", action="append", default=[], help="File đính kèm làm ngữ cảnh (lặp lại được)")
+    ap.add_argument("-i", "--image", action="append", default=[], help="Ảnh gửi kèm để model xem (png/jpg/webp, lặp lại được)")
     ap.add_argument("-m", "--model", default=MODEL)
     ap.add_argument("-e", "--effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--max-tokens", type=int, default=64000)
