@@ -15,7 +15,7 @@ KINDS = {
     "stubble_heavy": (18000, 0.0030, 0.3, 0.00006),
     "mustache": (3500, 0.006, 0.4, 0.00007),
     "goatee": (4000, 0.020, 1.0, 0.00007),  # lô 6: 6000 sợi 30 mm thành búi bông che kín miệng (C01)
-    "beard_long": (14000, 0.085, 1.0, 0.00008),
+    "beard_long": (9500, 0.085, 1.0, 0.00008),  # vòng 7: 14000 sợi thành khối bông đặc (A18)
 }
 
 
@@ -83,7 +83,7 @@ def add_facial_hair(body, rig, kind, grey=0.0, seed=1):
             # râu dài: dài nhất ở cằm, ngắn ở mép/má
             ln = 1.0
             if kind == "beard_long":
-                ln = 0.22 if rz < 0.7 else max(0.35, min(1.0, (rz - 0.75) / 0.35))
+                ln = 0.09 if rz < 0.7 else max(0.35, min(1.0, (rz - 0.75) / 0.35))  # vòng 7: ria 0,22 (1,9 cm) che kín miệng (A18)
             elif kind == "goatee" and rz < 0.7:
                 ln = 0.35  # ria trên môi ngắn: không phủ khẩu hình
             vl.add([i], ln, "REPLACE")
