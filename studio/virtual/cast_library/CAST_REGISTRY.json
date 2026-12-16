@@ -5558,13 +5558,13 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 22:06",
+    "when": "2026-12-16 23:27",
     "scores": {
      "khuon_mat": 5,
      "hinh_the": 5,
      "da_vat_lieu": 5,
      "mat": 5,
-     "toc": 5,
+     "toc": 4,
      "trang_phuc": 4,
      "bieu_cam": 5,
      "khau_hinh": 4,
@@ -5575,22 +5575,23 @@
      "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Da mặt mịn đều như sáp, thiếu lỗ chân lông và biến thiên màu, nhìn rõ là CG.",
-     "Đỉnh đầu có đốm trắng lấm tấm (lỗi alpha hoặc lỗi cạnh hair card).",
-     "Tóc nhìn từ chính diện chỉ ngang vai nhưng góc nghiêng lại dài tới hông. Phần tóc dài rủ thẳng như một tấm, không có lọn.",
-     "Khẩu hình 'a' chỉ lộ 2 răng cửa trên, không có răng dưới, lưỡi và vòm miệng phẳng màu nhạt.",
-     "Biểu cảm sợ: mắt trợn tròn kiểu búp bê, tròng trắng lộ đều quanh mống mắt, môi chỉ kéo ngang nên trông cứng.",
-     "Trang phục là áo cardigan cúc giống hệt 2 nhân vật nữ khác, không phải đồng phục học sinh lớp 8 (áo sơ mi trắng có cổ, khăn quàng đỏ, quần âu hoặc váy).",
-     "Tay chụm cứng, ngón xòe đều, tư thế A-pose rõ.",
-     "Đôi giày là loại giày tây người lớn, không hợp với học sinh."
+     "Mặt hơi già và cứng so với 14 tuổi: hàm vuông, môi dày, chưa có nét bầu bĩnh trẻ con",
+     "Da mịn đều như nhựa sáp, thiếu lỗ chân lông và biến thiên màu; má đỏ vệt rời rạc",
+     "Đỉnh đầu có mảng trắng xám lộ da/lỗi texture tóc ở ngôi (ô face_34 và face_neutral)",
+     "Tóc không nhất quán: chính diện ngang vai nhưng ô body_side dài quá hông",
+     "Tóc ở chân trán thưa, lởm chởm, thấy rõ là hair card",
+     "Khẩu hình 'a' chỉ lộ 2 răng cửa trên như răng thỏ; không thấy răng dưới, lưỡi hay khoang miệng có chiều sâu",
+     "Mặt sợ hãi: miệng mở chữ nhật cứng, răng lộ đều như hàm giả, lông mày nhướng chưa đủ",
+     "Áo blouse trắng cúc to giống áo len người lớn, không phải đồng phục học sinh lớp 8 (sơ mi trắng cổ đức, khăn quàng đỏ)",
+     "Tay chữ A cứng, ngón xòe đều; giày da đen kiểu người lớn"
     ],
     "fixes": [
-     "Thêm texture da có pore, SSS và roughness map biến thiên. Thêm chút ửng đỏ ở má và mũi cho đúng tuổi teen.",
-     "Sửa alpha hair card ở vùng đỉnh đầu, thống nhất độ dài tóc, thêm lọn mái lòa xòa.",
-     "Bổ sung hàm răng dưới và lưỡi có màu, chỉnh jaw open kèm môi dưới hạ xuống.",
-     "Giảm độ mở mí khi sợ, thêm nhăn trán (inner brow raise) và môi run lệch.",
-     "Thay sang sơ mi trắng cổ đức, khăn quàng đỏ, giày bata hoặc dép quai hậu.",
-     "Chỉnh pose tay thả lỏng, ngón cong tự nhiên."
+     "Làm mềm khối mặt: má tròn hơn, cằm nhỏ, mắt to hơn một chút, môi mỏng lại",
+     "Thêm bản đồ roughness/pore, subsurface scattering hợp lý, giảm specular đều",
+     "Sửa texture và mật độ tóc ở đỉnh đầu, thêm baby hair ở chân tóc",
+     "Thống nhất độ dài tóc ở mọi góc",
+     "Bổ sung răng dưới, lưỡi và shader khoang miệng tối cho viseme",
+     "Đổi sang đồng phục sơ mi trắng, quần xanh, dép quai hậu"
     ],
     "fails": [
      "khuon_mat",
@@ -5645,6 +5646,18 @@
     ],
     [
      "2026-12-16 22:06",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 23:19",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 23:20",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 23:27",
      "QA_FAILED"
     ]
    ]
@@ -5769,7 +5782,7 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 22:06",
+    "when": "2026-12-16 23:27",
     "scores": {
      "khuon_mat": 4,
      "hinh_the": 4,
@@ -5783,24 +5796,24 @@
      "tuong_tac_dao_cu": null,
      "anh_sang_ngay_dem": 5,
      "nhat_quan": null,
-     "kha_nang_kinh_di": 5
+     "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Nửa dưới mặt phình to, má xệ như bị sưng. Tỷ lệ đầu và cằm méo, mặt mang nét nữ tính, không ra đàn ông 62 tuổi gầy.",
-     "Tóc bạc là texture sọc đen trắng in trên khối cứng, viền tóc sắc cạnh, trông như mũ nhựa.",
-     "Râu mép trùm kín miệng. Khi khẩu hình 'a', răng lơ lửng xuyên qua râu, không thấy môi mở.",
-     "Biểu cảm sợ gần như không đổi so với mặt trung tính, miệng bị râu che.",
-     "Áo đen có một khối váy tách rời ở ngang hông (bậc gãy rõ ở eo), trông như hai mảnh mesh chồng lên nhau.",
-     "Không có dấu hiệu thầy cúng: thiếu áo dài the, khăn đóng hoặc khăn xếp, tràng hạt.",
-     "Góc nghiêng ngực áo hơi nhô, dáng mang hình thể nữ.",
-     "Lông mày bạc dày dạng khối phẳng, không có sợi."
+     "Nửa dưới mặt phình, sưng như bị bơm; má và hàm biến dạng, thiếu khung xương gò má của người già gầy",
+     "Tóc như mũ bảo hiểm dán texture sọc đen trắng, viền chân tóc cắt sắc thành đường cứng, không có sợi",
+     "Ria mép đâm vào và che môi; râu cằm là khối trắng dính liền",
+     "Thân hình mang nét nữ: ngực nhô ở ô body_side, vai hẹp",
+     "Áo dài đen chia khối, phần váy là hộp trụ tách bậc ở eo, nhìn rõ hai mesh chồng nhau",
+     "Không có dấu hiệu nghề thầy cúng: thiếu khăn xếp, áo the, chuỗi hạt",
+     "Mặt sợ hãi gần như không đổi ở miệng; viseme 'a' môi gần như khép, chỉ lộ 2 răng",
+     "Nếp nhăn mờ, chưa đủ 62 tuổi; da hồng mịn"
     ],
     "fixes": [
-     "Sculpt lại: gò má cao, má hóp, cằm gọn, thêm nếp nhăn trán và đuôi mắt sâu.",
-     "Làm tóc bằng particle hair hoặc nhiều lớp card mảnh, búi tó sau gáy kiểu thầy cúng.",
-     "Tỉa râu chừa khe môi, thêm shape key để râu theo hàm.",
-     "Trang phục áo dài the đen hoặc đỏ, khăn xếp, sửa mesh váy liền với thân áo.",
-     "Dùng body base nam, chỉnh ngực phẳng."
+     "Sculpt lại mặt gầy, gò má cao, má hóp, nếp nhăn sâu quanh mắt và trán",
+     "Thay tóc bằng hair curves hoặc particle, chân tóc thưa dần, có thể búi tóc hoặc đội khăn xếp",
+     "Tách mesh ria khỏi môi, thêm weight theo cơ miệng",
+     "Dùng body base nam, bỏ ngực, mở rộng vai",
+     "Làm áo the hoặc áo tấc liền mảnh có mô phỏng vải, thêm đạo cụ cúng"
     ],
     "fails": [
      "khuon_mat",
@@ -5855,6 +5868,18 @@
     ],
     [
      "2026-12-16 22:06",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 23:19",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 23:22",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 23:27",
      "QA_FAILED"
     ]
    ]
@@ -5971,15 +5996,15 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 22:06",
+    "when": "2026-12-16 23:27",
     "scores": {
-     "khuon_mat": 3,
+     "khuon_mat": 4,
      "hinh_the": 4,
      "da_vat_lieu": 5,
      "mat": 5,
-     "toc": 4,
-     "trang_phuc": 5,
-     "bieu_cam": 5,
+     "toc": 5,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
      "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
@@ -5988,20 +6013,20 @@
      "kha_nang_kinh_di": 4
     },
     "defects": [
-     "Hộp sọ hình quả trứng quá to và quá cao so với mặt, giống người ngoài hành tinh hoặc em bé phóng to.",
-     "Mặt mang nét trẻ con và nữ tính, không ra nam 46 tuổi. Thiếu xương hàm và gân cổ.",
-     "Đầu cạo trơn láng như nhựa, không có chân tóc xanh mờ, không có texture da đầu.",
-     "Ô body_night lại thấy tóc đen trên đầu, không nhất quán với đầu trọc.",
-     "Có chấm đen lạ dưới môi ở ô khẩu hình 'a'.",
-     "Áo nâu có thân trên và váy tách khối, có bậc ở eo, vạt dưới cứng như ống.",
-     "Thiếu tràng hạt và áo cà sa. Dưới áo còn lộ quần ống bó và giày tây, không hợp với nhà sư.",
-     "Tai nhỏ và dính sát đầu."
+     "Hộp sọ hình quả trứng cao bất thường, đỉnh đầu quá dài so với mặt",
+     "Mặt phẳng, hàm phình, nét mặt trung tính giới tính, nhìn như phụ nữ hoặc trẻ em hơn sư 46 tuổi",
+     "Đầu trọc mịn như nhựa, không có chân tóc lún phún hay vết cạo",
+     "Chấm đen lạ dưới môi trong ô viseme (artifact)",
+     "Thân có ngực nữ ở góc nghiêng",
+     "Trang phục nâu chia hai khối với bậc ở eo, váy như ống trụ; không phải áo nhật bình hay cà sa, thiếu tràng hạt",
+     "Viseme chỉ lộ 2 răng cửa trên; mặt sợ hãi có miệng cứng"
     ],
     "fixes": [
-     "Giảm thể tích hộp sọ 15–20%, mở rộng hàm và cằm, thêm nếp nhăn trán.",
-     "Thêm texture chân tóc lởm chởm (stubble) và roughness cho da đầu.",
-     "Xóa tóc thừa ở preset đêm, xóa chấm đen dưới môi.",
-     "Dùng áo tràng nâu dài liền mảnh, dép quai, tràng hạt."
+     "Chỉnh tỷ lệ sọ, giảm chiều cao đỉnh đầu, thêm xương chẩm",
+     "Thêm texture chân tóc cạo xanh, độ nhám da đầu",
+     "Dùng body nam, sửa ngực",
+     "Làm áo nhật bình nâu hoặc vàng sậm liền mảnh, có nếp vải và cà sa vắt vai, thêm tràng hạt",
+     "Xóa artifact dưới môi"
     ],
     "fails": [
      "khuon_mat",
@@ -6056,6 +6081,18 @@
     ],
     [
      "2026-12-16 22:06",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 23:19",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 23:23",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 23:27",
      "QA_FAILED"
     ]
    ]
@@ -6172,15 +6209,15 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 22:06",
+    "when": "2026-12-16 23:27",
     "scores": {
      "khuon_mat": 5,
      "hinh_the": 5,
      "da_vat_lieu": 5,
      "mat": 5,
-     "toc": 4,
-     "trang_phuc": 6,
-     "bieu_cam": 6,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
      "khau_hinh": 4,
      "chuyen_dong": null,
      "tuong_tac_dao_cu": null,
@@ -6189,18 +6226,19 @@
      "kha_nang_kinh_di": 5
     },
     "defects": [
-     "Nếp mũi má (nasolabial) bị khắc sâu thành vết rạch. Nhìn già hơn 34 tuổi, giống 45 trở lên.",
-     "Nón lá là hình nón trơn với họa tiết sọc gây moiré. Không có độ dày vành, không có quai, không có gân lá.",
-     "Tóc mái ngắn lởm chởm, đuôi ngựa phía sau là một khối dày phẳng.",
-     "Áo bó lộ hình núm ngực ở góc nghiêng.",
-     "Khẩu hình 'a' vẫn chỉ có 2 răng trên, thiếu răng dưới.",
-     "Ô đêm: nón chuyển gần đen, mất hẳn chất lá."
+     "Nón lá quá phẳng và rộng như đĩa, texture sọc gây moiré mạnh, không có vành tre và quai",
+     "Nón lơ lửng, không có quai cằm, không tiếp xúc đầu hợp lý",
+     "Tóc mâu thuẫn: chính diện ngắn tém nhưng ô body_side có đuôi ngựa dài đến lưng, xuyên qua áo",
+     "Nếp nhăn mũi má chỉ sâu một bên, nhìn như vết sẹo hay lỗi normal map; mặt già hơn 34",
+     "Viseme 'a' miệng tròn méo, chỉ lộ 2 răng",
+     "Không có đòn gánh hay quang gánh, thiếu nhận diện nghề hàng rong",
+     "Áo tím form gần y hệt áo của B06 và C04"
     ],
     "fixes": [
-     "Giảm cường độ wrinkle map vùng má và cằm.",
-     "Làm nón lá có vành dày, các vòng tre, quai lụa và texture lá mờ. Tắt pattern sọc thủ tục.",
-     "Nới áo, thêm áo lót hoặc độ dày vải, chuyển sang áo bà ba rộng.",
-     "Thêm đòn gánh để khớp nghề."
+     "Làm nón lá đúng hình chóp nhọn hơn, có vành, nan lá, quai lụa, và texture lá không moiré",
+     "Thống nhất kiểu tóc, nếu búi thì giấu dưới nón",
+     "Cân đối nếp nhăn hai bên, giảm độ già",
+     "Thêm đòn gánh và quang gánh, áo bà ba có vết bạc màu"
     ],
     "fails": [
      "khuon_mat",
@@ -6255,6 +6293,18 @@
     ],
     [
      "2026-12-16 22:06",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 23:19",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 23:24",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 23:27",
      "QA_FAILED"
     ]
    ]
@@ -6381,14 +6431,14 @@
    },
    "status": "QA_FAILED",
    "qa": {
-    "when": "2026-12-16 22:06",
+    "when": "2026-12-16 23:27",
     "scores": {
-     "khuon_mat": 5,
+     "khuon_mat": 6,
      "hinh_the": 5,
-     "da_vat_lieu": 5,
+     "da_vat_lieu": 6,
      "mat": 5,
      "toc": 3,
-     "trang_phuc": 6,
+     "trang_phuc": 5,
      "bieu_cam": 6,
      "khau_hinh": 4,
      "chuyen_dong": null,
@@ -6398,18 +6448,16 @@
      "kha_nang_kinh_di": 6
     },
     "defects": [
-     "Tóc bạc là texture sọc đen trắng thô như rơm hoặc lông chổi, cạnh tóc cứng.",
-     "Mặt chưa đủ đầy so với dáng heavy: bụng to nhưng cổ và mặt thon.",
-     "Lông mày nhíu cố định khiến mặt trung tính trông như đang giận.",
-     "Khẩu hình 'a' chỉ lộ 2 răng trên, không có hàm dưới.",
-     "Bụng phình kiểu bầu thay vì mỡ phân bố đều, nhìn như đang mang thai.",
-     "Trang phục vẫn là mẫu áo cardigan cúc dùng chung, chưa mang chất người bán chợ (áo bà ba, khăn rằn)."
+     "Tóc là khối card với texture sọc đen trắng độ tương phản quá gắt, như rơm hoặc giấy vụn; ngọn tóc tua tủa xuyên vai",
+     "Bụng nhô tròn như mang thai ở góc nghiêng thay vì mỡ phân bố tự nhiên; tay chân vẫn mảnh so với dáng heavy",
+     "Viseme lộ 2 răng thỏ, thiếu hàm dưới",
+     "Áo xanh cùng mẫu với các nhân vật nữ khác, quá sạch cho người bán rau chợ",
+     "Lông mày vẽ đậm, sắc như kẻ chì"
     ],
     "fixes": [
-     "Làm lại tóc với màu muối tiêu mịn, búi sau đầu kiểu bà cụ chợ quê.",
-     "Thêm cằm đôi và má đầy, cổ dày, phân bố mỡ đều ở hông và lưng.",
-     "Đặt shape lông mày trung tính.",
-     "Dùng áo bà ba nâu hoặc hoa, khăn rằn, dép tổ ong."
+     "Giảm tương phản tóc, dùng xám muối tiêu mềm hơn, tăng số sợi, có thể búi tóc hoặc khăn trùm",
+     "Phân bố mỡ đều hơn cho cánh tay, cổ, đùi; giảm bụng bầu",
+     "Đổi áo bà ba cũ, quần lĩnh, thêm vết bẩn, tạp dề, nón"
     ],
     "fails": [
      "khuon_mat",
@@ -6464,6 +6512,18 @@
     ],
     [
      "2026-12-16 22:06",
+     "QA_FAILED"
+    ],
+    [
+     "2026-12-16 23:19",
+     "BUILT"
+    ],
+    [
+     "2026-12-16 23:26",
+     "RENDERED"
+    ],
+    [
+     "2026-12-16 23:27",
      "QA_FAILED"
     ]
    ]
