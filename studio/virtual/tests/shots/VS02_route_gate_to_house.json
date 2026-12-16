@@ -1,0 +1,31 @@
+{
+  "schema": "studio.shot/1",
+  "shot_id": "VS02_ROUTE_GATE_TO_HOUSE",
+  "purpose": "VS02: đi trọn tuyến cổng làng → đường gạch → giếng, cây đa → cổng sân → sân → cửa → trong nhà (20 s, tầm mắt)",
+  "set_path": "sets/STUDIO-01/set.json",
+  "set_version": "1.0.0",
+  "fps": 24,
+  "frames": [0, 480],
+  "lighting": "night_oil_lamp",
+  "camera": {
+    "rig": "walk_eye",
+    "keys": [
+      {"f": 0,   "pos": [0.0, -5.5, 1.62], "look": [0.0, 2.0, 1.9],  "focal_mm": 24},
+      {"f": 70,  "pos": [0.0, -0.6, 1.62], "look": [0.6, 6.0, 1.5],  "focal_mm": 24},
+      {"f": 140, "pos": [0.4, 4.4, 1.62],  "look": [3.4, 8.0, 0.9],  "focal_mm": 24},
+      {"f": 205, "pos": [0.6, 8.2, 1.62],  "look": [0.2, 13.5, 1.4], "focal_mm": 24},
+      {"f": 265, "pos": [0.1, 11.6, 1.62], "look": [0.0, 18.0, 1.5], "focal_mm": 24},
+      {"f": 330, "pos": [0.05, 15.6, 1.62],"look": [0.0, 19.0, 1.35],"focal_mm": 24},
+      {"f": 400, "pos": [0.05, 18.4, 1.62],"look": [0.9, 21.0, 1.1], "focal_mm": 24},
+      {"f": 480, "pos": [0.4, 20.4, 1.62], "look": [-1.5, 21.6, 0.9],"focal_mm": 24}
+    ]
+  },
+  "door": [
+    {"f": 0,   "open_deg": 0,  "lift": 0, "latched": true},
+    {"f": 290, "open_deg": 0,  "lift": 0, "latched": true},
+    {"f": 306, "open_deg": 0,  "lift": 1, "latched": false},
+    {"f": 350, "open_deg": 86, "lift": 1, "latched": false}
+  ],
+  "lamp": [{"f": 0, "lit": true, "at": "TABLE_01.top_lamp"}],
+  "stills": {"gate": 0, "well": 150, "yard_gate": 250, "inside": 470}
+}

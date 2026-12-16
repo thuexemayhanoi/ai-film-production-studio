@@ -1,0 +1,130 @@
+{
+  "results": [
+    {
+      "id": "Q03_closed_blocks",
+      "ok": true,
+      "info": {
+        "mode": "walk",
+        "tab": "walk",
+        "light": "night_oil_lamp",
+        "quality": "low",
+        "noclip": false,
+        "pos": [
+          0,
+          17.79,
+          0.12
+        ],
+        "eye": [
+          0,
+          17.79,
+          1.72
+        ],
+        "heading": 0,
+        "pitch": 0,
+        "door": {
+          "open_deg": 0,
+          "latched": true,
+          "lift": 0,
+          "animating": null,
+          "distance": 0.21
+        },
+        "nearest": "LAMP_01 (2.9 m)",
+        "fps": 10,
+        "frame": 172,
+        "stuck_s": 0
+      }
+    },
+    {
+      "id": "Q03_door_opened",
+      "ok": true,
+      "info": {
+        "open_deg": 85,
+        "latched": false,
+        "lift": 1,
+        "animating": null,
+        "distance": 0.21
+      }
+    },
+    {
+      "id": "Q03_pass_threshold",
+      "ok": true,
+      "info": {
+        "y": 19.19,
+        "z": 0.15
+      }
+    },
+    {
+      "id": "Q02_wall_stop",
+      "ok": true,
+      "info": {
+        "x": -0.23
+      }
+    },
+    {
+      "id": "VS02_save_load_roundtrip",
+      "ok": true,
+      "info": {
+        "saved": {
+          "schema": "studio.scene/1",
+          "set_id": "STUDIO-01",
+          "set_version": "1.0.0",
+          "mode": "walk",
+          "light": "night_oil_lamp",
+          "quality": "low",
+          "pos": [
+            -0.23,
+            18.99,
+            0.15
+          ],
+          "heading": 0,
+          "pitch": 0,
+          "door": {
+            "open_deg": 85,
+            "latched": false,
+            "lift": 1
+          }
+        },
+        "back": {
+          "schema": "studio.scene/1",
+          "set_id": "STUDIO-01",
+          "set_version": "1.0.0",
+          "mode": "walk",
+          "light": "night_oil_lamp",
+          "quality": "low",
+          "pos": [
+            -0.23,
+            18.99,
+            0.15
+          ],
+          "heading": 0,
+          "pitch": 0,
+          "door": {
+            "open_deg": 85,
+            "latched": false,
+            "lift": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "VS02_reject_bad_scene",
+      "ok": true,
+      "info": {
+        "ok": false,
+        "errors": [
+          "cảnh thuộc set STUDIO-99, đang mở STUDIO-01",
+          "cửa đang cài then thì không thể mở"
+        ]
+      }
+    },
+    {
+      "id": "VS02_collision_ids",
+      "ok": true,
+      "info": {
+        "count": 39,
+        "objects": 21
+      }
+    }
+  ],
+  "errors": []
+}

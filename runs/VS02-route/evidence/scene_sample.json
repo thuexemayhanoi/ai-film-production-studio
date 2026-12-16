@@ -1,0 +1,20 @@
+{
+  "schema": "studio.scene/1",
+  "set_id": "STUDIO-01",
+  "set_version": "1.0.0",
+  "mode": "walk",
+  "light": "night_oil_lamp",
+  "quality": "low",
+  "pos": [
+    -0.23,
+    18.99,
+    0.15
+  ],
+  "heading": 0,
+  "pitch": 0,
+  "door": {
+    "open_deg": 85,
+    "latched": false,
+    "lift": 1
+  }
+}

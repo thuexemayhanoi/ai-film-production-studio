@@ -82,7 +82,7 @@ function pushOut(px, py, R, c) {
     return [(dx / d) * pen, (dy / d) * pen, pen];
   }
   if (Math.abs(dx) > c.hw + c.hh + R || Math.abs(dy) > c.hw + c.hh + R) return null;
-  const a = (c.rot || 0) * DEG, ca = Math.cos(a), sa = Math.sin(a);
+  const a = c.rot || 0, ca = Math.cos(a), sa = Math.sin(a); // rot là radian theo hợp đồng collider
   const lx = dx * ca + dy * sa, ly = -dx * sa + dy * ca; // vào hệ trục của hộp
   const ox = lx - clamp(lx, -c.hw, c.hw), oy = ly - clamp(ly, -c.hh, c.hh);
   const d = Math.hypot(ox, oy);
@@ -307,6 +307,48 @@ function updateStatus() {
   $('status').replaceChildren(...lines.map((t) => { const d = document.createElement('div'); d.textContent = t; return d; }));
 }
 
+// ---------- Lưu / mở cảnh (studio.scene/1) ----------
+// Chỉ lưu trạng thái người xem + cửa + ánh sáng; thế giới luôn dựng lại từ set.json.
+const SCENE_KEY = 'studio.scene/1:' + (typeof location !== 'undefined' ? location.pathname : '');
+function saveScene() {
+  return {
+    schema: 'studio.scene/1', set_id: set.set_id || set.id || null, set_version: set.set_version || null,
+    mode: S.mode, light: S.light, quality,
+    pos: [r2(S.x), r2(S.y), r2(S.z)], heading: r2(S.heading), pitch: r2(S.pitch / DEG),
+    door: { open_deg: r2(S.door.open_deg), latched: !!S.door.latched, lift: r2(S.door.lift ?? 0) },
+  };
+}
+function loadScene(sc) {
+  if (typeof sc === 'string') sc = JSON.parse(sc);
+  const errs = [];
+  if (!sc || sc.schema !== 'studio.scene/1') errs.push('schema phải là studio.scene/1');
+  const sid = set.set_id || set.id || null;
+  if (sc?.set_id && sid && sc.set_id !== sid) errs.push(`cảnh thuộc set ${sc.set_id}, đang mở ${sid}`);
+  if (!Array.isArray(sc?.pos) || sc.pos.length !== 3 || !sc.pos.every(Number.isFinite)) errs.push('pos phải là [x,y,z]');
+  const d = sc?.door || {};
+  if (d.open_deg != null && !(d.open_deg >= 0 && d.open_deg <= 100)) errs.push('door.open_deg ngoài 0–100');
+  if (d.latched && d.open_deg > 0) errs.push('cửa đang cài then thì không thể mở');
+  if (errs.length) { toast('Không mở được cảnh: ' + errs.join('; '), 4); return { ok: false, errors: errs }; }
+  if (sc.mode && sc.mode !== S.mode) setMode(sc.mode);
+  if (sc.light && sc.light !== S.light) setLighting(sc.light);
+  S.x = sc.pos[0]; S.y = sc.pos[1]; S.z = sc.pos[2];
+  S.heading = ((sc.heading || 0) % 360 + 360) % 360; S.pitch = (sc.pitch || 0) * DEG; S.stuckT = 0;
+  S.doorAnim = null;
+  S.door = { open_deg: d.open_deg || 0, latched: !!d.latched, lift: d.lift ?? (d.latched ? 0 : 1) };
+  world.setDoor(S.door.open_deg, S.door.latched, S.door.lift);
+  toast('Đã mở cảnh', 1.5);
+  return { ok: true };
+}
+function saveSceneUI() {
+  const sc = saveScene(), txt = JSON.stringify(sc, null, 2);
+  try { localStorage.setItem(SCENE_KEY, txt); } catch { /* chế độ riêng tư */ }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+  a.download = `canh_${sc.set_id || 'set'}_${Math.round(sc.pos[0])}_${Math.round(sc.pos[1])}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Đã lưu cảnh (tải về + nhớ trong trình duyệt)', 2);
+}
+
 function getState() {
   const p = toData(camera.position);
   return {
@@ -331,6 +373,13 @@ function buildUI() {
   $('btnLight').onclick = () => setLighting(S.light === 'night_oil_lamp' ? 'day_morning' : 'night_oil_lamp');
   $('btnSafe').onclick = () => goSafe(false);
   $('btnDoor').onclick = () => toggleDoor();
+  $('btnSave').onclick = () => saveSceneUI();
+  $('btnLoad').onclick = () => $('fileScene').click();
+  $('fileScene').onchange = async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    try { loadScene(await f.text()); } catch (err) { toast('Tệp cảnh lỗi: ' + err.message, 4); }
+    e.target.value = '';
+  };
   $('noclip').onchange = (e) => { S.noclip = e.target.checked; e.target.blur(); };
   $('qLow').onclick = () => setQuality('low');
   $('qHigh').onclick = () => setQuality('high');
@@ -561,7 +610,7 @@ async function main() {
   // API cho kiểm thử tự động (Playwright)
   window.studio = {
     world, camera, renderer, set, ready: true,
-    setLighting, teleport, getState, setMode, goSafe, toggleDoor,
+    setLighting, teleport, getState, setMode, goSafe, toggleDoor, saveScene, loadScene,
     setDoor(openDeg = 0, latched = false, lift) {
       S.doorAnim = null;
       S.door = { open_deg: openDeg, latched: !!latched, lift: lift ?? (latched ? 0 : 1) };
