@@ -26,7 +26,7 @@ eye = (rig.matrix_world @ rig.pose.bones["eye.L"].head + rig.matrix_world @ rig.
 import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from hq_rig import Retarget
 for pb in rig.pose.bones: pb.rotation_mode = "QUATERNION"
-Retarget(rig).relaxed()
+Retarget(rig).relaxed(arm_out_deg=8, elbow_deg=12)  # tay buông sát thân hơn (vòng 2)
 
 
 def look(o, at):
@@ -56,8 +56,9 @@ for o in bpy.data.objects:  # chẩn đoán: HQ_HIDE=body,trousers ẩn bộ ph�
     if any(o.name.endswith("." + h) for h in os.environ.get("HQ_HIDE", "").split(",") if h): o.hide_render = True
 EXPR = {
     "neutral": {"mouthClose": 0.15},
-    "fear": {"browInnerUp": 1, "browOuterUpLeft": 0.45, "browOuterUpRight": 0.45, "eyeWideLeft": 0.85, "eyeWideRight": 0.85,
-             "jawOpen": 0.22, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45},
+    "fear": {"browInnerUp": 1.35, "browOuterUpLeft": 0.8, "browOuterUpRight": 0.8, "eyeWideLeft": 1.5, "eyeWideRight": 1.5,
+             "jawOpen": 0.17, "mouthStretchLeft": 0.75, "mouthStretchRight": 0.65, "mouthUpperUpLeft": 0.25,
+             "mouthUpperUpRight": 0.25, "noseSneerLeft": 0.15, "noseSneerRight": 0.15},
     "sad": {"browInnerUp": 0.75, "browDownLeft": 0.15, "browDownRight": 0.15, "mouthFrownLeft": 0.7, "mouthFrownRight": 0.7,
             "eyeSquintLeft": 0.25, "eyeSquintRight": 0.25, "mouthPressLeft": 0.3, "mouthPressRight": 0.3},
     "angry": {"browDownLeft": 0.9, "browDownRight": 0.9, "noseSneerLeft": 0.45, "noseSneerRight": 0.45, "eyeSquintLeft": 0.4,
@@ -71,7 +72,8 @@ BASE = {k.name: k.value for k in FACE_KEYS}  # giá trị nướng sẵn (vd. ma
 def set_expr(d):
     for k in FACE_KEYS: k.value = BASE.get(k.name, 0)
     for k, v in d.items():
-        if k in kb: kb[k].value = v
+        if k in kb:
+            kb[k].slider_max = max(1.0, v); kb[k].value = v  # >1: phóng đại có kiểm soát (mắt trợn khi sợ)
 
 
 def clear_lights():
@@ -87,11 +89,12 @@ def rig_night():
     clear_lights(); bg.inputs[0].default_value = (0.05, 0.07, 0.12, 1); bg.inputs[1].default_value = 0.25
     light("moon", "SUN", eye + Vector((3, 4, 6)), eye, 0.25, color=(0.6, 0.72, 1.0))
     lp = light("lamp", "POINT", eye + Vector((-0.35, -0.45, -0.35)), eye, 18, color=(1.0, 0.58, 0.25)); lp.data.shadow_soft_size = 0.03
+    light("catch", "AREA", eye + Vector((-0.12, -0.9, 0.05)), eye, 0.6, 0.25, (0.75, 0.82, 1.0))  # ánh mắt: không thành hốc đen
 
 
 def rig_face():
     clear_lights(); bg.inputs[0].default_value = (0.02, 0.02, 0.025, 1); bg.inputs[1].default_value = 1
-    light("key", "AREA", eye + Vector((-0.9, -1.1, 0.5)), eye, 70, 0.9, (1, 0.9, 0.8))
+    light("key", "AREA", eye + Vector((-0.9, -1.1, 0.5)), eye, 48, 0.9, (1, 0.9, 0.8))
     light("fill", "AREA", eye + Vector((1.2, -0.9, 0)), eye, 12, 1.2, (0.8, 0.86, 1))
     light("rim", "AREA", eye + Vector((0.5, 1.2, 0.6)), eye, 60, 0.5)
 
@@ -106,7 +109,7 @@ def shot(name, cam_loc, at, lens, fstop=None, focus=None):
     print(f"[sheet] {name} {time.time() - t:.1f}s")
 
 
-face_cam = eye + Vector((-0.10, -0.60, 0.0)); face_at = eye + Vector((0, 0, -0.035))
+face_cam = eye + Vector((-0.12, -0.78, 0.0)); face_at = eye + Vector((0, 0, -0.05))  # cả đầu: trán tới cằm
 rig_face()
 for nm, ex in EXPR.items():
     set_expr(ex); shot(f"face_{nm}", face_cam, face_at, 85, 2.8)

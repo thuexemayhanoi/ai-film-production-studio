@@ -1,0 +1,210 @@
+{
+ "batch": "batch_01_r2",
+ "when": "2026-12-16 11:02",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A01": 129.2,
+  "A02": 135.1,
+  "A03": 130.7,
+  "A04": 131.3,
+  "A05": 134.5
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "1364fc602495",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A01",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt tròn, mềm, trông giống thiếu niên 15-16 tuổi hoặc nữ, không ra thanh niên 24 tuổi đi làm xa về",
+     "Tóc là một khối mũ bết, đường chân tóc sắc như đội mũ bảo hiểm, không có sợi",
+     "Môi trung tính sưng, màu cam đồng nhất, mép môi mờ",
+     "Răng nhỏ như răng trẻ con, hàm dưới hầu như không thấy, trong miệng phẳng",
+     "Da mịn kiểu nhựa, thiếu lỗ chân lông, không có râu lún phún",
+     "Đi chân trần trong cảnh ngày nhưng không có bụi bẩn, bàn chân sạch như búp bê",
+     "Tay A-pose cứng, ngón xòe đều",
+     "Cổ áo phồng to bất thường trong khung mặt"
+    ],
+    "fixes": [
+     "Làm góc hàm và gò má góc cạnh hơn, mũi cao hơn, thêm râu lún phún và quầng mắt mệt",
+     "Thay tóc bằng hair curves/particle, cắt mái lởm chởm",
+     "Sửa shape môi trung tính, thêm roughness map và nếp nhăn môi",
+     "Mô hình lại răng kích thước người lớn, thêm răng hàm dưới và lưỡi có độ sâu",
+     "Thêm normal/displacement map lỗ chân lông và vết rám nắng",
+     "Thêm dép tổ ong hoặc vết bùn ở bàn chân"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A02",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 6,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Gần như trùng mặt với A01: cùng mắt, mũi, môi, chỉ khác chút độ rộng má",
+     "Dáng không hề athletic: vai hẹp, tay gầy, không thấy cơ ngực hay cơ tay dưới áo cộc",
+     "Tóc khối mũ giống A01",
+     "Trông trẻ hơn 21 tuổi",
+     "Răng nhỏ, khẩu hình 'a' mở hẹp, lưỡi chiếm hết khoang miệng",
+     "Áo cộc tay phẳng, nếp vải ít, nhìn như vỏ bọc"
+    ],
+    "fixes": [
+     "Tạo khuôn mặt riêng: mặt dài hơn, lông mày đậm, sống mũi thẳng",
+     "Tăng cơ delta, cơ tay, vai rộng hơn cho dáng thể thao",
+     "Thay kiểu tóc sinh viên (undercut hoặc vuốt) bằng hair curves",
+     "Mở rộng hàm trong viseme 'a', đẩy lưỡi xuống"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A03",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 3,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mặt có lông mày đậm và nét trưởng thành hơn nhưng vẫn cùng base mesh với A01/A02",
+     "Hình thể không stocky: thân gầy giống hệt A01/A02, không ra thợ xây",
+     "Da quá trắng, sạch, không rám nắng, không giống người lao động ngoài trời",
+     "Tay mịn, không chai sạn",
+     "Tóc khối, không có sợi",
+     "Quần áo sạch tinh, không bụi xi măng hay sờn rách"
+    ],
+    "fixes": [
+     "Tăng khối thân, cổ dày, vai và bụng to, tay cánh dày",
+     "Da sẫm và rám nắng, thêm vết nắng ở cổ và cẳng tay, nếp nhăn khóe mắt",
+     "Thêm vết bẩn, bụi vữa, áo bạc màu, quần xắn",
+     "Làm hàm vuông, mũi to bè để tách khỏi A01/A02"
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A04",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 4,
+     "toc": 2,
+     "trang_phuc": 5,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Mái tóc là một khối đen đặc như mũ nhựa, che kín một mắt, không có sợi, bóng như cao su",
+     "Biểu cảm sợ hãi bị mất một nửa vì mắt trái bị che hoàn toàn",
+     "Khung đêm: mái tóc chặn đèn, nửa trên mặt mất chi tiết",
+     "Mặt bầu bĩnh, trông như trẻ 13-14 tuổi chứ không phải 19 tuổi chạy xe ôm",
+     "Áo khoác be phẳng, cổ áo phồng to",
+     "Răng nhỏ, trong miệng thiếu bóng đổ"
+    ],
+    "fixes": [
+     "Làm lại tóc bằng hair curves, mái lệch mỏng và lởm chởm để còn thấy mắt",
+     "Gầy mặt, thêm gò má, da rám nắng của người chạy xe ngoài đường",
+     "Phục trang hợp vai: áo khoác gió, mũ bảo hiểm cầm tay, dép",
+     "Kiểm tra mắt bị che trong tất cả biểu cảm"
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A05",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Khuôn mặt có nét riêng nhất trong lô, nhưng lông mày cong cứng như vẽ",
+     "Khung sợ hãi: miệng mở lộ lợi và lưỡi đỏ bất thường, răng trên gần như không thấy, nhìn lệch giải phẫu",
+     "Tóc buộc đuôi ngựa là khối bết, đỉnh đầu nhẵn như sơn",
+     "Da trắng mịn kiểu nhựa, tàn nhang phẳng",
+     "Áo dài tay rộng, vai phồng, phẳng, thiếu nếp",
+     "Đi chân trần, bàn chân sạch",
+     "Tay A-pose cứng"
+    ],
+    "fixes": [
+     "Sửa shape sợ hãi: hạ hàm, nâng môi trên để lộ răng, giảm lộ lợi",
+     "Thay tóc bằng sợi thật, có tóc con lòa xòa trước trán",
+     "Thêm SSS và roughness biến thiên, quầng thâm mắt do thức đêm chăm mẹ",
+     "Mặc đồ bộ nhà quê, áo bà ba, dép nhựa",
+     "Tận dụng khung đêm mắt tối sâu cho cảnh kinh dị"
+    ],
+    "distinct_face": true
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mesh mặt và thân, chỉ đổi áo và tóc. A01, A02, A03 gần như cùng một người. Mức tổng thể khoảng 4-5, tương đương CG game đời cũ: da nhựa, tóc khối không có sợi, răng nhỏ như trẻ con, khoang miệng phẳng. Tuổi nhìn trẻ hơn hồ sơ (nhìn như 14-17 tuổi). Không có khác biệt dáng giữa slim, athletic và stocky. Ánh sáng đêm đèn dầu cam từ một phía là điểm mạnh nhất, tạo không khí tốt, nhưng tóc và da lộ giả rõ dưới đèn gắt. Tay A-pose cứng, ngón xòe. Cổ áo phồng bất thường trong mọi khung mặt. Cần tách khuôn mặt, làm lại hệ tóc và răng, thêm chi tiết da trước khi dùng.",
+  "faces_too_similar": [
+   [
+    "A01",
+    "A02"
+   ],
+   [
+    "A01",
+    "A03"
+   ],
+   [
+    "A02",
+    "A03"
+   ],
+   [
+    "A01",
+    "A04"
+   ]
+  ]
+ }
+}

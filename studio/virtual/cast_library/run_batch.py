@@ -19,6 +19,8 @@ import re
 import subprocess
 import sys
 import time
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -41,27 +43,32 @@ def run(cmd, log):
 
 
 def contact(aid, src, dst):
+    """Bảng nghiệm thu 1536x1464 (vòng 2: đủ nét cho Vision): 2x2 mặt 768x432, hàng dưới 3 toàn thân cắt dọc 338x600."""
     from PIL import Image, ImageDraw
-    W, H = 480, 270
-    f = Image.new("RGB", (4 * W, 2 * H), (0, 0, 0))
+    FW, FH, BW, BH = 768, 432, 338, 600
+    f = Image.new("RGB", (2 * FW, 2 * FH + BH), (0, 0, 0))
     d = ImageDraw.Draw(f)
-    for i, s in enumerate(SHOTS):
+    faces = [s for s in SHOTS if s.startswith("face")]; bodies = [s for s in SHOTS if s.startswith("body")]
+    x0 = (2 * FW - len(bodies) * BW) // 2
+    for s in SHOTS:
         p = src / f"{aid}_{s}.png"
         if not p.exists():
             continue
-        im = Image.open(p).convert("RGB")
-        if s.startswith("face"):  # cắt giữa khung cho mặt to, đúng tỉ lệ
-            w, h = im.size; im = im.crop((int(w / 2 - h * 0.889), 0, int(w / 2 + h * 0.889), h))
-        im = im.resize((W, H))
-        x, y = (i % 4) * W, (i // 4) * H
+        im = Image.open(p).convert("RGB"); w, h = im.size
+        if s in faces:
+            i = faces.index(s); im = im.resize((FW, FH), Image.LANCZOS); x, y = (i % 2) * FW, (i // 2) * FH
+        else:
+            i = bodies.index(s); cw = int(h * 9 / 16)
+            im = im.crop((w // 2 - cw // 2, 0, w // 2 + cw // 2, h)).resize((BW, BH), Image.LANCZOS)
+            x, y = x0 + i * BW, 2 * FH
         f.paste(im, (x, y)); d.rectangle((x, y, x + 8 * len(s) + 8, y + 16), fill=(0, 0, 0)); d.text((x + 4, y + 2), s, fill=(255, 220, 120))
-    f.save(dst, quality=85)
+    f.save(dst, quality=88)
 
 
 VISION_PROMPT = """Bạn là giám khảo casting phim kinh dị Việt Nam, chấm KHẮT KHE theo tiêu chuẩn phim điện ảnh (10 = người thật
 quay phim chuyên nghiệp; 7 = đủ dùng làm diễn viên CG trong phim YouTube chất lượng cao; 5 = CG game cũ thấy rõ giả).
-Mỗi ảnh là bảng nghiệm thu MỘT diễn viên 3D (render Blender Cycles CPU): hàng trên = mặt trung tính, sợ hãi, khẩu hình "a",
-mặt đêm đèn dầu; hàng dưới = toàn thân ngày, nghiêng, đêm. Hồ sơ từng diễn viên theo thứ tự ảnh:
+Mỗi ảnh là bảng nghiệm thu MỘT diễn viên 3D (render Blender Cycles CPU): 4 ô mặt (trung tính, sợ hãi, khẩu hình "a",
+mặt đêm đèn dầu) và hàng dưới 3 ô toàn thân cắt dọc (ngày, nghiêng, đêm). Hồ sơ từng diễn viên theo thứ tự ảnh:
 {profiles}
 Chấm từng diễn viên theo 13 tiêu chí (số nguyên 1-10). Ba tiêu chí chuyen_dong, tuong_tac_dao_cu, nhat_quan KHÔNG thể chấm
 từ ảnh tĩnh: ghi null. Đánh giá khớp hồ sơ (tuổi, giới, nghề, loại ma). Chỉ ra lỗi cụ thể nhìn thấy (xuyên vải, tay cứng,

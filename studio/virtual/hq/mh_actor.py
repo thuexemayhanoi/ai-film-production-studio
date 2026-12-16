@@ -55,7 +55,7 @@ def make_mhm(aid, spec):
         name = spec.get(kind, {"teeth": "teeth_base", "tongue": "tongue01"}.get(kind))
         if name:
             L.append(f"{kind} {name} {uuid_of(kind, name)}")
-    for cl in spec.get("mh_clothes", []):  # quần áo MakeHuman CC0 (vd. đồng phục bảo vệ) thay cho áo/quần sinh từ thân
+    for cl in spec.get("mh_clothes", []) + ([spec["shoes"]] if spec.get("shoes") else []):  # quần áo MakeHuman CC0 (vd. đồng phục bảo vệ) thay cho áo/quần sinh từ thân
         L.append(f"clothes {cl} {uuid_of('clothes', cl)}")
     L.append(f"skinMaterial skins/{spec['skin']}/{spec['skin']}.mhmat")
     L.append(f"eyesMaterial eyes/materials/{spec.get('eye_mat', 'brown')}.mhmat")
@@ -144,7 +144,7 @@ def fabric_material(name, rgb, kind="cotton"):
     return mat
 
 
-BONES_SHIRT = ("spine", "clavicle", "shoulder01", "upperarm", "lowerarm", "breast", "neck01")
+BONES_SHIRT = ("spine", "clavicle", "shoulder01", "upperarm", "lowerarm", "breast")  # vòng 2: bỏ neck01 -> cổ áo không phồng
 BONES_TROUSER = ("pelvis", "upperleg", "lowerleg")
 BONES_NO = ("wrist", "finger", "metacarpal", "thumb", "head", "neck02", "neck03", "foot", "toe", "jaw", "eye")
 
@@ -188,7 +188,7 @@ def make_outfit(aid, rig, body, outfit):
     robe = z_hem < z_crotch - 0.02
     short_sleeve = sh.get("sleeve", "long") == "short"
     t_len = tr.get("length", "long")
-    z_tr_bot = {"long": z_ankle + 0.035, "calf": (z_knee + z_ankle) / 2, "knee": z_knee - 0.04,
+    z_tr_bot = {"long": z_ankle + 0.005, "calf": (z_knee + z_ankle) / 2, "knee": z_knee - 0.04,
                 "shorts": z_knee + 0.10, "none": 9.0}[t_len]
     parts = [p for p in ("trousers", "shirt") if not (p == "trousers" and t_len == "none")]
     for part in parts:  # quần trước: áo phải phủ ngoài cạp/mông quần
@@ -269,8 +269,8 @@ def make_outfit(aid, rig, body, outfit):
     for v in body.data.vertices:
         ws = bone_w(v, groups, BONES_SHIRT); wt = bone_w(v, groups, BONES_TROUSER); wn = bone_w(v, groups, BONES_NO)
         z = v.co.z
-        if short_sleeve and bone_w(v, groups, ("lowerarm",)) > 0.2:
-            continue
+        if short_sleeve and bone_w(v, groups, ("lowerarm", "upperarm")) > 0.2:
+            continue  # tay áo ngắn: giữ da cánh tay (nhìn vào lòng tay áo không thấy hốc đen)
         legs_hidden = (t_len != "none" and z_tr_bot + 0.085 < z < z_waist - 0.03) or (robe and z_hem + 0.10 < z < z_waist - 0.03)
         if wn < 0.05 and ((ws > 0.85 and z > z_crotch + 0.08) or (wt > 0.9 and legs_hidden)):
             vg.add([v.index], 1.0, "REPLACE")
@@ -484,18 +484,31 @@ def add_buttons(aid, shirt, jw, z_crotch):
         am = bt.modifiers.new("rig", "ARMATURE"); am.object = shirt.parent
 
 
-def skin_detail(body):
+def skin_detail(body, spec=None):
     """Thêm vi chi tiết da (lỗ chân lông, độ nhám biến thiên) cho vật liệu da SSS của MPFB."""
     for slot in body.material_slots:
         mat = slot.material
         if not mat or not mat.use_nodes: continue
         nt = mat.node_tree
         for g in [n for n in nt.nodes if n.type == "GROUP"]:  # nhóm da SSS của MPFB: chỉnh tham số có sẵn
-            vals = {"Pore strength": 0.38, "SSS strength": 0.32, "Clearcoat": 0.04, "Roughness": 0.5,
-                    "colorMixInStrength": 0.4, "Contrast": 0.06}
+            # vòng 2: bớt "sáp" — ít trộn màu phẳng, ít SSS, lỗ chân lông rõ, tương phản texture cao hơn
+            vals = {"Pore strength": 0.62, "SSS strength": 0.2, "Clearcoat": 0.0, "Roughness": 0.52,
+                    "colorMixInStrength": 0.22, "Contrast": 0.14, "Brightness": -0.03}
             for k, v in vals.items():
                 if k in g.inputs: g.inputs[k].default_value = v
-            if "colorMixIn" in g.inputs: g.inputs["colorMixIn"].default_value = (0.52, 0.34, 0.24, 1.0)
+            if "colorMixIn" in g.inputs:  # màu trộn lốm đốm (má/mũi hồng hơn, vùng khác ngả vàng), không phẳng
+                tc0 = nt.nodes.new("ShaderNodeTexCoord")
+                nz0 = nt.nodes.new("ShaderNodeTexNoise"); nz0.inputs["Scale"].default_value = 14.0; nz0.inputs["Detail"].default_value = 3
+                nt.links.new(tc0.outputs["Object"], nz0.inputs["Vector"])
+                cr = nt.nodes.new("ShaderNodeValToRGB")
+                tan = (spec or {}).get("skin_tone") == "tan"
+                cr.color_ramp.elements[0].position = 0.35
+                cr.color_ramp.elements[0].color = (0.40, 0.25, 0.15, 1) if tan else (0.50, 0.33, 0.22, 1)
+                cr.color_ramp.elements[1].position = 0.7
+                cr.color_ramp.elements[1].color = (0.48, 0.26, 0.18, 1) if tan else (0.60, 0.31, 0.25, 1)
+                if tan:
+                    g.inputs["colorMixInStrength"].default_value = 0.42; g.inputs["Roughness"].default_value = 0.58
+                nt.links.new(nz0.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], g.inputs["colorMixIn"])
         bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if not bsdf or bsdf.inputs["Normal"].is_linked: continue
         tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -668,7 +681,14 @@ def build(aid, spec):
     for o in bpy.data.objects:
         if spec.get("hair") and o.name.endswith("." + spec["hair"]) and spec.get("hair_tint"):
             tint_hair(o, spec["hair_tint"])
-    skin_detail(body)
+    skin_detail(body, spec)
+    if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 12% quanh tâm
+        for o in bpy.data.objects:
+            if o.type == "MESH" and "teeth" in o.name.lower():
+                vs = o.data.vertices; c = sum((v.co for v in vs), Vector()) / max(1, len(vs))
+                for v in vs: v.co = c + (v.co - c) * 1.12
+                for kb in (o.data.shape_keys.key_blocks if o.data.shape_keys else []):
+                    for d in kb.data: d.co = c + (d.co - c) * 1.12
     if os.environ.get("HQ_EYE_TONE", "1") != "0":
         eye_tone(spec)
     clothes = make_outfit(aid, rig, body, spec.get("outfit", {})) if not spec.get("mh_clothes") else []
@@ -680,6 +700,7 @@ def build(aid, spec):
     rig["hq_eye_z"] = float(((rig.matrix_world @ rig.data.bones["eye.L"].head_local).z))
     rig["hq_hip_z"] = float(((rig.matrix_world @ rig.data.bones["upperleg01.L"].head_local).z))
     out = work / f"{aid}.blend"
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)  # không mang dữ liệu diễn viên trước
     bpy.ops.wm.save_as_mainfile(filepath=str(out))
     keys = len(body.data.shape_keys.key_blocks)
     print(f"[mh_actor] {aid}: {len(bpy.data.objects)} đối tượng, {keys} shape key, áo/quần {[c.name for c in clothes]}, "

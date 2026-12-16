@@ -84,9 +84,9 @@ C = [
 # ---- tạo hình (ngoài tuổi/giới/dáng): tóc, mày, áo, nón, fx ----
 LOOK = {
     "A02": dict(hair="short02", brow="eyebrow001", shirt=("#5a6a72", "hip", "short"), trousers=("#2c2a28", "long")),
-    "A03": dict(hair="short03", brow="eyebrow009", shirt=("#4b4a3c", "hip", "short"), trousers=("#3b3a35", "long")),
-    "A04": dict(hair="short01", brow="eyebrow003", shirt=("#7a6a55", "hip", "long"), trousers=("#24221f", "long")),
-    "A01": dict(hair="short02", brow="eyebrow005", shirt=("#39424c", "hip", "long"), trousers=("#23211f", "long")),
+    "A03": dict(hair="short01", brow="eyebrow009", shirt=("#4b4a3c", "hip", "short"), trousers=("#3b3a35", "long")),
+    "A04": dict(hair="short03", brow="eyebrow003", shirt=("#7a6a55", "hip", "long"), trousers=("#24221f", "long")),
+    "A01": dict(hair="short04", brow="eyebrow005", shirt=("#39424c", "hip", "long"), trousers=("#23211f", "long")),
     "A06": dict(hair="bob02", brow="eyebrow010", shirt=("#e6e1d3", "hip", "long"), trousers=("#1e1c1a", "long")),
     "A07": dict(hair="braid01", brow="eyebrow011", shirt=("#8a4b55", "hip", "short"), trousers=("#2a2622", "long")),
     "A08": dict(hair="bob01", brow="eyebrow012", shirt=("#d9dfe2", "hip", "long"), trousers=("#3a4048", "long")),
@@ -109,9 +109,9 @@ LOOK = {
     "C02": dict(hair=None, brow="eyebrow006", shirt=("#7a6448", "calf", "long"), trousers=("#6e5c44", "long")),
     "C03": dict(hair="ponytail01", brow="eyebrow010", shirt=("#7d5d6e", "hip", "long"), trousers=("#151412", "long"), hat="non_la"),
     "C04": dict(hair="bob02", brow="eyebrow002", shirt=("#5d6a4a", "hip", "long"), trousers=("#151412", "long"), hair_grey=0.4),
-    "C05": dict(hair="short02", brow="eyebrow009", shirt=("#6a6150", "hip", "short"), trousers=("#3b3830", "knee"), hat="non_la"),
+    "C05": dict(hair="short02", brow="eyebrow009", shirt=("#6a6150", "hip", "short"), trousers=("#3b3830", "knee"), hat="non_la", barefoot=True),
     "C06": dict(hair="bob01", brow="eyebrow007", shirt=("#4a3a2c", "hip", "long"), trousers=("#151412", "long"), hat="non_la", hair_grey=0.2),
-    "C07": dict(hair="short01", brow="eyebrow008", shirt=("#57503f", "hip", "short"), trousers=("#2e2b26", "calf"), hat="non_la"),
+    "C07": dict(hair="short01", brow="eyebrow008", shirt=("#57503f", "hip", "short"), trousers=("#2e2b26", "calf"), hat="non_la", barefoot=True),
     "C08": dict(hair="short04", brow="eyebrow004", shirt=("#2c2a28", "hip", "long"), trousers=("#24221f", "long"), hair_grey=0.65),
     "C09": dict(hair="short03", brow="eyebrow009", mh_clothes=["male_casualsuit01", "shoes02"]),
     "C10": dict(hair="bob02", brow="eyebrow012", mh_clothes=["female_elegantsuit01", "shoes05"]),
@@ -148,8 +148,49 @@ LOOK = {
 }
 
 FACE_GROUPS = ("head", "nose", "mouth", "eyes", "chin", "cheek", "forehead", "ears", "eyebrows")
-BUILD = {"slim": (0.40, 0.38), "average": (0.5, 0.5), "stocky": (0.6, 0.62), "heavy": (0.45, 0.85),
-         "frail": (0.32, 0.34), "athletic": (0.72, 0.45)}  # (muscle, weight)
+BUILD = {"slim": (0.36, 0.30), "average": (0.5, 0.5), "stocky": (0.78, 0.74), "heavy": (0.5, 0.95),
+         "frail": (0.22, 0.22), "athletic": (0.92, 0.42)}  # (muscle, weight) — vòng 2: nới rộng để dáng đọc được
+# modifier thân theo dáng (cộng thêm, MakeHuman target CC0)
+BUILD_MODS = {  # vòng 3: mạnh hơn — áo bà ba rộng che thân, dáng phải đọc qua vai, cổ, tay, mặt
+    "athletic": {"torso/torso-vshape-decr|torso-vshape-incr": 0.9, "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": 0.7,
+                 "arms/l-upperarm-muscle-decr|l-upperarm-muscle-incr": 0.9, "arms/r-upperarm-muscle-decr|r-upperarm-muscle-incr": 0.9,
+                 "arms/l-upperarm-shoulder-muscle-decr|l-upperarm-shoulder-muscle-incr": 0.8,
+                 "arms/r-upperarm-shoulder-muscle-decr|r-upperarm-shoulder-muscle-incr": 0.8,
+                 "torso/measure-shoulder-dist-decr|measure-shoulder-dist-incr": 0.8, "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": 0.4},
+    "stocky": {"torso/torso-scale-horiz-decr|torso-scale-horiz-incr": 0.8, "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": 0.8,
+               "torso/measure-shoulder-dist-decr|measure-shoulder-dist-incr": 0.6, "head/head-fat-decr|head-fat-incr": 0.35,
+               "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.5, "arms/l-upperarm-fat-decr|l-upperarm-fat-incr": 0.5,
+               "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.5},
+    "heavy": {"stomach/stomach-pregnant-decr|stomach-pregnant-incr": 0.6, "head/head-fat-decr|head-fat-incr": 0.7,
+              "neck/neck-double-decr|neck-double-incr": 0.7, "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.6},
+    "frail": {"head/head-fat-decr|head-fat-incr": -0.5, "torso/torso-scale-horiz-decr|torso-scale-horiz-incr": -0.35,
+              "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.4},
+    "slim": {"head/head-fat-decr|head-fat-incr": -0.3, "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15},
+}
+OUTDOOR = {"A01", "A03", "A10", "A11", "B02", "C03", "C04", "C05", "C06", "C07", "C08", "C09"}
+# lông mày theo giới (đã xem ảnh mẫu eyebrow001–012)
+BROW_M = ["eyebrow008", "eyebrow009", "eyebrow012", "eyebrow001", "eyebrow002"]
+BROW_F = ["eyebrow005", "eyebrow006", "eyebrow007", "eyebrow010", "eyebrow011", "eyebrow004"]
+
+
+def brow_for(cid, sex, want):
+    pool = BROW_M if sex == "M" else BROW_F
+    return want if want in pool else pool[_rng(cid + "brow").randrange(len(pool))]
+
+
+def shoes_for(cid, sex, y, grp, look):
+    """Giày dép MakeHuman CC0. Nông dân/đánh cá đi chân đất (đúng văn hoá); ma: không giày."""
+    if grp == "D" or look.get("barefoot") or look.get("mh_clothes"):
+        return None
+    if y < 16:
+        return ["shoes05", "shoes06"][_rng(cid).randrange(2)]
+    if sex == "M":
+        return "shoes04" if y >= 45 else ["shoes01", "shoes02", "shoes04"][_rng(cid).randrange(3)]
+    return "shoes04" if y >= 45 else ["shoes05", "shoes06", "shoes04"][_rng(cid).randrange(3)]
+
+
+def _rng(key):
+    return random.Random(int(hashlib.sha256(key.encode()).hexdigest()[:12], 16))
 
 
 def age_macro(y):
@@ -174,8 +215,9 @@ def skin_for(sex, y):
     return f"{'young' if y < 36 else ('middleage' if y < 62 else 'old')}_asian_{s}"
 
 
-def face_modifiers(cast_id, n=16):
-    """Bộ modifier mặt tất định theo cast_id: 16 hạng mục, giá trị ±0.6 (đủ khác, không dị dạng)."""
+def face_modifiers(cast_id, n=24, sex="M", y=30, build="average"):
+    """Bộ modifier mặt tất định theo cast_id (vòng 2): 24 hạng mục ngẫu nhiên σ0.55 (±0.95) + lớp đặc điểm
+    tuổi/giới/dáng (người lớn trông đúng tuổi, nam có hàm/xương gò má rõ). Trái/phải cùng giá trị."""
     t = json.load(open(MPFB_TARGETS))
     cats = []
     for g in FACE_GROUPS:
@@ -183,17 +225,39 @@ def face_modifiers(cast_id, n=16):
             o = c.get("opposites")
             if not o:
                 continue
+            nm = o["negative-unsided"] or o["negative-left"] or ""
+            if g in ("head", "ears") and "trans" in nm:  # dịch chuyển cả đầu/tai: không làm mặt khác đi
+                continue
+            if nm.endswith("age-decr") or "fat-decr" in nm:  # do lớp đặc điểm quyết định
+                continue
             if o["negative-unsided"] and o["positive-unsided"]:
                 cats.append([f"{g}/{o['negative-unsided']}|{o['positive-unsided']}"])
             elif o["negative-left"] and o["positive-left"]:
                 cats.append([f"{g}/{o['negative-left']}|{o['positive-left']}", f"{g}/{o['negative-right']}|{o['positive-right']}"])
-    rng = random.Random(int(hashlib.sha256(cast_id.encode()).hexdigest()[:12], 16))
+    rng = _rng(cast_id)
     shapes = [f"head/{c['targets'][0]}" for c in t["head"]["categories"] if not c.get("opposites") and len(c["targets"]) == 1]
-    out = {rng.choice(shapes): round(rng.uniform(0.3, 0.7), 3)}  # dáng đầu (oval/tròn/vuông/tam giác...)
+    out = {rng.choice(shapes): round(rng.uniform(0.4, 0.9), 3)}  # dáng đầu (oval/tròn/vuông/tam giác...)
     for names in rng.sample(cats, n):
-        v = round(max(-0.6, min(0.6, rng.gauss(0, 0.32))), 3)
-        for nm in names:  # trái/phải cùng giá trị: mặt cân đối
+        v = round(max(-0.95, min(0.95, rng.gauss(0, 0.55))), 3)
+        for nm in names:
             out[nm] = v
+
+    def add(k, v, sided=False):
+        ks = [k.replace("/", "/l-", 1).replace("|", "|l-"), k.replace("/", "/r-", 1).replace("|", "|r-")] if sided else [k]
+        for kk in ks:
+            out[kk] = round(max(-1.0, min(1.0, out.get(kk, 0.0) + v)), 3)
+    if y >= 18:  # đúng tuổi: MakeHuman mặc định trông non
+        add("head/head-age-decr|head-age-incr", min(1.0, 0.25 + (y - 18) / 45))
+    if y >= 38:
+        add("eyes/eye-bag-decr|eye-bag-incr", min(0.9, (y - 38) / 35), sided=True)
+    if y >= 16 and sex == "M":
+        add("chin/chin-width-decr|chin-width-incr", 0.45); add("chin/chin-bones-decr|chin-bones-incr", 0.35)
+        add("chin/chin-prominent-decr|chin-prominent-incr", 0.3); add("cheek/cheek-bones-decr|cheek-bones-incr", 0.3, sided=True)
+        add("eyebrows/eyebrows-trans-down|eyebrows-trans-up", -0.2); add("forehead/forehead-scale-vert-decr|forehead-scale-vert-incr", -0.35)
+    elif y >= 16:
+        add("chin/chin-width-decr|chin-width-incr", -0.15); add("forehead/forehead-scale-vert-decr|forehead-scale-vert-incr", -0.3)
+    for k, v in BUILD_MODS.get(build, {}).items():
+        out[k] = round(max(-1.0, min(1.0, out.get(k, 0.0) + v)), 3)
     return out
 
 
@@ -220,13 +284,18 @@ def hq_spec(row, look):
     spec = {"macro": {"gender": 1.0 if sex == "M" else 0.0, "age": round(age_macro(y), 4), "muscle": mus,
                       "weight": wei, "height": round(height_macro(h, sex, y), 3), "proportions": 0.5},
             "skin": skin_for(sex, y), "eyes": "high-poly", "eye_mat": "brown",
-            "eyebrows": look.get("brow", "eyebrow001"), "eyelashes": "eyelashes02" if sex == "F" else "eyelashes01"}
+            "eyebrows": brow_for(cid, sex, look.get("brow", "")), "eyelashes": "eyelashes02" if sex == "F" else "eyelashes01"}
     if look.get("hair"):
         g = look.get("hair_grey", 0.0)
         base = (0.035, 0.028, 0.024)
         spec["hair"] = look["hair"]
         spec["hair_tint"] = [round(b + (0.45 - b) * g, 3) for b in base]
-    spec["modifiers"] = dict(face_modifiers(cid), **look.get("extra_mods", {}))
+    spec["modifiers"] = dict(face_modifiers(cid, sex=sex, y=y, build=build), **look.get("extra_mods", {}))
+    if cid in OUTDOOR:
+        spec["skin_tone"] = "tan"  # rám nắng: làm việc ngoài trời
+    sh = shoes_for(cid, sex, y, grp, look)
+    if sh:
+        spec["shoes"] = sh
     if cid == "D13":
         spec["macro"].update(proportions=0.0, weight=0.15, muscle=0.2)
     if look.get("mh_clothes"):
@@ -255,7 +324,7 @@ def main(check_only=False):
         if aid in seen_ids:
             problems.append(f"trùng actor_id {aid}")
         seen_ids.add(aid)
-        legacy_hq = aid in cast_hq["actors"] and aid not in LOOK
+        legacy_hq = aid in cast_hq["actors"] and cid not in LOOK
         spec = cast_hq["actors"][aid] if legacy_hq else hq_spec(row, LOOK.get(cid, {}))
         prev = old_state.get(cid, {})
         actors.append({
