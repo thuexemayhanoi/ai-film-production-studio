@@ -7,7 +7,7 @@
 
 Tài sản HQ ghi vào $STUDIO_ASSETS (mặc định /opt/studio_assets_v2: kho thư viện, KHÔNG đụng kho phim đang render).
 Ảnh gốc (PNG) ở $CAST_WORK/<lô>/ (ngoài Git); ảnh ghép JPG nhỏ + qa.json vào cast_library/qa/batch_XX/ (vào Git).
-Chạy với nice 19 để không giành CPU của render phim.
+Chạy SCHED_IDLE (chrt -i 0): chỉ dùng CPU rảnh, không giành CPU của render phim (nice không đủ do autogroup).
 """
 import argparse
 import datetime
@@ -28,7 +28,7 @@ REG = HERE / "CAST_REGISTRY.json"
 BPY = os.environ.get("BPY", "/opt/bpyenv/bin/python")
 ASSETS = os.environ.get("STUDIO_ASSETS", "/opt/studio_assets_v2")
 WORK = pathlib.Path(os.environ.get("CAST_WORK", "/opt/hqwork/cast"))
-SHOTS = ["face_neutral", "face_fear", "face_viseme_aa", "face_night_fear", "body_day", "body_side", "body_night"]
+SHOTS = ["face_neutral", "face_fear", "face_viseme_aa", "face_night_fear", "face_34", "body_day", "body_side", "body_night"]
 CRITERIA = ["khuon_mat", "hinh_the", "da_vat_lieu", "mat", "toc", "trang_phuc", "bieu_cam", "khau_hinh",
             "chuyen_dong", "tuong_tac_dao_cu", "anh_sang_ngay_dem", "nhat_quan", "kha_nang_kinh_di"]
 STILL_ONLY = {"chuyen_dong", "tuong_tac_dao_cu", "nhat_quan"}  # không chấm được từ ảnh tĩnh -> chưa PASS
@@ -37,18 +37,18 @@ STILL_ONLY = {"chuyen_dong", "tuong_tac_dao_cu", "nhat_quan"}  # không chấm �
 def run(cmd, log):
     env = dict(os.environ, STUDIO_ASSETS=ASSETS)
     t = time.time()
-    p = subprocess.run(["nice", "-n", "19"] + cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+    p = subprocess.run(["chrt", "-i", "0"] + cmd, cwd=ROOT, env=env, capture_output=True, text=True)
     log.write(p.stdout[-4000:] + p.stderr[-4000:])
     return p.returncode, time.time() - t, p.stdout
 
 
 def contact(aid, src, dst):
-    """Bảng nghiệm thu 1536x1464 (vòng 2: đủ nét cho Vision): 2x2 mặt 768x432, hàng dưới 3 toàn thân cắt dọc 338x600."""
+    """Bảng nghiệm thu 1536x1464: 2x2 mặt 768x432; hàng dưới 4 ô dọc 338x600 (đầu 3/4, toàn thân ngày, nghiêng, đêm)."""
     from PIL import Image, ImageDraw
     FW, FH, BW, BH = 768, 432, 338, 600
     f = Image.new("RGB", (2 * FW, 2 * FH + BH), (0, 0, 0))
     d = ImageDraw.Draw(f)
-    faces = [s for s in SHOTS if s.startswith("face")]; bodies = [s for s in SHOTS if s.startswith("body")]
+    faces = [s for s in SHOTS if s.startswith("face") and s != "face_34"]; bodies = [s for s in SHOTS if s not in faces]
     x0 = (2 * FW - len(bodies) * BW) // 2
     for s in SHOTS:
         p = src / f"{aid}_{s}.png"
@@ -68,7 +68,7 @@ def contact(aid, src, dst):
 VISION_PROMPT = """Bạn là giám khảo casting phim kinh dị Việt Nam, chấm KHẮT KHE theo tiêu chuẩn phim điện ảnh (10 = người thật
 quay phim chuyên nghiệp; 7 = đủ dùng làm diễn viên CG trong phim YouTube chất lượng cao; 5 = CG game cũ thấy rõ giả).
 Mỗi ảnh là bảng nghiệm thu MỘT diễn viên 3D (render Blender Cycles CPU): 4 ô mặt (trung tính, sợ hãi, khẩu hình "a",
-mặt đêm đèn dầu) và hàng dưới 3 ô toàn thân cắt dọc (ngày, nghiêng, đêm). Hồ sơ từng diễn viên theo thứ tự ảnh:
+mặt đêm đèn dầu) và hàng dưới 4 ô dọc (đầu góc 3/4 để xem tóc; toàn thân ngày, nghiêng, đêm). Hồ sơ từng diễn viên theo thứ tự ảnh:
 {profiles}
 Chấm từng diễn viên theo 13 tiêu chí (số nguyên 1-10). Ba tiêu chí chuyen_dong, tuong_tac_dao_cu, nhat_quan KHÔNG thể chấm
 từ ảnh tĩnh: ghi null. Đánh giá khớp hồ sơ (tuổi, giới, nghề, loại ma). Chỉ ra lỗi cụ thể nhìn thấy (xuyên vải, tay cứng,

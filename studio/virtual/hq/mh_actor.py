@@ -695,6 +695,10 @@ def build(aid, spec):
     for o in bpy.data.objects:
         if spec.get("hair") and o.name.endswith("." + spec["hair"]) and spec.get("hair_tint"):
             tint_hair(o, spec["hair_tint"])
+    if spec.get("hair") and os.environ.get("HQ_STRANDS", "1") != "0" and not spec.get("no_strands"):
+        from hair_strands import add_strands  # tóc sợi Curves mọc theo tấm tóc CC0
+        hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
+        add_strands(hob, rig, spec.get("hair_tint", [0.035, 0.028, 0.024]), seed=sum(map(ord, aid)))
     skin_detail(body, spec)
     if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 12% quanh tâm
         for o in bpy.data.objects:

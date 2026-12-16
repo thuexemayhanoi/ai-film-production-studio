@@ -109,11 +109,12 @@ def shot(name, cam_loc, at, lens, fstop=None, focus=None):
     print(f"[sheet] {name} {time.time() - t:.1f}s")
 
 
-face_cam = eye + Vector((-0.12, -0.78, 0.0)); face_at = eye + Vector((0, 0, -0.05))  # cả đầu: trán tới cằm
+face_cam = eye + Vector((-0.13, -0.98, 0.02)); face_at = eye + Vector((0, 0, -0.01))  # cả đầu: đỉnh tóc tới cằm
 rig_face()
 for nm, ex in EXPR.items():
-    set_expr(ex); shot(f"face_{nm}", face_cam, face_at, 85, 2.8)
+    set_expr(ex); shot(f"face_{nm}", face_cam, face_at, 70, 2.8)
 set_expr(EXPR["neutral"])
+shot("face_34", eye + Vector((-0.72, -0.66, 0.14)), eye + Vector((0, 0.02, 0.0)), 70, 2.8)  # 3/4: tóc, tai, sống mũi
 K = max(0.55, eye.z / 1.50)  # khung toàn thân theo chiều cao (trẻ em, thực thể cao 2 m)
 V = lambda x, y, z: Vector((x * K, y * K, z * K))
 rig_day(); shot("body_day", V(-0.9, -4.3, 1.0), V(0, 0, 0.85), 45)
@@ -121,4 +122,4 @@ shot("body_chest", V(-0.35, -1.5, 1.2), V(0, 0, 1.1), 70)
 shot("body_side", V(-3.6, -1.6, 1.15), V(0, 0, 1.05), 60)
 shot("body_back", V(0.8, 3.8, 1.2), V(0, 0, 1.0), 50)
 rig_night(); shot("body_night", V(-0.9, -4.3, 1.0), V(0, 0, 0.85), 45)
-set_expr(EXPR["fear"]); shot("face_night_fear", face_cam, face_at, 85, 2.8)
+set_expr(EXPR["fear"]); shot("face_night_fear", face_cam, face_at, 70, 2.8)
