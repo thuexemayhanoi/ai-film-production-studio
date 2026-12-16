@@ -1,0 +1,213 @@
+{
+ "batch": "batch_04",
+ "when": "2026-12-16 19:34",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "A16": 133.0,
+  "A17": 129.0,
+  "A18": 138.4,
+  "A19": 107.5,
+  "A20": 103.7
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "1877939d620c",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "A16",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 5,
+     "da_vat_lieu": 5,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tóc đen có các vệt trắng gạch chéo như texture vẽ tay. Nhìn rõ là hair card, mép chân tóc cắt cứng như mũ úp.",
+     "Đuôi tóc ở góc nghiêng phẳng, giống tấm thẻ dán. Nhìn chính diện thì gần như không thấy đuôi tóc, hai góc không khớp nhau.",
+     "Da mặt mịn, hơi trắng bệt, nếp nhăn chỉ có ở rãnh mũi má. Trán và cổ quá phẳng, hơi giống nhựa.",
+     "Lông mày là một nét mảnh như kẻ chì, không có sợi.",
+     "Khẩu hình 'a' chỉ lộ 2 răng cửa trên kiểu răng thỏ, không thấy răng dưới. Lưỡi và khoang miệng quá sáng, hồng đều.",
+     "Tay co cứng như vuốt, tư thế A-pose cứng đơ.",
+     "Đi chân trần với áo cài khuy và quần lửng trông lạc tông. Vải thô, không có nếp gấp tự nhiên.",
+     "Biểu cảm sợ hãi chủ yếu đến từ mở to mắt. Trán và lông mày nâng yếu, chưa đạt mức điện ảnh."
+    ],
+    "fixes": [
+     "Làm lại tóc bằng particle hair hoặc curves có độ dày ngẫu nhiên, thêm baby hair để làm mềm chân tóc. Đổi tóc thành đen pha muối tiêu, búi thấp kiểu phụ nữ quê.",
+     "Thêm vi nếp nhăn ở trán, đuôi mắt, cổ. Tăng SSS và thêm roughness map có biến thiên.",
+     "Sửa rig răng/hàm: thêm hàm răng dưới, làm tối khoang miệng.",
+     "Đổi trang phục sang áo bà ba màu nâu hoặc đen, quần lĩnh, dép tổ ong hoặc guốc.",
+     "Thêm shape key nâng lông mày trong và căng cơ cổ cho biểu cảm sợ."
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "A17",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 3,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 3,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Tóc trắng như mũ bảo hiểm hay mặt nạ trùm đầu. Viền tóc ôm sát mặt thành một khung cứng, nhìn rõ là tóc giả.",
+     "Da cam đỏ quá bão hoà, texture mờ, giống tượng sáp hoặc nhựa.",
+     "Mặt tròn, cằm mềm, nét nữ tính. Không ra cụ ông 78 tuổi: thiếu xương gò má nhô, má hóp, da chùng.",
+     "Râu lún phún ở cằm trông như vết bẩn, không phải râu.",
+     "Thân hình không gầy yếu (frail), vai tròn đầy. Áo dùng chung mẫu áo nữ cài khuy, ngực có dáng nữ.",
+     "Quần trắng với áo đen trông như đồ ngủ hiện đại, không phải cụ giữ đình.",
+     "Khẩu hình 'a' cũng chỉ có 2 răng thỏ, môi dưới xệ kỳ lạ.",
+     "Lông mày xám là nét vẽ cứng."
+    ],
+    "fixes": [
+     "Dùng base mesh nam: gò má cao, má hóp, thái dương lõm, cổ gầy nổi gân, yết hầu.",
+     "Hạ độ bão hoà da, thêm đồi mồi và tàn nhang tuổi già, da chùng.",
+     "Tóc trắng thưa, hói đỉnh hoặc cắt ngắn sát. Bỏ khung tóc ôm mặt.",
+     "Trang phục áo the nâu hoặc áo cánh vải thô, quần ống rộng, khăn xếp. Giảm cơ bắp, khom lưng nhẹ.",
+     "Tách bộ răng riêng: thiếu răng, răng ố vàng hợp tuổi."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A18",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 3,
+     "da_vat_lieu": 3,
+     "mat": 5,
+     "toc": 3,
+     "trang_phuc": 2,
+     "bieu_cam": 3,
+     "khau_hinh": 2,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Râu là một khối lông trắng đặc như miếng bông dán, che kín miệng.",
+     "Khẩu hình 'a' và biểu cảm sợ gần như không thấy miệng mở, khẩu hình thất bại.",
+     "Tóc giống hệt A17: dạng mũ trùm, mép tóc cứng, có chi tiết lạ lồi ra ở mang tai.",
+     "Da cam bão hoà, giống sáp.",
+     "Áo choàng trắng lộ ngực dáng nữ: sai giới tính hình thể.",
+     "Vạt váy hoặc tạp dề phía dưới là một khối hộp tách khỏi thân, góc nghiêng thấy rõ mép hở. Lỗi mô hình vải nghiêm trọng.",
+     "Giày lười da đen và tất đen hiện đại, sai hoàn toàn với cụ đồ chữ Hán.",
+     "Mặt gần trùng A17, chỉ khác râu."
+    ],
+    "fixes": [
+     "Làm râu bằng hair curves có dải thưa, chừa môi để rig miệng thấy được. Có thể làm râu dài mảnh kiểu cụ đồ.",
+     "Mô hình lại thân nam gầy và áo dài the đen hoặc nâu, khăn xếp, quần trắng, guốc mộc. Mô phỏng vải bằng cloth sim cho liền một khối.",
+     "Đổi cấu trúc mặt: mặt dài, gò má cao, mắt sâu hõm, lông mày bạc dài rủ.",
+     "Hạ saturation da, thêm nếp nhăn sâu hợp tuổi 84."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A19",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 5,
+     "da_vat_lieu": 6,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 4,
+     "bieu_cam": 6,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Tốt nhất lô về da: có nếp nhăn trán và đuôi mắt. Nhưng da vẫn đều màu, thiếu đồi mồi.",
+     "Tóc bạc vẽ gạch chéo như đan rổ, viền chân tóc cứng, đuôi tóc là card phẳng.",
+     "Không có dấu hiệu trầu cau: môi không đỏ thẫm, răng không đen. Bỏ phí chi tiết đặc trưng và yếu tố kinh dị.",
+     "Thân hình đứng thẳng, không gầy yếu như 76 tuổi.",
+     "Trang phục y hệt A16 lại thêm giày và tất hiện đại. Không phải bà cụ quê.",
+     "Khẩu hình 'a' 2 răng thỏ giống mọi diễn viên khác.",
+     "Lông mày trắng là nét vẽ cứng."
+    ],
+    "fixes": [
+     "Nhuộm răng đen, môi và kẽ răng đỏ thẫm màu trầu. Đây sẽ là điểm kinh dị mạnh.",
+     "Khăn vấn tóc hoặc khăn mỏ quạ, áo tứ thân hoặc bà ba sờn, chân trần hoặc guốc.",
+     "Khom lưng, vai xuôi, tay gầy nổi gân.",
+     "Thêm đồi mồi và vùng da chùng ở cổ, hàm."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "A20",
+    "scores": {
+     "khuon_mat": 6,
+     "hinh_the": 5,
+     "da_vat_lieu": 6,
+     "mat": 5,
+     "toc": 4,
+     "trang_phuc": 4,
+     "bieu_cam": 6,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 6,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Gần như bản sao A19: cùng mặt, cùng nếp nhăn, cùng trang phục và giày. Chỉ khác tóc sáng hơn một chút.",
+     "85 tuổi nhưng trông không già hơn A19, thậm chí mặt đầy đặn hơn.",
+     "Tóc bạc kiểu đan rổ, mép chân tóc cứng.",
+     "Khẩu hình 'a' 2 răng thỏ.",
+     "Trang phục hiện đại, sai bối cảnh làng quê.",
+     "Không có nét đặc trưng của bà cụ biết chuyện làng (ánh mắt, dáng)."
+    ],
+    "fixes": [
+     "Tạo khuôn mặt riêng: mặt gầy hốc, mắt đục (thêm cataract cho kinh dị), răng rụng gần hết, miệng móm.",
+     "Tóc bạc thưa lộ da đầu, búi nhỏ.",
+     "Lưng còng rõ, có thể chống gậy.",
+     "Áo cánh nâu bạc màu, khăn vấn."
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Cả lô dùng chung một base mesh nữ và chung shape key, nên các mặt quá giống nhau. Hai cụ ông A17 và A18 mang thân hình nữ, có ngực. Hệ thống tóc đồng loạt lỗi: texture gạch chéo, viền chân tóc cứng như mũ trùm. Rig miệng chung chỉ có 2 răng cửa trên, không có hàm dưới. Trang phục lặp lại và hiện đại (giày lười, tất), sai bối cảnh làng quê Việt xưa. Da của hai nhân vật nam cam quá bão hoà. Ánh sáng đèn dầu ban đêm là phần ổn nhất, tạo không khí tốt. Mặt trung bình đạt mức game cũ đến khá (4-6), chưa đủ mức 7 để dùng làm phim. Cần tách base mesh nam/nữ, làm lại tóc, răng và trang phục theo thời kỳ.",
+  "faces_too_similar": [
+   [
+    "A19",
+    "A20"
+   ],
+   [
+    "A16",
+    "A19"
+   ],
+   [
+    "A16",
+    "A20"
+   ],
+   [
+    "A17",
+    "A18"
+   ]
+  ]
+ }
+}
