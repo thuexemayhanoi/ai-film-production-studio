@@ -37,6 +37,7 @@ Trạng thái: **READY** = có code + đã render thật + QA tự động; **PA
 | 52 face unit ARKit + 15 viseme Meta | READY (mọi diễn viên HQ) | MPFB `FaceService` (CC0) trong `mh_actor.py` | Bảng nghiệm thu mỗi diễn viên có mặt sợ + viseme "a" |
 | Sợ, buồn, giận, trung tính | READY | `actor_sheet.py` EXPR | Cường độ còn nhẹ (Vision chấm biểu cảm) |
 | Khóc, cười, hoảng loạn | PLANNED | — | Thêm EXPR + nước mắt (vật liệu ướt) |
+| Răng/lưỡi theo khẩu hình | READY (sau lô 6) | `mh_actor.link_mouth_keys`: driver AVERAGE nối key răng/lưỡi với key thân | Trước đó hàm dưới đứng yên ở mọi diễn viên, kể cả phim CP07-V3 đã render |
 | Khẩu hình tiếng Việt theo âm vị | READY (thử nghiệm) | `studio/virtual/hq/vi_visemes.py` (G2P Việt → viseme) + đường bao âm | Cần nghe-nhìn đối chiếu từng câu; "Mai" từng bị đọc lệch thanh |
 | Râu/ria đi theo khẩu hình | READY (ảnh viseme "a") | `hq/facial_hair.py`: hệ hạt lông mọc trên lưới da, đi theo shape key | Tóc đầu là Curves gắn xương đầu: đúng khi quay đầu, không biến dạng theo cơ mặt |
 | Chớp mắt, nhìn theo | READY | 'blink', `eyes` trong bake | — |
@@ -44,12 +45,14 @@ Trạng thái: **READY** = có code + đã render thật + QA tự động; **PA
 ## D. Ma và siêu nhiên
 | Hiệu ứng | Trạng thái | Nguồn | Ghi chú |
 |---|---|---|---|
-| Ma trong suốt theo viền (Fresnel) | READY (vật liệu) | `mh_actor.py: apply_fx` (`fx.alpha`), D01, D04–D07, D10, D11 | Giữa mặt đặc, viền mờ; không lộ khoang miệng |
+| Ma trong suốt theo viền (Fresnel) | READY (vật liệu) | `mh_actor.py: apply_fx` (`fx.alpha`), D01, D04–D07, D10, D11 | Giữa mặt đặc, viền mờ; răng/lưỡi giữ lại (sau lô 8), khăn/nón dựng sau fx nên đặc |
 | Da tái, mắt trắng/đen, phát sáng lạnh | READY (vật liệu) | `fx.skin_tint`, `fx.eye`, `fx.emit` | — |
-| Không mặt (D08) | READY (vật liệu/shape key) | `fx.faceless` | Mặt nhắm kín, giấu mày/mi; chưa xoá hẳn đường nét |
+| Không mặt (D08) | READY (hình, ảnh thử) | `fx.faceless` + `faceless_smooth` (làm phẳng vùng mặt trên lưới, tắt key biểu cảm, ẩn răng/lưỡi) | Còn vệt mí mờ; chưa qua Vision sau sửa |
 | Bóng đen (D09) | READY (vật liệu) | `fx.shadow` | Cần sương/ngược sáng để đọc được hình |
-| Biến dạng (D13), sừng quỷ hư cấu (D14) | READY (hình) | modifier cực trị, `add_horns` | — |
+| Biến dạng (D13), sừng quỷ hư cấu (D14) | READY (hình, ảnh thử) | `fx.warp` → `warp_head` (nửa mặt xệ, sọ lệch, hàm dài lệch; mắt/mày/răng cùng trường, vẫn diễn được) + tay/ngón dài; `add_horns` | Sừng còn trơn như nhựa |
 | Xuất hiện / biến mất | PARTIAL | engine 'appear', 'disappear' (bật/tắt) | Cần mờ dần theo khung ở `hq_render.py` (hòa lớp) |
+| Ma chết đuối ướt (D07, D10) | READY (vật liệu, ảnh thử) | `fx.wet`: nhám thấp mọi vật liệu, vải sẫm, tóc sợi bóng bết | Chưa có nước nhỏ giọt/rong |
+| Người bị nhập (D12): nét mặt lệch nướng sẵn | READY (shape key) | `fx.bake_keys` | hq_render đặt lại key mỗi khung: cần cộng thêm thay vì ghi đè |
 | Bay lơ lửng, di chuyển giật cục bất thường | PLANNED | — | Lệch gốc rig theo hàm khung (nhấp nhô 2–4 cm, nhảy khung 1–2 frame) |
 
 ## Kiểm tra bắt buộc trước khi dùng trong phim
