@@ -840,9 +840,7 @@
     "torso/measure-waist-circ-decr|measure-waist-circ-incr": 0.6,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.54,
-    "breast/breast-trans-down|breast-trans-up": 0.41666666666666663
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "skin_tone": "tan",
    "shoes": "shoes04",
@@ -1041,9 +1039,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.6000000000000001,
-    "breast/breast-trans-down|breast-trans-up": 0.4666666666666667
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "shoes": "shoes04",
    "outfit": {
@@ -1407,9 +1403,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.4,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 1.0,
-    "breast/breast-trans-down|breast-trans-up": 0.8
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "shoes": "shoes04",
    "outfit": {
@@ -2167,9 +2161,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.74,
-    "breast/breast-trans-down|breast-trans-up": 0.5833333333333333
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "shoes": "shoes04",
    "outfit": {
@@ -2255,9 +2247,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.42000000000000004,
-    "breast/breast-trans-down|breast-trans-up": 0.31666666666666665
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "shoes": "shoes04",
    "outfit": {
@@ -2720,9 +2710,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": 0.4,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.44,
-    "breast/breast-trans-down|breast-trans-up": 0.3333333333333333
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "skin_tone": "tan",
    "outfit": {
@@ -2819,9 +2807,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.15,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.8200000000000001,
-    "breast/breast-trans-down|breast-trans-up": 0.6499999999999999
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "skin_tone": "tan",
    "shoes": "shoes04",
@@ -3466,9 +3452,7 @@
     "neck/neck-scale-horiz-decr|neck-scale-horiz-incr": -0.4,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 1.0,
-    "breast/breast-trans-down|breast-trans-up": 0.8
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "outfit": {
     "shirt": {
@@ -4348,9 +4332,7 @@
     "arms/r-upperarm-fat-decr|r-upperarm-fat-incr": 0.5,
     "torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.3,
     "breast/breast-point-decr|breast-point-incr": -1.0,
-    "breast/nipple-point-decr|nipple-point-incr": -1.0,
-    "breast/breast-volume-vert-down|breast-volume-vert-up": 0.4,
-    "breast/breast-trans-down|breast-trans-up": 0.3
+    "breast/nipple-point-decr|nipple-point-incr": -1.0
    },
    "outfit": {
     "shirt": {

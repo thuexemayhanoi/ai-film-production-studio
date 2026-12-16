@@ -359,9 +359,7 @@ def hq_spec(row, look):
         spec["modifiers"].update({"torso/torso-muscle-pectoral-decr|torso-muscle-pectoral-incr": -0.6 if y < 30 else -0.3,
                                   "breast/breast-point-decr|breast-point-incr": -1.0,
                                   "breast/nipple-point-decr|nipple-point-incr": -1.0})
-        if y >= 45:
-            spec["modifiers"]["breast/breast-volume-vert-down|breast-volume-vert-up"] = min(1.0, 0.4 + (y - 45) / 50)
-            spec["modifiers"]["breast/breast-trans-down|breast-trans-up"] = min(0.8, 0.3 + (y - 45) / 60)
+        # vòng 7 thử 'breast-volume-vert-up/trans-up' chống xệ cho nam ≥45: làm ngực TO hơn (A12 'sai giới tính') -> bỏ
     if cid in OUTDOOR:
         spec["skin_tone"] = "tan"  # rám nắng: làm việc ngoài trời
     sh = shoes_for(cid, sex, y, grp, look)
