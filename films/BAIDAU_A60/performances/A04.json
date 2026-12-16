@@ -1,0 +1,217 @@
+{
+ "schema": "studio.performance/1",
+ "film_id": "BAIDAU_A60",
+ "set_id": "STUDIO-01",
+ "set_version": "1.0.1",
+ "scene_id": "A04",
+ "performance_id": "A04_P01",
+ "fps": 24,
+ "film_frames": [
+  456,
+  816
+ ],
+ "seed": 1642,
+ "lighting": "night_oil_lamp",
+ "cast": {
+  "MAI": {
+   "profile": "films/BAIDAU_A60/cast/MAI.json"
+  }
+ },
+ "start": {
+  "MAI": {
+   "anchor": "DOOR_01.outside",
+   "heading": 0,
+   "right_hand": "LAMP_01",
+   "left_hand": null
+  },
+  "DOOR_01": {
+   "open_deg": 0,
+   "latched": true
+  },
+  "LAMP_01": {
+   "lit": true,
+   "attached_to": "MAI.right_hand"
+  }
+ },
+ "events": [
+  {
+   "frames": [
+    0,
+    30
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "target": "DOOR_01.reach"
+  },
+  {
+   "frames": [
+    30,
+    72
+   ],
+   "actor": "MAI",
+   "action": "unlatch",
+   "target": "DOOR_01",
+   "hand": "left"
+  },
+  {
+   "frames": [
+    72,
+    120
+   ],
+   "actor": "MAI",
+   "action": "push_open",
+   "target": "DOOR_01",
+   "hand": "left",
+   "end_deg": 85
+  },
+  {
+   "frames": [
+    120,
+    240
+   ],
+   "actor": "MAI",
+   "action": "walk_to",
+   "via": [
+    "DOOR_01.threshold"
+   ],
+   "target": "TABLE_01.stand"
+  },
+  {
+   "frames": [
+    240,
+    300
+   ],
+   "actor": "MAI",
+   "action": "place",
+   "prop": "LAMP_01",
+   "target": "TABLE_01.top_lamp",
+   "hand": "right"
+  },
+  {
+   "frames": [
+    300,
+    360
+   ],
+   "actor": "MAI",
+   "action": "look_at",
+   "target": "CHAIR_01"
+  }
+ ],
+ "cameras": {
+  "CAM_FOLLOW": {
+   "lens": "35mm",
+   "keys": [
+    {
+     "frame": 0,
+     "pos": [
+      -0.9,
+      15.4,
+      1.65
+     ],
+     "look": "DOOR_01.latch_outside",
+     "fov": 42
+    },
+    {
+     "frame": 120,
+     "pos": [
+      -0.7,
+      16.5,
+      1.6
+     ],
+     "look": "DOOR_01.threshold",
+     "fov": 42
+    },
+    {
+     "frame": 240,
+     "pos": [
+      -0.5,
+      18.9,
+      1.6
+     ],
+     "look": "TABLE_01.top_lamp",
+     "fov": 40
+    }
+   ]
+  },
+  "CAM_INSIDE": {
+   "lens": "28mm",
+   "keys": [
+    {
+     "frame": 0,
+     "pos": [
+      -3.2,
+      22.9,
+      1.7
+     ],
+     "look": "DOOR_01.threshold",
+     "fov": 50
+    },
+    {
+     "frame": 240,
+     "pos": [
+      -2.9,
+      22.4,
+      1.55
+     ],
+     "look": "TABLE_01.top_lamp",
+     "fov": 45
+    },
+    {
+     "frame": 300,
+     "pos": [
+      -2.9,
+      22.4,
+      1.55
+     ],
+     "look": "CHAIR_01.front",
+     "fov": 45
+    }
+   ]
+  },
+  "CAM_SIDE": {
+   "lens": "50mm",
+   "keys": [
+    {
+     "frame": 0,
+     "pos": [
+      -4.6,
+      14.8,
+      1.5
+     ],
+     "look": "DOOR_01.outside",
+     "fov": 38
+    },
+    {
+     "frame": 120,
+     "pos": [
+      -4.4,
+      15.6,
+      1.5
+     ],
+     "look": [
+      0.0,
+      18.4,
+      1.2
+     ],
+     "fov": 38
+    }
+   ]
+  }
+ },
+ "edit_camera": "CAM_FOLLOW",
+ "expect_end": {
+  "DOOR_01": {
+   "latched": false,
+   "open_deg": 85
+  },
+  "LAMP_01": {
+   "lit": true,
+   "attached_to": "TABLE_01.top_lamp"
+  },
+  "MAI": {
+   "right_hand": null,
+   "left_hand": null,
+   "anchor": "TABLE_01.stand"
+  }
+ }
+}

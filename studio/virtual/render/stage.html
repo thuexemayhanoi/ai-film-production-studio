@@ -16,7 +16,7 @@ import * as THREE from 'three';
 import { buildWorld } from '../world/build.js';
 import { evalShot, applyCamera } from '../camera/timeline.js';
 
-let world, renderer, camera, shotCache = null, actors = null;
+let world, renderer, camera, shotCache = null, actors = null, fill = null;
 
 window.stage = {
   async init({ setPath = '/sets/STUDIO-01/set.json', quality = 'high', width = 960, height = 540, lighting = 'night_oil_lamp', shot = null } = {}) {
@@ -38,6 +38,12 @@ window.stage = {
     if (shot && shot.actors && shot.actors.length) {
       const mod = await import('../actors/actors.js');
       actors = await mod.createActors(world, shot, { quality });
+      // đèn fill bám camera (eye light): yếu, không đổ bóng, chỉ khi shot có diễn viên
+      const fc = shot.fill_light || {};
+      if (fc.intensity !== 0) {
+        fill = new THREE.PointLight(fc.color || '#ffe6cc', fc.intensity ?? 0.35, fc.distance ?? 6, 2);
+        fill.castShadow = false; world.scene.add(fill);
+      }
     }
     return { stats: world.stats(), set_id: set.set_id, set_version: set.set_version };
   },
@@ -58,6 +64,7 @@ window.stage = {
     world.update(state.frame);
     world.setLampFrame(state.frame);
     applyCamera(camera, state.camera, renderer);
+    if (fill) { fill.position.copy(camera.position); fill.position.y += 0.25; }
     renderer.render(world.scene, camera);
     return true;
   },
@@ -66,6 +73,17 @@ window.stage = {
     if (actors) actors.solve(st, frame);
     await this.applyFrame(st);
     return { frame, camera: st.camera.pos_data, door: st.door, lamp: st.lamp ? st.lamp.at : null, actors: st.actorsDebug || null };
+  },
+  // QA: giải + áp tư thế mà không vẽ (đo trượt chân, sai số tay/đèn)
+  probeFrame(frame, shot = shotCache) {
+    const st = evalShot(shot, frame, world);
+    if (actors) actors.solve(st, frame);
+    world.setDoor(st.door.open_deg, st.door.latched, st.door.lift);
+    if (st.lamp && st.lamp.pos) world.lamp.position.copy(st.lamp.pos);
+    if (actors) actors.apply(st);
+    world.lamp.updateMatrixWorld(true);
+    const lp = world.lamp.getWorldPosition(new THREE.Vector3());
+    return { frame, door: st.door, lamp_at: st.lamp ? st.lamp.at : null, lamp_pos: [lp.x, -lp.z, lp.y], actors: st.actorsDebug || null };
   },
   canvasPNG() { return renderer.domElement.toDataURL('image/png'); },
   get world() { return world; },

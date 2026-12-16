@@ -14,3 +14,5 @@ studio/virtual/node_modules/
 runs/VS*/frames/
 runs/VS*/**/*.mp4
 runs/VS*/**/frames_*/
+runs/VS*/stills/
+runs/VS*/closeups/

@@ -1,0 +1,68 @@
+{
+ "shot": "VS03_A04_THRESHOLD",
+ "frames": [
+  0,
+  360
+ ],
+ "checks": [
+  {
+   "id": "Q09_foot_slide_MAI",
+   "ok": true,
+   "max_cm": 0,
+   "at": 219
+  },
+  {
+   "id": "Q_hand_reach_MAI",
+   "ok": true,
+   "max_cm": 0.7,
+   "at": 240
+  },
+  {
+   "id": "Q_body_clearance_MAI",
+   "ok": true,
+   "min_m": 0.199,
+   "at": 234,
+   "nearest": "TABLE_01"
+  },
+  {
+   "id": "Q_lamp_place",
+   "ok": true,
+   "max_cm": 0
+  },
+  {
+   "id": "Q_lamp_handover_no_pop",
+   "ok": true,
+   "jump_cm": 0,
+   "at": 300
+  },
+  {
+   "id": "Q_door_end_state",
+   "ok": true,
+   "open_deg": 85,
+   "latched": false,
+   "lift": 1
+  },
+  {
+   "id": "Q_end_mark_MAI",
+   "ok": true,
+   "dist_m": 0
+  },
+  {
+   "id": "Q_page_errors",
+   "ok": true,
+   "errors": []
+  }
+ ],
+ "per_actor": {
+  "MAI": {
+   "foot_slide_max_cm": 0,
+   "at": 219,
+   "hand_err_max_cm": 0.7,
+   "hand_at": 240,
+   "body_clearance_m": 0.199,
+   "clearance_at": 234,
+   "nearest": "TABLE_01"
+  }
+ },
+ "ok": true
+}

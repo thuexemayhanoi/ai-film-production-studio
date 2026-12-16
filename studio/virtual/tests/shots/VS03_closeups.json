@@ -1,0 +1,72 @@
+{
+  "schema": "studio.shot/1",
+  "shot_id": "VS03_CLOSEUPS",
+  "purpose": "VS03 cận cảnh: tay nhấc then (f50), tay đặt đèn (f285), mặt nhìn ghế (f345)",
+  "set_path": "sets/STUDIO-01/set.json",
+  "fps": 24,
+  "frames": [
+    0,
+    360
+  ],
+  "lighting": "night_oil_lamp",
+  "performance": "/films/BAIDAU_A60/performances/A04.compiled.json",
+  "perf_frame0": 0,
+  "actors": [
+    "MAI"
+  ],
+  "cast_dir": "/films/BAIDAU_A60/cast",
+  "camera": {
+    "keys": [
+      {
+        "f": 50,
+        "pos": [
+          0.62,
+          17.3,
+          1.35
+        ],
+        "look": [
+          0.12,
+          17.9,
+          1.2
+        ],
+        "focal_mm": 50,
+        "hold": true
+      },
+      {
+        "f": 285,
+        "pos": [
+          1.55,
+          19.55,
+          1.25
+        ],
+        "look": [
+          1.1,
+          20.3,
+          1.08
+        ],
+        "focal_mm": 50,
+        "hold": true
+      },
+      {
+        "f": 345,
+        "pos": [
+          0.15,
+          20.55,
+          1.6
+        ],
+        "look": [
+          0.85,
+          19.88,
+          1.53
+        ],
+        "focal_mm": 70,
+        "hold": true
+      }
+    ]
+  },
+  "stills": {
+    "hand_latch": 50,
+    "hand_lamp": 285,
+    "face": 345
+  }
+}

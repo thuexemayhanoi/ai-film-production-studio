@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "film_id": "BAIDAU_A60", "set_id": "STUDIO-01", "set_version": "1.0.0",
+  "film_id": "BAIDAU_A60", "set_id": "STUDIO-01", "set_version": "1.0.1",
   "scene_id": "A04", "performance_id": "A04_P04_bad_cam",
   "fps": 24, "film_frames": [456, 816], "seed": 1642, "lighting": "night_oil_lamp",
   "cast": {"MAI": {"profile": "films/BAIDAU_A60/cast/MAI.json"}},

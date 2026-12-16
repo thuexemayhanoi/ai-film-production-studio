@@ -3,7 +3,7 @@
   "shot_id": "VS01_YARD_TO_HOUSE",
   "purpose": "VS01: máy đi từ sân qua cửa thật vào nhà rồi quay ngược nhìn ra sân (10 s)",
   "set_path": "sets/STUDIO-01/set.json",
-  "set_version": "1.0.0",
+  "set_version": "1.0.1",
   "fps": 24,
   "frames": [
     0,

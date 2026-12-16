@@ -16,7 +16,7 @@ await pg.waitForFunction(() => window.studio && window.studio.getState, null, { 
 await pg.waitForTimeout(1500);
 const st = () => pg.evaluate(() => window.studio.getState());
 const results = []; const check = (id, ok, info) => { results.push({ id, ok, info }); console.log(ok ? 'PASS' : 'FAIL', id, JSON.stringify(info)); };
-await pg.screenshot({ path: path.join(outDir, 'viewer_door_closed.png') });
+await pg.screenshot({ path: path.join(outDir, 'viewer_door_closed.jpg'), type: 'jpeg', quality: 80 });
 // 1) Cửa đóng: đi thẳng vào cửa 3 s
 await pg.mouse.click(900, 400);
 await pg.keyboard.down('w'); await pg.waitForTimeout(3000); await pg.keyboard.up('w');
@@ -24,11 +24,11 @@ let s = await st(); check('Q03_closed_blocks', JSON.stringify(s).length > 0 && (
 // 2) E nhấc then, E mở cửa
 await pg.keyboard.press('e'); await pg.waitForTimeout(1200); await pg.keyboard.press('e'); await pg.waitForFunction(() => !window.studio.getState().door.animating, null, { timeout: 15000 });
 s = await st(); check('Q03_door_opened', s.door.latched === false && s.door.open_deg >= 80, s.door);
-await pg.screenshot({ path: path.join(outDir, 'viewer_door_open.png') });
+await pg.screenshot({ path: path.join(outDir, 'viewer_door_open.jpg'), type: 'jpeg', quality: 80 });
 // 3) Đi qua ngưỡng vào trong
 await pg.keyboard.down('w'); await pg.waitForTimeout(2600); await pg.keyboard.up('w');
 s = await st(); const y = s.pos?.[1] ?? s.position?.y; check('Q03_pass_threshold', y > 18.5, { y, z: s.pos?.[2] });
-await pg.screenshot({ path: path.join(outDir, 'viewer_inside.png') });
+await pg.screenshot({ path: path.join(outDir, 'viewer_inside.jpg'), type: 'jpeg', quality: 80 });
 // 4) Đụng tường bên trong: quay trái 90° và đi 4 s, không được xuyên tường tây (x > -3.9)
 await pg.keyboard.down('a'); await pg.waitForTimeout(4000); await pg.keyboard.up('a');
 s = await st(); const x = s.pos?.[0] ?? s.position?.x; check('Q02_wall_stop', x > -3.95, { x });

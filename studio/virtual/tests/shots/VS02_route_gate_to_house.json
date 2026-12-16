@@ -3,7 +3,7 @@
   "shot_id": "VS02_ROUTE_GATE_TO_HOUSE",
   "purpose": "VS02: đi trọn tuyến cổng làng → đường gạch → giếng, cây đa → cổng sân → sân → cửa → trong nhà (20 s, tầm mắt)",
   "set_path": "sets/STUDIO-01/set.json",
-  "set_version": "1.0.0",
+  "set_version": "1.0.1",
   "fps": 24,
   "frames": [0, 480],
   "lighting": "night_oil_lamp",
