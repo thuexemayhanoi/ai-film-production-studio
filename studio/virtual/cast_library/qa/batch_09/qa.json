@@ -1,0 +1,207 @@
+{
+ "batch": "batch_09",
+ "when": "2026-12-16 22:42",
+ "res": "960x540",
+ "samples": 24,
+ "render_s": {
+  "D05": 173.7,
+  "D06": 155.1,
+  "D07": 122.7,
+  "D08": 100.3,
+  "D09": 54.5
+ },
+ "assets": "/opt/studio_assets_v2",
+ "registry_sha": "33bcf2571c5a",
+ "vision_error": null,
+ "vision": {
+  "actors": [
+   {
+    "cast_id": "D05",
+    "scores": {
+     "khuon_mat": 3,
+     "hinh_the": 3,
+     "da_vat_lieu": 3,
+     "mat": 3,
+     "toc": 2,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 2,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Mặt không ra ông lão 80 tuổi: nét mặt trẻ, hơi nữ tính. Má và hàm phình như sưng phù, không có độ hóp, nhăn của người già frail.",
+     "Tóc là một khối mũ cứng ôm sọ, các hair card lộ rõ. Đường viền chân tóc như đội mũ bảo hiểm, tóc không bay không rủ.",
+     "Có một sợi/vật thể lạ thò ra ở tai phải trong mọi ô.",
+     "Râu cằm và ria mờ như lông tơ dán trên bề mặt, không có gốc râu.",
+     "Da trắng bệch đồng màu như sứ hoặc thạch cao, không có tàn nhang, mạch máu hay sắc độ.",
+     "Khẩu hình 'a' sai: miệng mở rất nhỏ, chỉ thấy lòng miệng đỏ và hai răng cửa trên, có chấm đen lạ dưới môi.",
+     "Biểu cảm sợ hãi gần như không đổi so với trung tính, mắt chỉ mở to nhẹ.",
+     "Ở ô nghiêng, thân trên có ngực nữ trên nhân vật nam.",
+     "Trang phục: áo dài trắng và mảnh váy/tạp dề dày bị cắt ngang thắt lưng thành hai khối rời, có mép hở. Váy trông như ống dạ, không phải vải.",
+     "Ô đêm: viền tóc phát sáng giả, mặt như mặt nạ dán lên đầu."
+    ],
+    "fixes": [
+     "Đổi base mesh sang khuôn ông già: hóp má, gò má nhô, cổ gầy, da chùng mí mắt, thêm normal/displacement nếp nhăn sâu.",
+     "Làm lại tóc bằng hair curves thưa, bạc, lộ da đầu; xóa vật thể thừa ở tai.",
+     "Shader da có SSS, đốm đồi mồi, mạch máu. Nếu muốn hồn ma thì xử lý bằng màu xám xanh và ánh sáng, không dùng albedo trắng phẳng.",
+     "Sửa shape key viseme 'aa' để hàm hạ đủ mức, thêm răng hàm dưới và lưỡi.",
+     "Chỉnh ngực về dạng nam gầy.",
+     "Dùng một mesh vải liền (áo bà ba hoặc áo dài nâu cũ) mô phỏng cloth, bỏ khối váy ống."
+    ],
+    "distinct_face": false
+   },
+   {
+    "cast_id": "D06",
+    "scores": {
+     "khuon_mat": 4,
+     "hinh_the": 4,
+     "da_vat_lieu": 3,
+     "mat": 4,
+     "toc": 3,
+     "trang_phuc": 5,
+     "bieu_cam": 5,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 4
+    },
+    "defects": [
+     "Nếp nhăn tập trung quá mức ở má và hàm, tạo cảm giác sưng hoặc bị bỏng hơn là già. Hàm dưới phình bất thường.",
+     "Tóc dạng mũ đan chéo như rơm, texture lưới lộ rõ. Đuôi tóc chỉ thấy ở ô nghiêng.",
+     "Da trắng sứ đồng màu, không có đốm tuổi, môi gần như không có màu.",
+     "Ô sợ hãi lộ hàm răng trên dạng hàng cọc đều, nhìn như răng giả game.",
+     "Khẩu hình 'a' chỉ có răng dưới, lòng miệng đỏ hồng phẳng.",
+     "Dáng tay buông cứng, ngón tay xòe như ma-nơ-canh.",
+     "Áo đen cài cúc to tròn như đạo cụ, vải không có nếp gấp thật. Quần cắt ngang bắp chân trông hiện đại.",
+     "Lông mày gần như không có."
+    ],
+    "fixes": [
+     "Giảm cường độ displacement nếp nhăn ở má và hàm; làm nhăn ở trán, đuôi mắt, cổ.",
+     "Dùng hair curves tóc bạc búi sau gáy kiểu bà cụ Việt, giảm texture lưới.",
+     "Thêm răng thưa hoặc thiếu răng cho đúng tuổi 82, lòng miệng có độ sâu và tối.",
+     "Trang phục: áo bà ba hoặc áo cánh lụa tối có mô phỏng vải, quần lụa dài.",
+     "Thêm lông mày thưa bạc, màu môi tím nhạt."
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "D07",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 4,
+     "da_vat_lieu": 2,
+     "mat": 4,
+     "toc": 4,
+     "trang_phuc": 3,
+     "bieu_cam": 4,
+     "khau_hinh": 4,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 4,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 5
+    },
+    "defects": [
+     "Da bóng nhựa như búp bê sứ hoặc vinyl, phản xạ specular mạnh khắp mặt và áo.",
+     "Không nhất quán tóc: ô mặt là tóc bob ngắn ngang vai, ô nghiêng là tóc dài quá thắt lưng.",
+     "Tóc khối đặc, viền tóc trên mặt bị cắt như mũ. Hồn chết đuối nhưng tóc không ướt và không bết dính.",
+     "Mắt xám xanh mờ, mống mắt to nhưng thiếu độ ẩm; mi dưới như vẽ.",
+     "Ô sợ hãi và ô đêm lộ răng dạng hàng cọc tối; khẩu hình 'a' chỉ có hai răng dưới.",
+     "Váy ống dày tách khỏi áo, có khe hở ngang hông, tà váy như ống giấy.",
+     "Chưa có dấu hiệu chết đuối: không ướt, không tái xanh, không có rong rêu hay nước nhỏ giọt.",
+     "Tỷ lệ người tương đối dài so với bé 7 tuổi."
+    ],
+    "fixes": [
+     "Giảm specular và tăng roughness cho da và vải, chỉ giữ độ ướt có kiểm soát ở tóc và vùng da gần tóc.",
+     "Thống nhất một kiểu tóc: tóc dài đen bết ướt rủ che mặt, dùng hair curves với wet shader.",
+     "Da tái xanh xám, môi tím, quầng mắt thâm; thêm giọt nước và vải dính sát người.",
+     "Áo đầm liền một mảnh, cloth sim ướt nặng.",
+     "Điều chỉnh tỷ lệ đầu và thân cho đúng 7 tuổi (đầu lớn hơn, chân ngắn hơn)."
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "D08",
+    "scores": {
+     "khuon_mat": 5,
+     "hinh_the": 5,
+     "da_vat_lieu": 4,
+     "mat": 5,
+     "toc": 5,
+     "trang_phuc": 3,
+     "bieu_cam": 3,
+     "khau_hinh": 2,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 5,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 6
+    },
+    "defects": [
+     "Khái niệm không mặt chưa dứt khoát: vẫn còn khe mắt, gờ mũi và vết môi mờ nên trông như mặt nặn dở hoặc mesh lỗi, không phải thực thể có chủ đích.",
+     "Ô trung tính, sợ hãi và khẩu hình 'a' giống hệt nhau, rig mặt không có tác dụng. Riêng ô đêm lại hiện ra một đường miệng nhếch méo, không nhất quán.",
+     "Da mịn trắng phẳng như ma-nơ-canh, viền mặt và tóc cắt sắc như mặt nạ dán.",
+     "Tóc có điểm sáng lóa trên đỉnh đầu (ô 3/4 và ô nghiêng), hair card lộ ở đỉnh.",
+     "Áo và váy rời thành hai khối có khe hở thắt lưng, cổ tay áo hở, có sợi dây lạ thò ra ở cổ áo.",
+     "Ở ô đêm, ánh cam phẳng làm mặt trông như mặt nạ, mất đi chất kinh dị."
+    ],
+    "fixes": [
+     "Quyết định thẩm mỹ rõ ràng: hoặc mặt trơn hoàn toàn với da căng phủ qua hốc mắt, hoặc giữ cấu trúc xương mặt dưới lớp da mịn có SSS để gây khó chịu.",
+     "Bỏ shape key biểu cảm, thay bằng biến dạng da nhẹ như phập phồng hay co kéo khi sợ.",
+     "Thêm SSS và vi chi tiết cho da để không giống nhựa.",
+     "Áo liền một mảnh, xóa vật thể lạ ở cổ áo, sửa specular tóc.",
+     "Ánh sáng đêm từ dưới lên với bóng đổ sâu để mặt trơn tạo cảm giác bất an."
+    ],
+    "distinct_face": true
+   },
+   {
+    "cast_id": "D09",
+    "scores": {
+     "khuon_mat": 2,
+     "hinh_the": 4,
+     "da_vat_lieu": 2,
+     "mat": 2,
+     "toc": 2,
+     "trang_phuc": 3,
+     "bieu_cam": 1,
+     "khau_hinh": 1,
+     "chuyen_dong": null,
+     "tuong_tac_dao_cu": null,
+     "anh_sang_ngay_dem": 2,
+     "nhat_quan": null,
+     "kha_nang_kinh_di": 3
+    },
+    "defects": [
+     "Chỉ là mesh người hói tô albedo đen, không phải bóng đen siêu nhiên: vẫn thấy mắt, mí, tai, gờ mặt nên nhìn như người da rất tối render thiếu sáng.",
+     "Ô đêm gần như đen hoàn toàn, mất silhouette trên nền xanh đậm, không đọc được hình khối.",
+     "Không có hiệu ứng khói, mép mờ hay hấp thụ ánh sáng; viền cứng sắc như cắt giấy.",
+     "Ở ô ngày, bóng đổ dưới chân rõ ràng, phá cảm giác thực thể phi vật chất.",
+     "Quần áo đen rời khối, có khe ở thắt lưng; ô nghiêng thấy váy ống bị lệch.",
+     "Biểu cảm và khẩu hình vô nghĩa với loại ma này, lại lộ răng mờ ở ô 'a'.",
+     "Tỷ lệ cổ dài và vai hẹp, tạo dáng ma-nơ-canh chứ không phải đáng sợ."
+    ],
+    "fixes": [
+     "Dùng shader hấp thụ ánh sáng (emission âm hoặc volume đen) với mép tan khói và noise động.",
+     "Kéo dài chi và ngón tay nhẹ, xóa chi tiết mắt và miệng; nếu cần thì chỉ có hai đốm phản quang mờ.",
+     "Tắt cast shadow hoặc làm bóng méo, không khớp nguồn sáng.",
+     "Rim light lạnh ở cảnh đêm để giữ silhouette trên nền hành lang tối.",
+     "Bỏ rig mặt, tập trung vào tư thế (đầu nghiêng, vai lệch)."
+    ],
+    "distinct_face": false
+   }
+  ],
+  "batch_notes": "Lô này chưa đạt chuẩn 7 cho phim YouTube chất lượng cao; trung bình khoảng 3–5, tức mức CG game cũ. Lỗi lặp lại ở toàn lô:\n(1) Trang phục bị cắt thành hai khối áo/váy rời, có khe hở thắt lưng, váy dạng ống cứng; cần một quy trình cloth sim chung.\n(2) Da albedo phẳng: trắng sứ hoặc bóng nhựa, thiếu SSS và vi chi tiết.\n(3) Tóc khối mũ, hair card lộ, kiểu tóc không nhất quán giữa ô mặt và ô thân (D06, D07).\n(4) Răng dạng hàng cọc đều; khẩu hình 'a' mở quá nhỏ.\n(5) Ánh sáng đêm đèn dầu chỉ phủ cam phẳng, không tạo bóng đổ có chủ đích.\nTất cả dùng chung một khung xương và mesh cơ thể, tay buông tư thế A cứng. Hồ sơ loại ma (chết đuối, bóng đen, không mặt) chưa được thể hiện bằng vật liệu hay FX đặc trưng.",
+  "faces_too_similar": [
+   [
+    "D05",
+    "D06"
+   ]
+  ]
+ }
+}
