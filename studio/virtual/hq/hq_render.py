@@ -198,6 +198,17 @@ for aid, a in first["actors"].items():
     RIGS[aid] = {"rig": rig, "body": body, "objs": objs, "rt": Retarget(rig), "kb": body.data.shape_keys.key_blocks}
     for pb in rig.pose.bones: pb.rotation_mode = "QUATERNION"
 print(f"[hq] diễn viên HQ: {list(RIGS)}")
+# Quần MakeHuman rộng hơn hình nhân engine; đèn dầu xách ngang đùi theo tọa độ engine có thể lọt vào giữa/trong ống quần và
+# tắt sáng cả cảnh (final900 khung 457-471, độ sáng 6,8 thay vì 63). Shadow linking: riêng QUẦN không chắn đèn dầu;
+# thân, mặt, áo vẫn đổ bóng đèn lên tường.
+_noblock = bpy.data.collections.new("hq_lamp_noblock"); sc.collection.children.link(_noblock)
+for R in RIGS.values():
+    for o in R["objs"]:
+        if o.name.endswith(".trousers"):
+            _noblock.objects.link(o)
+LAMP.light_linking.blocker_collection = _noblock
+for co in _noblock.collection_objects:
+    co.light_linking.link_state = "EXCLUDE"
 # SSS Burley rẻ hơn random walk nhiều lần trên CPU; khác biệt khó thấy ở cỡ khung phim
 for ng in list(bpy.data.node_groups) + [m.node_tree for m in bpy.data.materials if m.node_tree]:
     for n in ng.nodes:
@@ -337,6 +348,13 @@ else:
     f0 = args.f0 if args.f0 is not None else frames[0]["frame"]
     f1 = args.f1 if args.f1 is not None else frames[-1]["frame"] + 1
     todo = list(range(f0, f1, args.step))
+def _depth(o):
+    d = 0
+    while o is not None and o.parent is not None:
+        d += 1; o = o.parent
+    return d
+
+
 log = []
 for f in todo:
     fr = by_f[f]
@@ -351,7 +369,9 @@ for f in todo:
     CAM.data.angle_y = math.radians(fr["camera"]["fov"])
     FILL.matrix_world = Mc @ Matrix.Translation((0.3, 0.35, 0.2))
     FILL.data.energy = FILL_W
-    for nm in sorted(fr["nodes"], key=lambda n: ("_pivot" not in n, "_leaf" not in n)):
+    # gán ma trận thế giới theo thứ tự cây: CHA trước CON. Sắp theo tên ("_pivot" trước) làm con bị cha kéo lệch và lệch
+    # cộng dồn khi render liên tục (đèn dầu trôi theo ngọn lửa -> cảnh tối ở final900 khung 457-471)
+    for nm in sorted(fr["nodes"], key=lambda n: (_depth(OBJ.get(n)), "_pivot" not in n, "_leaf" not in n, n)):
         o = OBJ.get(nm)
         if o:
             o.matrix_world = t2b_matrix(m4(fr["nodes"][nm])); bpy.context.view_layer.update()
@@ -359,11 +379,16 @@ for f in todo:
     fl = OBJ.get("LAMP_01_flame")
     if fl: LAMP.location = fl.matrix_world.translation
     LAMP.data.energy = LAMP_BASE_W * flicker(f) if lit else 0.0
+    if os.environ.get("HQ_DEBUG"):
+        want = t2b_matrix(m4(fr["nodes"]["LAMP_01_flame"])).translation if "LAMP_01_flame" in fr["nodes"] else None
+        print(f"[hq-debug] f={f} lit={lit} lamp={tuple(round(x, 3) for x in LAMP.location)} bake={want} "
+              f"parent={fl.parent.name if fl and fl.parent else None}")
     for aid, a in fr["actors"].items():
         if aid not in RIGS: continue
         R = RIGS[aid]
         vis = bool(a["visible"])
-        for o in R["objs"]: o.hide_render = not vis
+        hide = set(os.environ.get("HQ_HIDE_PARTS", "").split(",")) - {""}  # chẩn đoán: vd. body,shirt,trousers
+        for o in R["objs"]: o.hide_render = (not vis) or any(o.name.endswith("." + h) for h in hide)
         if not vis: continue
         Mobj = R["rt"].pose(a, my_hip=0.53 * a["H"])
         sc_ = (0.936 * a["H"]) / max(R["rig"].get("hq_eye_z", 1.5), 0.5)  # khớp chiều cao mắt với engine

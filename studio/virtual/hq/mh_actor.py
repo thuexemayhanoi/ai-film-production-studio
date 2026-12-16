@@ -432,6 +432,21 @@ def skin_detail(body):
             nt.links.new(nz.outputs["Fac"], rr.inputs["Value"]); nt.links.new(rr.outputs["Result"], bsdf.inputs["Roughness"])
 
 
+def eye_tone(spec):
+    """Tròng mắt 'brown' của MakeHuman ngả đỏ dưới đèn ấm (bảng mặt sheet5): kéo về nâu đen người Việt."""
+    hsv = spec.get("eye_hsv", [0.545, 0.95, 0.5])  # hue (0.5 = giữ), saturation, value
+    for mat in bpy.data.materials:
+        nt = mat.node_tree
+        if nt is None:
+            continue
+        for tex in [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image and n.image.name.lower().endswith("_eye.png")]:
+            for link in list(tex.outputs["Color"].links):
+                hs = nt.nodes.new("ShaderNodeHueSaturation")
+                hs.inputs["Hue"].default_value, hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = hsv
+                nt.links.new(tex.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], link.to_socket)
+                print(f"[eye_tone] {mat.name} hsv={hsv}")
+
+
 def build(aid, spec):
     t0 = time.time()
     for o in list(bpy.data.objects):
@@ -448,6 +463,8 @@ def build(aid, spec):
         if spec.get("hair") and o.name.endswith("." + spec["hair"]) and spec.get("hair_tint"):
             tint_hair(o, spec["hair_tint"])
     skin_detail(body)
+    if os.environ.get("HQ_EYE_TONE", "1") != "0":
+        eye_tone(spec)
     clothes = make_outfit(aid, rig, body, spec.get("outfit", {}))
     rig["hq_actor"] = aid
     rig["hq_spec"] = json.dumps(spec)
