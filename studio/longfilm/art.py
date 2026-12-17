@@ -72,7 +72,7 @@ LOC_SYSTEM = f"""You are a background painter for a dark 2D animated horror film
 Paint ONE location as a 16:9 background split into parallax layers.
 {STYLE}
 Hard rules:
-- Output only one <svg> element. viewBox="0 0 1920 1080", no width/height, no text.
+- Output only one <svg> element. viewBox="0 0 1920 1080", no width/height, no text: scrolls, signs, banners and tablets carry only abstract blank shapes or simple stripes, never letters, glyphs or calligraphy.
 - Exactly four top-level groups in this order: <g id="sky"> (opaque, fills the whole canvas: sky or far wall / ceiling),
   <g id="far"> (distant silhouettes), <g id="mid"> (the main set: buildings, trees, furniture, floor),
   <g id="near"> (a few foreground framing elements ONLY near the left/right edges (x<330 or x>1590) or the very
