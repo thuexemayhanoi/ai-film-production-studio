@@ -23,6 +23,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from hq_rig import Retarget, m4, t2b_matrix, C4  # noqa: E402
 import vi_visemes  # noqa: E402
+from expressions import FEAR, apply, channels
 
 ASSETS = pathlib.Path(os.environ.get("STUDIO_ASSETS", "/opt/studio_assets"))
 
@@ -195,7 +196,8 @@ for aid, a in first["actors"].items():
     rig = next(o for o in objs if o.type == "ARMATURE")
     body = next(o for o in objs if o.name.endswith(".body"))
     rig.rotation_mode = "QUATERNION"
-    RIGS[aid] = {"rig": rig, "body": body, "objs": objs, "rt": Retarget(rig), "kb": body.data.shape_keys.key_blocks}
+    RIGS[aid] = {"rig": rig, "body": body, "objs": objs, "rt": Retarget(rig), "channels": channels(body.data.shape_keys.key_blocks),
+                 "hidden": {o.name for o in objs if o.hide_render}}
     for pb in rig.pose.bones: pb.rotation_mode = "QUATERNION"
 print(f"[hq] diễn viên HQ: {list(RIGS)}")
 # Quần MakeHuman rộng hơn hình nhân engine; đèn dầu xách ngang đùi theo tọa độ engine có thể lọt vào giữa/trong ống quần và
@@ -216,8 +218,7 @@ for ng in list(bpy.data.node_groups) + [m.node_tree for m in bpy.data.materials 
             n.subsurface_method = "BURLEY"
 
 EXPR = {
-    "fear": {"browInnerUp": 1, "browOuterUpLeft": 0.45, "browOuterUpRight": 0.45, "eyeWideLeft": 0.85, "eyeWideRight": 0.85,
-             "mouthStretchLeft": 0.4, "mouthStretchRight": 0.4},
+    "fear": FEAR,
     "sad": {"browInnerUp": 0.75, "browDownLeft": 0.15, "browDownRight": 0.15, "mouthFrownLeft": 0.65, "mouthFrownRight": 0.65,
             "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2},
     "angry": {"browDownLeft": 0.9, "browDownRight": 0.9, "noseSneerLeft": 0.4, "noseSneerRight": 0.4, "eyeSquintLeft": 0.4,
@@ -267,11 +268,11 @@ def build_visemes():
 build_visemes()
 
 
-JAW_GAIN = 0.32  # jawOpen tối đa khi âm "a" (cùng giá trị với actor_sheet viseme_aa)
+JAW_GAIN = 0.18  # jawOpen tối đa khi âm "a" (cùng giá trị với actor_sheet viseme_aa)
 
 
 def face(aid, a, frame):
-    R = RIGS[aid]; kb = R["kb"]
+    R = RIGS[aid]
     vals = {}
     fz = a.get("face") or {}
     for ex, w in (fz.get("blend") or {}).items():
@@ -290,9 +291,7 @@ def face(aid, a, frame):
         o = float(mo.get("open") or 0)
         if o > 0.01: vals["viseme_aa"] = min(1, o * 1.4); vals["viseme_E"] = min(1, float(mo.get("wide") or 0))
         else: vals["mouthClose"] = vals.get("mouthClose", 0.12)
-    for k in kb:
-        if k.name[:1].islower() or k.name.startswith("viseme"):
-            k.value = vals.get(k.name, 0.0)
+    apply(R["channels"], vals)
 
 
 # ---------------- camera ----------------
@@ -393,11 +392,12 @@ for f in todo:
         R = RIGS[aid]
         vis = bool(a["visible"])
         hide = set(os.environ.get("HQ_HIDE_PARTS", "").split(",")) - {""}  # chẩn đoán: vd. body,shirt,trousers
-        for o in R["objs"]: o.hide_render = (not vis) or any(o.name.endswith("." + h) for h in hide)
+        for o in R["objs"]: o.hide_render = (not vis) or o.name in R["hidden"] or any(o.name.endswith("." + h) for h in hide)
         if not vis: continue
         Mobj = R["rt"].pose(a, my_hip=0.53 * a["H"])
         sc_ = (0.936 * a["H"]) / max(R["rig"].get("hq_eye_z", 1.5), 0.5)  # khớp chiều cao mắt với engine
-        R["rig"].matrix_world = Mobj @ Matrix.Scale(sc_, 4)
+        # hq_eye_z is measured in fitted space; retain bind scale and sole offset.
+        R["rig"].matrix_world = Mobj @ Matrix.Scale(sc_, 4) @ R["rt"].bind
         face(aid, a, f)
     # lấy nét theo mắt diễn viên gần tâm khung nhất
     best, bd, eye_w = None, 1e9, None

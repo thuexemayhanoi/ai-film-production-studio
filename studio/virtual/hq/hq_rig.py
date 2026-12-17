@@ -61,6 +61,7 @@ def t2b_vec(p):
 class Retarget:
     def __init__(self, rig):
         self.rig = rig
+        self.bind = rig.matrix_world.copy()
         self.bones = list(rig.data.bones)  # thứ tự cha trước con
         self.rest = {b.name: b.matrix_local.copy() for b in self.bones}
         self.A = {}
@@ -98,7 +99,7 @@ class Retarget:
         if "pelvis" in J:
             pl = R0i @ (t2b_vec(J["pelvis"]["p"]) - loc0)
             off = (pl - Vector((0, 0, my_hip))) * (self.hip_mh / max(my_hip, 1e-3))
-        self.apply_deltas(delta, off)
+        self.apply_deltas(delta, off / self.bind.to_scale().z)
         return Mobj
 
     def relaxed(self, arm_out_deg=13, elbow_deg=10):
