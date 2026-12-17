@@ -119,6 +119,18 @@ class Film:
         p = self.fd / "art/locs" / lid / f"{name}.png"
         return Image.open(p).convert("RGBA") if p.exists() else None
 
+    @lru_cache(maxsize=48)
+    def loc_gain(self, lid, light):
+        """Phơi sáng tự động theo bối cảnh: nền quá tối thì nâng (tối đa 1,9×) để xem được trên điện thoại."""
+        base = Image.new("RGBA", (480, 270), (0, 0, 0, 255))
+        for name in ("sky", "far", "mid", "near"):
+            L = self.layer(lid, name)
+            if L is not None:
+                base.alpha_composite(L.resize((480, 270), Image.BILINEAR))
+        m = GRADE.get(light, GRADE["moon"])
+        lum = np.asarray(base.convert("L"), np.float32).mean() * m[1]
+        return float(np.clip(64.0 / max(lum, 1.0), 1.0, 1.9))
+
     def grain(self, i):
         if self._grain is None:
             rng = np.random.default_rng(7)
@@ -340,6 +352,15 @@ def shot_window(shot, film: Film, scene, t):
         cx, cy = float(rng.uniform(420, 1500)), float(rng.uniform(300, 700))
     else:
         w, cx, cy = 1920, 960, 540
+    if typ in ("medium", "close") and shot["subject"] in scene["cast"]:
+        for j, other in enumerate(scene["cast"][:3]):
+            if other == shot["subject"]:
+                continue
+            ox = slots[min(j, len(slots) - 1)]
+            d = ox - cx
+            half = w / 2
+            if half - 170 < abs(d) < half + 170:   # bạn diễn bị cắt đôi ở mép → đẩy hẳn ra ngoài khung
+                cx -= math.copysign(min(0.3 * w, (half + 170) - abs(d)), d)
     h = w * 9 / 16
     cx = min(max(cx, w / 2), STAGE_W - w / 2)
     cy = min(max(cy, h / 2), STAGE_H - h / 2)
@@ -485,10 +506,11 @@ def render_frame(film: Film, wx: Weather, f: int, cache: dict, fast_post: bool =
                 if blur and L != "sky":
                     im = im.filter(ImageFilter.GaussianBlur(blur * (0.6 if L == "mid" else 1.0)))
                 m = GRADE.get(light, GRADE["moon"])
+                ev = m[1] * film.loc_gain(loc, light)
                 r, g, b, a = im.split()
-                im = Image.merge("RGBA", (r.point(lambda v: min(255, int(v * m[0][0] * m[1]))),
-                                          g.point(lambda v: min(255, int(v * m[0][1] * m[1]))),
-                                          b.point(lambda v: min(255, int(v * m[0][2] * m[1]))), a))
+                im = Image.merge("RGBA", (r.point(lambda v: min(255, int(v * m[0][0] * ev))),
+                                          g.point(lambda v: min(255, int(v * m[0][1] * ev))),
+                                          b.point(lambda v: min(255, int(v * m[0][2] * ev))), a))
                 cache[key] = im
             im = cache[key]
             off = pan * PARALLAX[L] * k_stage
@@ -536,7 +558,12 @@ def render_frame(film: Film, wx: Weather, f: int, cache: dict, fast_post: bool =
                 x0 = (cx - ww / 2) * sc; y0 = (cy - hh / 2) * sc
                 im = nearL.transform((int(CW * 1.25), int(CH * 1.25)), Image.EXTENT,
                                      (x0, y0, x0 + ww * sc, y0 + hh * sc), Image.BILINEAR)
-                cache[key] = im.point(lambda v: int(v * 0.55)) if False else im
+                gk = min(1.4, film.loc_gain(loc, light))
+                if gk > 1.01:
+                    r, g, b, a = im.split()
+                    lut = lambda v, gk=gk: min(255, int(v * gk))
+                    im = Image.merge("RGBA", (r.point(lut), g.point(lut), b.point(lut), a))
+                cache[key] = im
             canvas.alpha_composite(cache[key], (int(-CW * 0.125 - pan * PARALLAX["near"] * k_stage), int(-CH * 0.125)))
         if card and card["kind"] == "chapter":
             canvas = text_card("chapter", card["text"], (t - card["t0"]) / (card["t1"] - card["t0"]), canvas)
