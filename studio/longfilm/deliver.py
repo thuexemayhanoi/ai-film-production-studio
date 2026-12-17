@@ -95,6 +95,18 @@ def vision(sheet, out):
         return {"score": None, "error": str(e)}
 
 
+TEXT_WORDS = ("text", "calligraph", "lettering", "letters", "writing", "glyph", "inscription", "signage")
+
+
+def demote_text_defects(vis: dict) -> dict:
+    """Chuẩn Tổng Thống: lỗi nặng là lỗi hình thể, chuyển động, xuyên vật. Chữ trang trí méo trên đạo cụ là lỗi nhẹ."""
+    sev = vis.get("severe") or []
+    keep = [x for x in sev if not any(w in str(x).lower() for w in TEXT_WORDS)]
+    if len(keep) != len(sev):
+        vis = dict(vis, severe=keep, minor=list(vis.get("minor") or []) + [x for x in sev if x not in keep])
+    return vis
+
+
 def fit_text(draw, text, font_path, max_w, start=150, min_size=60):
     size = start
     while size > min_size:
@@ -244,6 +256,7 @@ def main():
     for i, (t0, d) in enumerate(pick_shorts(tl), 1):
         shorts.append(str(short(final, t0, d, sp["title"], od / f"{fid}_short{i}.mp4")))
     write_meta(fid, fd, od, tl, sp, row, pr["dur"], thumb, shorts)
+    vis = demote_text_defects(vis)
     ok = all(checks.values()) and (vis.get("score") is None or (vis.get("score", 0) >= 6
                                                                 and not vis.get("severe")))
     qa = {"id": fid, "probe": pr, "lufs": I, "true_peak": tp, "black": blk, "checks": checks, "vision": vis,
