@@ -60,6 +60,8 @@ Hard rules:
 - Every top-level group is <g id="PART" data-pivot="X Y">: the joint in viewBox units (shoulder for arms, hip for
   legs, neck base for head, the jaw hinge below the ear for jaw, centre of the eyes for eyes_shut, centre of mass for
   body). No transform attribute on top-level groups.
+- NECK: draw the neck (and collar) inside the body group, rising up to the jaw line; the head's lower edge overlaps
+  the top of the neck by at least 25 units. Never a thin stick neck, never a gap between head and torso.
 - Joints survive rotation of +-30 degrees: each limb/head extends 30-45 units past its pivot INTO the body with a
   rounded end, and the body has filled area around each joint, so no gap opens.
 - Allowed elements: g, path, circle, ellipse, polygon, polyline, line, rect, defs, linearGradient, radialGradient,

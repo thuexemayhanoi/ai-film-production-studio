@@ -63,7 +63,7 @@ def hms(s):
 
 
 def contact(p, tl, out):
-    shots = [s for s in tl["shots"] if s["type"] != "card"]
+    shots = [s for s in tl["shots"] if s["type"] != "card" and s["t0"] > 2.0]
     pick = [shots[int(i * (len(shots) - 1) / 11)] for i in range(12)]
     tiles = []
     for i, s in enumerate(pick):

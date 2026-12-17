@@ -344,10 +344,10 @@ def main():
         w.writeframes((st * 32767).astype(np.int16).tobytes())
     # loudnorm 2 lượt
     p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(raw), "-af",
-                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                        "loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     js = json.loads(p.stderr[p.stderr.rindex("{"):p.stderr.rindex("}") + 1])
-    af = ("loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
+    af = ("loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
           "measured_thresh={input_thresh}:offset={target_offset}:linear=true,aresample=48000").format(**js)
     master = fd / "master.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", af, "-ar", "48000", str(master)],
