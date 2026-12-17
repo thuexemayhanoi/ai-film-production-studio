@@ -54,6 +54,7 @@ class Film:
         jz = np.load(self.fd / "jaw.npz")
         self.jaw = {k: jz[k] for k in jz.files}
         self.chars = {c["id"]: c for c in self.sp["characters"]}
+        self.hscale = {cid: char_height(c) for cid, c in self.chars.items()}
         self.locs = {l["id"]: l for l in self.sp["locations"]}
         self.scenes = self.tl["scenes"]
         self.rigs = {}
@@ -267,6 +268,23 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
             "rot": rot, "visible": visible, "ghost": ghost, "aura": aura, "legsq": legsq}
 
 
+SMALL_ANIMALS = ("cat", "kitten", "dog", "puppy", "fox", "crow", "raven", "owl", "rat", "mouse", "bird", "snake",
+                 "rabbit", "monkey", "toad", "frog", "chicken", "rooster", "mèo", "chó", "quạ", "chuột", "rắn")
+
+
+def char_height(c: dict) -> float:
+    """Chiều cao so với người lớn. Ưu tiên trường height trong kịch bản; nếu thiếu, đoán từ loài/tuổi."""
+    h = c.get("height")
+    if isinstance(h, (int, float)) and 0.15 <= h <= 2.0:
+        return float(h)
+    text = f"{c.get('look', '')} {c.get('name', '')} {c.get('role', '')}".lower()
+    if c.get("kind") == "creature" and any(f" {w}" in f" {text}" for w in SMALL_ANIMALS):
+        return 0.4 if any(w in text for w in ("huge", "giant", "large", "khổng lồ")) else 0.32
+    if c.get("kind", "human") in ("human", "ghost") and isinstance(c.get("age"), (int, float)) and c["age"] < 14:
+        return 0.55 + 0.03 * max(c["age"] - 4, 0)
+    return 1.0
+
+
 @lru_cache(maxsize=32)
 def contact_shadow(wd: int) -> Image.Image:
     wd = max(wd, 8); ht = max(int(wd * 0.17), 3); pad = max(ht, 6)
@@ -340,13 +358,29 @@ def draw_char(film: Film, cid: str, P: dict, k: float, tint) -> tuple[Image.Imag
     return canvas, foot
 
 
+def cast_x(film: "Film", cast: list) -> dict:
+    """Vị trí x trên sân khấu cho từng nhân vật. Con vật nhỏ đứng sát chân người gần nhất thay vì chiếm một slot."""
+    cast = cast[:3]
+    big = [c for c in cast if film.hscale.get(c, 1.0) >= 0.6] or cast[:1]
+    slots = SLOTS.get(min(max(len(big), 1), 3), [960])
+    xs = {c: slots[min(i, len(slots) - 1)] for i, c in enumerate(big)}
+    for c in cast:
+        if c in xs:
+            continue
+        hs = film.hscale.get(c, 1.0)
+        if hs >= 0.6:
+            xs[c] = 960; continue
+        near = min(xs.values(), key=lambda x: abs(x - 960)) if xs else 960
+        side = 1 if near <= 960 else -1
+        xs[c] = near + side * (150 + 60 * (1 - hs))
+    return xs
+
+
 def shot_window(shot, film: Film, scene, t):
     """Cửa sổ sân khấu (cx, cy, w) tại thời điểm t."""
-    n = len(scene["cast"]) or 1
-    slots = SLOTS.get(min(n, 3), [960])
-    sx = 960
-    if shot["subject"] in scene["cast"]:
-        sx = slots[min(scene["cast"].index(shot["subject"]), len(slots) - 1)]
+    xs = cast_x(film, scene["cast"])
+    sx = xs.get(shot["subject"], 960)
+    hs = film.hscale.get(shot["subject"], 1.0)
     typ = shot["type"]
     rng = np.random.default_rng(shot["seed"])
     if typ == "wide":
@@ -360,11 +394,13 @@ def shot_window(shot, film: Film, scene, t):
         cx, cy = float(rng.uniform(420, 1500)), float(rng.uniform(300, 700))
     else:
         w, cx, cy = 1920, 960, 540
-    if typ in ("medium", "close") and shot["subject"] in scene["cast"]:
-        for j, other in enumerate(scene["cast"][:3]):
-            if other == shot["subject"]:
+    if typ in ("medium", "close") and hs < 0.6:
+        # con vật nhỏ: hạ khung xuống ngang tầm nó
+        cy = FLOOR_Y - CHAR_H * hs * (0.75 if typ == "close" else 0.6)
+    if typ in ("medium", "close") and shot["subject"] in xs and hs >= 0.6:
+        for other, ox in xs.items():
+            if other == shot["subject"] or film.hscale.get(other, 1.0) < 0.6:
                 continue
-            ox = slots[min(j, len(slots) - 1)]
             d = ox - cx
             half = w / 2
             if half - 170 < abs(d) < half + 170:   # bạn diễn bị cắt đôi ở mép → đẩy hẳn ra ngoài khung
@@ -524,18 +560,18 @@ def render_frame(film: Film, wx: Weather, f: int, cache: dict, fast_post: bool =
             off = pan * PARALLAX[L] * k_stage
             canvas.alpha_composite(im, (int(-CW * 0.125 - off), int(-CH * 0.125)))
         # nhân vật
-        n = len(scene["cast"])
-        slots = SLOTS.get(min(max(n, 1), 3), [960])
+        xs = cast_x(film, scene["cast"])
         if shot["type"] != "insert":
             order = sorted(enumerate(scene["cast"][:3]), key=lambda e: 0 if e[1] != shot["subject"] else 1)
             for i, cid in order:
                 if cid not in film.rigs:
                     continue
-                P = pose(film, cid, t, scene, slots[min(i, len(slots) - 1)])
+                P = pose(film, cid, t, scene, xs.get(cid, 960))
                 if not P["visible"] or P["alpha"] < 0.02:
                     continue
                 rig = film.rigs[cid]
-                k_sprite = (CHAR_H / (rig["full_bbox"][3] - rig["full_bbox"][1])) * k_stage
+                hs = film.hscale.get(cid, 1.0)
+                k_sprite = (CHAR_H * hs / (rig["full_bbox"][3] - rig["full_bbox"][1])) * k_stage
                 got = draw_char(film, cid, P, k_sprite, tint)
                 if not got:
                     continue
@@ -545,7 +581,7 @@ def render_frame(film: Film, wx: Weather, f: int, cache: dict, fast_post: bool =
                 if not P["ghost"] and P["alpha"] > 0.3:
                     # bóng tiếp đất: elip mờ dưới chân để nhân vật không "dán" lên nền
                     lift = max(0.0, -P["y_off"])
-                    sh = contact_shadow(int(CHAR_H * 0.34 * k_stage))
+                    sh = contact_shadow(int(CHAR_H * (0.34 if hs >= 0.6 else 0.6 * hs) * k_stage))
                     a = 0.55 * P["alpha"] * max(0.0, 1 - lift / 120)
                     if a > 0.03:
                         if a < 0.54:

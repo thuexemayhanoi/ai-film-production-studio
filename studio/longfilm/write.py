@@ -49,6 +49,7 @@ Schema JSON:
  "logline": "1 câu",
  "source_credit": "Phỏng theo ... (tác giả, tác phẩm, năm/thế kỷ)",
  "characters": [{{"id":"MA_IN_HOA","name":"tên","sex":"M|F","age":30,"kind":"human|ghost|demon|deity|creature",
+    "height":1.0,
     "role":"vai trò ngắn","look":"MÔ TẢ BẰNG TIẾNG ANH cho họa sĩ: thời đại, trang phục, màu, tóc, vóc dáng, nét mặt",
     "voice":"một giọng trong danh sách"}}],
  "locations": [{{"id":"L1","name":"tên","look":"MÔ TẢ BẰNG TIẾNG ANH cho họa sĩ vẽ phông nền (kiến trúc, cây, vật, thời đại)",
