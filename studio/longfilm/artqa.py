@@ -111,6 +111,8 @@ def main():
     report = {"round1": res}
     bad = [b["id"] for b in res.get("bad", [])]
     if bad and redo:
+        notes = {b["id"]: b.get("problem", "") for b in res.get("bad", [])}
+        (fd / "art" / "redo_notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1), encoding="utf-8")
         r = subprocess.run([sys.executable, str(Path(__file__).parent / "art.py"), fid, "--only", *bad, "--redo",
                             "--jobs", "3"], cwd=ROOT)
         report["redrawn"] = bad

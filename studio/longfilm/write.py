@@ -78,9 +78,9 @@ Ràng buộc:
 - Tên riêng, chức danh Hán Việt viết đúng chính tả tiếng Việt; số viết bằng chữ."""
 
 
-def call_claude(prompt: str, out: Path, system: str, max_tokens=32000, effort="medium") -> str:
+def call_claude(prompt: str, out: Path, system: str, max_tokens=32000, effort="medium", no_cache=False) -> str:
     cmd = [sys.executable, str(ROOT / "tools/claude_api.py"), "-e", effort, "--max-tokens", str(max_tokens),
-           "--system", system, "-o", str(out), prompt]
+           "--system", system, "-o", str(out)] + (["--no-cache"] if no_cache else []) + [prompt]
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if p.returncode != 0 or not out.exists():
         raise SystemExit(f"claude_api lỗi ({p.returncode}): {p.stderr[-1500:]}")

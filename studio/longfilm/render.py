@@ -313,9 +313,9 @@ def draw_char(film: Film, cid: str, P: dict, k: float, tint) -> tuple[Image.Imag
     if not rig:
         return None
     fb = rig["full_bbox"]
-    W = int((fb[2] - fb[0] + 700) * k)
-    H = int((fb[3] - fb[1] + 500) * k)
-    ox, oy = (fb[0] - 350) * k, (fb[1] - 250) * k   # gốc khung trong toạ độ sprite đã scale
+    W = int((fb[2] - fb[0] + 1100) * k)
+    H = int((fb[3] - fb[1] + 600) * k)
+    ox, oy = (fb[0] - 550) * k, (fb[1] - 300) * k   # gốc khung trong toạ độ sprite đã scale
     canvas = Image.new("RGBA", (max(4, W), max(4, H)), (0, 0, 0, 0))
     q = lambda a: int(round(a)) * 2   # lượng tử 1° → trúng cache nhiều hơn
     head_ang = P["ang"]["head"]

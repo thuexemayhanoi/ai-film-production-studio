@@ -224,7 +224,13 @@ def job(kind: str, sp: dict, item: dict, d: Path, redo: bool) -> tuple[str, str]
         sysmsg, prompt, vb, maxt = LOC_SYSTEM, loc_prompt(sp, item), "0 0 1920 1080", 20000
     svg_p.parent.mkdir(parents=True, exist_ok=True)
     if redo or not svg_p.exists():
-        raw = call_claude(prompt, svg_p.with_suffix(".raw.txt"), sysmsg, max_tokens=maxt, effort="low")
+        notes = d / "redo_notes.json"
+        note = json.loads(notes.read_text(encoding="utf-8")).get(item["id"]) if (redo and notes.exists()) else None
+        if note:
+            prompt += ("\nThe previous drawing of this character had this defect, which must not happen again: "
+                       + note + "\nRe-check every joint: the head overlaps the neck, sleeves overlap the shoulders, "
+                       "the jaw piece covers its own mouth area exactly, and no stray strokes cross the face.")
+        raw = call_claude(prompt, svg_p.with_suffix(".raw.txt"), sysmsg, max_tokens=maxt, effort="low", no_cache=redo)
         svg_p.write_text(clean_svg(raw, vb), encoding="utf-8")
     svg = svg_p.read_text(encoding="utf-8")
     if kind == "char":
