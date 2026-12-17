@@ -116,9 +116,24 @@ class Film:
         return im.crop(bb), pv, half, (bb[0], bb[1])
 
     @lru_cache(maxsize=48)
+    @lru_cache(maxsize=32)
     def layer(self, lid, name):
         p = self.fd / "art/locs" / lid / f"{name}.png"
-        return Image.open(p).convert("RGBA") if p.exists() else None
+        if not p.exists():
+            return None
+        im = Image.open(p).convert("RGBA")
+        if name == "near":
+            # tiền cảnh chỉ được ở mép trái/phải hoặc dải đáy: xoá phần lấn vào vùng diễn (x 330..1590, trên y 1035)
+            W, H = im.size
+            sx, sy = W / 1920, H / 1080
+            x = np.arange(W) / sx
+            keep_x = np.clip(np.maximum((330 - x) / 90 + 1, (x - 1590) / 90 + 1), 0, 1)
+            y = np.arange(H) / sy
+            keep_y = np.clip((y - 1035) / 30 + 1, 0, 1)
+            m = np.maximum(keep_x[None, :], keep_y[:, None])
+            a = np.asarray(im.getchannel("A"), np.float32) * m
+            im.putalpha(Image.fromarray(a.astype(np.uint8)))
+        return im
 
     @lru_cache(maxsize=48)
     def loc_gain(self, lid, light):
