@@ -48,6 +48,8 @@ def film(fid, budget):
         if spent() > budget - 3.0:
             raise SystemExit("chạm trần ngân sách trước bước vẽ")
         run([LF / "art.py", fid, "--jobs", "4"], log)
+    if not (fd / "art/artqa.json").exists() and spent() < budget - 1.0:
+        run([LF / "artqa.py", fid], log)   # kiểm rối trước khi dựng; vẽ lại nhân vật hỏng một lần
     if not (fd / "audio/dur.json").exists():
         run([LF / "plan.py", "voice", fid], log)
     if not (fd / "timeline.json").exists():

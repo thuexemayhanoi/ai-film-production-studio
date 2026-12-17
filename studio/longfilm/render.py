@@ -116,7 +116,6 @@ class Film:
         return im.crop(bb), pv, half, (bb[0], bb[1])
 
     @lru_cache(maxsize=48)
-    @lru_cache(maxsize=32)
     def layer(self, lid, name):
         p = self.fd / "art/locs" / lid / f"{name}.png"
         if not p.exists():
