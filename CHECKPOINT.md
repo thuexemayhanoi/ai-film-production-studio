@@ -121,3 +121,28 @@ Nhánh `claude/affectionate-knuth-miwpwe`. Thư mục `studio/virtual/cast_libra
   - Tắt từng phần bằng env `HQ_FACE_MORPH=0`, `HQ_BUILD_MORPH=0` để dựng lại diễn viên phim cũ y hệt.
 - Ngân sách Claude API nâng **40 → 80 USD** theo duyệt của Tổng Thống (2026-12-16); `.claude_api/config.json` (ngoài Git): total 80, daily 60, per-call 3. Đã dùng ≈ 21 USD khi nâng; ≈ 24,6 USD sau vòng 7 (sổ `.claude_api/ledger.jsonl`).
 - Phim HQ (CP07-V3) **ĐÃ XONG**: 720 khung `/opt/hqwork/final900` → clip `/opt/hqwork/clip/HQ_A_30s.mp4` (ngoài Git). QA kỹ thuật PASS (−13,9 LUFS, −1,7 dBTP, BT.709, 720 khung). Đây là upscale 1600×900→1080p, không phải gốc 1080p. Vision 13 hạng mục: 4–6, 5 hạng mục null → **chưa đạt mục tiêu V3** (xem `runs/CP07-V3-hq/README.md`). Không sản xuất 400 phim khi chưa có Tổng Thống duyệt.
+
+# CHECKPOINT · CP09 · Dây chuyền phim dài 2D Dark (2026-12-17)
+Mục tiêu: sản xuất hết hàng QUEUE của Master Matrix kinh dị (HOR lô 4→7), mỗi phim 10–30 phút, bằng CPU.
+QEDD-001..018 giữ HOLD vì chưa có quyền, không sản xuất. LVD-01..08 và HOR lô 3 đã có trên Studio.
+## Đã có
+- `studio/longfilm/`, thứ tự chạy cho mỗi phim:
+  1. `write.py ID`: Claude viết kịch bản JSON (cảnh, nhịp, thoại, hành động, SFX).
+  2. `art.py ID`: Claude vẽ rối SVG có khớp (data-pivot) và nền 4 lớp, cairosvg rasterize.
+  3. `plan.py voice ID`: VieNeu lồng tiếng.
+  4. `plan.py timeline ID`: dựng timeline theo độ dài thoại.
+  5. `render.py ID`: ghép hình bằng PIL, ffmpeg song song theo đoạn, tag BT.709.
+  6. `mix.py ID`: thoại, nền môi trường, nhạc u tối và SFX đều tổng hợp bằng numpy; master −14 LUFS / −1,5 dBTP; xuất SRT.
+  7. `deliver.py ID`: QA kỹ thuật và Vision, thumbnail, 2 Shorts, mô tả YouTube có chương và công bố AI.
+  8. `matrix.py ID`: cập nhật Master Matrix bản riêng.
+- Kịch bản, hình vẽ, âm thanh, video và matrix của từng phim nằm trong `private/` (gitignored). Repo chỉ chứa code.
+- Tối ưu render:
+  - tách cache phóng/nhuộm khỏi cache xoay;
+  - cắt part theo alpha bbox;
+  - lượng tử góc 1°;
+  - đưa vignette và hạt nhiễu sang ffmpeg.
+  - Kết quả: khoảng 0,2–0,6 s/khung/tiến trình, thay vì 1,0–1,8.
+- Chi phí API khoảng 3–3,6 USD/phim: kịch bản 0,8, hình 2,7. Từ phim 2 hình vẽ chạy effort low.
+## Phiên sau
+- Chạy tiếp hàng đợi lô 4: HOR-015 → 034 → 025 → 014 → 042 → 047 → 018 → 004 → 036, rồi lô 5–7.
+- Mỗi phim xong thì gửi MP4, SRT, thumbnail, Shorts và mô tả cho chủ kênh. Không tự đăng.
