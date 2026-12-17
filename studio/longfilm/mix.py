@@ -215,7 +215,8 @@ def sfx(cue):
             j = int(i * 0.3 * SR); x[j:j + len(k)] += k
         return norm(x, 0.7)
     if cue == "glass":
-        return norm(bell(1900, 1.5) + bell(2630, 1.2) * 0.6, 0.5)
+        a = bell(1900, 1.5); b = bell(2630, 1.2); a[:len(b)] += b * 0.6
+        return norm(a, 0.5)
     if cue == "horse":
         x = np.zeros(n1(2.5), np.float32)
         for i in range(12):

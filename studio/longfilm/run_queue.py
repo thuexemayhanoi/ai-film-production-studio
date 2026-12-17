@@ -74,7 +74,14 @@ def main():
         else:
             ids.append(a)
     for fid in ids:
-        film(fid, budget)
+        try:
+            film(fid, budget)
+        except SystemExit as e:
+            # lỗi một bước của một phim không làm dừng cả hàng chờ; dừng ngân sách thì vẫn dừng hẳn
+            if str(e).startswith("lỗi ở"):
+                print(f"  => {fid} FAIL ({e}); bỏ qua, sang phim kế", flush=True)
+                continue
+            raise
 
 
 if __name__ == "__main__":
