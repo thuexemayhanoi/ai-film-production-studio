@@ -148,7 +148,7 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
     tot = sum(areas)
     if tot <= 0:
         bm.free(); bpy.data.meshes.remove(me); return None
-    n_target = min(max_strands, int(tot * 140000 * density))
+    n_target = min(max_strands, int(tot * 168000 * density))
     _eb = [rig.matrix_world @ rig.data.bones[b].head_local for b in ("eye.L", "eye.R") if b in rig.data.bones]
     front_y = (sum(e.y for e in _eb) / len(_eb) + 0.035) if _eb else -1e9
     cum = np.cumsum(areas) / tot
@@ -214,7 +214,7 @@ def add_strands(hair_obj, rig, rgb, density=1.0, seed=7, max_strands=26000):
         rad = []
         for s in ss:
             n = len(s)
-            rad += [0.0004 * (1 - 0.6 * i / (n - 1)) for i in range(n)]  # thon về ngọn
+            rad += [0.000135 * (1 - 0.86 * i / (n - 1)) for i in range(n)]  # thon về ngọn
         hc.attributes["radius"].data.foreach_set("value", rad)
         ob = bpy.data.objects.new(hair_obj.name + ".strands" + suf, hc)
         bpy.context.scene.collection.objects.link(ob)

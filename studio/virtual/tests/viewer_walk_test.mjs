@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const outDir = process.argv[2] || path.join(root, 'runs/VS02-route/evidence');
 fs.mkdirSync(outDir, { recursive: true });
 const mime = { '.js': 'text/javascript', '.json': 'application/json', '.html': 'text/html', '.css': 'text/css' };
-const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': mime[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
+const srv = http.createServer((q, r) => { if (q.url === '/favicon.ico') { r.writeHead(204); r.end(); return; } const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': mime[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
@@ -17,21 +17,27 @@ await pg.waitForTimeout(1500);
 const st = () => pg.evaluate(() => window.studio.getState());
 const results = []; const check = (id, ok, info) => { results.push({ id, ok, info }); console.log(ok ? 'PASS' : 'FAIL', id, JSON.stringify(info)); };
 await pg.screenshot({ path: path.join(outDir, 'viewer_door_closed.jpg'), type: 'jpeg', quality: 80 });
-// 1) Cửa đóng: đi thẳng vào cửa 3 s
+// 1) Cửa đóng: đợi đến sát cửa rồi tiếp tục đi
 await pg.mouse.click(900, 400);
-await pg.keyboard.down('w'); await pg.waitForTimeout(3000); await pg.keyboard.up('w');
+await pg.keyboard.down('w');
+await pg.waitForFunction(() => window.studio.getState().pos[1] > 17.6, null, { timeout: 60000 });
+await pg.waitForTimeout(1000);
+await pg.keyboard.up('w');
 let s = await st(); check('Q03_closed_blocks', JSON.stringify(s).length > 0 && (s.pos?.[1] ?? s.position?.y ?? 99) < 17.9, s);
 // 2) E nhấc then, E mở cửa
-await pg.keyboard.press('e'); await pg.waitForTimeout(1200); await pg.keyboard.press('e'); await pg.waitForFunction(() => !window.studio.getState().door.animating, null, { timeout: 15000 });
+await pg.keyboard.press('e'); await pg.waitForFunction(() => !window.studio.getState().door.latched, null, { timeout: 60000 }); await pg.keyboard.press('e'); await pg.waitForFunction(() => !window.studio.getState().door.animating, null, { timeout: 60000 });
 s = await st(); check('Q03_door_opened', s.door.latched === false && s.door.open_deg >= 80, s.door);
 await pg.screenshot({ path: path.join(outDir, 'viewer_door_open.jpg'), type: 'jpeg', quality: 80 });
 // 3) Đi qua ngưỡng vào trong
-await pg.keyboard.down('w'); await pg.waitForTimeout(2600); await pg.keyboard.up('w');
+await pg.keyboard.down('w'); await pg.waitForFunction(() => window.studio.getState().pos[1] > 18.5, null, { timeout: 60000 }); await pg.keyboard.up('w');
 s = await st(); const y = s.pos?.[1] ?? s.position?.y; check('Q03_pass_threshold', y > 18.5, { y, z: s.pos?.[2] });
 await pg.screenshot({ path: path.join(outDir, 'viewer_inside.jpg'), type: 'jpeg', quality: 80 });
-// 4) Đụng tường bên trong: quay trái 90° và đi 4 s, không được xuyên tường tây (x > -3.9)
-await pg.keyboard.down('a'); await pg.waitForTimeout(4000); await pg.keyboard.up('a');
-s = await st(); const x = s.pos?.[0] ?? s.position?.x; check('Q02_wall_stop', x > -3.95, { x });
+// 4) Đụng tường bên trong: đi sang phải để tránh cánh cửa mở bên trái, tới sát tường đông
+await pg.keyboard.down('d');
+await pg.waitForFunction(() => window.studio.getState().pos[0] > 3.3, null, { timeout: 60000 });
+await pg.waitForTimeout(1000);
+await pg.keyboard.up('d');
+s = await st(); const x = s.pos?.[0] ?? s.position?.x; check('Q02_wall_stop', x > 3.3 && x < 3.78, { x });
 // 5) Lưu cảnh → làm rối trạng thái → mở lại → phải trùng (VS02 save/load)
 const saved = await pg.evaluate(() => window.studio.saveScene());
 await pg.evaluate(() => { window.studio.teleport('GATE_01'); window.studio.setDoor(0, true, 0); window.studio.setLighting('day_morning'); });

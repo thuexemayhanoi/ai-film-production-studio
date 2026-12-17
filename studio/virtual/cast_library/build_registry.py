@@ -10,6 +10,8 @@ Quy tắc:
 - Khuôn mặt riêng: mỗi nhân vật có bộ modifier hình khối mặt MakeHuman sinh tất định từ cast_id (không sao chép mặt).
 - Trạng thái (PLANNED/BUILT/RENDERED/QA_FAILED/QA_PASS) giữ lại từ registry cũ; chỉ run_batch.py được đổi.
 """
+import os
+from qa_policy import RULE
 import hashlib
 import json
 import pathlib
@@ -20,7 +22,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CAST_HQ = ROOT / "studio/virtual/hq/cast_hq.json"
 REG = HERE / "CAST_REGISTRY.json"
-MPFB_TARGETS = pathlib.Path("/root/.config/blender/5.3/extensions/user_default/mpfb/data/targets/target.json")
+MPFB_TARGETS = pathlib.Path(os.getenv("MPFB_TARGETS", "/root/.config/blender/5.3/extensions/user_default/mpfb/data/targets/target.json"))
 
 # ---- bảng nhân vật: (cast_id, actor_id, tên, nhóm, giới, tuổi, cao m, dáng, vai/nghề, tính cách, giọng, chỉnh giọng) ----
 # dáng: slim|average|stocky|heavy|frail|athletic ; giọng: preset VieNeu v3 (Apache-2.0, voice_director/presets/voices.json)
@@ -116,7 +118,7 @@ LOOK = {
     "C08": dict(hair="short04", brow="eyebrow004", shirt=("#2c2a28", "hip", "long"), trousers=("#24221f", "long"), hair_grey=0.65),
     # đồng phục bảo vệ kaki (lô 7: sơ mi xanh + jean thời trang sai nghề)
     "C09": dict(hair="short03", brow="eyebrow009", shirt=("#6b6747", "hip", "long"), trousers=("#4b4835", "long")),
-    "C10": dict(hair="bob02", brow="eyebrow012", mh_clothes=["female_elegantsuit01", "shoes05"]),
+    "C10": dict(hair="bob02", brow="eyebrow012", mh_clothes=["female_elegantsuit01"], shoes="shoes05"),
     "D01": dict(hair="long01", brow="eyebrow011", shirt=("#e8e6df", "ankle", "long"), trousers=None,
                 fx=dict(alpha=0.22, skin_tint=[0.62, 0.66, 0.70], emit=[0.55, 0.65, 0.8, 0.12], eye="white")),
     "D02": dict(hair="long01",  # vòng 7: tóc dài + rèm tóc rủ trước mặt (mh_actor.hair_veil); braid01 là bob ngắn
@@ -362,7 +364,7 @@ def hq_spec(row, look):
         # vòng 7 thử 'breast-volume-vert-up/trans-up' chống xệ cho nam ≥45: làm ngực TO hơn (A12 'sai giới tính') -> bỏ
     if cid in OUTDOOR:
         spec["skin_tone"] = "tan"  # rám nắng: làm việc ngoài trời
-    sh = shoes_for(cid, sex, y, grp, look)
+    sh = look.get("shoes") or shoes_for(cid, sex, y, grp, look)
     if sh:
         spec["shoes"] = sh
     if cid == "D13":
@@ -429,8 +431,8 @@ def main(check_only=False):
     if check_only:
         return
     reg = {"schema": "studio.cast_registry/1", "studio": "STUDIO-01", "count": len(actors),
-           "statuses": ["PLANNED", "BUILT", "RENDERED", "QA_FAILED", "QA_PASS"],
-           "pass_rule": "QA_PASS chỉ khi MỌI tiêu chí >= 7/10 (không lấy trung bình), có ảnh render và đánh giá Vision",
+           "statuses": ["PLANNED", "BUILT", "RENDERED", "QA_FAILED", "QA_PASS", "BLOCKED"],
+           "pass_rule": RULE,
            "actors": actors}
     REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1))
     # đồng bộ cast_hq.json: thêm mới, KHÔNG sửa 4 spec đã khóa

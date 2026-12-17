@@ -18,6 +18,7 @@ import sys
 import time
 
 import bpy
+from morph_math import target, smoothstep
 import bmesh
 import addon_utils
 from mathutils import Matrix, Vector
@@ -50,6 +51,15 @@ def make_mhm(aid, spec):
          f"modifier macrodetails-height/Height {m.get('height', 0.5):.6f}",
          f"modifier macrodetails-proportions/BodyProportions {m.get('proportions', 0.5):.6f}"]
     for k, v in spec.get("modifiers", {}).items():
+        if os.getenv("HQ_CP08") != "1":
+            if "|" in k:
+                # The paired random values were tuned when MPFB ignored them.
+                # Limit the accumulated displacement near eyelids, lips and teeth.
+                group = k.split("/")[0]
+                gain = {"mouth": .30, "eyes": .36, "chin": .46, "cheek": .5}.get(group, .64)
+                if "age-" not in k and group in ("head", "mouth", "eyes", "chin", "cheek", "nose", "forehead", "ears", "eyebrows"):
+                    v *= gain
+            k, v = target(k, v)
         L.append(f"modifier {k} {v:.6f}")
     for kind in ["eyes", "eyebrows", "eyelashes", "teeth", "tongue", "hair"]:
         name = spec.get(kind, {"teeth": "teeth_base", "tongue": "tongue01"}.get(kind))
@@ -97,9 +107,14 @@ def tint_hair(obj, rgb):
                     bw = nt.nodes.new("ShaderNodeRGBToBW")
                     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
                     mix.inputs["Factor"].default_value = 1.0
-                    mix.inputs[7].default_value = (*[c * 3.2 for c in rgb], 1)
+                    mix.inputs[7].default_value = (*[c * 1.5 for c in rgb], 1)
                     nt.links.new(n.outputs["Color"], bw.inputs[0])
-                    nt.links.new(bw.outputs[0], mix.inputs[6])
+                    # Preserve alpha, reduce contrast of painted stripes under fine strands.
+                    ramp = nt.nodes.new("ShaderNodeMapRange")
+                    ramp.inputs["To Min"].default_value = 0.16
+                    ramp.inputs["To Max"].default_value = 0.54
+                    nt.links.new(bw.outputs[0], ramp.inputs[0])
+                    nt.links.new(ramp.outputs[0], mix.inputs[6])
                     nt.links.new(mix.outputs[2], to)
         for n in nt.nodes:
             if n.type == "BSDF_PRINCIPLED":
@@ -271,6 +286,24 @@ def make_outfit(aid, rig, body, outfit):
             push_out([v for v in bm.verts if v.co.z < z_waist + 0.09], TROUSER_BVH, 0.010, max_dist=0.04)  # phủ hết cạp quần
         if part == "trousers":
             TROUSER_BVH = BVHTree.FromBMesh(bm)
+        if part == "shirt" and outfit.get("_male") and os.getenv("HQ_CP08") != "1":
+            # A12: bumps at ±10 cm even BEFORE posing. Use the sternum line as
+            # a guide across the chest, blending out at the collar and arm holes.
+            h = jw["neck01"].z - z_waist
+            width = abs(jw["upperarm01.L"].x)
+            center = [v.co.copy() for v in bm.verts if abs(v.co.x) < width*.17 and v.co.y < 0]
+            for v in bm.verts:
+                x, y, z = v.co
+                u, t = abs(x)/width, (z-z_waist)/h
+                w = smoothstep(.06, .32, t) * smoothstep(.85, .59, t) * smoothstep(.97, .68, u)
+                if not w or y >= 0 or not center:
+                    continue
+                nearest = sorted(center, key=lambda p: abs(p.z-z))[:8]
+                depth = sum(p.y for p in nearest)/len(nearest)
+                w *= smoothstep(.4, .77, y/depth)
+                panel = depth + width*.27*u*u
+                v.co.y += w*(panel-y)
+            bm.normal_update()
         cm = bpy.data.meshes.new(f"{aid}.{part}")
         bm.to_mesh(cm); bm.free()
         ob = bpy.data.objects.new(f"{aid}.{part}", cm)
@@ -653,6 +686,9 @@ def face_morph(aid, body, rig, spec):
     sm = lambda a, b, x: 0.0 if x <= a else 1.0 if x >= b else (lambda t: t * t * (3 - 2 * t))((x - a) / (b - a))
     gs = lambda x, s: math.exp(-(x / s) ** 2)
 
+    if os.getenv("HQ_CP08") != "1":
+        sm = smoothstep
+        amp *= 0.65  # paired MH targets now contribute to the same features
     def disp(p):
         wh = sm(neck.z + 0.03 * H, neck.z + 0.08 * H, p.z)
         if wh <= 0: return None
@@ -936,7 +972,7 @@ def faceless_smooth(body, rig, iters=70):
     # thử 1 tắt key sau khi cộng -> mí và môi mở lại thành hốc đỏ
     n = 0
     for k in kb:
-        if k.name[:1].islower() or k.name.startswith("viseme"):
+        if k.name[:1].islower() and "-" not in k.name:
             k.mute = True; n += 1
     for m in body.modifiers: m.show_viewport = False
     dg.update(); ev = body.evaluated_get(dg).to_mesh(); P0 = [v.co.copy() for v in ev.vertices]
@@ -1051,7 +1087,8 @@ def _tint_material(mat, rgb=None, alpha=None, emit=None, black=False):
         return
     src = outn.inputs["Surface"].links[0].from_socket
     if black:  # bóng đen: hấp thụ gần hết, viền mờ nhẹ
-        bs = nt.nodes.new("ShaderNodeBsdfDiffuse"); bs.inputs["Color"].default_value = (0.004, 0.004, 0.005, 1)
+        bs = nt.nodes.new("ShaderNodeEmission"); bs.inputs["Color"].default_value = (0.0007, 0.0009, 0.0015, 1)
+        alpha = 0.65
         src = bs.outputs[0]
     if rgb is not None:  # nhân màu: đưa qua emission-free mix bằng Mix Shader với diffuse màu đích
         dif = nt.nodes.new("ShaderNodeBsdfPrincipled"); dif.inputs["Base Color"].default_value = (*rgb, 1)
@@ -1272,20 +1309,8 @@ def build(aid, spec):
     s = HumanService.get_default_deserialization_settings()
     s["clothes_deep_search"] = False; s["bodypart_deep_search"] = True; s["subdiv_levels"] = 1
     body = HumanService.deserialize_from_mhm(str(mhm), s)
-    if spec.get("height_m"):  # hiệu chỉnh chiều cao thật (macro Height của MakeHuman phụ thuộc tuổi/giới, không tuyến tính)
-        for it in range(3):
-            dg = bpy.context.evaluated_depsgraph_get(); em = body.evaluated_get(dg).to_mesh()
-            hz = max((body.matrix_world @ v.co).z for v in em.vertices) - min((body.matrix_world @ v.co).z for v in em.vertices)
-            body.evaluated_get(dg).to_mesh_clear()
-            if abs(hz - spec["height_m"]) < 0.012:
-                break
-            spec["macro"]["height"] = max(0.0, min(1.0, spec["macro"]["height"] + (spec["height_m"] - hz) / 1.9))
-            for o in list(bpy.data.objects):
-                bpy.data.objects.remove(o)
-            bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
-            mhm.write_text(make_mhm(aid, spec))
-            body = HumanService.deserialize_from_mhm(str(mhm), s)
-        print(f"[mh_actor] {aid}: cao {hz:.3f} m (đích {spec['height_m']}), macro height {spec['macro']['height']:.3f}")
+    # The shoe mask hides the feet. Body bounds alone overestimated height corrections.
+    # Fit the assembled rig once, retaining natural proportions and all attachment offsets.
     FaceService.load_targets(body, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
     FaceService.interpolate_targets(body)
     link_mouth_keys(body)
@@ -1311,8 +1336,8 @@ def build(aid, spec):
         hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
         add_strands(hob, rig, spec.get("hair_tint", [0.035, 0.028, 0.024]), seed=sum(map(ord, aid)))
     skin_detail(body, spec)
-    if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 22% quanh tâm (vòng 5: 12% vẫn 'răng trẻ em')
-        # lưỡi phóng cùng tâm răng: nếu không, hàm dưới (key jawOpen của răng cũng x1.22) hạ sâu hơn lưỡi
+    if spec["macro"]["age"] > 0.3:  # răng người lớn: MakeHuman thu nhỏ răng theo tuổi trẻ -> phóng 8% quanh tâm (vòng 5: 12% vẫn 'răng trẻ em')
+        # lưỡi phóng cùng tâm răng: nếu không, hàm dưới (key jawOpen của răng cũng x1.08) hạ sâu hơn lưỡi
         # -> lưỡi nhô trên hàm răng dưới như thè lưỡi khi nói "a" (Vision lô 6: C02/C03/C04)
         tee = next((o for o in bpy.data.objects if o.type == "MESH" and "teeth" in o.name.lower()), None)
         c = sum((v.co for v in tee.data.vertices), Vector()) / max(1, len(tee.data.vertices)) if tee else None
@@ -1322,9 +1347,9 @@ def build(aid, spec):
                 # lợi/răng dưới đâm xuyên da cằm khi nói "a" (thử C03 sau khi gắn driver)
                 vs = o.data.vertices
                 old = [v.co.copy() for v in vs]
-                for v in vs: v.co = c + (v.co - c) * 1.22
+                for v in vs: v.co = c + (v.co - c) * 1.08
                 for kb in (o.data.shape_keys.key_blocks if o.data.shape_keys else []):
-                    for i, d in enumerate(kb.data): d.co = c + (old[i] - c) * 1.22 + (d.co - old[i])
+                    for i, d in enumerate(kb.data): d.co = c + (old[i] - c) * 1.08 + (d.co - old[i])
     if os.environ.get("HQ_EYE_TONE", "1") != "0":
         eye_tone(spec)
     clothes = make_outfit(aid, rig, body, dict(spec.get("outfit", {}), _male=spec["macro"]["gender"] > 0.5)) \
@@ -1351,6 +1376,17 @@ def build(aid, spec):
         from hair_strands import grey_ratio
         hob = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("." + spec["hair"])), None)
         add_hairline(body, rig, hob, grey_ratio(spec.get("hair_tint")), seed=sum(map(ord, aid)) + 7)
+    if spec.get("height_m"):
+        dg = bpy.context.evaluated_depsgraph_get()
+        head_z = max((body.matrix_world @ v.co).z for v in body.evaluated_get(dg).data.vertices)
+        sole_z = min((o.matrix_world @ v.co).z for o in bpy.data.objects
+                     if o == body or (spec.get("shoes") and o.name.endswith("." + spec["shoes"]))
+                     for v in o.evaluated_get(dg).data.vertices)
+        scale = spec["height_m"] / (head_z - sole_z)
+        rig.scale = (scale,) * 3
+        rig.location.z = -sole_z * scale
+        bpy.context.view_layer.update()
+        print(f"[fit] {aid}: {head_z-sole_z:.4f} -> {spec['height_m']} m, sole={sole_z:.4f}")
     rig["hq_actor"] = aid
     rig["hq_spec"] = json.dumps(spec)
     rig["hq_eye_z"] = float(((rig.matrix_world @ rig.data.bones["eye.L"].head_local).z))
