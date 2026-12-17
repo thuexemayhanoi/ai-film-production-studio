@@ -29,8 +29,7 @@ BPY = os.environ.get("BPY", "/opt/bpyenv/bin/python")
 ASSETS = os.environ.get("STUDIO_ASSETS", "/opt/studio_assets_v2")
 WORK = pathlib.Path(os.environ.get("CAST_WORK", "/opt/hqwork/cast"))
 SHOTS = ["face_neutral", "face_fear", "face_viseme_aa", "face_night_fear", "face_34", "body_day", "body_side", "body_night"]
-CRITERIA = ["khuon_mat", "hinh_the", "da_vat_lieu", "mat", "toc", "trang_phuc", "bieu_cam", "khau_hinh",
-            "chuyen_dong", "tuong_tac_dao_cu", "anh_sang_ngay_dem", "nhat_quan", "kha_nang_kinh_di"]
+from qa_policy import CRITERIA, verdict
 STILL_ONLY = {"chuyen_dong", "tuong_tac_dao_cu", "nhat_quan"}  # không chấm được từ ảnh tĩnh -> chưa PASS
 
 
@@ -100,17 +99,13 @@ def vision(batch_dir, actors, log):
         return None, f"JSON lỗi: {e}"
 
 
-def verdict(scores):
-    """QA_PASS chỉ khi MỌI tiêu chí >= 7; tiêu chí chưa chấm được (null) = chưa đạt."""
-    fails = [c for c in CRITERIA if scores.get(c) is None or scores.get(c) < 7]
-    return ("QA_PASS" if not fails else "QA_FAILED"), fails
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("batch", nargs="?", type=int)
     ap.add_argument("--ids", default="")
-    ap.add_argument("--no-vision", action="store_true")
+    api = ap.add_mutually_exclusive_group()
+    api.add_argument("--no-vision", action="store_true", default=True)
+    api.add_argument("--paid-vision", dest="no_vision", action="store_false", help="Chỉ sau khi chủ dự án duyệt chi phí")
     ap.add_argument("--samples", type=int, default=24)
     ap.add_argument("--res", default="960x540")
     ap.add_argument("--skip-build", action="store_true")
@@ -120,6 +115,9 @@ def main():
         want = a.ids.split(","); actors = [x for x in reg["actors"] if x["cast_id"] in want]; tag = "custom_" + "_".join(want)
     else:
         actors = reg["actors"][(a.batch - 1) * 5: a.batch * 5]; tag = f"batch_{a.batch:02d}"
+    if not actors:
+        ap.error("Cần diễn viên hợp lệ")
+    tag += "_" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%f")
     out = HERE / "qa" / tag; out.mkdir(parents=True, exist_ok=True)
     work = WORK / tag; work.mkdir(parents=True, exist_ok=True)
     log = open(work / "run.log", "a")
@@ -145,7 +143,7 @@ def main():
         print(f"[batch] {x['cast_id']} ({x['actor_id']}): {n}/{len(SHOTS)} ảnh, {dt:.0f}s")
     qa = {"batch": tag, "when": now(), "res": a.res, "samples": a.samples, "render_s": times,
           "assets": ASSETS, "registry_sha": hashlib.sha256(REG.read_bytes()).hexdigest()[:12]}
-    if not a.no_vision:
+    if not a.no_vision and all(x["status"] == "RENDERED" for x in actors):
         res, err = vision(out, actors, log)
         qa["vision_error"] = err
         if res:
@@ -155,7 +153,8 @@ def main():
                 r = by.get(x["cast_id"])
                 if not r:
                     continue
-                st, fails = verdict(r.get("scores", {}))
+                grade, fails = verdict(r.get("scores") or {})
+                st = "QA_FAILED" if grade == "FAIL" else "BLOCKED"
                 x["qa"] = {"when": now(), "scores": r.get("scores"), "defects": r.get("defects"), "fixes": r.get("fixes"),
                            "fails": fails, "judge": "Claude Vision (claude_api.py, effort medium)",
                            "evidence": f"studio/virtual/cast_library/qa/{tag}/{x['cast_id']}_sheet.jpg"}
@@ -168,7 +167,7 @@ def main():
     fresh = json.loads(REG.read_text())
     for x in fresh["actors"]:
         b = byid.get(x["cast_id"])
-        if b:
+        if b and b["status"] in ("QA_FAILED", "BLOCKED") and b.get("qa", {}).get("evidence", "").endswith(f"/{tag}/{b['cast_id']}_sheet.jpg"):
             x["status"], x["qa"], x["history"] = b["status"], b.get("qa", {}), b.get("history", [])
     REG.write_text(json.dumps(fresh, ensure_ascii=False, indent=1))
 
