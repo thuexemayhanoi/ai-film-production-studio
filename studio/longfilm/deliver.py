@@ -122,7 +122,8 @@ def thumbnail(p, tl, sp, out):
     best, bl = None, -1
     for s in cands[:: max(1, len(cands) // 10)][:10]:
         f = grab(p, (s["t0"] + s["t1"]) / 2, out.parent / "_t.jpg", 640)
-        im = Image.open(f).convert("L"); lum = sum(im.getdata()) / (im.width * im.height)
+        from PIL import ImageStat
+        lum = ImageStat.Stat(Image.open(f).convert("L")).mean[0]
         if lum > bl:
             bl, best = lum, (s["t0"] + s["t1"]) / 2
     f = grab(p, best or 30, out.parent / "_t.jpg")
@@ -249,11 +250,11 @@ def main():
         "Nhân vật và giọng nói không mô phỏng người thật.",
         "• Phim không có cảnh máu me; phù hợp khán giả từ 13 tuổi.", "",
         f"Đăng ký {CHANNEL} để nghe thêm truyện ma mỗi tuần.",
-        "#truyenma #kinhdi #truyenmaviet #bianhsaunuadem",
+        "#truyenma #kinhdi #truyenmaviet #biansaunuadem",
     ])
     tags = ["truyện ma", "truyện kinh dị", "phim hoạt hình kinh dị", "truyện ma Việt Nam", sp["title"],
             row.get("Tác giả / cơ quan", ""), row.get("Truyện / hồ sơ gốc", ""), "Bí Ẩn Sau Nửa Đêm",
-            "chuyện ma có thật", "audio truyện ma", "truyện cổ Việt Nam"]
+            "audio truyện ma", "truyện cổ Việt Nam"]
     tags = [t for t in tags if t][:15]
     meta = {"id": fid, "title": title, "description": desc, "tags": tags, "chapters": chap,
             "category": "Film & Animation", "language": "vi", "made_for_kids": False,

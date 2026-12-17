@@ -220,21 +220,21 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
                 x = slot_x + (960 - slot_x) * e
         elif do == "kneel":
             y_off += CHAR_H * 0.16 * e; legsq = 1 - 0.32 * e
-            ang["head"] -= 10 * e; ang["arm_near"] += 25 * e; ang["arm_far"] += 20 * e
+            ang["head"] -= 10 * e; ang["arm_near"] += 12 * e; ang["arm_far"] += 10 * e
         elif do == "sit":
             y_off += CHAR_H * 0.12 * e; legsq = 1 - 0.24 * e
         elif do == "bow":
             b = math.sin(math.pi * k)
-            ang["head"] -= 22 * b; ang["arm_near"] += 30 * b; ang["arm_far"] += 26 * b
+            ang["head"] -= 18 * b; ang["arm_near"] += 16 * b; ang["arm_far"] += 13 * b
         elif do == "point":
             a = ease(min(1, k * 3)) * (1 - ease(max(0, k - 0.8) * 5))
-            ang["arm_near"] += 82 * a
+            ang["arm_near"] += 62 * a
         elif do == "recoil":
             a = math.sin(math.pi * k)
-            x -= 40 * facing * a; ang["head"] += 12 * a; ang["arm_near"] += 55 * a; ang["arm_far"] += 45 * a
+            x -= 40 * facing * a; ang["head"] += 12 * a; ang["arm_near"] += 28 * a; ang["arm_far"] += 22 * a
         elif do == "raise_arms":
             a = math.sin(math.pi * min(1, k * 1.2))
-            ang["arm_near"] += 150 * a; ang["arm_far"] += 140 * a; ang["head"] += 8 * a
+            ang["arm_near"] += 75 * a; ang["arm_far"] += 68 * a; ang["head"] += 8 * a
         elif do == "look_back":
             if 0.25 < k < 0.8:
                 facing = -facing
@@ -581,8 +581,8 @@ def worker(args):
     w, h = (OUT_W, OUT_H)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
            "-r", str(film.fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if preview else "medium",
-           "-crf", "26" if preview else "19", "-pix_fmt", "yuv420p", "-threads", "1",
-           "-vf", "vignette=angle=0.55:mode=forward,noise=c0s=9:c0f=t,scale=out_color_matrix=bt709:out_range=tv", "-color_primaries", "bt709", "-color_trc", "bt709",
+           "-crf", "26" if preview else "21", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-threads", "1",
+           "-vf", "vignette=angle=0.55:mode=forward,noise=c0s=5:c0f=t,scale=out_color_matrix=bt709:out_range=tv", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-colorspace", "bt709", "-color_range", "tv", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     cache = {}
