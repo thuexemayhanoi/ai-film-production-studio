@@ -3,7 +3,7 @@
 
   python3 studio/longfilm/matrix.py HOR-003
 Đọc out/<ID>_qa.json + screenplay.json → ghi các cột QA quyền / Kịch bản / Voice QA / Render QA /
-Trạng thái / Phong cách dựng / Ghi chú checkpoint của dòng tương ứng trong sheet MASTER 68.
+Trạng thái / Phong cách dựng / Ghi chú checkpoint của dòng tương ứng trong sheet MASTER 300 (V8) và MASTER 68 nếu còn.
 Không động vào các cột YouTube Studio (chủ kênh tự tải và đối soát).
 """
 from __future__ import annotations
@@ -21,11 +21,19 @@ from write import FILMS, ROOT  # noqa: E402
 MATRIX = ROOT / "private/matrix"
 
 
-def find_book():
-    c = sorted(MATRIX.glob("*Master-Matrix-Kinh-Di*.xlsx"))
-    if not c:
-        raise SystemExit("không thấy Master Matrix kinh dị trong private/matrix")
-    return c[-1]
+# (mẫu tên tệp, sheet). Bản mới nhất ghi trước; bản cũ vẫn được đồng bộ nếu còn.
+BOOKS = [("*Master_Matrix_400_V8*.xlsx", "MASTER 300"), ("*Master-Matrix-Kinh-Di*.xlsx", "MASTER 68")]
+
+
+def find_books():
+    out = []
+    for pat, sheet in BOOKS:
+        c = sorted(MATRIX.glob(pat))
+        if c:
+            out.append((c[-1], sheet))
+    if not out:
+        raise SystemExit("không thấy Master Matrix trong private/matrix")
+    return out
 
 
 def main():
@@ -34,13 +42,6 @@ def main():
     qa = json.loads((fd / "out" / f"{fid}_qa.json").read_text(encoding="utf-8"))
     sp = json.loads((fd / "screenplay.json").read_text(encoding="utf-8"))
     vq = json.loads((fd / "audio/qa_report.json").read_text(encoding="utf-8"))
-    path = find_book()
-    wb = openpyxl.load_workbook(path)
-    ws = wb["MASTER 68"]
-    head = {ws.cell(4, c).value: c for c in range(1, ws.max_column + 1)}
-    row = next((r for r in range(5, ws.max_row + 1) if ws.cell(r, head["ID"]).value == fid), None)
-    if row is None:
-        raise SystemExit(f"không thấy {fid}")
     dur = qa["probe"]["dur"]
     vis = qa.get("vision", {}) or {}
     stamp = datetime.now().strftime("%d/%m/%Y %H:%M")
@@ -56,11 +57,24 @@ def main():
         "Ghi chú checkpoint": (f"{stamp}: phim dài + SRT + thumbnail + 2 Shorts + mô tả YouTube đã gửi Tổng Thống "
                                f"trong chat để tự tải lên. Chưa đăng (không tự đăng)."),
     }
-    for k, v in vals.items():
-        if k in head:
-            ws.cell(row, head[k]).value = v
-    wb.save(path)
-    print(json.dumps({"book": str(path), "row": row, "set": vals}, ensure_ascii=False))
+    done = []
+    for path, sheet in find_books():
+        wb = openpyxl.load_workbook(path)
+        if sheet not in wb.sheetnames:
+            continue
+        ws = wb[sheet]
+        head = {ws.cell(4, c).value: c for c in range(1, ws.max_column + 1)}
+        row = next((r for r in range(5, ws.max_row + 1) if ws.cell(r, head["ID"]).value == fid), None)
+        if row is None:
+            continue
+        for k, v in vals.items():
+            if k in head:
+                ws.cell(row, head[k]).value = v
+        wb.save(path)
+        done.append({"book": path.name, "sheet": sheet, "row": row})
+    if not done:
+        raise SystemExit(f"không thấy {fid} trong Master Matrix")
+    print(json.dumps({"updated": done, "set": vals}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
