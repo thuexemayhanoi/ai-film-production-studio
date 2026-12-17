@@ -255,7 +255,10 @@ def main():
 
 def write_meta(fid, fd, od, tl, sp, row, dur, thumb, shorts):
     vn = (row.get("Nhóm") or "").strip().lower() in ("việt nam", "viet nam")
-    genre = "Truyện ma Việt Nam chuyển thể" if vn else "Truyện kinh dị kinh điển"
+    kind = (row.get("Loại nội dung") or "").lower()
+    doc = "tài liệu" in kind
+    genre = ("Hồ sơ bí ẩn có thật" if doc else
+             "Truyện ma Việt Nam chuyển thể" if vn else "Truyện kinh dị kinh điển")
     chap = chapters_text(tl)
     src = f"{row.get('Truyện / hồ sơ gốc', '')} — {row.get('Tác giả / cơ quan', '')}".strip(" —")
     title = f"{sp['title']} | {genre} | {CHANNEL}"
@@ -263,11 +266,13 @@ def write_meta(fid, fd, od, tl, sp, row, dur, thumb, shorts):
         title = f"{sp['title']} | {CHANNEL}"
     desc = "\n".join([
         sp.get("logline", ""), "",
-        f"Phim hoạt hình kinh dị chuyển thể mới từ \"{src}\" (tác phẩm thuộc phạm vi công cộng).", "",
+        (f"Phim hoạt hình tái hiện dựa trên tư liệu: {src}. {sp.get('source_credit', '')}" if doc else
+         f"Phim hoạt hình kinh dị chuyển thể mới từ \"{src}\" (tác phẩm thuộc phạm vi công cộng)."), "",
         "CHƯƠNG", *chap, "",
         "THÔNG TIN",
         f"• Nguồn cảm hứng: {src}. Nguồn tham khảo: {row.get('URL nguồn (bấm mở)', '')}",
-        "• Kịch bản chuyển thể mới bằng tiếng Việt; không sao chép bản dịch có bản quyền.",
+        ("• Sự kiện chính theo tư liệu lịch sử; lời thoại và một số cảnh được hư cấu để kể chuyện." if doc else
+         "• Kịch bản chuyển thể mới bằng tiếng Việt; không sao chép bản dịch có bản quyền."),
         "• Công bố: hình ảnh, chuyển động, giọng đọc và âm thanh được tạo bằng máy tính và công cụ AI. "
         "Nhân vật và giọng nói không mô phỏng người thật.",
         "• Phim không có cảnh máu me; phù hợp khán giả từ 13 tuổi.", "",
