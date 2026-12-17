@@ -267,6 +267,14 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
             "rot": rot, "visible": visible, "ghost": ghost, "aura": aura, "legsq": legsq}
 
 
+@lru_cache(maxsize=32)
+def contact_shadow(wd: int) -> Image.Image:
+    wd = max(wd, 8); ht = max(int(wd * 0.17), 3); pad = max(ht, 6)
+    im = Image.new("RGBA", (wd + 2 * pad, ht + 2 * pad), (0, 0, 0, 0))
+    ImageDraw.Draw(im).ellipse((pad, pad, pad + wd, pad + ht), fill=(5, 4, 8, 140))
+    return im.filter(ImageFilter.GaussianBlur(pad * 0.6))
+
+
 def draw_char(film: Film, cid: str, P: dict, k: float, tint) -> tuple[Image.Image, tuple[float, float]] | None:
     """Lắp rối ở thang k (px trên 1 px sprite) → ảnh RGBA + toạ độ (tâm chân) trong ảnh."""
     rig = film.rigs.get(cid)
@@ -534,6 +542,16 @@ def render_frame(film: Film, wx: Weather, f: int, cache: dict, fast_post: bool =
                 im, foot = got
                 sx = (P["x"] - cx + w / 2) * k_stage - pan * k_stage
                 sy = (FLOOR_Y + P["y_off"] - cy + (w * 9 / 16) / 2) * k_stage
+                if not P["ghost"] and P["alpha"] > 0.3:
+                    # bóng tiếp đất: elip mờ dưới chân để nhân vật không "dán" lên nền
+                    lift = max(0.0, -P["y_off"])
+                    sh = contact_shadow(int(CHAR_H * 0.34 * k_stage))
+                    a = 0.55 * P["alpha"] * max(0.0, 1 - lift / 120)
+                    if a > 0.03:
+                        if a < 0.54:
+                            sh = sh.copy(); sh.putalpha(sh.getchannel("A").point(lambda v, a=a: int(v * a / 0.55)))
+                        gy = (FLOOR_Y - cy + (w * 9 / 16) / 2) * k_stage
+                        canvas.alpha_composite(sh, (int(sx - sh.width / 2), int(gy - sh.height / 2)))
                 canvas.alpha_composite(im, (int(sx - foot[0]), int(sy - foot[1])))
         # sương / thời tiết
         wt = scene["weather"]
