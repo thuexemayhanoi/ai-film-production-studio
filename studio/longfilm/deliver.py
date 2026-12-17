@@ -118,7 +118,10 @@ def wrap_lines(draw, text, font, max_w):
 
 def thumbnail(p, tl, sp, out):
     # khung close/medium có nhân vật, sáng nhất trong 40% đầu phim
-    cands = [s for s in tl["shots"] if s["type"] in ("close", "medium") and s["t0"] < tl["duration"] * 0.6]
+    scary = {c["id"] for c in sp.get("characters", []) if c.get("kind") in ("ghost", "demon", "creature", "deity")}
+    cands = [s for s in tl["shots"] if s["type"] in ("close", "medium") and s.get("subject") in scary]
+    if len(cands) < 3:
+        cands = [s for s in tl["shots"] if s["type"] in ("close", "medium") and s["t0"] < tl["duration"] * 0.6]
     best, bl = None, -1
     for s in cands[:: max(1, len(cands) // 10)][:10]:
         f = grab(p, (s["t0"] + s["t1"]) / 2, out.parent / "_t.jpg", 640)
@@ -213,6 +216,12 @@ def main():
     tl = json.loads((fd / "timeline.json").read_text(encoding="utf-8"))
     sp = json.loads((fd / "screenplay.json").read_text(encoding="utf-8"))
     row = sp.get("matrix_row", {})
+    if "--meta-only" in sys.argv:
+        pr = probe(final)
+        write_meta(fid, fd, od, tl, sp, row, pr["dur"], od / f"{fid}_thumbnail.jpg",
+                   sorted(str(p) for p in od.glob(f"{fid}_short*.mp4")))
+        print("meta ok")
+        return
     pr = probe(final)
     I, tp = loudness(final)
     blk = [b for b in black(final) if b[1] < tl["duration"] - 16]
@@ -234,9 +243,22 @@ def main():
     shorts = []
     for i, (t0, d) in enumerate(pick_shorts(tl), 1):
         shorts.append(str(short(final, t0, d, sp["title"], od / f"{fid}_short{i}.mp4")))
+    write_meta(fid, fd, od, tl, sp, row, pr["dur"], thumb, shorts)
+    ok = all(checks.values()) and (vis.get("score") is None or (vis.get("score", 0) >= 6
+                                                                and not vis.get("severe")))
+    qa = {"id": fid, "probe": pr, "lufs": I, "true_peak": tp, "black": blk, "checks": checks, "vision": vis,
+          "verdict": "PASS" if ok else "REVIEW"}
+    (od / f"{fid}_qa.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"verdict": qa["verdict"], "checks": checks, "lufs": I, "tp": tp,
+                      "vision": vis, "dur": hms(pr["dur"]), "mb": round(pr["mb"])}, ensure_ascii=False))
+
+
+def write_meta(fid, fd, od, tl, sp, row, dur, thumb, shorts):
+    vn = (row.get("Nhóm") or "").strip().lower() in ("việt nam", "viet nam")
+    genre = "Truyện ma Việt Nam chuyển thể" if vn else "Truyện kinh dị kinh điển"
     chap = chapters_text(tl)
     src = f"{row.get('Truyện / hồ sơ gốc', '')} — {row.get('Tác giả / cơ quan', '')}".strip(" —")
-    title = f"{sp['title']} | Truyện ma Việt Nam chuyển thể | {CHANNEL}"
+    title = f"{sp['title']} | {genre} | {CHANNEL}"
     if len(title) > 100:
         title = f"{sp['title']} | {CHANNEL}"
     desc = "\n".join([
@@ -250,26 +272,20 @@ def main():
         "Nhân vật và giọng nói không mô phỏng người thật.",
         "• Phim không có cảnh máu me; phù hợp khán giả từ 13 tuổi.", "",
         f"Đăng ký {CHANNEL} để nghe thêm truyện ma mỗi tuần.",
-        "#truyenma #kinhdi #truyenmaviet #biansaunuadem",
+        "#truyenma #kinhdi " + ("#truyenmaviet " if vn else "#truyenkinhdi ") + "#biansaunuadem",
     ])
-    tags = ["truyện ma", "truyện kinh dị", "phim hoạt hình kinh dị", "truyện ma Việt Nam", sp["title"],
+    tags = ["truyện ma", "truyện kinh dị", "phim hoạt hình kinh dị", sp["title"],
             row.get("Tác giả / cơ quan", ""), row.get("Truyện / hồ sơ gốc", ""), "Bí Ẩn Sau Nửa Đêm",
-            "audio truyện ma", "truyện cổ Việt Nam"]
+            "audio truyện ma"] + (["truyện ma Việt Nam", "truyện cổ Việt Nam"] if vn else
+                                  ["truyện kinh dị kinh điển", "truyện ma nước ngoài"])
     tags = [t for t in tags if t][:15]
     meta = {"id": fid, "title": title, "description": desc, "tags": tags, "chapters": chap,
             "category": "Film & Animation", "language": "vi", "made_for_kids": False,
-            "altered_or_synthetic_content": True, "duration": hms(pr["dur"]),
-            "files": {"video": str(final), "srt": str(od / f"{fid}.srt"), "thumbnail": str(thumb),
+            "altered_or_synthetic_content": True, "duration": hms(dur),
+            "files": {"video": str(od / f"{fid}.mp4"), "srt": str(od / f"{fid}.srt"), "thumbnail": str(thumb),
                       "shorts": shorts}}
     (od / f"{fid}_youtube.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     (od / f"{fid}_mo_ta.txt").write_text(f"{title}\n\n{desc}\n\nTHẺ: {', '.join(tags)}\n", encoding="utf-8")
-    ok = all(checks.values()) and (vis.get("score") is None or (vis.get("score", 0) >= 6
-                                                                and not vis.get("severe")))
-    qa = {"id": fid, "probe": pr, "lufs": I, "true_peak": tp, "black": blk, "checks": checks, "vision": vis,
-          "verdict": "PASS" if ok else "REVIEW"}
-    (od / f"{fid}_qa.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({"verdict": qa["verdict"], "checks": checks, "lufs": I, "tp": tp,
-                      "vision": vis, "dur": hms(pr["dur"]), "mb": round(pr["mb"])}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
