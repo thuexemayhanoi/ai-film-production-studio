@@ -216,6 +216,15 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
         last = done.get("_last")
         if last in ("exit_left", "exit_right", "vanish") and (cur is None or cur[0] != last):
             visible = False
+    def center_target():
+        # đi vào giữa nhưng dừng cạnh bạn diễn đang đứng giữa, không chồng lên người khác
+        tgt = 960.0
+        for other, ox in cast_x(film, scene["cast"]).items():
+            if other != cid and film.hscale.get(other, 1.0) >= 0.6 and abs(ox - tgt) < 260:
+                tgt = ox + math.copysign(260, (slot_x - ox) or 1)
+        return tgt
+    if done.get("walk_center") and (cur is None or cur[0] != "walk_center"):
+        x = center_target()
     if done.get("fall") and (cur is None or cur[0] != "fall"):
         rot = -82.0
     legsq = 1.0
@@ -230,6 +239,12 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
     if cur:
         do, k = cur
         e = ease(k)
+        # vào/ra từ mép gần chỗ đứng: không đi xuyên qua bạn diễn đang đứng giữa khung
+        if len(scene["cast"]) > 1:
+            if do in ("enter_left", "enter_right"):
+                do = "enter_right" if slot_x > 960 else ("enter_left" if slot_x < 960 else do)
+            elif do in ("exit_left", "exit_right"):
+                do = "exit_right" if slot_x > 960 else ("exit_left" if slot_x < 960 else do)
         walk = math.sin(2 * math.pi * t * 1.6)
         if do in ("enter_left", "enter_right", "exit_left", "exit_right", "walk_center"):
             ang["leg_far"], ang["leg_near"] = 18 * walk, -18 * walk
@@ -244,7 +259,7 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
             elif do == "exit_right":
                 x = slot_x + (STAGE_W + 300 - slot_x) * e; facing = 1
             else:
-                x = slot_x + (960 - slot_x) * e
+                x = slot_x + (center_target() - slot_x) * e
         elif do == "kneel":
             y_off += CHAR_H * 0.16 * e; legsq = 1 - 0.32 * e
             ang["head"] -= 10 * e; ang["arm_near"] += 12 * e; ang["arm_far"] += 10 * e
@@ -408,7 +423,15 @@ def shot_window(shot, film: Film, scene, t):
         cx, cy = float(rng.uniform(420, 1500)), float(rng.uniform(300, 700))
     else:
         w, cx, cy = 1920, 960, 540
-    if typ in ("medium", "close") and hs < 0.6:
+    big_in = [ox for o, ox in xs.items() if o != shot["subject"] and film.hscale.get(o, 1.0) >= 0.6
+              and abs(ox - cx) < w / 2 + 110]
+    if typ in ("medium", "close") and hs < 0.6 and big_in and shot["subject"] in xs:
+        # trẻ em / con vật đứng cạnh người lớn: mở khung rộng để người lớn trọn đầu và thân, không cụt ngang eo
+        w = 1500
+        hh = w * 9 / 16
+        cx = (min(big_in + [sx]) + max(big_in + [sx])) / 2
+        cy = (FLOOR_Y - CHAR_H * max(film.hscale.get(o, 1.0) for o in xs if o != shot["subject"])) - 0.07 * hh + hh / 2
+    elif typ in ("medium", "close") and hs < 0.6:
         # con vật nhỏ: hạ khung xuống ngang tầm nó
         cy = FLOOR_Y - CHAR_H * hs * (0.75 if typ == "close" else 0.6)
     elif typ in ("medium", "close") and shot["subject"] in xs:
