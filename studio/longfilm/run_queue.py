@@ -60,6 +60,8 @@ def film(fid, budget):
         run([LF / "mix.py", fid], log)
     if not (fd / "out" / f"{fid}_qa.json").exists():
         run([LF / "deliver.py", fid], log)
+    if (fd / "out" / f"{fid}_youtube.json").exists() and not (fd / "out" / f"{fid}_seo.json").exists():
+        run([LF / "seo_pack.py", fid], log)
     run([LF / "matrix.py", fid], log)
     qa = json.loads((fd / "out" / f"{fid}_qa.json").read_text(encoding="utf-8"))
     print(f"  => {fid} {qa['verdict']} vision={qa.get('vision', {}).get('score')}", flush=True)
