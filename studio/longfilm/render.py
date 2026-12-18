@@ -411,6 +411,17 @@ def shot_window(shot, film: Film, scene, t):
     if typ in ("medium", "close") and hs < 0.6:
         # con vật nhỏ: hạ khung xuống ngang tầm nó
         cy = FLOOR_Y - CHAR_H * hs * (0.75 if typ == "close" else 0.6)
+    elif typ in ("medium", "close") and shot["subject"] in xs:
+        # đặt đỉnh đầu chủ thể cách mép trên ~10% (cận) / 8% (trung) theo chiều cao thật của nhân vật:
+        # người lớn không bị cụt đầu, trẻ em không bị dồn xuống đáy khung
+        hh = w * 9 / 16
+        head_top = FLOOR_Y - CHAR_H * hs
+        if typ == "medium":  # cảnh trung: không cụt đầu bạn diễn cao hơn đứng trong khung
+            for other, ox in xs.items():
+                ho = film.hscale.get(other, 1.0)
+                if ho >= 0.6 and abs(ox - cx) < w / 2 - 60:
+                    head_top = min(head_top, FLOOR_Y - CHAR_H * ho)
+        cy = head_top - (0.10 if typ == "close" else 0.08) * hh + hh / 2
     if typ in ("medium", "close") and shot["subject"] in xs and hs >= 0.6:
         for other, ox in xs.items():
             if other == shot["subject"] or film.hscale.get(other, 1.0) < 0.6:
