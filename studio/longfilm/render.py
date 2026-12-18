@@ -273,7 +273,7 @@ def pose(film: Film, cid: str, t: float, scene: dict, slot_x: float):
             ang["arm_near"] += 62 * a
         elif do == "recoil":
             a = math.sin(math.pi * k)
-            x -= 40 * facing * a; ang["head"] += 12 * a; ang["arm_near"] += 28 * a; ang["arm_far"] += 22 * a
+            x -= 40 * facing * a; ang["head"] += 12 * a; ang["arm_near"] += 13 * a; ang["arm_far"] += 9 * a
         elif do == "raise_arms":
             a = math.sin(math.pi * min(1, k * 1.2))
             ang["arm_near"] += 75 * a; ang["arm_far"] += 68 * a; ang["head"] += 8 * a
