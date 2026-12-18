@@ -304,7 +304,10 @@ SMALL_ANIMALS = ("cat", "kitten", "dog", "puppy", "fox", "crow", "raven", "owl",
 def char_height(c: dict) -> float:
     """Chiều cao so với người lớn. Ưu tiên trường height trong kịch bản; nếu thiếu, đoán từ loài/tuổi."""
     h = c.get("height")
-    if isinstance(h, (int, float)) and 0.15 <= h <= 2.0:
+    if isinstance(h, (int, float)) and 1.25 < h <= 2.6:
+        # kịch bản ghi chiều cao bằng mét (vd 1.8) → quy về tỉ lệ so với người lớn ~1,72 m
+        return float(min(1.2, max(0.8, h / 1.72)))
+    if isinstance(h, (int, float)) and 0.15 <= h <= 1.25:
         return float(h)
     text = f"{c.get('look', '')} {c.get('name', '')} {c.get('role', '')}".lower()
     if c.get("kind") == "creature" and any(f" {w}" in f" {text}" for w in SMALL_ANIMALS):

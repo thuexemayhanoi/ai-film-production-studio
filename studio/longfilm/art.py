@@ -123,8 +123,28 @@ def clean_svg(svg: str, viewbox: str) -> str:
     return ET.tostring(root, encoding="unicode")
 
 
+def unwrap_parts(root):
+    """Nhóm bọc ngoài không id (vd <g stroke=...>) chứa các bộ phận → đưa bộ phận lên gốc, kế thừa thuộc tính."""
+    changed = True
+    while changed:
+        changed = False
+        for i, c in enumerate(list(root)):
+            if c.tag.split("}")[-1] != "g" or c.get("id"):
+                continue
+            if not any(d.get("id") in PARTS for d in c.iter() if d is not c):
+                continue
+            root.remove(c)
+            for j, ch in enumerate(list(c)):
+                for k, v in c.attrib.items():
+                    ch.attrib.setdefault(k, v)
+                root.insert(i + j, ch)
+            changed = True
+            break
+    return root
+
+
 def top_groups(svg: str):
-    root = ET.fromstring(svg)
+    root = unwrap_parts(ET.fromstring(svg))
     out = {}
     for c in root:
         if c.tag.split("}")[-1] == "g" and c.get("id"):
