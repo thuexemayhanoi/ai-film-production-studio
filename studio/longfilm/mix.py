@@ -271,6 +271,14 @@ def mux(fid, fd):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(fd / "video.mp4"), "-i", str(fd / "master.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-shortest", "-movflags", "+faststart", str(final)], check=True)
+    # giới hạn gửi tệp trong chat là 400 MiB: phim quá 380 MiB được nén lại (CRF 24, tối đa 6 Mb/s), giữ tag BT.709
+    if final.stat().st_size > 380 * 2**20:
+        tmp = final.with_name(final.stem + ".tmp.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(final), "-map", "0", "-c:v", "libx264",
+                        "-preset", "medium", "-crf", "24", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p",
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy",
+                        "-movflags", "+faststart", str(tmp)], check=True)
+        tmp.replace(final)
     return final
 
 
