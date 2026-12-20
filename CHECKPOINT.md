@@ -146,3 +146,23 @@ QEDD-001..018 giữ HOLD vì chưa có quyền, không sản xuất. LVD-01..08 
 ## Phiên sau
 - Chạy tiếp hàng đợi lô 4: HOR-015 → 034 → 025 → 014 → 042 → 047 → 018 → 004 → 036, rồi lô 5–7.
 - Mỗi phim xong thì gửi MP4, SRT, thumbnail, Shorts và mô tả cho chủ kênh. Không tự đăng.
+
+# CHECKPOINT · CP10 · Đồng bộ trạng thái QA diễn viên (2026-12-20)
+**Trạng thái: ĐÃ GHI NHẬN BÁO CÁO — BLOCKED_MISSING_EVIDENCE cho nghiệm thu CP10.**
+
+## Kết quả theo báo cáo CP10 do chủ dự án cung cấp
+- 50/50 diễn viên PASS BASIC (6/10); 0/50 PASS PRODUCTION (≥7/10); 0 FAIL trong báo cáo.
+- Báo cáo ghi nhận 200 ảnh Cycles, 3.350 khung mẫu chuyển động và mở lại 50 tệp Blender. D08, D09 là vai câm; chi phí API phát sinh của chặng này được báo là 0 USD.
+- Phần tóc, da, khẩu hình và tương tác phức tạp cần nâng dần đến chuẩn sản xuất.
+
+## Đối chiếu GitHub
+- Đã có mã kiểm tra CP10 và thăm dò thoại tại commit `1b682001ccd92cb3e52b70af2a16cc93b2545052`.
+- Tại mốc đối chiếu `79c88a95`: đủ 50 hồ sơ duy nhất và 50 ảnh QA CP08 theo registry; 50/50 QA_FAILED ở CP08, trung bình 4,32 trên 498 ô điểm đã chấm.
+- Bộ review CP10 gốc chưa hiện diện tại `studio/virtual/cast_library/qa/cp10/`. Chưa xác minh điểm, hash, ảnh, motion hay tệp Blender CP10; **0 PASS CP10 được xác minh, 50 chờ đối chiếu** (không phải 50 FAIL CP10).
+- Bảng đối chiếu 50 ID: [CP10_QA_SYNC.json](studio/virtual/cast_library/CP10_QA_SYNC.json). Không sửa điểm và trạng thái CP08 trong CAST_REGISTRY hoặc hai workbook khi thiếu dữ liệu gốc.
+
+## Tiếp tục
+1. Nhập đúng bộ QA CP10 đã được chủ dự án cho phép chia sẻ (bỏ thông tin vận hành riêng tư, không đẩy video hoặc tệp Blender lớn vào Git).
+2. Đối chiếu từng cast_id, đủ 13 tiêu chí, 10 batch × 5 diễn viên, review motion và SHA-256; chạy `test_cp10.py` khi có đủ bundle. Không tính test bị skip là PASS.
+3. Sau khi có bằng chứng, cập nhật CAST_REGISTRY, CAST_MASTER_MATRIX, MASTER_MATRIX và checkpoint đồng bộ; tách PASS BASIC ≥6 khỏi PASS PRODUCTION ≥7 theo `qa_policy.py`.
+4. Chỉ nâng chất lượng có kiểm thử, không gọi API trả phí hoặc render dài khi chưa được duyệt.

@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CP10",
+  "sync_date": "2026-12-20",
+  "review_state": "BLOCKED_MISSING_EVIDENCE",
+  "baseline": {
+    "revision": "CP08",
+    "source_commit": "79c88a953a3f880da66909d6f2d94bb518e0470d",
+    "registry": "CAST_REGISTRY.json",
+    "matrix": "CAST_MASTER_MATRIX.xlsx",
+    "actors": 50,
+    "actors_with_committed_qa_image": 50,
+    "qa_failed": 50,
+    "score_cells": 498,
+    "mean_score": 4.32
+  },
+  "cp10_reported": {
+    "source": "Báo cáo CP10 do chủ dự án cung cấp; chưa nhập bộ bằng chứng gốc",
+    "basic_pass_6": 50,
+    "production_pass_ge_7": 0,
+    "fail": 0,
+    "cycles_still_images": 200,
+    "motion_sample_frames": 3350,
+    "blender_files_reopened": 50,
+    "silent_cast_ids": [
+      "D08",
+      "D09"
+    ],
+    "additional_paid_api_usd": 0
+  },
+  "cp10_verified": {
+    "complete_evidence_actor_count": 0,
+    "basic_pass_verified": 0,
+    "production_pass_verified": 0,
+    "pending_verification": 50,
+    "not_equivalent_to_qa_fail": true,
+    "source_code_commit": "1b682001ccd92cb3e52b70af2a16cc93b2545052",
+    "review_bundle_present": false,
+    "review_test": "test_cp10.py",
+    "review_test_run": false
+  },
+  "acceptance": {
+    "policy": "qa_policy.py",
+    "rule": "Min 13 tiêu chí, đủ bằng chứng ảnh và motion đã duyệt, không có blocker nghiêm trọng. PASS BASIC từ 6; PASS PRODUCTION từ 7.",
+    "required_evidence": [
+      "Bảng điểm CP10 theo từng cast_id, đủ 13 tiêu chí",
+      "10 bộ batch_NN.json, notes_NN.json, batch_NN.jpg và SHA-256 khớp",
+      "Motion review/video hash, thông tin kiểm tra rig và tệp Blender",
+      "Kiểm tra test_cp10.py sau khi nhập dữ liệu CP10 thật"
+    ],
+    "note": "Không tự đổi điểm CP08, không gán điểm 6 cho từng diễn viên từ báo cáo tổng. Giữ Matrix/registry cũ để đối chiếu; cập nhật sau khi xác minh bộ CP10."
+  },
+  "actors": [
+    {
+      "cast_id": "A01",
+      "actor_id": "ANH_TRE",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A02",
+      "actor_id": "A02",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A03",
+      "actor_id": "A03",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A04",
+      "actor_id": "A04",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A05",
+      "actor_id": "MAI",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A06",
+      "actor_id": "A06",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A07",
+      "actor_id": "A07",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A08",
+      "actor_id": "A08",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A09",
+      "actor_id": "CHU_TRUNG",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A10",
+      "actor_id": "A10",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A11",
+      "actor_id": "A11",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A12",
+      "actor_id": "A12",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A13",
+      "actor_id": "CO_TRUNG",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A14",
+      "actor_id": "A14",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A15",
+      "actor_id": "A15",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A16",
+      "actor_id": "ME",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A17",
+      "actor_id": "ONG_LAO",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A18",
+      "actor_id": "A18",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A19",
+      "actor_id": "A19",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "A20",
+      "actor_id": "A20",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "B01",
+      "actor_id": "B01",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "B02",
+      "actor_id": "B02",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "B03",
+      "actor_id": "B03",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "B04",
+      "actor_id": "B04",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "B05",
+      "actor_id": "B05",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "B06",
+      "actor_id": "B06",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C01",
+      "actor_id": "C01",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C02",
+      "actor_id": "C02",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C03",
+      "actor_id": "C03",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C04",
+      "actor_id": "C04",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C05",
+      "actor_id": "C05",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C06",
+      "actor_id": "C06",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C07",
+      "actor_id": "C07",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C08",
+      "actor_id": "C08",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C09",
+      "actor_id": "C09",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "C10",
+      "actor_id": "C10",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D01",
+      "actor_id": "D01",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D02",
+      "actor_id": "D02",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D03",
+      "actor_id": "D03",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D04",
+      "actor_id": "D04",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D05",
+      "actor_id": "D05",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D06",
+      "actor_id": "D06",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D07",
+      "actor_id": "D07",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D08",
+      "actor_id": "D08",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D09",
+      "actor_id": "D09",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D10",
+      "actor_id": "D10",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D11",
+      "actor_id": "D11",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D12",
+      "actor_id": "D12",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D13",
+      "actor_id": "D13",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    },
+    {
+      "cast_id": "D14",
+      "actor_id": "D14",
+      "baseline_status": "QA_FAILED",
+      "baseline_evidence_present": true,
+      "cp10_status": "PENDING_VERIFICATION",
+      "cp10_grade": null
+    }
+  ]
+}
